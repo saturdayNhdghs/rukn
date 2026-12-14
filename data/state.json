@@ -1,5 +1,21 @@
 {
  "builtin_styles": [
   "badia3d"
- ]
+ ],
+ "usage": {
+  "2026-12": {
+   "in": 586,
+   "out": 2095,
+   "free": 0,
+   "cost": 0.001106,
+   "runs": 1
+  },
+  "total": {
+   "in": 586,
+   "out": 2095,
+   "free": 0,
+   "cost": 0.001106,
+   "runs": 1
+  }
+ }
 }
