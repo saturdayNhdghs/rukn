@@ -1,13 +1,13 @@
 {
  "id": "20261214-99776c",
- "status": "rendered",
+ "status": "published",
  "created": "2026-12-14T18:07:45.435Z",
  "title": "✨",
  "source_name": "د عمر عبدالكافي",
  "source_url": "",
  "style": "auto",
  "mascot_outro": true,
- "updated": "2026-12-14T18:43:52Z",
+ "updated": "2026-12-14T19:09:57Z",
  "duration": 59.359997,
  "flagged": 0,
  "text_reviewed": true,
@@ -23,5 +23,8 @@
  "video_duration": 64.5,
  "rendered_at": "2026-12-14T18:43:52Z",
  "approved": true,
- "ai_disclosure": false
+ "ai_disclosure": false,
+ "youtube_id": "9V5JTXp9Pdw",
+ "privacy": "public",
+ "published_at": "2026-12-14T19:09:57Z"
 }
