@@ -1,6 +1,6 @@
 {
  "id": "20261214-7e761c",
- "status": "needs_review",
+ "status": "ready",
  "created": "2026-12-14T22:01:00.148Z",
  "title": "",
  "source_name": "د عمر عبدالكافي",
@@ -15,5 +15,6 @@
   "out": 2095,
   "free": 0,
   "cost": 0.001106
- }
+ },
+ "text_reviewed": true
 }
