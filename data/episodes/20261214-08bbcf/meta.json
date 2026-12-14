@@ -1,6 +1,6 @@
 {
  "id": "20261214-08bbcf",
- "status": "needs_review",
+ "status": "ready",
  "created": "2026-12-14T14:32:01.566Z",
  "title": "✨",
  "source_name": "د عمر عبدالكافي",
@@ -9,5 +9,6 @@
  "mascot_outro": true,
  "updated": "2026-12-14T14:45:09Z",
  "duration": 50.739998,
- "flagged": 0
+ "flagged": 0,
+ "text_reviewed": true
 }
