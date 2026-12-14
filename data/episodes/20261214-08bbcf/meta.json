@@ -26,5 +26,6 @@
  "video_duration": 55.4,
  "rendered_at": "2026-12-14T15:18:09Z",
  "approved": true,
- "ai_disclosure": false
+ "ai_disclosure": false,
+ "deleted": true
 }
