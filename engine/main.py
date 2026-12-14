@@ -2,7 +2,7 @@
 
 actions: process, topic, prepare, render, replan, edit, publish, style, remind, alert
 """
-import json, os, random, subprocess, sys, tempfile, traceback, datetime
+import shutil, json, os, random, subprocess, sys, tempfile, traceback, datetime
 
 from . import store
 from . import ai, planner, render as R
@@ -105,7 +105,10 @@ def render_ep(eid, replan=False, hint=''):
             store.inbox_take(eid, kind)
     intro = store.media_find(eid, 'intro'); outro = store.media_find(eid, 'outro')
     out = store.media_path(eid, 'video.mp4')
-    total = R.render(plan, tr, _audio(eid), out, style=style, mascot=s.get('mascot'),
+    use3d = (style or {}).get('engine') == '3d' or m.get('engine') == '3d'
+    if use3d: from . import render3d as R3
+    if use3d: style = {**(style or {}), 'q3d': s.get('quality_3d', 'high')}
+    total = (R3 if use3d else R).render(plan, tr, _audio(eid), out, style=style, mascot=s.get('mascot'),
                      lesson=m.get('lesson', '') if m.get('mascot_outro', s.get('mascot_outro', True)) else '',
                      brand=s.get('brand', 'ركن هادئ'), intro_audio=intro, outro_audio=outro,
                      subscribe=s.get('subscribe_line', True) and m.get('mascot_outro', True))
@@ -235,7 +238,31 @@ AR = {'process': 'التفريغ', 'topic': 'كتابة القصة', 'prepare': 
       'edit': 'التعديل', 'publish': 'النشر', 'style': 'الستايل', 'remind': 'التذكير', 'alert': 'التنبيه'}
 
 
+BUILTIN_STYLES = [{'id': 'badia3d', 'name': 'بادية ثلاثي الأبعاد', 'status': 'ready', 'engine': '3d', 'builtin': True, 'sky': 'sunset',
+                   'notes': 'Bedouin/rural Gulf world in 3D: desert, farms, palms, tents, mud houses. Men in white thobe with white ghutra or red shmagh, '
+                            'women in black abaya. Show every person, animal or object mentioned. Prefer close-ups on whoever speaks, cut every 2-3 s. '
+                            'Prefer bgs desert, house, street, market, room, palace.',
+                   'palette': {}, 'pace': 1.0, 'caption_size': 70, 'prefer_bgs': ['desert', 'house', 'street', 'market', 'room', 'palace']}]
+
+
+def ensure_builtin_styles():
+    """Add the ready-made styles once (if the owner deletes one later, it stays deleted)."""
+    try:
+        state = store.state(); done = set(state.get('builtin_styles', []))
+        st = store.styles(); have = {x.get('id') for x in st}
+        add = [b for b in BUILTIN_STYLES if b['id'] not in have and b['id'] not in done]
+        if not add: return
+        store.save_styles(st + add)
+        for b in add:
+            src = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets', b['id'] + '.jpg')
+            if os.path.exists(src): shutil.copy(src, store.media_path('styles', b['id'] + '.jpg'))
+        state['builtin_styles'] = sorted(done | {b['id'] for b in add}); store.save_state(state)
+    except Exception as e:
+        print('builtin styles skipped:', e)
+
+
 def main():
+    ensure_builtin_styles()
     action = sys.argv[1]; eid = sys.argv[2] if len(sys.argv) > 2 else ''; arg = sys.argv[3] if len(sys.argv) > 3 else ''
     try:
         if action == 'process': process(eid)

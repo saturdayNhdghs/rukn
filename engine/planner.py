@@ -243,7 +243,9 @@ def write_story(topic, settings):
 STYLE_SYS = """You analyse frames from a short video the channel owner likes, plus their notes, and return a style JSON for our cartoon renderer:
 {"name": "short Arabic name", "notes": "English notes for the scene director about mood, pace and look",
  "palette": {"wall_top": "#hex", "wall_bottom": "#hex", "floor": "#hex", "rug": "#hex", "chair": "#hex", "sky": "#hex", "card_top": "#hex", "card_bottom": "#hex"},
- "pace": 0.8..1.4, "caption_size": 60..84, "prefer_bgs": subset of ["room","palace","house","street","market","desert","sea","garden"]}
+ "pace": 0.8..1.4, "caption_size": 60..84, "prefer_bgs": subset of ["room","palace","house","street","market","desert","sea","garden"],
+ "engine": "3d" if the frames are 3D-rendered (depth, lighting, shadows, 3D models), otherwise "2d",
+ "sky": "sunset" or "day" or "night" (the usual outdoor sky in the frames)}
 Pick colours that echo the frames. JSON only."""
 
 
@@ -253,7 +255,9 @@ def analyse_style(frames, notes, settings):
     return {'name': str(st.get('name', 'ستايل جديد'))[:30], 'notes': str(st.get('notes', ''))[:600] + ('\n' + notes if notes else ''),
             'palette': {k: v for k, v in pal.items() if v}, 'pace': _num(st.get('pace', 1), 0.7, 1.5, 1),
             'caption_size': int(_num(st.get('caption_size', 70), 56, 90, 70)),
-            'prefer_bgs': [b for b in (st.get('prefer_bgs') or []) if b in BGS]}
+            'prefer_bgs': [b for b in (st.get('prefer_bgs') or []) if b in BGS],
+            'engine': '3d' if str(st.get('engine', '')).lower() == '3d' else '2d',
+            'sky': st.get('sky') if st.get('sky') in ('sunset', 'day', 'night') else 'sunset'}
 
 
 FIX_SYS = """You correct Arabic speech-to-text output. The audio is a short spoken story (often Egyptian or Gulf dialect, sometimes a sheikh telling a funny story).
