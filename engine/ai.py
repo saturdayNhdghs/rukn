@@ -1,0 +1,141 @@
+"""External AI services: transcription (Groq Whisper), text models (Claude or Groq), voice (edge-tts)."""
+import base64, json, os, re, time
+import requests
+
+GROQ = 'https://api.groq.com/openai/v1'
+
+
+def _key(name):
+    v = os.environ.get(name, '').strip()
+    if not v: raise RuntimeError(f'المفتاح {name} غير موجود في أسرار GitHub (Secrets)')
+    return v
+
+
+# ---------------------------------------------------------------- transcription
+def transcribe(audio_path, language='ar'):
+    """Return {'language', 'segments':[{start,end,text,words:[{word,start,end}],flag}]}."""
+    path = audio_path
+    if os.path.getsize(path) > 24 * 1024 * 1024:   # free tier limit 25MB: re-encode small
+        import subprocess, tempfile
+        small = os.path.join(tempfile.mkdtemp(), 'a.mp3')
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', path, '-ac', '1', '-ar', '16000', '-b:a', '48k', small], check=True)
+        path = small
+    for attempt in range(4):
+        with open(path, 'rb') as f:
+            r = requests.post(f'{GROQ}/audio/transcriptions', headers={'Authorization': 'Bearer ' + _key('GROQ_API_KEY')},
+                              files={'file': (os.path.basename(path), f)},
+                              data=[('model', 'whisper-large-v3'), ('language', language), ('response_format', 'verbose_json'),
+                                    ('timestamp_granularities[]', 'word'), ('timestamp_granularities[]', 'segment'), ('temperature', '0')],
+                              timeout=300)
+        if r.status_code == 429: time.sleep(20 * (attempt + 1)); continue
+        r.raise_for_status(); break
+    j = r.json()
+    words = [{'word': w.get('word', '').strip(), 'start': float(w['start']), 'end': float(w['end'])} for w in (j.get('words') or [])]
+    segs = []
+    for s in j.get('segments') or []:
+        st, en = float(s['start']), float(s['end'])
+        sw = [w for w in words if st - 0.05 <= (w['start'] + w['end']) / 2 <= en + 0.05]
+        segs.append({'start': st, 'end': en, 'text': s.get('text', '').strip(), 'words': sw,
+                     'flag': (s.get('avg_logprob', 0) < -0.55) or (s.get('compression_ratio', 1) > 2.4)})
+    if not segs and j.get('text'):
+        segs = [{'start': 0.0, 'end': float(j.get('duration', 10)), 'text': j['text'].strip(), 'words': words, 'flag': False}]
+    return {'language': language, 'segments': segs}
+
+
+# ---------------------------------------------------------------- text model
+def chat(system, user, settings, max_tokens=6000, images=None, json_mode=True):
+    provider = settings.get('llm_provider', 'claude')
+    if provider == 'claude' and not os.environ.get('ANTHROPIC_API_KEY'):
+        provider = 'groq'   # fall back to the free model when no Claude key is set
+    for attempt in range(4):
+        try:
+            if provider == 'claude':
+                content = []
+                for im in images or []:
+                    content.append({'type': 'image', 'source': {'type': 'base64', 'media_type': 'image/jpeg',
+                                                                'data': base64.b64encode(open(im, 'rb').read()).decode()}})
+                content.append({'type': 'text', 'text': user})
+                r = requests.post('https://api.anthropic.com/v1/messages', timeout=240, headers={
+                    'x-api-key': _key('ANTHROPIC_API_KEY'), 'anthropic-version': '2023-06-01', 'content-type': 'application/json'},
+                    json={'model': settings.get('claude_model', 'claude-haiku-5-5'), 'max_tokens': max_tokens, 'system': system,
+                          'messages': [{'role': 'user', 'content': content}]})
+                if r.status_code in (429, 529, 500, 503): time.sleep(15 * (attempt + 1)); continue
+                r.raise_for_status()
+                text = ''.join(b.get('text', '') for b in r.json().get('content', []) if b.get('type') == 'text')
+            else:
+                model = settings.get('groq_model', 'llama-3.3-70b-versatile')
+                content = user
+                if images:
+                    model = 'meta-llama/llama-4-scout-17b-16e-instruct'
+                    content = [{'type': 'text', 'text': user}] + [
+                        {'type': 'image_url', 'image_url': {'url': 'data:image/jpeg;base64,' + base64.b64encode(open(im, 'rb').read()).decode()}}
+                        for im in images[:4]]
+                body = {'model': model, 'max_tokens': min(max_tokens, 8000), 'temperature': 0.6,
+                        'messages': [{'role': 'system', 'content': system}, {'role': 'user', 'content': content}]}
+                if json_mode: body['response_format'] = {'type': 'json_object'}
+                r = requests.post(f'{GROQ}/chat/completions', timeout=240, json=body,
+                                  headers={'Authorization': 'Bearer ' + _key('GROQ_API_KEY')})
+                if r.status_code in (429, 500, 503): time.sleep(20 * (attempt + 1)); continue
+                r.raise_for_status()
+                text = r.json()['choices'][0]['message']['content']
+            return parse_json(text) if json_mode else text
+        except (requests.Timeout, requests.ConnectionError):
+            time.sleep(10)
+    raise RuntimeError('خدمة النموذج ما ردت بعد عدة محاولات')
+
+
+def parse_json(text):
+    text = text.strip()
+    m = re.search(r'```(?:json)?\s*(.*?)```', text, re.S)
+    if m: text = m.group(1)
+    a, b = text.find('{'), text.rfind('}')
+    if a >= 0 and b > a: text = text[a:b + 1]
+    return json.loads(text)
+
+
+# ---------------------------------------------------------------- voice (for topics without audio)
+def tts(text, out_mp3, voice='ar-SA-HamedNeural', rate='-5%'):
+    """Speak text with edge-tts. Returns transcript dict with word timings."""
+    import asyncio, edge_tts
+
+    async def run():
+        comm = edge_tts.Communicate(text, voice, rate=rate, boundary='WordBoundary')
+        bounds = []
+        with open(out_mp3, 'wb') as f:
+            async for ch in comm.stream():
+                if ch['type'] == 'audio': f.write(ch['data'])
+                elif ch['type'] in ('WordBoundary', 'SentenceBoundary'):
+                    st = ch['offset'] / 1e7; du = ch['duration'] / 1e7
+                    bounds.append({'type': ch['type'], 'word': ch['text'], 'start': st, 'end': st + du})
+        return bounds
+    try:
+        bounds = asyncio.run(run())
+    except TypeError:   # older edge-tts without boundary arg
+        async def run2():
+            comm = edge_tts.Communicate(text, voice, rate=rate); b = []
+            with open(out_mp3, 'wb') as f:
+                async for ch in comm.stream():
+                    if ch['type'] == 'audio': f.write(ch['data'])
+                    elif 'Boundary' in ch['type']:
+                        st = ch['offset'] / 1e7; b.append({'type': ch['type'], 'word': ch['text'], 'start': st, 'end': st + ch['duration'] / 1e7})
+            return b
+        bounds = asyncio.run(run2())
+    words = [b for b in bounds if b['type'] == 'WordBoundary']
+    if not words:   # only sentences: spread words
+        for b in bounds:
+            toks = b['word'].split(); n = max(len(toks), 1); d = (b['end'] - b['start']) / n
+            words += [{'word': w, 'start': b['start'] + i * d, 'end': b['start'] + (i + 1) * d} for i, w in enumerate(toks)]
+    # attach punctuation from the source text to words, then cut into segments
+    toks = text.split(); j = 0
+    for w in words:
+        while j < len(toks) and w['word'].strip('،؟.!,:') not in toks[j]: j += 1
+        if j < len(toks): w['word'] = toks[j]; j += 1
+    segs, cur = [], []
+    for w in words:
+        cur.append(w)
+        if w['word'][-1:] in '.؟!،' and len(cur) >= 4 or len(cur) >= 10:
+            segs.append(cur); cur = []
+    if cur: segs.append(cur)
+    return {'language': 'ar', 'segments': [{'start': s[0]['start'], 'end': s[-1]['end'], 'text': ' '.join(x['word'] for x in s),
+                                            'words': [{'word': x['word'], 'start': x['start'], 'end': x['end']} for x in s], 'flag': False}
+                                           for s in segs]}
