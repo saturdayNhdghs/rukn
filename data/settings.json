@@ -13,5 +13,6 @@
  "default_tags": [],
  "subscribe_line": true,
  "credit_usd": 5,
- "credit_base": 0
+ "credit_base": 0,
+ "default_style": "city3d"
 }
