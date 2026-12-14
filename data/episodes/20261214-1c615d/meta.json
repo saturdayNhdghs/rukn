@@ -6,7 +6,7 @@
  "title": "المطاردة في أبو زعبل",
  "source_name": "",
  "generated": true,
- "style": "auto",
+ "style": "st739f55",
  "mascot_outro": true,
  "updated": "2026-12-14T21:13:58Z",
  "lesson": "لا تحكم على الناس من أول نظرة، وتذكر أن الظنون قد تكون في غير محلها.",
@@ -19,5 +19,6 @@
   "سجن",
   "قصص قصيرة"
  ],
- "style_used": "st739f55"
+ "style_used": "st739f55",
+ "q3d": "fast"
 }
