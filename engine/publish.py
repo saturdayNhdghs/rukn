@@ -31,9 +31,11 @@ def notify(title, message, click=None, tags='movie_camera', priority='default'):
     topic = os.environ.get('NTFY_TOPIC', '').strip()
     if not topic:
         print('[notify]', title, message); return
+    app = os.environ.get('APP_URL', '').strip()
     body = {'topic': topic, 'title': title, 'message': message, 'tags': [tags],
             'priority': {'low': 2, 'default': 3, 'high': 4}.get(priority, 3)}
     if click: body['click'] = click
+    if app: body['icon'] = app.rstrip('/') + '/icon-192.png'
     try:
         requests.post('https://ntfy.sh/', json=body, timeout=20)
     except Exception as e:
