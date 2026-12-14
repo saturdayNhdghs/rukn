@@ -1,0 +1,80 @@
+name: rukn
+
+on:
+  schedule:
+    - cron: '7 * * * *'        # every hour; the scheduler decides if there is work
+  workflow_dispatch:
+    inputs:
+      action: { description: 'process | topic | render | replan | edit | publish | style | prepare', required: true }
+      id:     { description: 'episode or style id', required: false, default: '' }
+      arg:    { description: 'extra (json)', required: false, default: '' }
+
+concurrency:
+  group: rukn
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  decide:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      action: ${{ steps.pick.outputs.action }}
+      id: ${{ steps.pick.outputs.id }}
+      arg: ${{ steps.pick.outputs.arg }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "data\nengine" }
+      - id: pick
+        env:
+          IN_ACTION: ${{ inputs.action }}
+          IN_ID: ${{ inputs.id }}
+          IN_ARG: ${{ inputs.arg }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            {
+              echo "action=$IN_ACTION"
+              echo "id=$IN_ID"
+              echo "arg<<RUKN_EOF"; echo "$IN_ARG"; echo "RUKN_EOF"
+            } >> "$GITHUB_OUTPUT"
+          else
+            python3 engine/tick.py
+          fi
+
+  work:
+    needs: decide
+    if: needs.decide.outputs.action != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 1 }
+      - name: System packages
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libraqm0 libcairo2 > /dev/null
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12', cache: pip }
+      - run: pip install -q -r requirements.txt
+      - name: Run
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          APP_URL: ${{ vars.APP_URL }}
+          ACTION: ${{ needs.decide.outputs.action }}
+          EP_ID: ${{ needs.decide.outputs.id }}
+          ARG: ${{ needs.decide.outputs.arg }}
+        run: |
+          git config user.name "rukn-bot"
+          git config user.email "bot@users.noreply.github.com"
+          python -m engine.main "$ACTION" "$EP_ID" "$ARG"
+      - name: Save data
+        if: always()
+        run: |
+          git add -A data
+          git diff --cached --quiet || git commit -q -m "rukn: ${{ needs.decide.outputs.action }} ${{ needs.decide.outputs.id }}"
+          for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && break; sleep 5; done
