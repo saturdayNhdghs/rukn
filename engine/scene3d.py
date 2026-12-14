@@ -265,7 +265,7 @@ def glow(sc):
             rl = nt.nodes['Render Layers']; out = nt.nodes['Composite']
         g = nt.nodes.new('CompositorNodeGlare')
         if 'Type' in g.inputs:   # Blender 5: settings are inputs
-            for k, v in (('Type', 'Bloom'), ('Quality', 'Medium'), ('Threshold', 1.4), ('Strength', 0.6), ('Size', 0.55)):
+            for k, v in (('Type', 'Bloom'), ('Quality', 'Medium'), ('Threshold', 1.5), ('Strength', 0.35), ('Size', 0.45)):
                 try: g.inputs[k].default_value = v
                 except Exception as e: print('glare', k, e)
         else:
@@ -275,6 +275,15 @@ def glow(sc):
         nt.links.new(rl.outputs['Image'], g.inputs[0]); nt.links.new(g.outputs[0], out.inputs[0])
     except Exception as e:
         print('glow skipped:', e)
+
+
+def noline(ob):
+    """Keep an object out of the ink outlines (used for the light figures)."""
+    col = bpy.data.collections.get('noline')
+    if col is None:
+        col = bpy.data.collections.new('noline'); C.scene.collection.children.link(col)
+    for c in list(ob.users_collection): c.objects.unlink(ob)
+    col.objects.link(ob)
 
 
 def aim(cam, loc, target, lens=None):
@@ -309,9 +318,12 @@ def setup_render(w=1080, h=1920, engine='EEVEE', samples=16, line=1.4):
         sc.view_settings.view_transform = 'Standard'
     sc.view_settings.exposure = -0.2
     glow(sc)
-    sc.render.use_freestyle = line > 0.05; sc.render.line_thickness_mode = 'ABSOLUTE'; sc.render.line_thickness = max(line, 0.1) * w / 540
+    sc.render.use_freestyle = line > 0.05; sc.render.line_thickness_mode = 'ABSOLUTE'; sc.render.line_thickness = max(max(line, 0.1) * w / 540, 1.2 if line > 0.05 else 0.1)
     ls = C.view_layer.freestyle_settings.linesets[0] if C.view_layer.freestyle_settings.linesets else C.view_layer.freestyle_settings.linesets.new('ink')
     ls.select_by_visibility = True; ls.select_silhouette = True; ls.select_border = True; ls.select_crease = False
+    col = bpy.data.collections.get('noline')
+    if col is not None:
+        ls.select_by_collection = True; ls.collection = col; ls.collection_negation = 'EXCLUSIVE'
     if ls.linestyle is None: ls.linestyle = bpy.data.linestyles.new('ink')
     ls.linestyle.color = (0.05, 0.04, 0.035)
 

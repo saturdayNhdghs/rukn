@@ -33,6 +33,7 @@ JSON shape (fill the keys in this order; think through the story first):
  "story_summary": "3-4 English sentences: who is in the story, where it happens, what happens, and the punchline",
  "main_place": "where most of the story happens (pick the matching bg)",
  "title": "catchy Arabic title, max 60 chars, no emoji",
+ "era": "modern" (cars, phones, today) or "old" (before cars: prophets' times, Bani Israel, old Arabia, Bedouin and folk tales) -> old stories get old places and traditional dress, never cars or towers,
  "description": "1-2 Arabic sentences teasing the story, no spoilers",
  "tags": ["3-6 Arabic tags"],
  "lesson": "one short Arabic sentence: the moral (may be empty)",
@@ -75,7 +76,9 @@ Rules (this is a YouTube Short: it must never be boring):
 - Max 3 different characters per scene (groups via "copies" do not count). Same look for a character in every scene. Spread actors x 0.15-0.85.
 - A lying character (pose lie) needs x 0.4-0.6. Characters who talk face each other. Sitting needs a seat.
 - The narrator/storyteller is NOT drawn unless he is part of the events.
-- No gore or weapons in use; a beating is only the cartoon "fight" cloud. Never draw prophets or companions; historical rulers/people are fine as cartoons.
+- No gore or weapons in use; a beating is only the cartoon "fight" cloud. Historical rulers and ordinary people are fine as cartoons.
+- Prophets, messengers, angels and the Prophet's companions are NEVER drawn as people. Give such a character "type": "light"
+  (shown as a soft glowing light, no body or face). They can still be in scenes, speak and be the "focus" of a close-up.
 - Names in Arabic. Output strictly valid JSON.
 """
 
@@ -176,19 +179,36 @@ def _hex(v, d):
     return v if v.startswith('#') and len(v) in (4, 7) else d
 
 
+HOLY_ALWAYS = ['نبي', 'رسول', 'ملاك', 'ملائكة', 'الملائكة', 'جبريل', 'جبرائيل', 'ميكائيل', 'إسرافيل', 'اسرافيل', 'عزرائيل', 'ملك الموت',
+               'عليه السلام', 'عليها السلام', 'صلى الله عليه', 'رضي الله عنه', 'صحابي', 'سيدنا']
+HOLY_OLD = ['موسى', 'عيسى', 'إبراهيم', 'ابراهيم', 'نوح', 'يوسف', 'يونس', 'سليمان', 'داود', 'داوود', 'محمد', 'هارون', 'إسماعيل', 'اسماعيل',
+            'إسحاق', 'اسحاق', 'يعقوب', 'أيوب', 'ايوب', 'زكريا', 'يحيى', 'صالح', 'هود', 'شعيب', 'لوط', 'إدريس', 'ادريس', 'الخضر', 'آدم', 'ادم',
+            'أبو بكر', 'ابو بكر', 'عمر بن الخطاب', 'عثمان', 'علي بن أبي طالب']
+
+
+def _holy(name, era):
+    """Safety net: prophets, angels and companions are shown as light even if the model forgot.
+    Prophets' personal names count only in old-era stories (today many people are called Yusuf or Muhammad)."""
+    n = str(name or '')
+    if any(h in n for h in HOLY_ALWAYS): return True
+    n = n.strip()
+    return era == 'old' and any(n == h or n.startswith(h + ' ') for h in HOLY_OLD)
+
+
 def sanitize(p, tr):
     n = len(tr['segments'])
-    out = {'title': str(p.get('title', ''))[:90], 'description': str(p.get('description', ''))[:600],
+    out = {'title': str(p.get('title', ''))[:90], 'description': str(p.get('description', ''))[:600], 'era': 'old' if p.get('era') == 'old' else 'modern',
            'tags': [str(t)[:30] for t in (p.get('tags') or [])][:8], 'lesson': str(p.get('lesson', ''))[:120]}
     chars = {}
     for cid, c in (p.get('characters') or {}).items():
         if not isinstance(c, dict): continue
         cid = str(cid)[:24]
-        chars[cid] = {'name': str(c.get('name', cid))[:30], 'type': c.get('type') if c.get('type') in TYPES else 'man',
+        chars[cid] = {'name': str(c.get('name', cid))[:30], 'type': c.get('type') if (c.get('type') in TYPES or c.get('type') == 'light') else 'man',
                       'skin': c.get('skin') if c.get('skin') in SKINS else 'tan', 'top': _hex(c.get('top'), '#4a78c2'),
                       'bottom': _hex(c.get('bottom'), '#2f2f3a'), 'pattern': 'stripes' if c.get('pattern') == 'stripes' else 'plain',
                       'head': c.get('head') if c.get('head') in HEADS else 'hair', 'head_color': _hex(c.get('head_color'), '#2b2b36'),
                       'extras': [e for e in (c.get('extras') or []) if e in EXTRAS]}
+        if _holy(chars[cid]['name'], 'old' if p.get('era') == 'old' else 'modern'): chars[cid]['type'] = 'light'
     if not chars: return fallback(tr)
     out['characters'] = chars
     sp = [s if s in chars else 'narrator' for s in (p.get('speakers') or [])][:n]

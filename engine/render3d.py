@@ -47,7 +47,7 @@ class World:
         self.S = S  # the scene3d module
 
     # ---------------------------------------------------------- environments
-    def build(self, sc, style):
+    def build(self, sc, style, era='modern'):
         S = self.S; bpy = S.bpy; C = S.C
         S.reset(); S.INK = None
         self.actors = {}; self.props = []
@@ -57,10 +57,10 @@ class World:
         world = (style or {}).get('world')
         if self.interior:
             self._interior(bg, night, pal)
-        elif world == 'city':
-            self._city(bg, night, (style or {}).get('sky', 'sunset'))
+        elif world == 'city' and era != 'old' and bg in ('street', 'market', 'house'):
+            self._city(bg, night, (style or {}).get('sky', 'sunset'))   # modern streets only for modern stories in town
         else:
-            sky = 'night' if night else (style or {}).get('sky', 'sunset')
+            sky = 'night' if night else {'night': 'night'}.get((style or {}).get('sky'), 'sunset' if (style or {}).get('sky') != 'day' else 'day')
             S.desert(sky)
             if bg in ('street', 'market', 'house'): self._town(bg)
             if bg == 'garden': self._garden()
@@ -258,6 +258,16 @@ class World:
         abaya/dress; ghutra, shmagh, turban, cap, hair, scarf; beard, mustache, glasses, mask, crown, bandage."""
         S = self.S
         typ = spec.get('type', 'man'); head = spec.get('head', 'ghutra'); ex = set(spec.get('extras') or [])
+        if typ == 'light':   # prophets, messengers, angels: never a body or a face, only a person-sized light
+            root = S.empty(aid, (X, Y, 0)); root.scale = (scale, scale, scale)
+            core = S.mat('holy_core', (1.0, 0.95, 0.82), emit=7)
+            body = S.add('uv_sphere', (0, 0, 0.98), (0.36, 0.3, 0.98), m=core, parent=root, segments=32, ring_count=20, smooth=True, ink=0)
+            S.noline(body)
+            S.bpy.ops.object.light_add(type='POINT', location=(X, Y - 0.4, 1.1)); L = S.C.active_object
+            L.data.energy = 300; L.data.color = (1.0, 0.92, 0.75); L.data.shadow_soft_size = 1.0; L.parent = root; L.location = (0, -0.4, 1.1)
+            self.actors[aid] = {'root': root, 'arms': [S.empty(f'{aid}_a{i}', (0, 0, 0), parent=root) for i in (0, 1)], 'scale': scale,
+                                'eyes': [], 'mouth': S.empty(f'{aid}_m', (0, 0, 0), parent=root), 'light': True}
+            return root
         female = typ in ('woman', 'old_woman', 'girl'); old = typ in ('old_man', 'old_woman'); kid = typ in ('boy', 'girl')
         s = scale * (0.72 if kid else 1.0)
         skin = S.mat('skin_' + str(spec.get('skin', 'tan')), _hex(self.SKIN.get(spec.get('skin'), spec.get('skin') if str(spec.get('skin', '')).startswith('#') else '#D9A066')))
@@ -389,7 +399,7 @@ class Renderer3D(R2.Renderer):
         line = [0, 0.9, 1.4, 2.4][int(min(max(round(float((self.style or {}).get('line', 0 if (self.style or {}).get('world') == 'city' else 2))), 0), 3))]
         # measure this machine: one frame of the busiest scene at a mid setting
         busiest = max(range(len(self.scenes)), key=lambda i: len(self.scenes[i][2].get('actors') or []) + len(self.scenes[i][2].get('props') or []))
-        W3.build(self.scenes[busiest][2], self.style)
+        W3.build(self.scenes[busiest][2], self.style, self.plan.get('era', 'modern'))
         S.camera((0.3, -7, 1.85), (0, 1, 1.2), 30)
         S.setup_render(432, 768, 'CYCLES', 3, line=line)
         S.C.scene.render.image_settings.file_format = 'JPEG'; S.C.scene.render.filepath = os.path.join(tmp, 'probe.jpg')
@@ -403,7 +413,7 @@ class Renderer3D(R2.Renderer):
         print(f'machine probe {probe:.2f}s/frame -> render {RWq}px, {F3q} fps, {SMq} samples, ~{probe * (RWq / 432) ** 2 * (0.35 + 0.65 * SMq / 3) * story * F3q / 60:.0f} min', flush=True)
         n_total = int(story * F3q) + 1; done = 0; t_start = time.time()
         for si, (t0, t1, sc) in enumerate(self.scenes):
-            W3.build(sc, self.style)
+            W3.build(sc, self.style, self.plan.get('era', 'modern'))
             acts = sc.get('actors') or []
             pos = {}
             for k, a in enumerate(acts):
@@ -443,6 +453,10 @@ class Renderer3D(R2.Renderer):
                     talking = key.split('#')[0] == spk
                     bob = 0.03 * math.sin(t * 9) if talking else 0.008 * math.sin(t * 2 + X)
                     root.location = (X, Y, max(bob, 0) if talking else 0)
+                    if A.get('light'):
+                        pulse = 1 + (0.08 * self.mouth(t + self.intro, True) if talking else 0.03 * math.sin(t * 2))
+                        root.location = (X, Y, 0.03 * math.sin(t * 1.5)); sc0 = A['scale'] * pulse
+                        root.scale = (sc0, sc0, sc0); root.rotation_euler = (0, 0, 0); continue
                     f = a.get('facing')
                     yaw = -50 if f == 'left' else 50 if f == 'right' else max(-35, min(35, (centre - X) * 18))
                     root.rotation_euler = (0, math.radians(3 * math.sin(t * 7)) if talking else 0, math.radians(yaw))
@@ -486,7 +500,7 @@ class Renderer3D(R2.Renderer):
             p = live[tgt]; head = Vector((p.x, p.y, 1.5 * self._scale(tgt)))
             ang = math.radians(-14 + 20 * e); d = 2.7 - 0.35 * e
             loc = head + Vector((math.sin(ang) * d, -math.cos(ang) * d, 0.12 - 0.08 * e))
-            S.aim(cam, loc + hh, head + Vector((0, 0, -0.05)), 45); dof, fstop = head, 2.0
+            S.aim(cam, loc + hh, head + Vector((0, 0, -0.05)), 45); dof, fstop = head, 4.0
         elif mode == 'two' and len(keys) >= 2:
             spk = tgt if tgt in live else keys[0]; other = next(k for k in keys if k != spk)
             Sp, L = live[spk], live[other]
@@ -494,7 +508,7 @@ class Renderer3D(R2.Renderer):
             loc = Vector((L.x + 0.55 * side, L.y - 1.6, 1.72))   # over the listener's shoulder
             loc.x += -0.25 * side * e
             head = Vector((Sp.x, Sp.y, 1.45 * self._scale(spk)))
-            S.aim(cam, loc + hh, head, 40); dof, fstop = head, 2.4
+            S.aim(cam, loc + hh, head, 40); dof, fstop = head, 5.0
         elif mode == 'pan':
             S.aim(cam, Vector((-2.2 + 4.4 * e, -6.2, 1.6)) + hh, Vector((-1.0 + 2.0 * e, 1.0, 1.2)), 32); dof = Vector((cen, 0, 1.2))
         elif si == 0:   # opening: crane down from high and push in (establishing shot)
@@ -503,6 +517,7 @@ class Renderer3D(R2.Renderer):
         else:           # wide: slow push-in with a little lateral drift
             d = 7.0 - 0.9 * e
             S.aim(cam, Vector((0.5 - 0.7 * e, -d, 1.9 - 0.15 * e)) + hh, Vector((cen * 0.6, 1.0, 1.2)), 30); dof = Vector((cen, 0, 1.2))
+        if fstop >= 5.6: dof = None   # wide shots: everything sharp
         cam.data.dof.use_dof = dof is not None
         if dof is not None:
             cam.data.dof.focus_distance = (cam.location - dof).length; cam.data.dof.aperture_fstop = fstop
@@ -516,7 +531,9 @@ class Renderer3D(R2.Renderer):
         c = self._imgs
         if path not in c:
             if len(c) > 3: c.pop(next(iter(c)))
-            c[path] = cv2.resize(cv2.imread(path)[..., ::-1], (R2.W, R2.H), interpolation=cv2.INTER_CUBIC)
+            im = cv2.resize(cv2.imread(path)[..., ::-1], (R2.W, R2.H), interpolation=cv2.INTER_LANCZOS4)
+            blur = cv2.GaussianBlur(im, (0, 0), 1.6)
+            c[path] = cv2.addWeighted(im, 1.7, blur, -0.7, 0)   # unsharp mask: crisp outlines after upscaling
         return c[path]
 
     def story_img(self, T):
@@ -530,7 +547,7 @@ class Renderer3D(R2.Renderer):
             tb, pb = fr[self._fi + 1]
             if os.path.basename(pb)[:4] == os.path.basename(pa)[:4] and tb > ta:   # same scene: blend for smooth motion
                 w = min(max((T - ta) / (tb - ta), 0), 1)
-                if w > 0.02: return cv2.addWeighted(a, 1 - w, self._load(pb), w, 0)
+                pass   # (blending in-between frames made motion look soft; show each frame crisp)
         return a.copy()
 
     def frame(self, Tg):

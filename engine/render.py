@@ -118,6 +118,15 @@ class Subs:
 
 
 # ------------------------------------------------------------------ helpers
+def holy_light(c, x, y, s, T, talk=0.0):
+    """A person-sized soft light (no body, no face, no lines) for prophets, messengers and angels."""
+    h = 420 * s; w = 140 * s; cy = y - h / 2; k = 1 + 0.03 * math.sin(T * 2) + 0.08 * talk
+    for rr, a in ((1.8, 0.35), (1.3, 0.6), (1.0, 1.0), (0.75, 1.0), (0.5, 1.0)):
+        g = cairo.RadialGradient(0, 0, 0, 0, 0, 1)
+        g.add_color_stop_rgba(0, 1, 1, 0.97, a); g.add_color_stop_rgba(0.65, 1, 0.95, 0.8, a * 0.85); g.add_color_stop_rgba(1, 1, 0.88, 0.6, 0)
+        c.save(); c.translate(x, cy); c.scale(w * rr * k, h / 2 * rr * k); c.arc(0, 0, 1, 0, 2 * math.pi); c.set_source(g); c.fill(); c.restore()
+
+
 def ease(x):
     x = min(max(x, 0), 1); return x * x * (3 - 2 * x)
 
@@ -268,8 +277,11 @@ class Renderer:
             spec = st['spec']
             if st['alpha'] < 1:
                 c.push_group()
-            D.person(c, spec, st['x'], st['y'], st['scale'], st['facing'], st['pose'], st['phase'], st['arms'],
-                     st['expr'], st['mouth'], st['blink'], 0.8, st['bob'], st['lean'], st['osc'])
+            if spec.get('type') == 'light':   # prophets, messengers, angels: light, never a body or a face
+                holy_light(c, st['x'], st['y'], st['scale'], T, st['mouth'])
+            else:
+                D.person(c, spec, st['x'], st['y'], st['scale'], st['facing'], st['pose'], st['phase'], st['arms'],
+                         st['expr'], st['mouth'], st['blink'], 0.8, st['bob'], st['lean'], st['osc'])
             if st['alpha'] < 1:
                 c.pop_group_to_source(); c.paint_with_alpha(max(0, st['alpha']))
             heads[st['id']] = D.head_pos(st['x'], st['y'], st['scale'], spec, st['pose'], st['facing'])
