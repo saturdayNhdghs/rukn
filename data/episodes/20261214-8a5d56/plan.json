@@ -1,0 +1,323 @@
+{
+ "title": "الصرصور ضيف على الشاي",
+ "description": "صرصور ما يخاف من أحد، وأبو سعد قرر يخلص منه الليلة... بس النهاية ما تتوقعها!",
+ "tags": [
+  "قصص مضحكة",
+  "حكايات قبل النوم",
+  "كرتون",
+  "قصص عربية",
+  "صرصور"
+ ],
+ "lesson": "",
+ "characters": {
+  "abu_saad": {
+   "name": "أبو سعد",
+   "type": "man",
+   "skin": "tan",
+   "top": "#2e6fbf",
+   "bottom": "#333344",
+   "pattern": "plain",
+   "head": "hair",
+   "head_color": "#222222",
+   "extras": [
+    "mustache"
+   ]
+  },
+  "umm_saad": {
+   "name": "أم سعد",
+   "type": "woman",
+   "skin": "light",
+   "top": "#c2185b",
+   "bottom": "#6a1b9a",
+   "pattern": "plain",
+   "head": "scarf",
+   "head_color": "#d81b60",
+   "extras": []
+  },
+  "jadd": {
+   "name": "الجد",
+   "type": "old_man",
+   "skin": "tan",
+   "top": "#f5f5f5",
+   "bottom": "#8d6e63",
+   "pattern": "plain",
+   "head": "ghutra",
+   "head_color": "#ffffff",
+   "extras": [
+    "beard",
+    "glasses"
+   ]
+  },
+  "girl": {
+   "name": "البنت الصغيرة",
+   "type": "girl",
+   "skin": "brown",
+   "top": "#ffb300",
+   "bottom": "#ef6c00",
+   "pattern": "plain",
+   "head": "hair",
+   "head_color": "#3e2723",
+   "extras": []
+  },
+  "roach": {
+   "name": "الصرصور",
+   "type": "boy",
+   "skin": "brown",
+   "top": "#4e342e",
+   "bottom": "#4e342e",
+   "pattern": "plain",
+   "head": "none",
+   "head_color": "#000000",
+   "extras": []
+  }
+ },
+ "speakers": [
+  "narrator",
+  "narrator",
+  "narrator",
+  "umm_saad",
+  "umm_saad",
+  "abu_saad",
+  "narrator",
+  "narrator",
+  "jadd",
+  "jadd",
+  "girl",
+  "girl",
+  "narrator",
+  "narrator",
+  "narrator"
+ ],
+ "scenes": [
+  {
+   "from": 0,
+   "bg": "house",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "abu_saad",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "umm_saad",
+     "x": 0.7,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "changes": []
+  },
+  {
+   "from": 2,
+   "bg": "house",
+   "night": true,
+   "dream": false,
+   "camera": "pan",
+   "actors": [
+    {
+     "id": "roach",
+     "x": [
+      0.2,
+      0.8
+     ],
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "sparkle",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.0,
+      1.0
+     ],
+     "scale": 0.6
+    },
+    {
+     "id": "abu_saad",
+     "x": 0.6,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "changes": []
+  },
+  {
+   "from": 3,
+   "bg": "house",
+   "night": false,
+   "dream": false,
+   "camera": "close",
+   "focus": "umm_saad",
+   "actors": [
+    {
+     "id": "umm_saad",
+     "x": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "point",
+     "expr": "angry",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "abu_saad",
+     "x": 0.2,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "exclaim",
+     "on": "umm_saad",
+     "at": 0.1,
+     "until": 0.4
+    },
+    {
+     "type": "speech",
+     "on": "umm_saad",
+     "at": 0.1,
+     "text": "يا أبو سعد!",
+     "until": 0.45
+    },
+    {
+     "type": "speech",
+     "on": "umm_saad",
+     "at": 0.5,
+     "text": "يستهزئ فينا!",
+     "until": 0.95
+    }
+   ],
+   "effects": [
+    {
+     "type": "shake",
+     "at": 0.1,
+     "until": 0.3
+    }
+   ],
+   "changes": []
+  },
+  {
+   "from": 5,
+   "bg": "house",
+   "night": false,
+   "dream": false,
+   "camera": "close",
+   "focus": "abu_saad",
+   "actors": [
+    {
+     "id": "abu_saad",
+     "x": 0.5,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "umm_saad",
+     "x": 0.2,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "speech",
+     "on": "abu_saad",
+     "at": 0.1,
+     "text": "الليلة بنخلص منه",
+     "until": 0.9
+    }
+   ],
+   "effects": [],
+   "changes": []
+  },
+  {
+   "from": 6,
+   "bg": "house",
+   "night": true,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "abu_saad",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "think",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "roach",
+     "x": 0.75,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "scale": 0.6
+    }
+   ],
+   "props": [
+    {
+     "type": "thought",
+     "on": "abu_saad",
+     "at": 0.3,
+     "icon": "idea",
+     "until": 0.9
+    }
+   ],
+   "effects": [],
+   "changes": [
+    {
+     "id": "roach",
+     "at": 0.6,
+     "expr": "sparkle"
+    }
+   ]
+  }
+ ]
+}
