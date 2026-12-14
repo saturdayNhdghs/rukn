@@ -4,51 +4,60 @@ from . import ai
 from .draw import TYPES, ARMS, EXPRS, FLOOR, SKINS
 
 BGS = [b for b in FLOOR if b != 'card']
-PROPS = ['coins', 'chest', 'money_bag', 'sack', 'table', 'tea', 'food', 'book', 'lamp', 'door', 'heart', 'star', 'phone', 'key', 'camel', 'palm']
+PROPS = ['throne', 'scroll', 'coins', 'chest', 'money_bag', 'sack', 'table', 'tea', 'food', 'book', 'lamp', 'door', 'heart', 'star', 'phone', 'key', 'camel', 'palm']
 HEAD_PROPS = ['question', 'exclaim', 'hearts', 'dizzy', 'sweat', 'thought', 'speech']
 ICONS = ['storm', 'heart', 'coin', 'sea', 'food', 'house', 'idea', 'question']
 EFFECTS = ['shake', 'fight', 'flash', 'rain', 'door_open']
 HEADS = ['hair', 'beanie', 'cap', 'ghutra', 'turban', 'scarf', 'none']
-EXTRAS = ['mask', 'beard', 'mustache', 'glasses', 'bandage', 'sweat', 'tear']
+EXTRAS = ['mask', 'beard', 'mustache', 'glasses', 'crown', 'bandage', 'sweat', 'tear']
 
 SCHEMA = f"""
 You are the director of a short vertical cartoon (YouTube Short) made from an Arabic story audio.
 You get the transcript split into numbered segments. Plan the cartoon as JSON ONLY, no prose.
 
-JSON shape:
+JSON shape (fill the keys in this order; think through the story first):
 {{
+ "story_summary": "3-4 English sentences: who is in the story, where it happens, what happens, and the punchline",
+ "main_place": "where most of the story happens (pick the matching bg)",
  "title": "catchy Arabic title, max 60 chars, no emoji",
  "description": "1-2 Arabic sentences teasing the story, no spoilers",
  "tags": ["3-6 Arabic tags"],
  "lesson": "one short Arabic sentence: the moral (may be empty)",
  "characters": {{ "<id>": {{"name": "Arabic name", "type": one of {list(TYPES)}, "skin": one of {list(SKINS)},
      "top": "#hex clothes color", "bottom": "#hex pants color", "pattern": "plain|stripes",
-     "head": one of {HEADS}, "head_color": "#hex", "extras": subset of {EXTRAS[:5]} }} }},
+     "head": one of {HEADS}, "head_color": "#hex", "extras": subset of {EXTRAS[:6]} }} }},
  "speakers": ["<character id or 'narrator'> for EVERY segment, same count and order as the segments"],
  "scenes": [ {{
     "from": <first segment index of this scene>,
     "bg": one of {BGS}, "night": true|false, "dream": true|false,
+    "camera": "wide|close|two|pan" (close = close-up on "focus"; two = two characters talking; pan = slow sideways move), "focus": "<character id for close-ups>",
     "actors": [ {{"id": "<character id>", "x": 0.15..0.85 OR [x_start, x_end] to walk, "move": [0..1, 0..1] (when the walk happens, fraction of scene),
                  "pose": "stand|sit|lie|run", "seat": "chair|stool|cushion|none" (only with sit), "facing": "left|right",
                  "arms": one of {list(ARMS)}, "expr": one of {list(EXPRS)}, "enter": "none|left|right|top|fade", "exit": "none|left|right|fade",
-                 "extras": optional temporary extras like ["sweat"] or ["bandage"], "scale": optional 0.7..1.1 }} ],
+                 "extras": optional temporary extras like ["sweat"] or ["bandage"], "scale": optional 0.7..1.1,
+                 "copies": 0..4 (draws a GROUP of look-alikes around this character: courtiers, guards, soldiers, crowd, students) }} ],
     "props": [ {{"type": one of {PROPS} , "x": 0..1, "y": optional 0..1 (omit to stand on the floor), "at": 0..1, "until": optional 0..1, "scale": optional}}
                OR head bubbles {{"type": one of {HEAD_PROPS}, "on": "<character id>", "at": 0..1, "until": optional, "icon": one of {ICONS} (for thought), "text": "max 4 Arabic words (for speech)"}} ],
     "effects": [ {{"type": one of {EFFECTS}, "at": 0..1, "until": 0..1, "x": 0..1 (fight position), "ids": ["characters hidden inside the fight cloud"]}} ],
-    "changes": [ {{"at": 0..1, "id": "<character id>", any actor field to change mid-scene, e.g. "expr": "sparkle", "arms": "raise", "pose": "sit", "hide": true}} ]
+    "changes": [ {{"at": 0..1, "id": "<character id>", any actor field to change mid-scene, e.g. "expr": "sparkle", "arms": "raise", "pose": "sit", "hide": true}}
+                 or a camera cut inside the scene: {{"at": 0..1, "camera": "close", "focus": "<id>"}} ]
  }} ]
 }}
 
-Rules:
-- 3 to 8 scenes. A new scene when place or situation changes. Scenes are in order and "from" increases; the first scene has "from": 0.
-- Max 3 actors per scene. Keep each character's look identical across scenes. Spread actors: x between 0.15 and 0.85, at least 0.22 apart.
-- A lying character (pose lie) needs x between 0.4 and 0.6 and space around it.
-- Characters that talk to each other face each other (left one faces right). Sitting needs a seat.
-- Match the words: show objects the story mentions (gold -> chest/coins, money -> money_bag), use thought bubbles for dreams/ideas,
-  "dream": true with bg "sea"/"garden" etc for dream scenes, "fight" effect for beatings (hide the fighters via "ids"), "dizzy" + "bandage" after a beating.
-- Use "changes" to make faces react at the right moment (surprised, sparkle at treasure, love when touched, angry, scared).
-- Speakers: who is talking in each segment ('narrator' if the storyteller narrates). Mouths move for the speaker.
-- Be visual, funny and clear. Never show violence beyond the cartoon fight cloud. No religious figures drawn.
+Rules (this is a YouTube Short: it must never be boring):
+- Read the WHOLE story first. Then go line by line: what is said in a segment is exactly what is on screen during it.
+  If a line mentions people ("his courtiers told him", "the soldiers came", "the people laughed"), those people APPEAR in that scene
+  (make a character for them and use "copies" for a group). If it mentions an object (gold, a letter, food, a camel), show the prop.
+  If someone speaks, show THAT character speaking (camera close or two), with a short "speech" bubble for punchlines and key lines.
+- Pace: a new scene or a camera cut every 2-5 seconds. Use 8 to 16 scenes, each covering 1 to 3 segments.
+  Alternate wide shots (set the place) with close-ups (reactions, punchlines) and two-shots (dialogue). Use "pan" for travel or crowds.
+- Faces always react: use "changes" for surprise, anger, fear, joy at the exact moment the words say it. Funny moments get exaggerated reactions
+  (exclaim/question/sweat/dizzy bubbles, shake effect).
+- Stay in the main place; change bg only when the story moves (dream, trip, outside). A ruler sits on a throne in "palace" (prop throne + extra crown).
+- Max 3 different characters per scene (groups via "copies" do not count). Same look for a character in every scene. Spread actors x 0.15-0.85.
+- A lying character (pose lie) needs x 0.4-0.6. Characters who talk face each other. Sitting needs a seat.
+- The narrator/storyteller is NOT drawn unless he is part of the events.
+- No gore or weapons in use; a beating is only the cartoon "fight" cloud. Never draw prophets or companions; historical rulers/people are fine as cartoons.
 - Names in Arabic. Output strictly valid JSON.
 """
 
@@ -70,7 +79,34 @@ def make_plan(tr, settings, style=None, hint=''):
         return fallback(tr)
 
 
+SCENE_EDIT_SYS = SCHEMA + """
+You now EDIT ONE scene of an existing plan. Return JSON: {"scene": <the full updated scene object>, "characters": {<only NEW characters you added, if any>}}.
+Keep everything in the scene that the request does not ask to change. Keep "from" the same."""
+
+
 def edit_plan(plan, tr, scene_idx, request, settings):
+    if 0 <= scene_idx < len(plan.get('scenes', [])):
+        sc = plan['scenes'][scene_idx]
+        nxt = plan['scenes'][scene_idx + 1]['from'] if scene_idx + 1 < len(plan['scenes']) else len(tr['segments'])
+        lines = '\n'.join(f"[{i}] {tr['segments'][i]['text']}" for i in range(sc['from'], max(nxt, sc['from'] + 1)) if i < len(tr['segments']))
+        user = ('Whole story:\n' + transcript_lines(tr) + '\n\nCharacters:\n' + json.dumps(plan.get('characters', {}), ensure_ascii=False) +
+                f'\n\nScene {scene_idx} covers these lines:\n{lines}\n\nCurrent scene:\n' + json.dumps(sc, ensure_ascii=False) +
+                '\n\nOwner request: ' + request)
+        try:
+            out = ai.chat(SCENE_EDIT_SYS, user, settings, max_tokens=4000)
+            new = copy.deepcopy(plan)
+            new['characters'].update(out.get('characters') or {})
+            s = out.get('scene') or out
+            s['from'] = sc['from']
+            new['scenes'][scene_idx] = s
+            return sanitize(new, tr)
+        except Exception as e:
+            print('scene edit failed:', e)
+            return plan
+    return make_plan(tr, settings, None, 'The owner asked for this change to the whole video: ' + request)
+
+
+def _edit_plan_full(plan, tr, scene_idx, request, settings):
     sys = SCHEMA + '\nYou now EDIT an existing plan. Return the FULL updated plan JSON. Change only what the request asks.'
     user = ('Segments:\n' + transcript_lines(tr) + '\n\nCurrent plan:\n' + json.dumps(plan, ensure_ascii=False) +
             f'\n\nOwner request for scene index {scene_idx} (0-based; -1 means whole video): {request}')
@@ -113,7 +149,9 @@ def sanitize(p, tr):
     for sc in p.get('scenes') or []:
         if not isinstance(sc, dict): continue
         s = {'from': int(_num(sc.get('from', 0), 0, max(n - 1, 0), 0)), 'bg': sc.get('bg') if sc.get('bg') in BGS else 'room',
-             'night': bool(sc.get('night')), 'dream': bool(sc.get('dream'))}
+             'night': bool(sc.get('night')), 'dream': bool(sc.get('dream')),
+             'camera': sc.get('camera') if sc.get('camera') in ('wide', 'close', 'two', 'pan') else 'wide'}
+        if sc.get('focus') in chars: s['focus'] = sc['focus']
         acts = []
         for a in (sc.get('actors') or [])[:4]:
             if a.get('id') not in chars: continue
@@ -127,6 +165,7 @@ def sanitize(p, tr):
             if aa['pose'] == 'sit': aa['seat'] = a.get('seat') if a.get('seat') in ('chair', 'stool', 'cushion', 'none') else 'stool'
             if isinstance(a.get('move'), list) and len(a['move']) == 2: aa['move'] = [_num(a['move'][0], 0, 1, 0), _num(a['move'][1], 0, 1, .6)]
             if a.get('scale') is not None: aa['scale'] = _num(a['scale'], 0.6, 1.15, 0.9)
+            if a.get('copies'): aa['copies'] = int(_num(a['copies'], 0, 4, 0))
             acts.append(aa)
         s['actors'] = acts
         props = []
@@ -154,11 +193,14 @@ def sanitize(p, tr):
             effs.append(ee)
         s['effects'] = effs
         chs = []
-        for ch in (sc.get('changes') or [])[:10]:
-            if ch.get('id') not in chars: continue
-            cc = {'id': ch['id'], 'at': _num(ch.get('at', 0), 0, 1, 0)}
+        for ch in (sc.get('changes') or [])[:14]:
+            if ch.get('id') not in chars and not ch.get('camera'): continue
+            cc = {'id': ch.get('id', ''), 'at': _num(ch.get('at', 0), 0, 1, 0)}
             for k in ('expr', 'arms', 'pose', 'facing', 'seat', 'hide', 'extras', 'x'):
                 if k in ch: cc[k] = ch[k]
+            if ch.get('camera') in ('wide', 'close', 'two', 'pan'):
+                cc['camera'] = ch['camera']
+                if ch.get('focus') in chars: cc['focus'] = ch['focus']
             if cc.get('expr') not in EXPRS: cc.pop('expr', None)
             if cc.get('arms') not in ARMS: cc.pop('arms', None)
             chs.append(cc)

@@ -249,6 +249,10 @@ def face(c, spec, mouth, expr, blink, look):
         else:
             c.move_to(-18, my - 2); c.curve_to(-6, my + 8, 6, my + 8, 18, my - 2)
         c.stroke()
+    if 'crown' in extras:
+        c.new_path(); c.move_to(-70, -70); c.line_to(-70, -125); c.line_to(-35, -95); c.line_to(0, -140); c.line_to(35, -95); c.line_to(70, -125); c.line_to(70, -70); c.close_path()
+        fs(c, hexc('#f3c13a'), 5)
+        for x_ in (-35, 0, 35): circ(c, x_, -82, 8); fs(c, hexc('#d9474f'), 3)
     if 'bandage' in extras:
         c.save(); c.rotate(-0.35); rr(c, -95, -62, 190, 30, 8); fs(c, (.97, .96, .92), 4); c.restore()
     if 'sweat' in extras:
@@ -396,6 +400,17 @@ def prop(c, kind, x, y, s=1.0, t=0.0, arg=None):
         rr(c, -40, -170, 80, 110, 20); fs(c, hexc('#f5d27a')); rr(c, -20, -60, 40, 60, 6); fs(c, hexc('#7a4f2a'))
     elif kind == 'door':
         rr(c, -95, -320, 190, 320, 8); fs(c, hexc('#6b3f26')); circ(c, 60, -160, 9); fs(c, hexc('#e8c25a'), 3)
+    elif kind == 'throne':
+        rr(c, -130, -470, 260, 330, 40); fs(c, hexc('#8e2b3a'))
+        rr(c, -105, -440, 210, 270, 30); fs(c, hexc('#b8323a'), 4)
+        rr(c, -160, -190, 320, 90, 20); fs(c, hexc('#d9a441'))
+        for d_ in (-1, 1): rr(c, d_ * 150 - 30, -110, 60, 110, 10); fs(c, hexc('#d9a441'))
+        for d_ in (-1, 0, 1): circ(c, d_ * 70, -480 - (20 if d_ == 0 else 0), 22); fs(c, hexc('#f3c13a'), 4)
+    elif kind == 'scroll':
+        rr(c, -70, -150, 140, 120, 10); fs(c, hexc('#f2ead8'))
+        for d_ in (-1, 1): ell(c, 0, -90 + d_ * 62, 80, 14); fs(c, hexc('#c9a46a'), 4)
+        for i in range(4): c.move_to(-45, -125 + i * 22); c.line_to(45, -125 + i * 22)
+        c.set_source_rgba(*INK, .45); c.set_line_width(4); c.stroke()
     elif kind == 'heart':
         heart(c, 0, 0, 40)
     elif kind == 'star':

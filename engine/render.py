@@ -206,14 +206,41 @@ class Renderer:
         dur = max(t1 - t0, 0.01); u = (t - t0) / dur
         bgname = sc.get('bg', 'room'); night = bool(sc.get('night')); floor = D.FLOOR.get(bgname, 1300)
         interior = bgname in ('room', 'palace')
-        # camera
-        z = (1.14 + 0.03 * u) if interior else (1.0 + 0.04 * u)
+        heads = {}
+        acts = []
+        for k, a in enumerate(sc.get('actors', [])):
+            st = self.actor_state(a, sc, u, dur, k, T, floor, interior)
+            if not st: continue
+            acts.append(st)
+            n = int(min(max(a.get('copies', 0) or 0, 0), 5))      # a group: courtiers, guards, crowd
+            for j in range(n):
+                cp = dict(st); out = -1 if st['x'] < W / 2 else 1; step = j + 1     # spread toward the nearer edge, in back rows
+                cp['x'] = min(max(st['x'] + out * step * 78 * st['scale'], 50), W - 50)
+                cp['scale'] = st['scale'] * (0.9 - 0.03 * step)
+                cp['y'] = st['y'] - (34 if j % 2 == 0 else 14); cp['layer'] = st['layer'] - 0.5 - 0.1 * step; cp['id'] = f"{st['id']}#{j}"
+                cp['mouth'] = st['mouth'] if j == 0 else 0; cp['phase'] = st['phase'] + j; cp['seat'] = None
+                acts.append(cp)
+        # camera: wide (default), close on one character, or two-shot; always a slow push for life
+        cam = sc.get('camera', 'wide'); focus = sc.get('focus')
+        for ch in sorted(sc.get('changes', []), key=lambda z: z.get('at', 0)):
+            if ch.get('at', 0) <= u and ch.get('camera'): cam = ch['camera']; focus = ch.get('focus', focus)
+        fx, fy, z = 540, 1150, ((1.14 + 0.05 * u) if interior else (1.0 + 0.06 * u))
+        tgt = [s for s in acts if s['id'] == focus] or ([s for s in acts if '#' not in s['id']][:1] if cam == 'close' else [])
+        if cam == 'close' and tgt:
+            hx, hy = D.head_pos(tgt[0]['x'], tgt[0]['y'], tgt[0]['scale'], tgt[0]['spec'], tgt[0]['pose'], tgt[0]['facing'])
+            fx, fy, z = hx, hy + 260, 1.75 + 0.08 * u
+        elif cam == 'two':
+            main = [s for s in acts if '#' not in s['id']][:2]
+            if main: fx = sum(s['x'] for s in main) / len(main); fy = floor - 330; z = 1.35 + 0.05 * u
+        elif cam == 'pan':
+            fx = 540 + (u - 0.5) * 260; z = (1.2 if interior else 1.08)
         sh = 0
         for ef in sc.get('effects', []):
             if ef.get('type') in ('shake', 'fight') and ef.get('at', 0) <= u <= ef.get('until', 1): sh = 10
         c.save()
         c.translate(sh * math.sin(T * 61), sh * math.cos(T * 47))
-        c.translate(540, 1150); c.scale(z, z); c.translate(-540, -1150)
+        sy = 960 if cam == 'close' else 1150
+        c.translate(540, sy); c.scale(z, z); c.translate(-fx, -fy if cam in ('close', 'two') else -1150)
         door = 0.0
         for ef in sc.get('effects', []):
             if ef.get('type') == 'door_open':
@@ -223,12 +250,6 @@ class Renderer:
         for ef in sc.get('effects', []):
             if ef.get('type') == 'fight' and ef.get('at', 0) <= u <= ef.get('until', 1):
                 fight = ef; fight_ids = set(ef.get('ids', []))
-        # props on floor (behind actors)
-        heads = {}
-        acts = []
-        for k, a in enumerate(sc.get('actors', [])):
-            st = self.actor_state(a, sc, u, dur, k, T, floor, interior)
-            if st: acts.append(st)
         for st in sorted(acts, key=lambda s: s['layer']):
             if st['seat'] and st['seat'] != 'none':
                 D.seat(c, st['seat'], st['x'], floor + 30, 1.0, self.pal.get('chair', '#3f8f6b'))
@@ -239,7 +260,7 @@ class Renderer:
             px = float(p.get('x', 0.5)) * W; py = floor if p.get('y') is None else float(p['y']) * H
             D.prop(c, p.get('type', 'coins'), px, py, k * float(p.get('scale', 1.0)), T)
         for st in sorted(acts, key=lambda s: s['layer']):
-            if st['id'] in fight_ids: continue
+            if st['id'].split('#')[0] in fight_ids: continue
             spec = st['spec']
             if st['alpha'] < 1:
                 c.push_group()
