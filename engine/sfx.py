@@ -116,6 +116,41 @@ def bed(kind, d):
     return _norm(x.astype(np.float32), 0.35)
 
 
+# ---------------------------------------------------------------- professional sound library (CC0, wyzowl/sfx-kit)
+KIT_URL = 'https://github.com/wyzowl/sfx-kit'
+_KIT = {'dir': None, 'index': None, 'cache': {}}
+
+
+def kit():
+    """Download the CC0 sound library once per run (about 120 MB). Returns its index, or None to use the built-in sounds."""
+    if _KIT['index'] is not None: return _KIT['index'] or None
+    import json
+    d = os.environ.get('SFX_KIT') or os.path.join(os.path.expanduser('~'), '.cache', 'sfx-kit')
+    try:
+        if not os.path.exists(os.path.join(d, 'sounds.json')):
+            subprocess.run(['git', 'clone', '-q', '--depth', '1', KIT_URL, d], check=True, timeout=240)
+        idx = {x['id']: x for x in json.load(open(os.path.join(d, 'sounds.json')))['sounds']}
+        _KIT.update(dir=d, index=idx); print(f'sound library ready: {len(idx)} sounds')
+    except Exception as e:
+        print('sound library not available, using built-in sounds:', e); _KIT['index'] = {}
+    return _KIT['index'] or None
+
+
+def kit_sound(sid):
+    """(samples, sync_seconds, gain) for a library sound, loudness matched for use under a voice."""
+    idx = kit()
+    if not idx or sid not in idx: return None
+    if sid in _KIT['cache']: return _KIT['cache'][sid]
+    info = idx[sid]; path = os.path.join(_KIT['dir'], info['file'])
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout
+    x = np.frombuffer(raw, np.float32).copy()
+    lufs = float(((info.get('level') or {}).get('lufs')) or -20)
+    gain = 10 ** ((-21 - lufs) / 20)   # bring every sound to about -21 LUFS before the scene gain
+    res = (x, float((info.get('sync') or {}).get('at') or 0), gain)
+    _KIT['cache'][sid] = res
+    return res
+
+
 AMB = {'desert': 'desert', 'street': 'city', 'market': 'market', 'house': 'city', 'sea': 'sea', 'garden': 'garden',
        'room': 'room', 'palace': 'room', 'city': 'city'}
 LEVEL = {'desert': 0.16, 'city': 0.14, 'market': 0.13, 'sea': 0.17, 'garden': 0.13, 'room': 0.06, 'night': 0.10}
@@ -129,22 +164,34 @@ def build(scenes, story_dur, intro, total, out_wav, world=None):
         s = int(max(at, 0) * SR); e = min(n, s + len(x))
         if e > s: mix[s:e] += x[: e - s] * gain
 
+    def hit(sid, at, gain=1.0, fallback=None):
+        """Place a library sound so its sync point lands exactly on `at`."""
+        k = kit_sound(sid)
+        if k: x, sync, g = k; put(x, at - sync, g * gain)
+        elif fallback is not None: put(fallback, at, gain * 0.6)
+
     for i, (t0, t1, sc) in enumerate(scenes):
         d = t1 - t0 + 0.6
         kind = 'night' if sc.get('night') and sc.get('bg') not in ('room', 'palace') else AMB.get(world if world == 'city' and sc.get('bg') in ('street', 'house', 'market') else sc.get('bg', 'room'), 'room')
         b = bed(kind, d) * _env(int(d * SR) + 1, 0.3, 0.5)
-        put(b, intro + t0 - 0.2, LEVEL.get(kind, 0.1))
-        if i > 0: put(whoosh(), intro + t0 - 0.28, 0.55)
+        put(b, intro + t0 - 0.2, LEVEL.get(kind, 0.1) * 0.75)
+        T0 = intro + t0; dur = t1 - t0
+        if i == 0: hit('boom-hit-soft', T0 + 0.05, 0.55)
+        else: hit('whoosh-medium-soft', T0, 0.8, whoosh())
+        if sc.get('camera') == 'close' and i > 0: hit('swish-soft', T0 + 0.12, 0.5)
         for e in sc.get('effects') or []:
-            at = intro + t0 + float(e.get('at', 0) or 0) * (t1 - t0); ty = e.get('type')
-            if ty in ('shake', 'fight'): put(impact(), at, 0.8)
-            elif ty == 'flash': put(riser(), at - 0.9, 0.5); put(impact(0.8), at, 0.5)
-            elif ty == 'door_open': put(door(), at, 0.6)
+            at = T0 + float(e.get('at', 0) or 0) * dur; ty = e.get('type')
+            if ty in ('shake', 'fight'): hit('impact-deep-hard', at, 0.9, impact())
+            elif ty == 'flash': hit('riser-2s-soft', at, 0.7, riser()); hit('cinematic-drum-big', at, 0.8, impact(0.8))
+            elif ty == 'door_open': put(door(), at, 0.6); hit('foley-wood-touch', at, 0.6)
         for p in sc.get('props') or []:
-            at = intro + t0 + float(p.get('at', 0) or 0) * (t1 - t0)
-            if p.get('type') in ('thought', 'speech'): put(pop(), at, 0.6)
-            elif p.get('type') in ('coins', 'star', 'heart', 'key'): put(sparkle(), at, 0.5)
-        if sc.get('camera') == 'close': put(whoosh(0.35), intro + t0 - 0.15, 0.25)
+            at = T0 + float(p.get('at', 0) or 0) * dur; ty = p.get('type')
+            if ty in ('thought', 'speech'): hit('pop-medium-bubble', at, 0.7, pop())
+            elif ty in ('coins', 'money_bag', 'chest'): hit('money-coins-pour', at, 0.6, sparkle())
+            elif ty in ('star', 'heart', 'key', 'crown'): hit('shimmer-medium-sparkle', at, 0.6, sparkle())
+        for x in sc.get('sfx') or []:   # sounds the director chose for this moment
+            hit(x.get('id'), T0 + float(x.get('at', 0) or 0) * dur, 0.85)
+    if total - (intro + story_dur) > 1: hit('shimmer-long-soft', intro + story_dur + 0.2, 0.5)
     import wave
     pcm = (np.clip(mix, -1, 1) * 32767).astype(np.int16)
     with wave.open(out_wav, 'wb') as w:

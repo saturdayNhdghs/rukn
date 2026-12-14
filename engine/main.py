@@ -80,7 +80,10 @@ def voice(eid, story):
         try: spoken = planner.diacritize(spoken, s)
         except Exception as e: print('diacritics skipped:', e)
     rate = {'slow': '-15%', 'normal': '-5%', 'fast': '+8%'}.get(m.get('pace') or s.get('tts_pace', 'normal'), '-5%')
-    tr = ai.tts(spoken, mp3, s.get('tts_voice', 'ar-SA-HamedNeural'), rate=rate)
+    pace = m.get('pace') or s.get('tts_pace', 'normal')
+    eleven = {'voice': s.get('eleven_voice', '').strip(), 'speed': {'slow': 0.9, 'normal': 1.0, 'fast': 1.1}.get(pace, 1.0)} \
+        if s.get('narrator') == 'eleven' and os.environ.get('ELEVEN_API_KEY') else None
+    tr = ai.tts(spoken, mp3, s.get('tts_voice', 'ar-SA-HamedNeural'), rate=rate, eleven=eleven)
     if not s.get('caption_tashkeel', False):   # captions stay clean unless the owner wants the marks shown
         import re as _re
         strip = lambda x: _re.sub(r'[\u064B-\u0652\u0670]', '', x)

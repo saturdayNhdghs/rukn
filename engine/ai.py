@@ -178,11 +178,39 @@ def _even_bounds(text, mp3):
     return out
 
 
-def tts(text, out_mp3, voice='ar-SA-HamedNeural', rate='-5%'):
+def tts_eleven(text, out_mp3, voice_id, speed=1.0, model='eleven_multilingual_v2'):
+    """ElevenLabs voice (optional, needs ELEVEN_API_KEY). Returns word boundaries from its character timings."""
+    r = requests.post(f'https://api.elevenlabs.io/v1/text-to-speech/{voice_id}/with-timestamps?output_format=mp3_44100_128', timeout=300,
+                      headers={'xi-api-key': _key('ELEVEN_API_KEY'), 'content-type': 'application/json'},
+                      json={'text': text, 'model_id': model, 'voice_settings': {'stability': 0.45, 'similarity_boost': 0.8, 'style': 0.25, 'speed': speed}})
+    if r.status_code == 401: raise RuntimeError('مفتاح ElevenLabs غلط')
+    if r.status_code in (402, 429) or 'quota' in r.text.lower(): raise RuntimeError('رصيد ElevenLabs خلص هذا الشهر')
+    r.raise_for_status(); js = r.json()
+    open(out_mp3, 'wb').write(base64.b64decode(js['audio_base64']))
+    al = js.get('alignment') or js.get('normalized_alignment') or {}
+    ch, st, en = al.get('characters', []), al.get('character_start_times_seconds', []), al.get('character_end_times_seconds', [])
+    bounds, cur, s0, e0 = [], '', None, None
+    for c, a, b in zip(ch, st, en):
+        if c.isspace():
+            if cur: bounds.append({'type': 'WordBoundary', 'word': cur, 'start': s0, 'end': e0}); cur = ''
+            continue
+        if not cur: s0 = a
+        cur += c; e0 = b
+    if cur: bounds.append({'type': 'WordBoundary', 'word': cur, 'start': s0, 'end': e0})
+    return bounds
+
+
+def tts(text, out_mp3, voice='ar-SA-HamedNeural', rate='-5%', eleven=None):
     """Speak text (Microsoft voice, retried; Google voice as backup). Returns transcript dict with word timings."""
     import time
     bounds, err = None, None
-    for k in range(3):
+    if eleven and eleven.get('voice'):
+        try:
+            bounds = tts_eleven(text, out_mp3, eleven['voice'], eleven.get('speed', 1.0))
+            print('narrator: ElevenLabs')
+        except Exception as e:
+            print('ElevenLabs failed, using the free voice:', e); bounds = None
+    for k in range(0 if bounds else 3):
         try:
             bounds = _edge(text, out_mp3, voice, rate)
             if os.path.getsize(out_mp3) > 2000: break

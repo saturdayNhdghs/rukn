@@ -4,6 +4,19 @@ from . import ai
 from .draw import TYPES, ARMS, EXPRS, FLOOR, SKINS
 
 BGS = [b for b in FLOOR if b != 'card']
+SFX_MENU = {   # professional CC0 sounds (wyzowl sfx-kit); the director picks them like an editor
+    'swish-medium': 'quick motion, grab, slap, hand gesture', 'whoosh-slow-medium': 'slow reveal, flashback, dream',
+    'impact-medium-firm': 'hit, slap, object falls', 'impact-deep-hard': 'big fall, punch, body hits the ground',
+    'cinematic-drum-big': 'dramatic reveal, shock, verdict', 'cinematic-thunder-big': 'storm, rage, fear',
+    'boom-hit-soft': 'punchline lands, sudden realisation', 'riser-2s-soft': 'tension builds right before a reveal',
+    'bass-rumble-medium': 'suspense, danger approaching', 'pop-medium-bubble': 'idea, surprise, speech bubble',
+    'appear-poof': 'appears or vanishes suddenly', 'shimmer-medium-sparkle': 'magic, gold, joy, blessing',
+    'money-coins-pour': 'money, coins, treasure', 'money-register': 'buying, selling, a price',
+    'props-doorbell': 'doorbell', 'props-shop-bell': 'entering a shop', 'props-page-turn': 'book, letter, reading',
+    'props-splash': 'water, falling into water', 'phone-ring-classic': 'phone call', 'time-clock': 'waiting, time passing',
+    'celebration-applause-small': 'praise, applause', 'celebration-popper': 'celebration, wedding, good news',
+    'notification-failure-fall': 'comic failure, plan backfires', 'mechanical-lock-heavy': 'lock, prison, heavy door shuts',
+    'foley-wood-touch': 'knock on a door or wood', 'foley-fabric-slide': 'sneaking, clothes rustle'}
 PROPS = ['throne', 'scroll', 'coins', 'chest', 'money_bag', 'sack', 'table', 'tea', 'food', 'book', 'lamp', 'door', 'heart', 'star', 'phone', 'key', 'camel', 'palm']
 HEAD_PROPS = ['question', 'exclaim', 'hearts', 'dizzy', 'sweat', 'thought', 'speech']
 ICONS = ['storm', 'heart', 'coin', 'sea', 'food', 'house', 'idea', 'question']
@@ -39,6 +52,7 @@ JSON shape (fill the keys in this order; think through the story first):
     "props": [ {{"type": one of {PROPS} , "x": 0..1, "y": optional 0..1 (omit to stand on the floor), "at": 0..1, "until": optional 0..1, "scale": optional}}
                OR head bubbles {{"type": one of {HEAD_PROPS}, "on": "<character id>", "at": 0..1, "until": optional, "icon": one of {ICONS} (for thought), "text": "max 4 Arabic words (for speech)"}} ],
     "effects": [ {{"type": one of {EFFECTS}, "at": 0..1, "until": 0..1, "x": 0..1 (fight position), "ids": ["characters hidden inside the fight cloud"]}} ],
+    "sfx": [ {{"id": one of {list(SFX_MENU)}, "at": 0..1 (moment in the scene)}} ] (0-3 per scene; only for a sound the words or the action really suggest: {"; ".join(k + " = " + v for k, v in SFX_MENU.items())}),
     "changes": [ {{"at": 0..1, "id": "<character id>", any actor field to change mid-scene, e.g. "expr": "sparkle", "arms": "raise", "pose": "sit", "hide": true}}
                  or a camera cut inside the scene: {{"at": 0..1, "camera": "close", "focus": "<id>"}} ]
  }} ]
@@ -76,11 +90,41 @@ def make_plan(tr, settings, style=None, hint=''):
     if style and style.get('prefer_bgs'): user += '\nPreferred backgrounds: ' + ', '.join(style['prefer_bgs'])
     if hint: user += '\n\nExtra instruction: ' + hint
     try:
-        plan = ai.chat(SCHEMA, user, settings, max_tokens=7000)
-        return sanitize(plan, tr)
+        plan = sanitize(ai.chat(SCHEMA, user, settings, max_tokens=7000), tr)
+        try: plan = check_plan(plan, tr, settings)
+        except Exception as e: print('scene check skipped:', e)
+        return plan
     except Exception as e:
         print('planner failed, using fallback:', e)
         return fallback(tr)
+
+
+CHECK_SYS = SCHEMA + """
+You are now the SECOND director checking a finished plan against the words, line by line, like a strict film editor.
+For every scene, read the lines it covers. The picture must show exactly what is being said at that moment:
+the people named are on screen (groups via "copies"), the place matches, objects mentioned appear as props,
+the action said is the pose/arms/effect, the one speaking gets the close-up or a two-shot, and the sound effects fit.
+Fix only scenes that do not match. Return JSON: {"fixes": [ {"scene": <index>, "new": <the full corrected scene object>} ],
+"characters": {<only NEW characters you needed>}}. Keep "from" of each fixed scene unchanged. Return {"fixes": []} if all match."""
+
+
+def check_plan(plan, tr, settings):
+    scenes = plan.get('scenes', []); n = len(tr['segments'])
+    view = []
+    for i, sc in enumerate(scenes):
+        nxt = scenes[i + 1]['from'] if i + 1 < len(scenes) else n
+        lines = ' / '.join(tr['segments'][k]['text'] for k in range(sc['from'], max(nxt, sc['from'] + 1)) if k < n)
+        view.append(f'Scene {i} (lines {sc["from"]}-{max(nxt - 1, sc["from"])}): "{lines}"\n  plan: ' + json.dumps(sc, ensure_ascii=False))
+    user = ('Characters:\n' + json.dumps(plan.get('characters', {}), ensure_ascii=False) + '\n\n' + '\n'.join(view))
+    out = ai.chat(CHECK_SYS, user, settings, max_tokens=7000)
+    fixes = [f for f in (out.get('fixes') or []) if isinstance(f, dict) and isinstance(f.get('new'), dict)]
+    if not fixes: print('scene check: all scenes match'); return plan
+    new = copy.deepcopy(plan); new['characters'].update(out.get('characters') or {})
+    for f in fixes:
+        i = int(f.get('scene', -1))
+        if 0 <= i < len(new['scenes']): f['new']['from'] = new['scenes'][i]['from']; new['scenes'][i] = f['new']
+    print(f'scene check: fixed {len(fixes)} scene(s)')
+    return sanitize(new, tr)
 
 
 SCENE_EDIT_SYS = SCHEMA + """
@@ -196,6 +240,7 @@ def sanitize(p, tr):
                 ee['x'] = _num(e.get('x', .45), .2, .8, .45); ee['ids'] = [i for i in (e.get('ids') or []) if i in chars]
             effs.append(ee)
         s['effects'] = effs
+        s['sfx'] = [{'id': x['id'], 'at': _num(x.get('at', 0), 0, 1, 0)} for x in (sc.get('sfx') or [])[:3] if isinstance(x, dict) and x.get('id') in SFX_MENU]
         chs = []
         for ch in (sc.get('changes') or [])[:14]:
             if ch.get('id') not in chars and not ch.get('camera'): continue
