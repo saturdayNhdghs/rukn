@@ -64,6 +64,7 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          ELEVEN_API_KEY: ${{ secrets.ELEVEN_API_KEY }}
           APP_URL: ${{ vars.APP_URL }}
           ACTION: ${{ needs.decide.outputs.action }}
           EP_ID: ${{ needs.decide.outputs.id }}
