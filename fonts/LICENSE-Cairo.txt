@@ -1,0 +1,2 @@
+Cairo font (Arabic + Latin subsets merged), by Mohamed Gaber and Accademia di Belle Arti di Urbino.
+Licensed under the SIL Open Font License 1.1: https://openfontlicense.org
