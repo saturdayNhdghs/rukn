@@ -11,5 +11,7 @@
  "tts_voice": "ar-SA-HamedNeural",
  "brand": "ركن هادئ",
  "default_tags": [],
- "subscribe_line": true
+ "subscribe_line": true,
+ "credit_usd": 5,
+ "credit_base": 0
 }
