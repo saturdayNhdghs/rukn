@@ -4,6 +4,22 @@ import requests
 
 GROQ = 'https://api.groq.com/openai/v1'
 
+# token use in this run, per model: {model: [input_tokens, output_tokens, calls]}
+USAGE = {}
+PRICES = {'claude-haiku-5-5': (0.10, 0.50), 'claude-sonnet-5-5': (2.0, 10.0), 'claude-opus-5-5': (4.0, 20.0)}   # USD per million tokens
+
+
+def _count(model, i, o):
+    u = USAGE.setdefault(model, [0, 0, 0]); u[0] += int(i or 0); u[1] += int(o or 0); u[2] += 1
+
+
+def cost_usd(usage):
+    tot = 0.0
+    for model, (i, o, n) in usage.items():
+        p = PRICES.get(model)
+        if p: tot += i / 1e6 * p[0] + o / 1e6 * p[1]
+    return tot
+
 
 def _key(name):
     v = os.environ.get(name, '').strip()
@@ -61,7 +77,9 @@ def chat(system, user, settings, max_tokens=6000, images=None, json_mode=True):
                           'messages': [{'role': 'user', 'content': content}]})
                 if r.status_code in (429, 529, 500, 503): time.sleep(15 * (attempt + 1)); continue
                 r.raise_for_status()
-                text = ''.join(b.get('text', '') for b in r.json().get('content', []) if b.get('type') == 'text')
+                js = r.json(); us = js.get('usage') or {}
+                _count(settings.get('claude_model', 'claude-haiku-5-5'), us.get('input_tokens', 0) + us.get('cache_read_input_tokens', 0) + us.get('cache_creation_input_tokens', 0), us.get('output_tokens', 0))
+                text = ''.join(b.get('text', '') for b in js.get('content', []) if b.get('type') == 'text')
             else:
                 text = _groq_chat(system, user, settings, max_tokens, images, json_mode)
                 if text is None: time.sleep(20 * (attempt + 1)); continue
@@ -99,7 +117,10 @@ def _groq_chat(system, user, settings, max_tokens, images, json_mode):
             if use_json: body['response_format'] = {'type': 'json_object'}
             r = requests.post(f'{GROQ}/chat/completions', timeout=240, json=body, headers=hdr)
             if r.status_code in (429, 500, 503): return None
-            if r.ok: return r.json()['choices'][0]['message']['content']
+            if r.ok:
+                js = r.json(); us = js.get('usage') or {}
+                _count('groq:' + str(js.get('model', 'free')), us.get('prompt_tokens', 0), us.get('completion_tokens', 0))
+                return js['choices'][0]['message']['content']
             print(f'groq {model} -> {r.status_code}: {r.text[:300]}')
             if r.status_code == 400 and use_json: continue      # model may not support JSON mode; try plain
             break                                                # 404/403 etc: next model
@@ -172,7 +193,7 @@ def tts(text, out_mp3, voice='ar-SA-HamedNeural', rate='-5%'):
     if not bounds:
         try:
             from gtts import gTTS
-            gTTS(text, lang='ar').save(out_mp3)
+            gTTS(text, lang='ar', slow=rate.startswith('-1')).save(out_mp3)
             print('used Google voice backup')
         except Exception as e:
             raise RuntimeError(f'ما قدرت أطلّع صوت الراوي ({err or e})')

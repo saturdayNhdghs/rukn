@@ -4,6 +4,11 @@ import cairocffi as cairo
 
 PI = math.pi
 INK = (0.11, 0.09, 0.16)
+LW_SCALE = 1.0   # outline thickness from the style (1 = normal)
+
+
+def _lw(c, w):
+    c.set_line_width(w * LW_SCALE)
 
 
 def hexc(h, default=(0.5, 0.5, 0.5)):
@@ -22,7 +27,7 @@ def mix(a, b, k):
 def fs(c, fill, lw=6, stroke=True):
     c.set_source_rgb(*fill)
     if stroke:
-        c.fill_preserve(); c.set_source_rgb(*INK); c.set_line_width(lw); c.stroke()
+        c.fill_preserve(); c.set_source_rgb(*INK); _lw(c, lw); c.stroke()
     else:
         c.fill()
 
@@ -46,7 +51,7 @@ def limb(c, pts, w, col):
     for lw, cc in ((w + 12, INK), (w, col)):
         c.move_to(*pts[0])
         for p in pts[1:]: c.line_to(*p)
-        c.set_source_rgb(*cc); c.set_line_width(lw); c.stroke()
+        c.set_source_rgb(*cc); _lw(c, lw); c.stroke()
 
 
 def star(c, x, y, r, rot=0, col=(1, .85, .2)):
@@ -77,12 +82,12 @@ def cloud(c, x, y, w, h, col=(1, 1, 1), lw=6, n=9, seed=0):
         a = 2 * PI * i / n
         circ(c, x + w / 2 * math.cos(a), y + h / 2 * math.sin(a), min(w, h) * (0.28 + 0.06 * rnd.random()))
     ell(c, x, y, w / 2, h / 2)
-    c.set_source_rgb(*INK); c.set_line_width(lw * 2); c.stroke_preserve(); c.set_source_rgb(*col); c.fill()
+    c.set_source_rgb(*INK); _lw(c, lw * 2); c.stroke_preserve(); c.set_source_rgb(*col); c.fill()
 
 
 def coin(c, x, y, r=26):
     ell(c, x, y, r, r * 0.95); fs(c, hexc('#f3c13a'), 5)
-    ell(c, x, y, r * .6, r * .55); c.set_source_rgb(*hexc('#d99a1e')); c.set_line_width(4); c.stroke()
+    ell(c, x, y, r * .6, r * .55); c.set_source_rgb(*hexc('#d99a1e')); _lw(c, 4); c.stroke()
 
 
 def bang(c, x, y, s=1.0, col=(1, .85, .2)):
@@ -96,7 +101,7 @@ def qmark(c, x, y, s=1.0, col=(1, 1, 1)):
     c.set_line_cap(cairo.LINE_CAP_ROUND)
     for lw, cc in ((26, INK), (14, col)):
         c.new_path(); c.arc(0, -40, 26, PI * 1.05, PI * 2.3); c.line_to(0, 0)
-        c.set_source_rgb(*cc); c.set_line_width(lw); c.stroke()
+        c.set_source_rgb(*cc); _lw(c, lw); c.stroke()
     circ(c, 0, 28, 10); fs(c, col, 5); c.restore()
 
 
@@ -130,7 +135,7 @@ EXPRS = ('normal', 'happy', 'sad', 'angry', 'scared', 'surprised', 'sparkle', 'l
 
 
 def _brows(c, ey, kind):
-    c.set_source_rgb(*INK); c.set_line_width(8); c.set_line_cap(cairo.LINE_CAP_ROUND)
+    c.set_source_rgb(*INK); _lw(c, 8); c.set_line_cap(cairo.LINE_CAP_ROUND)
     for sx in (-1, 1):
         if kind == 'angry':
             c.move_to(sx * 52, ey - 32); c.line_to(sx * 14, ey - 18)
@@ -182,7 +187,7 @@ def face(c, spec, mouth, expr, blink, look):
         ell(c, 0, -62, 92, 48); fs(c, hc)
         for k in range(3):
             c.move_to(-80 + k * 10, -70 + k * 14); c.curve_to(-20, -100 + k * 14, 30, -60 + k * 14, 85 - k * 8, -78 + k * 14)
-            c.set_source_rgba(*INK, .5); c.set_line_width(3); c.stroke()
+            c.set_source_rgba(*INK, .5); _lw(c, 3); c.stroke()
     if head == 'scarf' or (female and head in ('hair', 'none')):
         sc = hexc(spec.get('head_color', '#8e4aa3')) if head == 'scarf' else hexc('#8e4aa3')
         c.new_path(); c.arc(0, 8, 92, PI * 1.05, PI * 1.95); c.arc_negative(0, 8, 70, PI * 1.92, PI * 1.08); c.close_path(); fs(c, sc)
@@ -194,12 +199,12 @@ def face(c, spec, mouth, expr, blink, look):
     for sx in (-1, 1):
         ex = sx * 32
         if expr == 'dizzy':
-            c.set_source_rgb(*lc); c.set_line_width(6)
+            c.set_source_rgb(*lc); _lw(c, 6)
             for d in (-1, 1):
                 c.move_to(ex - 13, ey - 13 * d); c.line_to(ex + 13, ey + 13 * d)
             c.stroke(); continue
         if blink or expr in ('sleepy', 'happy'):
-            c.set_source_rgb(*lc); c.set_line_width(5)
+            c.set_source_rgb(*lc); _lw(c, 5)
             if expr == 'happy':
                 c.move_to(ex - 15, ey + 6); c.curve_to(ex - 5, ey - 6, ex + 5, ey - 6, ex + 15, ey + 6)
             else:
@@ -215,9 +220,9 @@ def face(c, spec, mouth, expr, blink, look):
             sparkle(c, ex + look * r * 0.3, ey + 1, pr * 1.4)
         circ(c, ex + look * r * 0.35 - pr * 0.3, ey - pr * 0.3, pr * 0.3); c.set_source_rgb(1, 1, 1); c.fill()
         if expr == 'hurt' and sx == 1:
-            circ(c, ex, ey, r + 10); c.set_source_rgba(.35, .15, .45, .6); c.set_line_width(10); c.stroke()
+            circ(c, ex, ey, r + 10); c.set_source_rgba(.35, .15, .45, .6); _lw(c, 10); c.stroke()
     if 'glasses' in extras or (t == 'old_woman' and 'noglasses' not in extras):
-        c.set_source_rgb(*INK); c.set_line_width(4)
+        c.set_source_rgb(*INK); _lw(c, 4)
         for sx in (-1, 1):
             circ(c, sx * 32, ey, 26); c.stroke()
         c.move_to(-6, ey); c.line_to(6, ey); c.stroke()
@@ -226,7 +231,7 @@ def face(c, spec, mouth, expr, blink, look):
     if old:
         for sx in (-1, 1):
             c.move_to(sx * 50, 48); c.curve_to(sx * 58, 58, sx * 56, 66, sx * 48, 72)
-            c.set_source_rgba(*INK, .45); c.set_line_width(3); c.stroke()
+            c.set_source_rgba(*INK, .45); _lw(c, 3); c.stroke()
     # nose
     ell(c, 0, ey + 26, 12, 10); fs(c, mix(skin, (0.6, 0.3, 0.2), .25), 4)
     my = ey + 48
@@ -241,7 +246,7 @@ def face(c, spec, mouth, expr, blink, look):
         ell(c, 0, my, 18 + 6 * m, h / 2 + 2); fs(c, hexc('#7a2230'), 5)
         c.save(); ell(c, 0, my, 18 + 6 * m, h / 2 + 2); c.clip(); ell(c, 0, my + h / 2, 14, 8); c.set_source_rgb(*hexc('#e86a7a')); c.fill(); c.restore()
     else:
-        c.set_source_rgb(*INK); c.set_line_width(5)
+        c.set_source_rgb(*INK); _lw(c, 5)
         if expr in ('sad', 'scared', 'hurt', 'angry'):
             c.move_to(-18, my + 6); c.curve_to(-6, my - 6, 6, my - 6, 18, my + 6)
         elif expr in ('happy', 'love', 'sparkle'):
@@ -303,7 +308,7 @@ def person(c, spec, x, y, scale=0.9, facing=1, pose='stand', phase=0.0, arms='re
         c.new_path(); c.move_to(-shW + 10, top_y + 20); c.line_to(shW - 10, top_y + 20)
         c.line_to(shW + 30, hem); c.line_to(-shW - 20, hem); c.close_path(); fs(c, top)
         if garment == 'thobe':
-            c.move_to(0, top_y + 24); c.line_to(0, top_y + 90); c.set_source_rgba(*INK, .35); c.set_line_width(3); c.stroke()
+            c.move_to(0, top_y + 24); c.line_to(0, top_y + 90); c.set_source_rgba(*INK, .35); _lw(c, 3); c.stroke()
     else:
         def body():
             c.new_path(); c.move_to(-shW, top_y + 30); c.curve_to(-shW, top_y, shW, top_y, shW, top_y + 30)
@@ -313,7 +318,7 @@ def person(c, spec, x, y, scale=0.9, facing=1, pose='stand', phase=0.0, arms='re
             c.save(); body(); c.clip()
             for yy in range(int(top_y) + 22, int(hipY) + 30, 36): c.rectangle(-200, yy, 400, 16)
             c.set_source_rgb(*mix(top, (0, 0, 0), .85)); c.fill(); c.restore()
-            body(); c.set_source_rgb(*INK); c.set_line_width(6); c.stroke()
+            body(); c.set_source_rgb(*INK); _lw(c, 6); c.stroke()
         if big:
             ell(c, 0, top_y + 6, 40, 16); c.set_source_rgb(*skin); c.fill()
     # arms
@@ -387,13 +392,13 @@ def prop(c, kind, x, y, s=1.0, t=0.0, arg=None):
         rr(c, -30, -50, 60, 50, 10); fs(c, (1, 1, 1)); ell(c, 0, -50, 30, 8); fs(c, hexc('#a0522d'), 3)
         for i in range(2):
             c.move_to(-10 + i * 20, -60); c.curve_to(-20 + i * 20, -80 - 10 * math.sin(t * 3 + i), 0 + i * 20, -95, -10 + i * 20, -115)
-            c.set_source_rgba(1, 1, 1, .6); c.set_line_width(4); c.stroke()
+            c.set_source_rgba(1, 1, 1, .6); _lw(c, 4); c.stroke()
     elif kind == 'food':
         ell(c, 0, -10, 110, 26); fs(c, (1, 1, 1)); ell(c, 0, -30, 80, 36); fs(c, hexc('#e8b04a'))
         for i in range(5): circ(c, -50 + i * 25, -40 - 10 * (i % 2), 12); fs(c, hexc('#a0522d'), 3)
     elif kind == 'book':
         c.new_path(); c.move_to(-90, -20); c.line_to(0, -40); c.line_to(90, -20); c.line_to(90, -110); c.line_to(0, -130); c.line_to(-90, -110); c.close_path(); fs(c, hexc('#f2ead8'))
-        c.move_to(0, -40); c.line_to(0, -130); c.set_source_rgb(*INK); c.set_line_width(4); c.stroke()
+        c.move_to(0, -40); c.line_to(0, -130); c.set_source_rgb(*INK); _lw(c, 4); c.stroke()
     elif kind == 'lamp':
         g = cairo.RadialGradient(0, -120, 5, 0, -120, 160); g.add_color_stop_rgba(0, 1, .85, .5, .55); g.add_color_stop_rgba(1, 1, .85, .5, 0)
         c.rectangle(-170, -290, 340, 340); c.set_source(g); c.fill()
@@ -410,7 +415,7 @@ def prop(c, kind, x, y, s=1.0, t=0.0, arg=None):
         rr(c, -70, -150, 140, 120, 10); fs(c, hexc('#f2ead8'))
         for d_ in (-1, 1): ell(c, 0, -90 + d_ * 62, 80, 14); fs(c, hexc('#c9a46a'), 4)
         for i in range(4): c.move_to(-45, -125 + i * 22); c.line_to(45, -125 + i * 22)
-        c.set_source_rgba(*INK, .45); c.set_line_width(4); c.stroke()
+        c.set_source_rgba(*INK, .45); _lw(c, 4); c.stroke()
     elif kind == 'heart':
         heart(c, 0, 0, 40)
     elif kind == 'star':
@@ -429,7 +434,7 @@ def prop(c, kind, x, y, s=1.0, t=0.0, arg=None):
         for a in range(6):
             ang = -PI / 2 + (a - 2.5) * 0.55
             c.new_path(); c.move_to(25, -380); c.curve_to(25 + 90 * math.cos(ang - .3), -380 + 90 * math.sin(ang - .3), 25 + 170 * math.cos(ang), -380 + 120 * math.sin(ang) + 60, 25 + 200 * math.cos(ang), -380 + 140 * math.sin(ang) + 90)
-            c.set_source_rgb(*INK); c.set_line_width(30); c.stroke_preserve(); c.set_source_rgb(*hexc('#3e8a4f')); c.set_line_width(20); c.stroke()
+            c.set_source_rgb(*INK); _lw(c, 30); c.stroke_preserve(); c.set_source_rgb(*hexc('#3e8a4f')); _lw(c, 20); c.stroke()
     c.restore()
 
 
@@ -441,7 +446,7 @@ def thought(c, x, y, icon='question', a=1.0, t=0.0, w=400, h=280):
     if icon == 'storm':
         cloud(c, x, y - 20, 230, 110, hexc('#4a4f6a'), 5, seed=3)
         c.new_path(); c.move_to(x + 10, y + 20); c.line_to(x - 20, y + 90); c.line_to(x + 10, y + 85); c.line_to(x - 20, y + 150)
-        c.set_source_rgb(1, .85, .2); c.set_line_width(9); c.stroke()
+        c.set_source_rgb(1, .85, .2); _lw(c, 9); c.stroke()
     elif icon == 'heart': heart(c, x, y, 60)
     elif icon == 'coin':
         for i in range(3): coin(c, x - 50 + i * 50, y + 10 - (i % 2) * 20, 34)
@@ -449,7 +454,7 @@ def thought(c, x, y, icon='question', a=1.0, t=0.0, w=400, h=280):
         for i in range(3):
             c.new_path(); c.move_to(x - 140, y - 30 + i * 40)
             for k in range(8): c.line_to(x - 140 + k * 40, y - 30 + i * 40 + 12 * math.sin(k + t * 4))
-            c.set_source_rgb(*hexc('#2c5f9e')); c.set_line_width(12); c.stroke()
+            c.set_source_rgb(*hexc('#2c5f9e')); _lw(c, 12); c.stroke()
     elif icon == 'food': prop(c, 'food', x, y + 50, 1.0, t)
     elif icon == 'house':
         c.rectangle(x - 70, y - 20, 140, 100); fs(c, hexc('#c9a27a'))
@@ -475,7 +480,7 @@ def fight_cloud(c, t, cx, cy):
     for i in range(14):
         a = rnd.random() * 2 * PI; r = rnd.random() * 150
         circ(c, cx + r * math.cos(a), cy + r * math.sin(a) * 0.7, 70 + rnd.random() * 60)
-    c.set_source_rgb(*INK); c.set_line_width(14); c.stroke_preserve(); c.set_source_rgb(*hexc('#e9e4dc')); c.fill()
+    c.set_source_rgb(*INK); _lw(c, 14); c.stroke_preserve(); c.set_source_rgb(*hexc('#e9e4dc')); c.fill()
     for i in range(3):
         a = rnd.random() * 2 * PI
         limb(c, [(cx + 120 * math.cos(a), cy + 90 * math.sin(a)), (cx + 260 * math.cos(a), cy + 190 * math.sin(a))], 30, hexc('#e2a878'))
@@ -534,9 +539,9 @@ def _room(c, t, pal, night):
     c.rectangle(0, 1240, W, 680); c.set_source_rgb(*fl); c.fill()
     c.rectangle(0, 1230, W, 22); c.set_source_rgb(*mix(fl, (0, 0, 0), .3)); c.fill()
     for i in range(-200, W + 200, 160):
-        c.move_to(i, 1252); c.line_to(i - 90, 1920); c.set_source_rgba(0, 0, 0, .15); c.set_line_width(4); c.stroke()
+        c.move_to(i, 1252); c.line_to(i - 90, 1920); c.set_source_rgba(0, 0, 0, .15); _lw(c, 4); c.stroke()
     ell(c, 540, 1370, 470, 90); fs(c, hexc(pal.get('rug', '#a33a3a')), 6)
-    ell(c, 540, 1370, 400, 64); c.set_source_rgba(1, .85, .4, .5); c.set_line_width(5); c.stroke()
+    ell(c, 540, 1370, 400, 64); c.set_source_rgba(1, .85, .4, .5); _lw(c, 5); c.stroke()
     rr(c, 120, 300, 300, 380, 16); fs(c, hexc('#5a3624'), 8)
     c.rectangle(140, 320, 260, 340); c.set_source_rgb(*hexc('#14183a' if night else '#8fd0f0')); c.fill()
     circ(c, 330, 400, 44); c.set_source_rgb(*hexc('#fff3c4' if night else '#ffe27a')); c.fill()
@@ -550,7 +555,7 @@ def _room(c, t, pal, night):
         g = cairo.RadialGradient(960, 820, 10, 960, 820, 420); g.add_color_stop_rgba(0, 1, .85, .5, .45); g.add_color_stop_rgba(1, 1, .85, .5, 0)
         c.rectangle(0, 0, W, 1300); c.set_source(g); c.fill()
     rr(c, 900, 1000, 130, 24, 6); fs(c, hexc('#5b3a26')); rr(c, 950, 1020, 30, 220, 6); fs(c, hexc('#5b3a26'))
-    c.move_to(960, 1000); c.line_to(960, 860); c.set_source_rgb(*INK); c.set_line_width(6); c.stroke()
+    c.move_to(960, 1000); c.line_to(960, 860); c.set_source_rgb(*INK); _lw(c, 6); c.stroke()
     c.new_path(); c.move_to(900, 870); c.line_to(1020, 870); c.line_to(990, 770); c.line_to(930, 770); c.close_path(); fs(c, hexc('#f5d27a'))
 
 
@@ -606,7 +611,7 @@ def _market(c, t, pal):
         c.rectangle(x + 20, 900, 220, 340); fs(c, hexc('#8a5a3c'), 5)
         for k in range(5):
             c.rectangle(x + k * 48, 820, 48, 90); c.set_source_rgb(*(hexc(awn[i]) if k % 2 == 0 else (1, 1, 1))); c.fill()
-        c.rectangle(x, 820, 240, 90); c.set_source_rgb(*INK); c.set_line_width(5); c.stroke()
+        c.rectangle(x, 820, 240, 90); c.set_source_rgb(*INK); _lw(c, 5); c.stroke()
         for k in range(4): circ(c, x + 60 + k * 40, 1110, 18); fs(c, hexc(['#e67e22', '#c0392b', '#f1c40f', '#27ae60'][k]), 3)
     c.rectangle(0, 1240, W, 680); c.set_source_rgb(*hexc('#c9a27a')); c.fill()
 

@@ -150,6 +150,10 @@ class Renderer:
     def __init__(self, plan, transcript, style=None, mascot=None, lesson='', brand='ركن هادئ',
                  intro_dur=0.0, outro_dur=0.0, env=None, story_dur=None, subscribe=True):
         self.plan = plan; self.style = style or {}; self.pal = self.style.get('palette', {})
+        try:
+            from . import draw as _D
+            _D.LW_SCALE = [0.35, 0.75, 1.0, 1.5][int(min(max(round(float(self.style.get('line', 2))), 0), 3))]
+        except Exception: pass
         self.mascot = mascot or DEFAULT_MASCOT; self.lesson = lesson.strip(); self.brand = brand
         self.intro = intro_dur; self.env = env if env is not None else np.zeros(1)
         segs = transcript.get('segments', [])
@@ -464,8 +468,17 @@ def build_audio(main_audio, intro=None, outro=None, out_wav=None, outro_pad=0.0,
     return out_wav, intro_d, story_d, outro_d
 
 
+def add_sfx(R, wav, tmp, world=None):
+    try:
+        from . import sfx as FX
+        fx = FX.build([(a, b, c) for a, b, c in R.scenes], R.story_dur, R.intro, R.total, os.path.join(tmp, 'fx.wav'), world)
+        return FX.mix_under(wav, fx, os.path.join(tmp, 'final.wav'))
+    except Exception as e:
+        print('sound effects skipped:', e); return wav
+
+
 def render(plan, transcript, main_audio, out_path, style=None, mascot=None, lesson='', brand='ركن هادئ',
-           intro_audio=None, outro_audio=None, subscribe=True, preview=False, progress=None):
+           intro_audio=None, outro_audio=None, subscribe=True, preview=False, progress=None, sfx=True):
     """Render full episode. preview=True makes a small fast version for the app."""
     tmp = tempfile.mkdtemp()
     outro_text_dur = 4.5 if (lesson or subscribe) and not outro_audio else 0
@@ -473,6 +486,7 @@ def render(plan, transcript, main_audio, out_path, style=None, mascot=None, less
     env = envelope(wav)
     R = Renderer(plan, transcript, style, mascot, lesson, brand, i_d, o_d, env, s_d, subscribe)
     total = R.total
+    if sfx: wav = add_sfx(R, wav, tmp, (style or {}).get('world'))
     n = int(total * FPS)
     vf = ['-vf', 'scale=540:960'] if preview else []
     crf = '28' if preview else '20'

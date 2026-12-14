@@ -34,6 +34,54 @@ def checker_mat(name, a, b, scale=14):
     return m
 
 
+def noise_mat(name, a, b, scale=8.0, rough=0.8, detail=6.0):
+    m = bpy.data.materials.get(name)
+    if m: return m
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree
+    nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = scale; nz.inputs['Detail'].default_value = detail
+    rp = nt.nodes.new('ShaderNodeValToRGB'); rp.color_ramp.elements[0].color = (*a, 1); rp.color_ramp.elements[1].color = (*b, 1)
+    nt.links.new(nz.outputs['Fac'], rp.inputs['Fac']); nt.links.new(rp.outputs['Color'], nt.nodes['Principled BSDF'].inputs['Base Color'])
+    nt.nodes['Principled BSDF'].inputs['Roughness'].default_value = rough
+    return m
+
+
+def brick_mat(name, a, b, mortar, scale=4.0):
+    m = bpy.data.materials.get(name)
+    if m: return m
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree
+    br = nt.nodes.new('ShaderNodeTexBrick'); br.inputs['Scale'].default_value = scale
+    br.inputs['Color1'].default_value = (*a, 1); br.inputs['Color2'].default_value = (*b, 1); br.inputs['Mortar'].default_value = (*mortar, 1)
+    tc = nt.nodes.new('ShaderNodeTexCoord'); nt.links.new(tc.outputs['Object'], br.inputs['Vector'])
+    nt.links.new(br.outputs['Color'], nt.nodes['Principled BSDF'].inputs['Base Color'])
+    nt.nodes['Principled BSDF'].inputs['Roughness'].default_value = 0.85
+    return m
+
+
+def glass_mat(name, rgb, emit=0.0):
+    m = bpy.data.materials.get(name)
+    if m: return m
+    m = mat(name, rgb, rough=0.08, emit=emit)
+    m.node_tree.nodes['Principled BSDF'].inputs['Metallic'].default_value = 0.6
+    return m
+
+
+def phys_sky(kind='sunset', sun_dir_deg=200):
+    """Physically based sky (Blender sky model); returns sun elevation in degrees."""
+    world = bpy.data.worlds.new('w'); C.scene.world = world; world.use_nodes = True; nt = world.node_tree
+    bg = nt.nodes['Background']
+    if kind == 'night':
+        bg.inputs['Color'].default_value = (0.008, 0.012, 0.035, 1); bg.inputs['Strength'].default_value = 1.0
+        return -10
+    sk = nt.nodes.new('ShaderNodeTexSky'); sk.sky_type = 'MULTIPLE_SCATTERING'
+    elev = {'sunset': 3.5, 'day': 38, 'morning': 14}.get(kind, 3.5)
+    sk.sun_elevation = math.radians(elev); sk.sun_rotation = math.radians(sun_dir_deg); sk.sun_disc = True
+    try: sk.sun_size = math.radians(2.2)
+    except Exception: pass
+    sk.altitude = 50; sk.air_density = 1.0; sk.aerosol_density = 2.2 if kind == 'sunset' else 1.0
+    nt.links.new(sk.outputs['Color'], bg.inputs['Color']); bg.inputs['Strength'].default_value = 0.22 if kind == 'sunset' else 0.12
+    return elev
+
+
 def hex2(h):
     h = h.lstrip('#'); return tuple((int(h[i:i + 2], 16) / 255) ** 2.2 for i in (0, 2, 4))
 
@@ -216,10 +264,13 @@ def glow(sc):
         else:
             rl = nt.nodes['Render Layers']; out = nt.nodes['Composite']
         g = nt.nodes.new('CompositorNodeGlare')
-        for k, v in (('glare_type', 'BLOOM'), ('quality', 'MEDIUM'), ('threshold', 0.85), ('size', 8)):
-            try: setattr(g, k, v)
-            except Exception:
-                try: g.inputs[k.replace('_', ' ').title()].default_value = v
+        if 'Type' in g.inputs:   # Blender 5: settings are inputs
+            for k, v in (('Type', 'Bloom'), ('Quality', 'Medium'), ('Threshold', 1.4), ('Strength', 0.6), ('Size', 0.55)):
+                try: g.inputs[k].default_value = v
+                except Exception as e: print('glare', k, e)
+        else:
+            for k, v in (('glare_type', 'BLOOM'), ('quality', 'MEDIUM'), ('threshold', 1.4), ('size', 8)):
+                try: setattr(g, k, v)
                 except Exception: pass
         nt.links.new(rl.outputs['Image'], g.inputs[0]); nt.links.new(g.outputs[0], out.inputs[0])
     except Exception as e:
@@ -232,7 +283,7 @@ def aim(cam, loc, target, lens=None):
     if lens: cam.data.lens = lens
 
 
-def setup_render(w=1080, h=1920, engine='EEVEE', samples=16):
+def setup_render(w=1080, h=1920, engine='EEVEE', samples=16, line=1.4):
     sc = C.scene
     sc.render.resolution_x, sc.render.resolution_y = w, h
     sc.render.resolution_percentage = 100
@@ -242,7 +293,12 @@ def setup_render(w=1080, h=1920, engine='EEVEE', samples=16):
         sc.render.engine = 'BLENDER_EEVEE' if engine == 'EEVEE' else 'CYCLES'
     if sc.render.engine == 'CYCLES':
         sc.cycles.samples = samples; sc.cycles.use_denoising = True; sc.cycles.device = 'CPU'
-        sc.cycles.max_bounces = 3
+        cy = sc.cycles   # speed: few bounces, adaptive sampling, no caustics
+        for k, v in (('max_bounces', 3), ('diffuse_bounces', 2), ('glossy_bounces', 1), ('transmission_bounces', 1),
+                     ('transparent_max_bounces', 4), ('volume_bounces', 0), ('caustics_reflective', False), ('caustics_refractive', False),
+                     ('use_adaptive_sampling', True), ('adaptive_threshold', 0.06), ('denoising_prefilter', 'FAST'), ('blur_glossy', 1.0)):
+            try: setattr(cy, k, v)
+            except Exception: pass
     else:
         sc.eevee.taa_render_samples = samples
     try:
@@ -251,9 +307,9 @@ def setup_render(w=1080, h=1920, engine='EEVEE', samples=16):
         if vt == 'AgX': sc.view_settings.look = 'AgX - Punchy'
     except TypeError:
         sc.view_settings.view_transform = 'Standard'
-    sc.view_settings.exposure = 0.15
+    sc.view_settings.exposure = -0.2
     glow(sc)
-    sc.render.use_freestyle = True; sc.render.line_thickness_mode = 'ABSOLUTE'; sc.render.line_thickness = 1.4 * w / 540
+    sc.render.use_freestyle = line > 0.05; sc.render.line_thickness_mode = 'ABSOLUTE'; sc.render.line_thickness = max(line, 0.1) * w / 540
     ls = C.view_layer.freestyle_settings.linesets[0] if C.view_layer.freestyle_settings.linesets else C.view_layer.freestyle_settings.linesets.new('ink')
     ls.select_by_visibility = True; ls.select_silhouette = True; ls.select_border = True; ls.select_crease = False
     if ls.linestyle is None: ls.linestyle = bpy.data.linestyles.new('ink')

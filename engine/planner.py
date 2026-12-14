@@ -1,5 +1,5 @@
 """Ask the text model to turn a transcript into a cartoon scene plan, and to edit scenes on request."""
-import copy, json, random
+import re, copy, json, random
 from . import ai
 from .draw import TYPES, ARMS, EXPRS, FLOOR, SKINS
 
@@ -54,6 +54,10 @@ Rules (this is a YouTube Short: it must never be boring):
 - Faces always react: use "changes" for surprise, anger, fear, joy at the exact moment the words say it. Funny moments get exaggerated reactions
   (exclaim/question/sweat/dizzy bubbles, shake effect).
 - Stay in the main place; change bg only when the story moves (dream, trip, outside). A ruler sits on a throne in "palace" (prop throne + extra crown).
+- Dress every character for THIS story's place, era and job, and make them look different from each other:
+  Gulf man = white thobe (no "bottom") + ghutra/shmagh; Egyptian villager = galabiya (no "bottom", head "none" or "turban");
+  modern man = shirt "top" + trousers "bottom" + head "hair"; old men get "beard"; kings get "crown"; thieves a "mask";
+  women: abaya/dress "top" + "scarf" head in a fitting colour; children are boy/girl. Use different skins and colours per character.
 - Max 3 different characters per scene (groups via "copies" do not count). Same look for a character in every scene. Spread actors x 0.15-0.85.
 - A lying character (pose lie) needs x 0.4-0.6. Characters who talk face each other. Sitting needs a seat.
 - The narrator/storyteller is NOT drawn unless he is part of the events.
@@ -236,8 +240,24 @@ STORY_SYS = """You write short Arabic stories for a YouTube Shorts channel. Outp
 - lesson: one short sentence moral."""
 
 
-def write_story(topic, settings):
-    return ai.chat(STORY_SYS, 'الموضوع: ' + topic, settings, max_tokens=1500)
+def write_story(topic, settings, seconds=55):
+    words = int(max(20, min(240, seconds * 2.3)))   # narrator reads about 2.3 words a second
+    sys_ = STORY_SYS.replace('110 to 150 words', f'about {int(words * 0.9)} to {words} words (it is read aloud in about {seconds} seconds)')
+    return ai.chat(sys_, 'الموضوع: ' + topic, settings, max_tokens=2500)
+
+
+TASHKEEL_SYS = """You add full Arabic diacritics (tashkeel: fatha, damma, kasra, sukun, shadda, tanween) to a story that a text-to-speech voice will read.
+Diacritize every word so it is pronounced correctly, including case endings where they help the reading. Keep dialect words as they are, just vowel them.
+Do not change, add or remove any word or punctuation. Return JSON only: {"text": "the same text with diacritics"}"""
+
+
+def diacritize(text, settings):
+    out = ai.chat(TASHKEEL_SYS, text, settings, max_tokens=4000)
+    t = str((out or {}).get('text', '')).strip()
+    plain = lambda s: re.sub(r'[\u064B-\u0652\u0670]', '', s).split()
+    if not t or abs(len(plain(t)) - len(text.split())) > max(3, len(text.split()) // 10):
+        print('diacritics skipped (text changed too much)'); return text
+    return t
 
 
 STYLE_SYS = """You analyse frames from a short video the channel owner likes, plus their notes, and return a style JSON for our cartoon renderer:
@@ -245,7 +265,10 @@ STYLE_SYS = """You analyse frames from a short video the channel owner likes, pl
  "palette": {"wall_top": "#hex", "wall_bottom": "#hex", "floor": "#hex", "rug": "#hex", "chair": "#hex", "sky": "#hex", "card_top": "#hex", "card_bottom": "#hex"},
  "pace": 0.8..1.4, "caption_size": 60..84, "prefer_bgs": subset of ["room","palace","house","street","market","desert","sea","garden"],
  "engine": "3d" if the frames are 3D-rendered (depth, lighting, shadows, 3D models), otherwise "2d",
- "sky": "sunset" or "day" or "night" (the usual outdoor sky in the frames)}
+ "sky": "sunset" or "day" or "night" (the usual outdoor sky in the frames),
+ "line": 0..3 outline thickness around shapes (0 none, 1 thin, 2 medium, 3 thick),
+ "shading": "flat" or "soft" or "toon" (how surfaces are shaded),
+ "technique": "one short Arabic sentence describing how it is drawn (lines, shading, proportions, camera)"}
 Pick colours that echo the frames. JSON only."""
 
 
@@ -257,7 +280,9 @@ def analyse_style(frames, notes, settings):
             'caption_size': int(_num(st.get('caption_size', 70), 56, 90, 70)),
             'prefer_bgs': [b for b in (st.get('prefer_bgs') or []) if b in BGS],
             'engine': '3d' if str(st.get('engine', '')).lower() == '3d' else '2d',
-            'sky': st.get('sky') if st.get('sky') in ('sunset', 'day', 'night') else 'sunset'}
+            'sky': st.get('sky') if st.get('sky') in ('sunset', 'day', 'night') else 'sunset',
+            'line': int(_num(st.get('line', 2), 0, 3, 2)), 'shading': st.get('shading') if st.get('shading') in ('flat', 'soft', 'toon') else 'soft',
+            'technique': str(st.get('technique', ''))[:160]}
 
 
 FIX_SYS = """You correct Arabic speech-to-text output. The audio is a short spoken story (often Egyptian or Gulf dialect, sometimes a sheikh telling a funny story).

@@ -25,11 +25,15 @@ def set_status(eid, status, **kw):
 
 
 def find_style(m, s):
-    styles = [x for x in store.styles() if x.get('status') == 'ready']
+    styles = [x for x in store.styles() if x.get('status') == 'ready' and x.get('id') not in BUILTIN_STYLES]
     sid = m.get('style')
+    if sid in BUILTIN_STYLES: return dict(BUILTIN_STYLES[sid]) if BUILTIN_STYLES[sid] else None
     if sid and sid != 'auto':
         for st in styles:
-            if st.get('id') == sid: return st
+            if st.get('id') == sid:
+                st = dict(st)
+                if st.get('use_palette') is False: st.pop('palette', None)
+                return st
     if s.get('mix_styles') and styles:
         return random.choice(styles + [None])
     return None
@@ -57,11 +61,22 @@ def topic(eid):
     """Episode from a text idea: the model writes the story, edge-tts reads it."""
     s = store.settings(); m = store.meta(eid)
     set_status(eid, 'writing')
-    st = planner.write_story(m.get('topic') or s.get('auto_topic_theme') or 'قصة قصيرة طريفة فيها عبرة', s)
+    st = planner.write_story(m.get('topic') or s.get('auto_topic_theme') or 'قصة قصيرة طريفة فيها عبرة', s, int(m.get('length') or s.get('story_seconds', 55)))
     if not isinstance(st, dict) or len(str(st.get('story', ''))) < 40:
         raise RuntimeError('النموذج ما كتب قصة صالحة، جرّب مرة ثانية')
     mp3 = store.media_path(eid, 'audio.mp3')
-    tr = ai.tts(st['story'], mp3, s.get('tts_voice', 'ar-SA-HamedNeural'))
+    spoken = st['story']
+    if s.get('tashkeel', True):
+        try: spoken = planner.diacritize(spoken, s)
+        except Exception as e: print('diacritics skipped:', e)
+    rate = {'slow': '-15%', 'normal': '-5%', 'fast': '+8%'}.get(m.get('pace') or s.get('tts_pace', 'normal'), '-5%')
+    tr = ai.tts(spoken, mp3, s.get('tts_voice', 'ar-SA-HamedNeural'), rate=rate)
+    if not s.get('caption_tashkeel', False):   # captions stay clean unless the owner wants the marks shown
+        import re as _re
+        strip = lambda x: _re.sub(r'[\u064B-\u0652\u0670]', '', x)
+        for sg in tr['segments']:
+            sg['text'] = strip(sg['text'])
+            for w in sg.get('words', []): w['word'] = strip(w['word'])
     store.save(store.ep_file(eid, 'transcript.json'), tr)
     m = store.meta(eid)
     m.update({'title': m.get('title') or st.get('title', ''), 'lesson': m.get('lesson') or st.get('lesson', ''), 'story': st['story'],
@@ -107,15 +122,21 @@ def render_ep(eid, replan=False, hint=''):
     out = store.media_path(eid, 'video.mp4')
     use3d = (style or {}).get('engine') == '3d' or m.get('engine') == '3d'
     if use3d: from . import render3d as R3
-    if use3d: style = {**(style or {}), 'q3d': s.get('quality_3d', 'high')}
+    if use3d: style = {**(style or {}), 'q3d': m.get('q3d') or s.get('quality_3d', 'high'), 'budget_min': float(s.get('render_budget_min', 110))}
+    import time as _t; _start = _t.time()
     total = (R3 if use3d else R).render(plan, tr, _audio(eid), out, style=style, mascot=s.get('mascot'),
                      lesson=m.get('lesson', '') if m.get('mascot_outro', s.get('mascot_outro', True)) else '',
                      brand=s.get('brand', 'ركن هادئ'), intro_audio=intro, outro_audio=outro,
-                     subscribe=s.get('subscribe_line', True) and m.get('mascot_outro', True))
+                     subscribe=s.get('subscribe_line', True) and m.get('mascot_outro', True), sfx=s.get('sfx', True))
     import cv2  # thumbnail for the app
     cap = cv2.VideoCapture(out); cap.set(cv2.CAP_PROP_POS_MSEC, min(total * 400, 20000)); ok, fr = cap.read()
     if ok: cv2.imwrite(store.media_path(eid, 'thumb.jpg'), cv2.resize(fr, (270, 480)), [cv2.IMWRITE_JPEG_QUALITY, 80])
-    set_status(eid, 'rendered', video_duration=round(total, 1), rendered_at=store.now_iso(), approved=m.get('approved', False))
+    took = (_t.time() - _start) / 60
+    try:
+        stt = store.state(); k = 'render_min_3d' if use3d else 'render_min_2d'
+        stt[k] = round(took if not stt.get(k) else 0.6 * stt[k] + 0.4 * took, 1); store.save_state(stt)
+    except Exception as e: print('timing not saved:', e)
+    set_status(eid, 'rendered', video_duration=round(total, 1), rendered_at=store.now_iso(), approved=m.get('approved', False), render_minutes=round(took, 1))
     return plan
 
 
@@ -165,12 +186,23 @@ def style(sid):
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', str(dur * (k + 0.5) / 4), '-i', src, '-frames:v', '1', '-vf', 'scale=512:-2', fp])
         if os.path.exists(fp): frames.append(fp)
     res = planner.analyse_style(frames, st.get('owner_notes', ''), s)
+    try: res['swatches'] = swatches(frames)
+    except Exception as e: print('swatches skipped:', e)
     if frames:
         import shutil; shutil.copy(frames[1 if len(frames) > 1 else 0], store.media_path('styles', f'{sid}.jpg'))
     os.remove(src)
     st.update(res); st['status'] = 'ready'; st['name'] = st.get('owner_name') or res['name']
     store.save_styles(styles)
     notify('الستايل جاهز', f"انحفظ ستايل: {st['name']}")
+
+
+def swatches(frames, k=6):
+    """The main colours of the video (k-means on its frames), most common first."""
+    import cv2, numpy as np
+    px = np.concatenate([cv2.resize(cv2.imread(f), (96, 170)).reshape(-1, 3) for f in frames]).astype(np.float32)
+    _, lab, cen = cv2.kmeans(px, k, None, (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 30, 0.5), 3, cv2.KMEANS_PP_CENTERS)
+    order = np.argsort(-np.bincount(lab.ravel(), minlength=k))
+    return ['#%02X%02X%02X' % tuple(int(v) for v in cen[i][::-1]) for i in order]
 
 
 # ---------------------------------------------------------------- scheduling
@@ -185,7 +217,8 @@ def next_episode():
 
 def new_episode(**fields):
     eid = store.new_id()
-    m = {'id': eid, 'status': 'new', 'created': store.now_iso(), 'style': 'auto', 'mascot_outro': True}
+    s = store.settings()
+    m = {'id': eid, 'status': 'new', 'created': store.now_iso(), 'style': s.get('default_style', 'auto'), 'mascot_outro': True}
     m.update(fields); store.save_meta(eid, m)
     return eid
 
@@ -201,7 +234,8 @@ def prepare(day):
         q = store.queue()
         if q['ideas']:
             idea = q['ideas'].pop(0); store.save_queue(q)
-            eid = new_episode(topic=idea.get('text'), title='', source_name='', generated=True)
+            eid = new_episode(topic=idea.get('text'), title='', source_name='', generated=True,
+                              **{k: idea[k] for k in ('style', 'q3d', 'length', 'pace') if idea.get(k)})
         elif s.get('auto_topics'):
             eid = new_episode(topic=s.get('auto_topic_theme'), generated=True)
         else:
@@ -234,37 +268,53 @@ def alert():
     notify('القائمة قربت تخلص', f'باقي {left} مقاطع و{len(q["ideas"])} أفكار. أضف مقاطع جديدة.', link(), tags='warning')
 
 
+def save_usage(eid):
+    """Add this run's token use to the episode and to the monthly totals (shown in the app)."""
+    if not ai.USAGE: return
+    try:
+        cost = ai.cost_usd(ai.USAGE)
+        tin = sum(v[0] for k, v in ai.USAGE.items() if not k.startswith('groq:')); tout = sum(v[1] for k, v in ai.USAGE.items() if not k.startswith('groq:'))
+        fin = sum(v[0] + v[1] for k, v in ai.USAGE.items() if k.startswith('groq:'))
+        st = store.state(); u = st.setdefault('usage', {}); mon = datetime.date.today().strftime('%Y-%m')
+        for key in (mon, 'total'):
+            b = u.setdefault(key, {'in': 0, 'out': 0, 'free': 0, 'cost': 0.0, 'runs': 0})
+            b['in'] += tin; b['out'] += tout; b['free'] += fin; b['cost'] = round(b['cost'] + cost, 6); b['runs'] += 1
+        st['usage'] = {k: u[k] for k in sorted(u)[-7:]} if len(u) > 8 else u
+        st['usage']['total'] = u['total']; store.save_state(st)
+        if eid and os.path.exists(store.ep_file(eid, 'meta.json')):
+            m = store.meta(eid); e = m.get('usage') or {'in': 0, 'out': 0, 'free': 0, 'cost': 0.0}
+            e['in'] += tin; e['out'] += tout; e['free'] += fin; e['cost'] = round(e['cost'] + cost, 6); m['usage'] = e; store.save_meta(eid, m)
+        print(f'tokens: Claude {tin} in / {tout} out (${cost:.4f}), free model {fin}')
+    except Exception as e:
+        print('usage not saved:', e)
+
+
 AR = {'process': 'التفريغ', 'topic': 'كتابة القصة', 'prepare': 'تجهيز حلقة اليوم', 'render': 'الرسم', 'replan': 'إعادة الرسم',
       'edit': 'التعديل', 'publish': 'النشر', 'style': 'الستايل', 'remind': 'التذكير', 'alert': 'التنبيه'}
 
 
-BUILTIN_STYLES = [{'id': 'badia3d', 'name': 'بادية ثلاثي الأبعاد', 'status': 'ready', 'engine': '3d', 'builtin': True, 'sky': 'sunset',
-                   'notes': 'Bedouin/rural Gulf world in 3D: desert, farms, palms, tents, mud houses. Men in white thobe with white ghutra or red shmagh, '
-                            'women in black abaya. Show every person, animal or object mentioned. Prefer close-ups on whoever speaks, cut every 2-3 s. '
-                            'Prefer bgs desert, house, street, market, room, palace.',
-                   'palette': {}, 'pace': 1.0, 'caption_size': 70, 'prefer_bgs': ['desert', 'house', 'street', 'market', 'room', 'palace']}]
-
-
-def ensure_builtin_styles():
-    """Add the ready-made styles once (if the owner deletes one later, it stays deleted)."""
-    try:
-        state = store.state(); done = set(state.get('builtin_styles', []))
-        st = store.styles(); have = {x.get('id') for x in st}
-        add = [b for b in BUILTIN_STYLES if b['id'] not in have and b['id'] not in done]
-        if not add: return
-        store.save_styles(st + add)
-        for b in add:
-            src = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets', b['id'] + '.jpg')
-            if os.path.exists(src): shutil.copy(src, store.media_path('styles', b['id'] + '.jpg'))
-        state['builtin_styles'] = sorted(done | {b['id'] for b in add}); store.save_state(state)
-    except Exception as e:
-        print('builtin styles skipped:', e)
+BUILTIN_STYLES = {
+    'badia3d': {'id': 'badia3d', 'name': 'بادية ثلاثي الأبعاد', 'engine': '3d', 'world': 'badia', 'sky': 'sunset', 'line': 2,
+                'notes': 'Bedouin/rural Gulf world: desert, farms, palms, tents, mud houses. Show every person, animal or object mentioned. '
+                         'Prefer bgs desert, house, street, market, room, palace.', 'prefer_bgs': ['desert', 'house', 'market', 'room', 'palace']},
+    'city3d': {'id': 'city3d', 'name': 'مدينة واقعية', 'engine': '3d', 'world': 'city', 'sky': 'sunset', 'line': 0,
+               'notes': 'Modern Gulf city: streets with cars, shops, lamps, towers; interiors are a rich majlis. Prefer bgs street, market, house, room.',
+               'prefer_bgs': ['street', 'market', 'house', 'room']},
+    'city3d_night': {'id': 'city3d_night', 'name': 'مدينة بالليل', 'engine': '3d', 'world': 'city', 'sky': 'night', 'line': 0,
+                     'notes': 'The same modern city at night: lit windows, street lamps, neon shop signs. Prefer bgs street, market, room.',
+                     'prefer_bgs': ['street', 'market', 'room']},
+    'classic2d': None,
+}
 
 
 def main():
-    ensure_builtin_styles()
     action = sys.argv[1]; eid = sys.argv[2] if len(sys.argv) > 2 else ''; arg = sys.argv[3] if len(sys.argv) > 3 else ''
     try:
+        cur = store.meta(eid) if eid and action in ('process', 'topic') else {}
+        if action == 'topic' and cur.get('story') and cur.get('status') not in ('failed', 'new', 'writing'):
+            print('story already written, skipping duplicate request'); return
+        if action == 'process' and os.path.exists(store.ep_file(eid, 'transcript.json')) and cur.get('status') not in ('failed', 'new', 'transcribing'):
+            print('already transcribed, skipping duplicate request'); return
         if action == 'process': process(eid)
         elif action == 'topic': topic(eid); render_ep(eid, replan=True)
         elif action == 'prepare': prepare(eid or datetime.date.today().isoformat())
@@ -286,6 +336,7 @@ def main():
         notify('صار خطأ', f'{AR.get(action, action)}: {str(e)[:200]}', link(target) if target else None, tags='x', priority='high')
         raise SystemExit(1)
     finally:
+        save_usage(CUR if action == 'prepare' else eid)
         if os.path.isdir(store.MEDIA):
             store.media_commit()
 
