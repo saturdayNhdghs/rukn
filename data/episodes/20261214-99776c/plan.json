@@ -1,0 +1,258 @@
+{
+ "title": "الحجاج والمرأة الجريئة",
+ "description": "حاكم غاضب، ومرأة تجرأت على الكلام، وحاشية تطالب بالعقاب. ماذا سيقول الحجاج حين تواجهه بحجة لا يرد عليها؟",
+ "tags": [
+  "قصص عربية",
+  "حكمة",
+  "الحجاج",
+  "رسوم متحركة",
+  "قصص تراثية"
+ ],
+ "lesson": "الإنصاف والاعتراف بالحق واجبان حتى لو جاء من الخصم.",
+ "characters": {
+  "hajjaj": {
+   "name": "الحجاج",
+   "type": "big_man",
+   "skin": "tan",
+   "top": "#7a4a1e",
+   "bottom": "#2e2e2e",
+   "pattern": "plain",
+   "head": "ghutra",
+   "head_color": "#f2f2f2",
+   "extras": [
+    "beard"
+   ]
+  },
+  "woman": {
+   "name": "المرأة",
+   "type": "woman",
+   "skin": "brown",
+   "top": "#c2185b",
+   "bottom": "#6a1b9a",
+   "pattern": "plain",
+   "head": "scarf",
+   "head_color": "#ffcc80",
+   "extras": []
+  },
+  "courtier": {
+   "name": "الحاشية",
+   "type": "man",
+   "skin": "light",
+   "top": "#1565c0",
+   "bottom": "#37474f",
+   "pattern": "plain",
+   "head": "cap",
+   "head_color": "#333333",
+   "extras": [
+    "mustache"
+   ]
+  }
+ },
+ "speakers": [
+  "narrator",
+  "hajjaj",
+  "courtier",
+  "woman",
+  "narrator",
+  "woman",
+  "woman",
+  "woman",
+  "woman",
+  "woman",
+  "woman",
+  "narrator",
+  "narrator",
+  "narrator",
+  "hajjaj",
+  "hajjaj",
+  "hajjaj",
+  "woman"
+ ],
+ "scenes": [
+  {
+   "from": 0,
+   "bg": "palace",
+   "night": false,
+   "dream": false,
+   "actors": [
+    {
+     "id": "hajjaj",
+     "x": 0.6,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "angry",
+     "expr": "angry",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "woman",
+     "x": 0.2,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "talk",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "courtier",
+     "x": 0.84,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "point",
+     "expr": "angry",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "speech",
+     "on": "hajjaj",
+     "at": 0.05,
+     "text": "ماذا نصنع معها؟",
+     "until": 0.2
+    },
+    {
+     "type": "speech",
+     "on": "courtier",
+     "at": 0.2,
+     "text": "اقتلوها!",
+     "until": 0.3
+    },
+    {
+     "type": "speech",
+     "on": "woman",
+     "at": 0.45,
+     "text": "أيها الأمير، ماذا قلت؟",
+     "until": 0.7
+    }
+   ],
+   "effects": [],
+   "changes": [
+    {
+     "id": "courtier",
+     "at": 0.35,
+     "expr": "angry",
+     "arms": "point"
+    },
+    {
+     "id": "hajjaj",
+     "at": 0.55,
+     "expr": "angry",
+     "arms": "rest"
+    },
+    {
+     "id": "courtier",
+     "at": 0.7,
+     "hide": true
+    }
+   ]
+  },
+  {
+   "from": 11,
+   "bg": "palace",
+   "night": false,
+   "dream": false,
+   "actors": [
+    {
+     "id": "hajjaj",
+     "x": 0.6,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "think",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "woman",
+     "x": 0.25,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "talk",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "thought",
+     "on": "hajjaj",
+     "at": 0.15,
+     "icon": "idea",
+     "until": 0.6
+    },
+    {
+     "type": "question",
+     "on": "hajjaj",
+     "at": 0.1,
+     "until": 0.2
+    }
+   ],
+   "effects": [],
+   "changes": [
+    {
+     "id": "hajjaj",
+     "at": 0.5,
+     "expr": "surprised",
+     "arms": "raise"
+    },
+    {
+     "id": "woman",
+     "at": 0.7,
+     "expr": "sparkle",
+     "arms": "talk"
+    }
+   ]
+  },
+  {
+   "from": 17,
+   "bg": "palace",
+   "night": false,
+   "dream": false,
+   "actors": [
+    {
+     "id": "woman",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "talk",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "hajjaj",
+     "x": 0.65,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "speech",
+     "on": "woman",
+     "at": 0.2,
+     "text": "إنه حق",
+     "until": 0.9
+    }
+   ],
+   "effects": [],
+   "changes": []
+  }
+ ]
+}

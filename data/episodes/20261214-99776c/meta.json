@@ -1,15 +1,26 @@
 {
  "id": "20261214-99776c",
- "status": "ready",
+ "status": "rendered",
  "created": "2026-12-14T18:07:45.435Z",
  "title": "✨",
  "source_name": "د عمر عبدالكافي",
  "source_url": "",
  "style": "auto",
  "mascot_outro": true,
- "updated": "2026-12-14T18:08:46Z",
+ "updated": "2026-12-14T18:13:39Z",
  "duration": 59.359997,
  "flagged": 0,
  "text_reviewed": true,
- "lesson": ""
+ "lesson": "الإنصاف والاعتراف بالحق واجبان حتى لو جاء من الخصم.",
+ "description": "حاكم غاضب، ومرأة تجرأت على الكلام، وحاشية تطالب بالعقاب. ماذا سيقول الحجاج حين تواجهه بحجة لا يرد عليها؟",
+ "tags": [
+  "قصص عربية",
+  "حكمة",
+  "الحجاج",
+  "رسوم متحركة",
+  "قصص تراثية"
+ ],
+ "video_duration": 64.5,
+ "rendered_at": "2026-12-14T18:13:39Z",
+ "approved": false
 }
