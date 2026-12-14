@@ -7,3 +7,4 @@ edge-tts
 google-api-python-client
 google-auth
 gtts
+json-repair
