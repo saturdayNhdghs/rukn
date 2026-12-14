@@ -232,7 +232,7 @@ def fallback(tr):
 STORY_SYS = """You write short Arabic stories for a YouTube Shorts channel. Output JSON only:
 {"title": "...", "story": "...", "lesson": "..."}
 - story: 110 to 150 words, simple Arabic (light Gulf/Saudi flavour is fine), vivid, funny or touching, with dialogue lines,
-  ending with a twist or a punchline. Use punctuation (، . ؟) so it reads well aloud. No emoji. Nothing sectarian, no real living people.
+  ending with a twist or a punchline. Use punctuation (، . ؟) so it reads well aloud. For dialogue use « » never the " character. No emoji. Nothing sectarian, no real living people.
 - lesson: one short sentence moral."""
 
 

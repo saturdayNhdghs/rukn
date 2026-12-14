@@ -65,9 +65,16 @@ def chat(system, user, settings, max_tokens=6000, images=None, json_mode=True):
             else:
                 text = _groq_chat(system, user, settings, max_tokens, images, json_mode)
                 if text is None: time.sleep(20 * (attempt + 1)); continue
-            return parse_json(text) if json_mode else text
+            if not json_mode: return text
+            try:
+                return parse_json(text)
+            except ValueError as e:
+                print('bad JSON from model, asking again:', e); bad = e
+                user = user + '\n\nReturn strictly valid JSON. Inside strings never use the " character; use « » for quotes.'
+                continue
         except (requests.Timeout, requests.ConnectionError):
             time.sleep(10)
+    if 'bad' in locals(): raise RuntimeError('النموذج رجّع رد مو مرتب مرتين ورا بعض، جرّب مرة ثانية')
     raise RuntimeError('خدمة النموذج ما ردت بعد عدة محاولات')
 
 
@@ -107,7 +114,19 @@ def parse_json(text):
     if m: text = m.group(1)
     a, b = text.find('{'), text.rfind('}')
     if a >= 0 and b > a: text = text[a:b + 1]
-    return json.loads(text)
+    try:
+        return json.loads(text)
+    except ValueError:
+        pass
+    # models sometimes put raw quotes inside Arabic dialogue: try to mend the JSON
+    try:
+        from json_repair import repair_json
+        out = repair_json(text, return_objects=True)
+        if isinstance(out, (dict, list)) and out: return out
+    except ImportError:
+        pass
+    fixed = re.sub(r'(?<=[\u0600-\u06FF\s:،!؟.])"(?=[\u0600-\u06FF\s])', '«', text)
+    return json.loads(fixed)
 
 
 # ---------------------------------------------------------------- voice (for topics without audio)
