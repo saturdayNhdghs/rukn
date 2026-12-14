@@ -212,3 +212,27 @@ def analyse_style(frames, notes, settings):
             'palette': {k: v for k, v in pal.items() if v}, 'pace': _num(st.get('pace', 1), 0.7, 1.5, 1),
             'caption_size': int(_num(st.get('caption_size', 70), 56, 90, 70)),
             'prefer_bgs': [b for b in (st.get('prefer_bgs') or []) if b in BGS]}
+
+
+FIX_SYS = """You correct Arabic speech-to-text output. The audio is a short spoken story (often Egyptian or Gulf dialect, sometimes a sheikh telling a funny story).
+The recogniser makes mistakes: wrong letters, split or merged words, words heard as similar-sounding wrong words.
+Fix each line so it says what the speaker most likely said, keeping the dialect as spoken (do not convert to formal Arabic) and keeping the same meaning.
+Use the context of the whole story. Add light punctuation (، . ؟). Do not add or remove content beyond fixing errors.
+Return JSON only: {"lines": ["fixed line 0", "fixed line 1", ...]} with EXACTLY the same number of lines, in the same order."""
+
+
+def fix_transcript(tr, settings, context=''):
+    """Let the text model clean up recognition errors line by line. Keeps timings."""
+    segs = tr.get('segments', [])
+    if not segs: return tr
+    user = (('Context: ' + context + '\n\n') if context else '') + 'Lines:\n' + '\n'.join(f'[{i}] {s["text"]}' for i, s in enumerate(segs))
+    try:
+        out = ai.chat(FIX_SYS, user, settings, max_tokens=4000).get('lines') or []
+    except Exception as e:
+        print('fix failed:', e); return tr
+    if len(out) != len(segs): print('fix: line count mismatch, keeping original'); return tr
+    for s, new in zip(segs, out):
+        new = str(new).strip()
+        if new and new != s['text']:
+            s['raw'] = s['text']; s['text'] = new; s['words'] = []
+    return tr

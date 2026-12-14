@@ -18,7 +18,7 @@ DEFAULT_SETTINGS = {
     "auto_topic_theme": "قصص وطرائف عربية قصيرة فيها عبرة",
     "llm_provider": "claude",        # claude | groq
     "claude_model": "claude-haiku-5-5",
-    "groq_model": "llama-3.3-70b-versatile",
+    "groq_model": "openai/gpt-oss-120b",
     "tts_voice": "ar-SA-HamedNeural",
     "mascot": {"type": "man", "skin": "tan", "top": "#1f6f66", "head": "ghutra", "head_color": "#ffffff", "extras": ["glasses", "beard"]},
     "mascot_outro": True,

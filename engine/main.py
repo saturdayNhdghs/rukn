@@ -37,7 +37,9 @@ def process(eid):
     audio = store.inbox_take(eid, 'audio') or store.media_find(eid, 'audio')
     if not audio: raise RuntimeError('ما لقيت ملف الصوت لهذي الحلقة')
     set_status(eid, 'transcribing')
-    tr = ai.transcribe(audio)
+    ctx = ' '.join(x for x in (m.get('title', ''), m.get('source_name', ''), m.get('hint', '')) if x)
+    tr = ai.transcribe(audio, prompt=ctx)
+    tr = planner.fix_transcript(tr, s, ctx)
     store.save(store.ep_file(eid, 'transcript.json'), tr)
     flagged = sum(1 for x in tr['segments'] if x.get('flag'))
     st = 'needs_review' if s.get('review_text', True) else 'ready'
@@ -90,7 +92,7 @@ def render_ep(eid, replan=False, hint=''):
             if old: os.remove(old)
             m.pop(f'remove_{kind}'); store.save_meta(eid, m)
         new = os.path.join(store.DATA, 'inbox')
-        if any(f.startswith(f'{eid}-{kind}.') for f in os.listdir(new)):
+        if os.path.isdir(new) and any(f.startswith(f'{eid}-{kind}.') for f in os.listdir(new)):
             old = store.media_find(eid, kind)
             if old: os.remove(old)
             store.inbox_take(eid, kind)
@@ -142,7 +144,7 @@ def style(sid):
     st = next((x for x in styles if x.get('id') == sid), None)
     if st is None: raise RuntimeError('الستايل غير موجود')
     inbox = os.path.join(store.DATA, 'inbox'); src = None
-    for f in os.listdir(inbox):
+    for f in (os.listdir(inbox) if os.path.isdir(inbox) else []):
         if f.startswith(f'style-{sid}'): src = os.path.join(inbox, f)
     if not src: raise RuntimeError('ما لقيت فيديو الستايل')
     tmp = tempfile.mkdtemp(); frames = []

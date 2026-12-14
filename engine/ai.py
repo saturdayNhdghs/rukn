@@ -12,7 +12,7 @@ def _key(name):
 
 
 # ---------------------------------------------------------------- transcription
-def transcribe(audio_path, language='ar'):
+def transcribe(audio_path, language='ar', prompt=''):
     """Return {'language', 'segments':[{start,end,text,words:[{word,start,end}],flag}]}."""
     path = audio_path
     if os.path.getsize(path) > 24 * 1024 * 1024:   # free tier limit 25MB: re-encode small
@@ -25,7 +25,7 @@ def transcribe(audio_path, language='ar'):
             r = requests.post(f'{GROQ}/audio/transcriptions', headers={'Authorization': 'Bearer ' + _key('GROQ_API_KEY')},
                               files={'file': (os.path.basename(path), f)},
                               data=[('model', 'whisper-large-v3'), ('language', language), ('response_format', 'verbose_json'),
-                                    ('timestamp_granularities[]', 'word'), ('timestamp_granularities[]', 'segment'), ('temperature', '0')],
+                                    ('timestamp_granularities[]', 'word'), ('timestamp_granularities[]', 'segment'), ('temperature', '0')] + ([('prompt', prompt[:800])] if prompt else []),
                               timeout=300)
         if r.status_code == 429: time.sleep(20 * (attempt + 1)); continue
         r.raise_for_status(); break
@@ -63,25 +63,42 @@ def chat(system, user, settings, max_tokens=6000, images=None, json_mode=True):
                 r.raise_for_status()
                 text = ''.join(b.get('text', '') for b in r.json().get('content', []) if b.get('type') == 'text')
             else:
-                model = settings.get('groq_model', 'llama-3.3-70b-versatile')
-                content = user
-                if images:
-                    model = 'meta-llama/llama-4-scout-17b-16e-instruct'
-                    content = [{'type': 'text', 'text': user}] + [
-                        {'type': 'image_url', 'image_url': {'url': 'data:image/jpeg;base64,' + base64.b64encode(open(im, 'rb').read()).decode()}}
-                        for im in images[:4]]
-                body = {'model': model, 'max_tokens': min(max_tokens, 8000), 'temperature': 0.6,
-                        'messages': [{'role': 'system', 'content': system}, {'role': 'user', 'content': content}]}
-                if json_mode: body['response_format'] = {'type': 'json_object'}
-                r = requests.post(f'{GROQ}/chat/completions', timeout=240, json=body,
-                                  headers={'Authorization': 'Bearer ' + _key('GROQ_API_KEY')})
-                if r.status_code in (429, 500, 503): time.sleep(20 * (attempt + 1)); continue
-                r.raise_for_status()
-                text = r.json()['choices'][0]['message']['content']
+                text = _groq_chat(system, user, settings, max_tokens, images, json_mode)
+                if text is None: time.sleep(20 * (attempt + 1)); continue
             return parse_json(text) if json_mode else text
         except (requests.Timeout, requests.ConnectionError):
             time.sleep(10)
     raise RuntimeError('خدمة النموذج ما ردت بعد عدة محاولات')
+
+
+GROQ_TEXT = ['openai/gpt-oss-120b', 'llama-3.3-70b-versatile', 'openai/gpt-oss-20b', 'llama-3.1-8b-instant']
+GROQ_VISION = ['meta-llama/llama-4-scout-17b-16e-instruct', 'meta-llama/llama-4-maverick-17b-128e-instruct']
+
+
+def _groq_chat(system, user, settings, max_tokens, images, json_mode):
+    """Try the configured Groq model, then other known models (models get renamed/retired). None = retry later."""
+    hdr = {'Authorization': 'Bearer ' + _key('GROQ_API_KEY')}
+    first = settings.get('groq_model')
+    cands = GROQ_VISION if images else ([first] if first else []) + [m for m in GROQ_TEXT if m != first]
+    for model in cands:
+        content = user
+        if images:
+            content = [{'type': 'text', 'text': user}] + [
+                {'type': 'image_url', 'image_url': {'url': 'data:image/jpeg;base64,' + base64.b64encode(open(im, 'rb').read()).decode()}}
+                for im in images[:4]]
+        for use_json in ([True, False] if json_mode else [False]):
+            body = {'model': model, 'max_tokens': min(max_tokens, 8000), 'temperature': 0.6,
+                    'messages': [{'role': 'system', 'content': system}, {'role': 'user', 'content': content}]}
+            if use_json: body['response_format'] = {'type': 'json_object'}
+            r = requests.post(f'{GROQ}/chat/completions', timeout=240, json=body, headers=hdr)
+            if r.status_code in (429, 500, 503): return None
+            if r.ok: return r.json()['choices'][0]['message']['content']
+            print(f'groq {model} -> {r.status_code}: {r.text[:300]}')
+            if r.status_code == 400 and use_json: continue      # model may not support JSON mode; try plain
+            break                                                # 404/403 etc: next model
+    if images:   # no vision model available: analyse from the notes alone
+        return _groq_chat(system, user + '\n(No images available; rely on the notes.)', settings, max_tokens, None, json_mode)
+    raise RuntimeError('ما فيه نموذج متاح في Groq لحسابك')
 
 
 def parse_json(text):
