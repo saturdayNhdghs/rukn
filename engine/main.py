@@ -64,8 +64,18 @@ def topic(eid):
     st = planner.write_story(m.get('topic') or s.get('auto_topic_theme') or 'قصة قصيرة طريفة فيها عبرة', s, int(m.get('length') or s.get('story_seconds', 55)))
     if not isinstance(st, dict) or len(str(st.get('story', ''))) < 40:
         raise RuntimeError('النموذج ما كتب قصة صالحة، جرّب مرة ثانية')
+    voice(eid, st['story'])
+    m = store.meta(eid)
+    m.update({'title': m.get('title') or st.get('title', ''), 'lesson': m.get('lesson') or st.get('lesson', ''), 'story': st['story'],
+              'status': 'needs_review' if s.get('review_text', True) else 'ready', 'generated': True})
+    store.save_meta(eid, m)
+
+
+def voice(eid, story):
+    """Narrator reads the story (with diacritics) -> audio.mp3 + timed transcript. Saved to the media branch at once."""
+    s = store.settings(); m = store.meta(eid)
     mp3 = store.media_path(eid, 'audio.mp3')
-    spoken = st['story']
+    spoken = story
     if s.get('tashkeel', True):
         try: spoken = planner.diacritize(spoken, s)
         except Exception as e: print('diacritics skipped:', e)
@@ -78,19 +88,24 @@ def topic(eid):
             sg['text'] = strip(sg['text'])
             for w in sg.get('words', []): w['word'] = strip(w['word'])
     store.save(store.ep_file(eid, 'transcript.json'), tr)
-    m = store.meta(eid)
-    m.update({'title': m.get('title') or st.get('title', ''), 'lesson': m.get('lesson') or st.get('lesson', ''), 'story': st['story'],
-              'status': 'needs_review' if s.get('review_text', True) else 'ready', 'generated': True})
-    store.save_meta(eid, m)
+    try: store.media_commit()   # keep the voice even if a long drawing job is stopped later
+    except Exception as e: print('early media save skipped:', e)
+    return tr
 
 
 def _audio(eid):
     a = store.media_find(eid, 'audio')
-    if not a: raise RuntimeError('ملف الصوت مفقود')
+    if not a:
+        m = store.meta(eid)
+        if m.get('story'):   # written story whose voice got lost (e.g. a stopped job): read it again
+            print('voice missing, recording the story again')
+            voice(eid, m['story']); a = store.media_find(eid, 'audio')
+        if not a: raise RuntimeError('ملف الصوت مفقود. لو المقطع مرفوع منك، ارفعه مرة ثانية.')
     return a
 
 
 def render_ep(eid, replan=False, hint=''):
+    audio = _audio(eid)   # first: may re-record a lost narration, which also renews the transcript
     s = store.settings(); m = store.meta(eid)
     tr = store.load(store.ep_file(eid, 'transcript.json'))
     if not tr or not tr.get('segments'): raise RuntimeError('ما فيه نص لهذي الحلقة')
@@ -124,7 +139,7 @@ def render_ep(eid, replan=False, hint=''):
     if use3d: from . import render3d as R3
     if use3d: style = {**(style or {}), 'q3d': m.get('q3d') or s.get('quality_3d', 'high'), 'budget_min': float(s.get('render_budget_min', 110))}
     import time as _t; _start = _t.time()
-    total = (R3 if use3d else R).render(plan, tr, _audio(eid), out, style=style, mascot=s.get('mascot'),
+    total = (R3 if use3d else R).render(plan, tr, audio, out, style=style, mascot=s.get('mascot'),
                      lesson=m.get('lesson', '') if m.get('mascot_outro', s.get('mascot_outro', True)) else '',
                      brand=s.get('brand', 'ركن هادئ'), intro_audio=intro, outro_audio=outro,
                      subscribe=s.get('subscribe_line', True) and m.get('mascot_outro', True), sfx=s.get('sfx', True))
@@ -208,7 +223,7 @@ def swatches(frames, k=6):
 # ---------------------------------------------------------------- scheduling
 def next_episode():
     s = store.settings(); q = store.queue()
-    cands = [i for i in q['items'] if store.meta(i).get('status') in ('ready', 'needs_review')]
+    cands = [i for i in q['items'] if store.meta(i).get('status') in ('ready', 'needs_review') and not store.meta(i).get('deleted')]
     if not cands: return None
     ready = [i for i in cands if store.meta(i).get('status') == 'ready']
     pool = ready or cands
