@@ -3,6 +3,47 @@
   "id": "st739f55",
   "owner_name": "ستايل ابو زعيبل",
   "owner_notes": "أجواء بادية وريف: صحراء رملية، مزرعة، عشب ونخل وأشجار سمر، وبيوت طين أو خيام حسب القصة.\nالألوان دافية: رملي وبني وأخضر هادي، والسما غروب وردي وبرتقالي في المشاهد العاطفية والنهاية.\nالشخصيات بسيطة: رجال بثوب أبيض وغترة بيضاء أو شماغ أحمر، ونساء بعباية.\nأي شي ينذكر في القصة يطلع في المشهد (شخص، حيوان، أداة، مكان).\nلقطات قريبة كثير على اللي يتكلم وعلى الشي المذكور، والقطع سريع كل ٢ إلى ٣ ثواني.\nالإيقاع هادي، وأسلوب حكاية بدوية فيها عبرة.",
-  "status": "analysing"
+  "status": "ready",
+  "name": "ستايل ابو زعيبل",
+  "notes": "Calm desert-countryside fable with a moral. Low-poly 3D look with soft lighting and cast shadows. Warm sandy, brown and muted green tones; sunset pink-orange skies for emotional beats and the ending. Simple characters: a man in white thobe and red-checked ghutra, animals (cow, sheep, wolf) and farm tools such as wooden fences and poles. Mentioned objects appear in the scene. Frequent close-ups on the speaker or the named object, cutting every 2 to 3 seconds. Unhurried rhythm, storytelling tone.\nأجواء بادية وريف: صحراء رملية، مزرعة، عشب ونخل وأشجار سمر، وبيوت طين أو خيام حسب القصة.\nالألوان دافية: رملي وبني وأخضر هادي، والسما غروب وردي وبرتقالي في المشاهد العاطفية والنهاية.\nالشخصيات بسيطة: رجال بثوب أبيض وغترة بيضاء أو شماغ أحمر، ونساء بعباية.\nأي شي ينذكر في القصة يطلع في المشهد (شخص، حيوان، أداة، مكان).\nلقطات قريبة كثير على اللي يتكلم وعلى الشي المذكور، والقطع سريع كل ٢ إلى ٣ ثواني.\nالإيقاع هادي، وأسلوب حكاية بدوية فيها عبرة.",
+  "palette": {
+   "wall_top": "#d9b98a",
+   "wall_bottom": "#b98a5a",
+   "floor": "#8a5a3a",
+   "rug": "#9c3b2e",
+   "chair": "#6b4a2e",
+   "sky": "#f2a46b",
+   "card_top": "#f6d7a8",
+   "card_bottom": "#c9854f"
+  },
+  "pace": 0.9,
+  "caption_size": 66,
+  "prefer_bgs": [
+   "desert",
+   "house",
+   "garden"
+  ],
+  "engine": "3d",
+  "sky": "sunset"
+ },
+ {
+  "id": "badia3d",
+  "name": "بادية ثلاثي الأبعاد",
+  "status": "ready",
+  "engine": "3d",
+  "builtin": true,
+  "sky": "sunset",
+  "notes": "Bedouin/rural Gulf world in 3D: desert, farms, palms, tents, mud houses. Men in white thobe with white ghutra or red shmagh, women in black abaya. Show every person, animal or object mentioned. Prefer close-ups on whoever speaks, cut every 2-3 s. Prefer bgs desert, house, street, market, room, palace.",
+  "palette": {},
+  "pace": 1.0,
+  "caption_size": 70,
+  "prefer_bgs": [
+   "desert",
+   "house",
+   "street",
+   "market",
+   "room",
+   "palace"
+  ]
  }
 ]
