@@ -25,5 +25,6 @@
  "description": "يتسلل لص أعمى إلى بيت شيخ كبير، ويواجه عرضاً غامضاً يتسبب في كابوس لا يُنسى.",
  "video_duration": 55.4,
  "rendered_at": "2026-12-14T15:18:09Z",
- "approved": false
+ "approved": true,
+ "ai_disclosure": false
 }
