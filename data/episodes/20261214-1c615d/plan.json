@@ -1,35 +1,35 @@
 {
- "title": "عوض الكلب والكيس الغامض",
- "description": "مطاردة غريبة داخل زنزانة في أبو زعبل، وكيس كبير يخبي مفاجأة ما كانوا يتوقعونها.",
+ "title": "عوض الكلب والكيس الغريب",
+ "description": "حكاية قصيرة من السجن عن مطاردة غريبة وكيس مليان مفاجآت، شوفوا وش كان داخل الكيس!",
  "tags": [
   "حكاية",
-  "كوميدي",
+  "كرتون",
+  "قصص عربية",
   "عبرة",
-  "سجن",
-  "قصص قصيرة"
+  "مفاجأة"
  ],
- "lesson": "لا تحكم على الناس من أول نظرة، وتذكر أن الظنون قد تكون في غير محلها.",
+ "lesson": "لا تسيء الظن بالناس قبل ما تعرف نيتهم.",
  "characters": {
   "awad": {
-   "name": "عوض",
+   "name": "عوض الكلب",
    "type": "man",
    "skin": "tan",
-   "top": "#8a6a3a",
-   "bottom": "#4a3b2a",
+   "top": "#7A9E7E",
+   "bottom": "#4A4A4A",
    "pattern": "plain",
    "head": "cap",
-   "head_color": "#5a4a3a",
+   "head_color": "#E8E0D0",
    "extras": []
   },
   "salim": {
    "name": "سليم",
    "type": "man",
-   "skin": "tan",
-   "top": "#4f7a4a",
-   "bottom": "#3a3a3a",
+   "skin": "brown",
+   "top": "#C0503A",
+   "bottom": "#3B3B52",
    "pattern": "plain",
-   "head": "cap",
-   "head_color": "#8a2a2a",
+   "head": "hair",
+   "head_color": "#1E1E1E",
    "extras": [
     "mustache"
    ]
@@ -38,11 +38,11 @@
    "name": "الغريب",
    "type": "man",
    "skin": "light",
-   "top": "#f2f0e8",
-   "bottom": "#6a5a4a",
+   "top": "#F2EDE4",
+   "bottom": "#6B4E31",
    "pattern": "plain",
    "head": "ghutra",
-   "head_color": "#ffffff",
+   "head_color": "#FFFFFF",
    "extras": [
     "beard"
    ]
@@ -64,64 +64,23 @@
  "scenes": [
   {
    "from": 0,
-   "bg": "room",
+   "bg": "street",
    "night": false,
    "dream": false,
    "camera": "wide",
-   "focus": "awad",
+   "focus": "stranger",
    "actors": [
     {
      "id": "awad",
-     "x": 0.3,
-     "pose": "run",
-     "facing": "right",
-     "arms": "rest",
-     "expr": "normal",
-     "enter": "none",
-     "exit": "none",
-     "extras": []
-    },
-    {
-     "id": "stranger",
-     "x": 0.5,
-     "pose": "run",
-     "facing": "right",
-     "arms": "rest",
-     "expr": "scared",
-     "enter": "none",
-     "exit": "none",
-     "extras": []
-    }
-   ],
-   "props": [
-    {
-     "type": "door",
-     "x": 0.9,
-     "at": 0.0
-    }
-   ],
-   "effects": [],
-   "changes": []
-  },
-  {
-   "from": 2,
-   "bg": "room",
-   "night": false,
-   "dream": false,
-   "camera": "pan",
-   "focus": "salim",
-   "actors": [
-    {
-     "id": "salim",
      "x": [
-      0.8,
-      0.65
+      0.15,
+      0.45
      ],
      "pose": "run",
-     "facing": "left",
-     "arms": "talk",
+     "facing": "right",
+     "arms": "rest",
      "expr": "normal",
-     "enter": "right",
+     "enter": "left",
      "exit": "none",
      "extras": [],
      "move": [
@@ -130,26 +89,40 @@
      ]
     },
     {
-     "id": "awad",
-     "x": 0.3,
-     "pose": "run",
-     "facing": "right",
-     "arms": "rest",
-     "expr": "normal",
-     "enter": "none",
-     "exit": "none",
-     "extras": []
-    },
-    {
      "id": "stranger",
-     "x": 0.5,
+     "x": [
+      0.4,
+      0.7
+     ],
      "pose": "run",
      "facing": "right",
      "arms": "rest",
      "expr": "scared",
-     "enter": "none",
+     "enter": "left",
      "exit": "none",
-     "extras": []
+     "extras": [],
+     "move": [
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "id": "salim",
+     "x": [
+      0.85,
+      0.6
+     ],
+     "pose": "run",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "right",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.0,
+      1.0
+     ]
     }
    ],
    "props": [],
@@ -158,30 +131,28 @@
   },
   {
    "from": 3,
-   "bg": "room",
+   "bg": "street",
    "night": false,
    "dream": false,
-   "camera": "close",
+   "camera": "two",
    "focus": "salim",
    "actors": [
     {
      "id": "salim",
-     "x": 0.6,
-     "pose": "stand",
-     "facing": "left",
-     "arms": "point",
-     "expr": "angry",
-     "enter": "none",
-     "exit": "none",
-     "extras": [
-      "sweat"
-     ]
-    },
-    {
-     "id": "awad",
      "x": 0.3,
      "pose": "stand",
      "facing": "right",
+     "arms": "talk",
+     "expr": "angry",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "awad",
+     "x": 0.7,
+     "pose": "stand",
+     "facing": "left",
      "arms": "rest",
      "expr": "normal",
      "enter": "none",
@@ -191,43 +162,180 @@
    ],
    "props": [
     {
-     "type": "exclaim",
+     "type": "speech",
      "on": "salim",
      "at": 0.1,
-     "until": 0.4
+     "text": "امسكه يا عوض!",
+     "until": 0.45
     }
    ],
-   "effects": [
-    {
-     "type": "shake",
-     "at": 0.1,
-     "until": 0.3
-    }
-   ],
-   "changes": [
+   "effects": [],
+   "changes": []
+  },
+  {
+   "from": 4,
+   "bg": "street",
+   "night": false,
+   "dream": false,
+   "camera": "two",
+   "focus": "salim",
+   "actors": [
     {
      "id": "salim",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "point",
+     "expr": "scared",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "awad",
+     "x": 0.7,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "stranger",
+     "x": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "hold",
+     "expr": "scared",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "sack",
+     "x": 0.5,
+     "at": 0.0,
+     "y": 0.75,
+     "scale": 1.0
+    },
+    {
+     "type": "speech",
+     "on": "salim",
+     "at": 0.1,
+     "text": "الراجل ده دخل النهارده!",
+     "until": 0.5
+    }
+   ],
+   "effects": [],
+   "changes": [
+    {
+     "id": "",
      "at": 0.5,
-     "expr": "angry",
-     "arms": "point"
+     "camera": "close",
+     "focus": "awad"
+    },
+    {
+     "id": "awad",
+     "at": 0.55,
+     "expr": "surprised",
+     "arms": "talk"
     }
    ]
   },
   {
    "from": 5,
-   "bg": "room",
+   "bg": "street",
    "night": false,
    "dream": false,
-   "camera": "two",
+   "camera": "close",
    "focus": "awad",
    "actors": [
     {
      "id": "awad",
-     "x": 0.3,
+     "x": 0.35,
      "pose": "stand",
      "facing": "right",
-     "arms": "point",
+     "arms": "think",
      "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "stranger",
+     "x": 0.65,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "talk",
+     "expr": "scared",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "coins",
+     "x": 0.2,
+     "at": 0.2,
+     "y": 0.75,
+     "scale": 0.8,
+     "until": 0.6
+    },
+    {
+     "type": "question",
+     "on": "awad",
+     "at": 0.1,
+     "until": 0.4
+    },
+    {
+     "type": "speech",
+     "on": "stranger",
+     "at": 0.6,
+     "text": "أنا بس عايز!",
+     "until": 0.95
+    }
+   ],
+   "effects": [],
+   "changes": [
+    {
+     "id": "",
+     "at": 0.5,
+     "camera": "two",
+     "focus": "stranger"
+    }
+   ]
+  },
+  {
+   "from": 6,
+   "bg": "street",
+   "night": false,
+   "dream": false,
+   "camera": "close",
+   "focus": "stranger",
+   "actors": [
+    {
+     "id": "awad",
+     "x": 0.25,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "salim",
+     "x": 0.45,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "surprised",
      "enter": "none",
      "exit": "none",
      "extras": []
@@ -238,105 +346,38 @@
      "pose": "stand",
      "facing": "left",
      "arms": "talk",
-     "expr": "scared",
-     "enter": "none",
-     "exit": "none",
-     "extras": []
-    }
-   ],
-   "props": [
-    {
-     "type": "sack",
-     "x": 0.5,
-     "at": 0.0,
-     "scale": 1.0
-    },
-    {
-     "type": "coins",
-     "x": 0.5,
-     "at": 0.2,
-     "until": 0.6
-    },
-    {
-     "type": "question",
-     "on": "awad",
-     "at": 0.2,
-     "until": 0.9
-    }
-   ],
-   "effects": [],
-   "changes": [
-    {
-     "id": "awad",
-     "at": 0.6,
-     "expr": "surprised",
-     "arms": "point"
-    }
-   ]
-  },
-  {
-   "from": 6,
-   "bg": "room",
-   "night": false,
-   "dream": false,
-   "camera": "close",
-   "focus": "stranger",
-   "actors": [
-    {
-     "id": "stranger",
-     "x": 0.5,
-     "pose": "stand",
-     "facing": "left",
-     "arms": "talk",
      "expr": "angry",
      "enter": "none",
      "exit": "none",
      "extras": []
-    },
-    {
-     "id": "awad",
-     "x": 0.2,
-     "pose": "stand",
-     "facing": "right",
-     "arms": "rest",
-     "expr": "surprised",
-     "enter": "none",
-     "exit": "none",
-     "extras": []
-    },
-    {
-     "id": "salim",
-     "x": 0.8,
-     "pose": "stand",
-     "facing": "left",
-     "arms": "rest",
-     "expr": "surprised",
-     "enter": "none",
-     "exit": "none",
-     "extras": []
     }
    ],
    "props": [
     {
-     "type": "speech",
-     "on": "stranger",
-     "at": 0.1,
-     "text": "أعرف الحمام فين!",
+     "type": "exclaim",
+     "on": "awad",
+     "at": 0.5,
+     "until": 0.9
+    },
+    {
+     "type": "exclaim",
+     "on": "salim",
+     "at": 0.5,
      "until": 0.9
     }
    ],
    "effects": [
     {
      "type": "shake",
-     "at": 0.5,
-     "until": 0.7
+     "at": 0.6,
+     "until": 0.8
     }
    ],
    "changes": []
   },
   {
    "from": 7,
-   "bg": "room",
+   "bg": "street",
    "night": false,
    "dream": false,
    "camera": "close",
@@ -347,30 +388,17 @@
      "x": 0.4,
      "pose": "stand",
      "facing": "right",
-     "arms": "talk",
+     "arms": "point",
      "expr": "angry",
      "enter": "none",
      "exit": "none",
      "extras": []
     },
     {
-     "id": "salim",
-     "x": 0.75,
+     "id": "stranger",
+     "x": 0.65,
      "pose": "stand",
      "facing": "left",
-     "arms": "cheeks",
-     "expr": "scared",
-     "enter": "none",
-     "exit": "none",
-     "extras": [
-      "sweat"
-     ]
-    },
-    {
-     "id": "stranger",
-     "x": 0.2,
-     "pose": "stand",
-     "facing": "right",
      "arms": "rest",
      "expr": "surprised",
      "enter": "none",
@@ -382,38 +410,20 @@
     {
      "type": "speech",
      "on": "awad",
-     "at": 0.1,
-     "text": "إحنا كنا بنجري نسرق الكيس!",
+     "at": 0.2,
+     "text": "إحنا كنا بنجري عشان نسرق!",
      "until": 0.9
-    },
-    {
-     "type": "question",
-     "on": "salim",
-     "at": 0.3,
-     "until": 0.7
     }
    ],
-   "effects": [
-    {
-     "type": "shake",
-     "at": 0.8,
-     "until": 0.95
-    }
-   ],
-   "changes": [
-    {
-     "id": "awad",
-     "at": 0.5,
-     "expr": "surprised"
-    }
-   ]
+   "effects": [],
+   "changes": []
   },
   {
    "from": 8,
-   "bg": "room",
+   "bg": "street",
    "night": false,
    "dream": false,
-   "camera": "wide",
+   "camera": "close",
    "focus": "stranger",
    "actors": [
     {
@@ -421,7 +431,7 @@
      "x": 0.5,
      "pose": "stand",
      "facing": "left",
-     "arms": "give",
+     "arms": "hold",
      "expr": "happy",
      "enter": "none",
      "exit": "none",
@@ -429,22 +439,22 @@
     },
     {
      "id": "awad",
-     "x": 0.2,
+     "x": 0.25,
      "pose": "stand",
      "facing": "right",
      "arms": "rest",
-     "expr": "surprised",
+     "expr": "normal",
      "enter": "none",
      "exit": "none",
      "extras": []
     },
     {
      "id": "salim",
-     "x": 0.8,
+     "x": 0.75,
      "pose": "stand",
      "facing": "left",
      "arms": "rest",
-     "expr": "surprised",
+     "expr": "normal",
      "enter": "none",
      "exit": "none",
      "extras": []
@@ -455,43 +465,126 @@
      "type": "sack",
      "x": 0.5,
      "at": 0.0,
+     "y": 0.75,
+     "scale": 1.1,
      "until": 0.5
     },
     {
-     "type": "food",
-     "x": 0.5,
-     "at": 0.55,
-     "scale": 1.0
-    },
-    {
-     "type": "exclaim",
+     "type": "question",
      "on": "awad",
-     "at": 0.6,
-     "until": 0.9
+     "at": 0.3,
+     "until": 0.6
     }
    ],
    "effects": [
     {
      "type": "flash",
-     "at": 0.5,
-     "until": 0.6
+     "at": 0.55,
+     "until": 0.7
     }
    ],
    "changes": [
     {
+     "id": "stranger",
+     "at": 0.55,
+     "expr": "happy",
+     "arms": "give"
+    }
+   ]
+  },
+  {
+   "from": 9,
+   "bg": "street",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "focus": "stranger",
+   "actors": [
+    {
+     "id": "awad",
+     "x": 0.25,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "salim",
+     "x": 0.75,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "stranger",
+     "x": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "give",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "food",
+     "x": 0.42,
+     "at": 0.1,
+     "y": 0.75,
+     "scale": 0.9
+    },
+    {
+     "type": "food",
+     "x": 0.5,
+     "at": 0.15,
+     "y": 0.75,
+     "scale": 0.9
+    },
+    {
+     "type": "food",
+     "x": 0.58,
+     "at": 0.2,
+     "y": 0.75,
+     "scale": 0.9
+    },
+    {
+     "type": "sweat",
+     "on": "awad",
+     "at": 0.1,
+     "until": 0.4
+    }
+   ],
+   "effects": [],
+   "changes": [
+    {
+     "id": "awad",
+     "at": 0.5,
+     "expr": "happy",
+     "arms": "rest"
+    },
+    {
      "id": "salim",
      "at": 0.5,
      "expr": "happy",
-     "arms": "cheeks"
+     "arms": "rest"
     }
    ]
   },
   {
    "from": 10,
-   "bg": "room",
+   "bg": "street",
    "night": false,
    "dream": false,
-   "camera": "close",
+   "camera": "two",
    "focus": "stranger",
    "actors": [
     {
@@ -507,7 +600,7 @@
     },
     {
      "id": "awad",
-     "x": 0.2,
+     "x": 0.25,
      "pose": "stand",
      "facing": "right",
      "arms": "rest",
@@ -518,7 +611,7 @@
     },
     {
      "id": "salim",
-     "x": 0.8,
+     "x": 0.75,
      "pose": "stand",
      "facing": "left",
      "arms": "rest",
@@ -532,26 +625,19 @@
     {
      "type": "speech",
      "on": "stranger",
-     "at": 0.1,
+     "at": 0.3,
      "text": "أنا جاي أسلم عليكم",
      "until": 0.95
     },
     {
      "type": "hearts",
-     "on": "awad",
-     "at": 0.6,
-     "until": 0.95
+     "on": "stranger",
+     "at": 0.8,
+     "until": 1.0
     }
    ],
    "effects": [],
-   "changes": [
-    {
-     "id": "",
-     "at": 0.7,
-     "camera": "two",
-     "focus": "stranger"
-    }
-   ]
+   "changes": []
   }
  ]
 }
