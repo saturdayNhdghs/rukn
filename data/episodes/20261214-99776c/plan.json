@@ -1,48 +1,49 @@
 {
- "title": "الحجاج والمرأة الجريئة",
- "description": "حاكم غاضب، ومرأة تجرأت على الكلام، وحاشية تطالب بالعقاب. ماذا سيقول الحجاج حين تواجهه بحجة لا يرد عليها؟",
+ "title": "الحجاج والمرأة وحاشية فرعون",
+ "description": "امرأة تواجه الحجاج بجملة واحدة غيّرت مجرى الموقف، فهل ينصت الأمير للحق؟",
  "tags": [
+  "حكايات",
+  "الحجاج",
   "قصص عربية",
   "حكمة",
-  "الحجاج",
-  "رسوم متحركة",
-  "قصص تراثية"
+  "تاريخ"
  ],
- "lesson": "الإنصاف والاعتراف بالحق واجبان حتى لو جاء من الخصم.",
+ "lesson": "الحق يُقبل ولو جاء على لسان امرأة.",
  "characters": {
   "hajjaj": {
    "name": "الحجاج",
    "type": "big_man",
    "skin": "tan",
-   "top": "#7a4a1e",
-   "bottom": "#2e2e2e",
+   "top": "#1F3B6E",
+   "bottom": "#222222",
    "pattern": "plain",
-   "head": "ghutra",
-   "head_color": "#f2f2f2",
+   "head": "turban",
+   "head_color": "#FFFFFF",
    "extras": [
-    "beard"
+    "crown",
+    "mustache"
    ]
   },
   "woman": {
    "name": "المرأة",
    "type": "woman",
    "skin": "brown",
-   "top": "#c2185b",
-   "bottom": "#6a1b9a",
+   "top": "#C2185B",
+   "bottom": "#6A1B9A",
    "pattern": "plain",
    "head": "scarf",
-   "head_color": "#ffcc80",
+   "head_color": "#F5E6C8",
    "extras": []
   },
   "courtier": {
-   "name": "الحاشية",
+   "name": "أحد الحاشية",
    "type": "man",
    "skin": "light",
-   "top": "#1565c0",
-   "bottom": "#37474f",
-   "pattern": "plain",
-   "head": "cap",
-   "head_color": "#333333",
+   "top": "#6D4C41",
+   "bottom": "#333333",
+   "pattern": "stripes",
+   "head": "ghutra",
+   "head_color": "#EEEEEE",
    "extras": [
     "mustache"
    ]
@@ -52,7 +53,7 @@
   "narrator",
   "hajjaj",
   "courtier",
-  "woman",
+  "courtier",
   "narrator",
   "woman",
   "woman",
@@ -61,8 +62,8 @@
   "woman",
   "woman",
   "narrator",
-  "narrator",
-  "narrator",
+  "hajjaj",
+  "hajjaj",
   "hajjaj",
   "hajjaj",
   "hajjaj",
@@ -74,13 +75,15 @@
    "bg": "palace",
    "night": false,
    "dream": false,
+   "camera": "two",
+   "focus": "hajjaj",
    "actors": [
     {
      "id": "hajjaj",
-     "x": 0.55,
+     "x": 0.7,
      "pose": "stand",
      "facing": "left",
-     "arms": "angry",
+     "arms": "talk",
      "expr": "angry",
      "enter": "none",
      "exit": "none",
@@ -88,208 +91,26 @@
     },
     {
      "id": "woman",
-     "x": [
-      0.15,
-      0.3
-     ],
+     "x": 0.3,
      "pose": "stand",
      "facing": "right",
-     "arms": "talk",
+     "arms": "rest",
      "expr": "normal",
      "enter": "left",
      "exit": "none",
-     "extras": [],
-     "move": [
-      0.0,
-      0.4
-     ]
-    },
-    {
-     "id": "courtier",
-     "x": 0.85,
-     "pose": "stand",
-     "facing": "left",
-     "arms": "point",
-     "expr": "angry",
-     "enter": "right",
-     "exit": "none",
      "extras": []
     }
    ],
    "props": [
     {
-     "type": "speech",
-     "on": "hajjaj",
-     "at": 0.05,
-     "text": "ماذا نصنع معها؟",
-     "until": 0.2
+     "type": "throne",
+     "x": 0.8,
+     "at": 0.0
     },
-    {
-     "type": "speech",
-     "on": "courtier",
-     "at": 0.2,
-     "text": "اقتلوها!",
-     "until": 0.3
-    },
-    {
-     "type": "speech",
-     "on": "woman",
-     "at": 0.45,
-     "text": "أيها الأمير، ماذا قلت؟",
-     "until": 0.7
-    }
-   ],
-   "effects": [
-    {
-     "type": "shake",
-     "at": 0.25,
-     "until": 0.35
-    }
-   ],
-   "changes": [
-    {
-     "id": "courtier",
-     "at": 0.35,
-     "expr": "angry",
-     "arms": "point"
-    },
-    {
-     "id": "hajjaj",
-     "at": 0.55,
-     "expr": "angry",
-     "arms": "rest"
-    },
-    {
-     "id": "courtier",
-     "at": 0.7,
-     "hide": true
-    }
-   ]
-  },
-  {
-   "from": 3,
-   "bg": "palace",
-   "night": false,
-   "dream": false,
-   "actors": [
-    {
-     "id": "hajjaj",
-     "x": 0.6,
-     "pose": "sit",
-     "facing": "left",
-     "arms": "cross",
-     "expr": "angry",
-     "enter": "none",
-     "exit": "none",
-     "extras": [],
-     "seat": "chair"
-    },
-    {
-     "id": "woman",
-     "x": [
-      0.25,
-      0.4
-     ],
-     "pose": "stand",
-     "facing": "right",
-     "arms": "talk",
-     "expr": "normal",
-     "enter": "none",
-     "exit": "none",
-     "extras": [],
-     "move": [
-      0.0,
-      0.5
-     ]
-    }
-   ],
-   "props": [
-    {
-     "type": "speech",
-     "on": "woman",
-     "at": 0.1,
-     "text": "المرأة ثابتة الحنان",
-     "until": 0.25
-    },
-    {
-     "type": "exclaim",
-     "on": "hajjaj",
-     "at": 0.55,
-     "until": 0.7
-    }
-   ],
-   "effects": [],
-   "changes": [
-    {
-     "id": "hajjaj",
-     "at": 0.4,
-     "expr": "surprised",
-     "arms": "raise",
-     "pose": "stand"
-    },
-    {
-     "id": "woman",
-     "at": 0.7,
-     "expr": "happy",
-     "arms": "point"
-    },
-    {
-     "id": "hajjaj",
-     "at": 0.85,
-     "expr": "normal",
-     "arms": "rest"
-    }
-   ]
-  },
-  {
-   "from": 11,
-   "bg": "room",
-   "night": false,
-   "dream": false,
-   "actors": [
-    {
-     "id": "hajjaj",
-     "x": [
-      0.4,
-      0.7
-     ],
-     "pose": "stand",
-     "facing": "right",
-     "arms": "think",
-     "expr": "normal",
-     "enter": "none",
-     "exit": "none",
-     "extras": [],
-     "move": [
-      0.0,
-      0.8
-     ]
-    },
-    {
-     "id": "woman",
-     "x": 0.2,
-     "pose": "stand",
-     "facing": "right",
-     "arms": "talk",
-     "expr": "normal",
-     "enter": "none",
-     "exit": "none",
-     "extras": []
-    }
-   ],
-   "props": [
     {
      "type": "question",
      "on": "hajjaj",
-     "at": 0.1,
-     "until": 0.2
-    },
-    {
-     "type": "thought",
-     "on": "hajjaj",
-     "at": 0.15,
-     "icon": "idea",
-     "until": 0.6
+     "at": 0.6
     }
    ],
    "effects": [],
@@ -297,44 +118,34 @@
     {
      "id": "hajjaj",
      "at": 0.5,
-     "expr": "surprised",
-     "arms": "raise"
-    },
-    {
-     "id": "woman",
-     "at": 0.7,
-     "expr": "sparkle",
-     "arms": "talk"
+     "expr": "angry",
+     "arms": "point"
     }
    ]
   },
   {
-   "from": 17,
+   "from": 2,
    "bg": "palace",
    "night": false,
    "dream": false,
+   "camera": "wide",
+   "focus": "courtier",
    "actors": [
     {
-     "id": "woman",
-     "x": [
-      0.25,
-      0.45
-     ],
+     "id": "courtier",
+     "x": 0.25,
      "pose": "stand",
      "facing": "right",
-     "arms": "talk",
-     "expr": "happy",
+     "arms": "point",
+     "expr": "normal",
      "enter": "none",
      "exit": "none",
      "extras": [],
-     "move": [
-      0.0,
-      0.5
-     ]
+     "copies": 3
     },
     {
      "id": "hajjaj",
-     "x": 0.7,
+     "x": 0.75,
      "pose": "stand",
      "facing": "left",
      "arms": "rest",
@@ -346,17 +157,229 @@
    ],
    "props": [
     {
+     "type": "exclaim",
+     "on": "courtier",
+     "at": 0.3
+    },
+    {
+     "type": "speech",
+     "on": "courtier",
+     "at": 0.2,
+     "text": "اقتلها!"
+    }
+   ],
+   "effects": [
+    {
+     "type": "shake",
+     "at": 0.4,
+     "until": 0.6
+    }
+   ],
+   "changes": [
+    {
+     "id": "hajjaj",
+     "at": 0.5,
+     "expr": "angry"
+    }
+   ]
+  },
+  {
+   "from": 4,
+   "bg": "palace",
+   "night": false,
+   "dream": false,
+   "camera": "close",
+   "focus": "woman",
+   "actors": [
+    {
+     "id": "woman",
+     "x": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "changes": [
+    {
+     "id": "woman",
+     "at": 0.5,
+     "expr": "normal",
+     "arms": "talk"
+    }
+   ]
+  },
+  {
+   "from": 6,
+   "bg": "palace",
+   "night": false,
+   "dream": false,
+   "camera": "two",
+   "focus": "woman",
+   "actors": [
+    {
+     "id": "woman",
+     "x": 0.35,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "point",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "hajjaj",
+     "x": 0.7,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "angry",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
      "type": "speech",
      "on": "woman",
      "at": 0.2,
-     "text": "إنه حق",
-     "until": 0.9
+     "text": "إخوان أخيك يا حجاج؟"
     },
     {
-     "type": "hearts",
+     "type": "question",
+     "on": "hajjaj",
+     "at": 0.5,
+     "until": 0.9
+    }
+   ],
+   "effects": [],
+   "changes": [
+    {
+     "id": "hajjaj",
+     "at": 0.5,
+     "expr": "surprised",
+     "arms": "think"
+    }
+   ]
+  },
+  {
+   "from": 9,
+   "bg": "palace",
+   "night": false,
+   "dream": false,
+   "camera": "close",
+   "focus": "woman",
+   "actors": [
+    {
+     "id": "woman",
+     "x": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "point",
+     "expr": "sparkle",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "speech",
      "on": "woman",
-     "at": 0.7,
-     "until": 0.95
+     "at": 0.3,
+     "text": "أحسن من حاشيتك!"
+    },
+    {
+     "type": "star",
+     "x": 0.8,
+     "at": 0.5,
+     "y": 0.3
+    }
+   ],
+   "effects": [
+    {
+     "type": "flash",
+     "at": 0.3,
+     "until": 0.4
+    }
+   ],
+   "changes": []
+  },
+  {
+   "from": 11,
+   "bg": "palace",
+   "night": false,
+   "dream": true,
+   "camera": "pan",
+   "focus": "hajjaj",
+   "actors": [
+    {
+     "id": "hajjaj",
+     "x": 0.5,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "think",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "thought",
+     "on": "hajjaj",
+     "at": 0.3,
+     "icon": "question"
+    },
+    {
+     "type": "book",
+     "x": 0.8,
+     "at": 0.5
+    }
+   ],
+   "effects": [
+    {
+     "type": "flash",
+     "at": 0.2,
+     "until": 0.3
+    }
+   ],
+   "changes": []
+  },
+  {
+   "from": 13,
+   "bg": "palace",
+   "night": false,
+   "dream": false,
+   "camera": "close",
+   "focus": "hajjaj",
+   "actors": [
+    {
+     "id": "hajjaj",
+     "x": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "think",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "speech",
+     "on": "hajjaj",
+     "at": 0.6,
+     "text": "حاشية فرعون أحسن!"
     }
    ],
    "effects": [],
@@ -364,10 +387,105 @@
     {
      "id": "hajjaj",
      "at": 0.6,
-     "expr": "surprised",
-     "arms": "talk"
+     "expr": "happy",
+     "arms": "rest"
     }
    ]
+  },
+  {
+   "from": 16,
+   "bg": "palace",
+   "night": false,
+   "dream": false,
+   "camera": "two",
+   "focus": "hajjaj",
+   "actors": [
+    {
+     "id": "hajjaj",
+     "x": 0.65,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "talk",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "courtier",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "scared",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "sweat",
+     "on": "courtier",
+     "at": 0.3
+    },
+    {
+     "type": "speech",
+     "on": "hajjaj",
+     "at": 0.4,
+     "text": "سبحان الله!"
+    }
+   ],
+   "effects": [
+    {
+     "type": "shake",
+     "at": 0.6,
+     "until": 0.8
+    }
+   ],
+   "changes": [
+    {
+     "id": "courtier",
+     "at": 0.5,
+     "expr": "surprised"
+    }
+   ]
+  },
+  {
+   "from": 17,
+   "bg": "palace",
+   "night": false,
+   "dream": false,
+   "camera": "close",
+   "focus": "woman",
+   "actors": [
+    {
+     "id": "woman",
+     "x": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "talk",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "speech",
+     "on": "woman",
+     "at": 0.3,
+     "text": "إنه حق"
+    },
+    {
+     "type": "hearts",
+     "on": "woman",
+     "at": 0.6
+    }
+   ],
+   "effects": [],
+   "changes": []
   }
  ]
 }
