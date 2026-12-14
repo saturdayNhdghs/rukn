@@ -15,6 +15,11 @@ def link(eid=None):
     return APP_URL + (f'#ep={eid}' if eid and APP_URL else '')
 
 
+def good_title(t):
+    t = (t or '').replace('#shorts', '').strip()
+    return t if sum(ch.isalpha() for ch in t) >= 4 else ''
+
+
 def set_status(eid, status, **kw):
     m = store.meta(eid); m['status'] = status; m.update(kw); store.save_meta(eid, m); return m
 
@@ -81,7 +86,7 @@ def render_ep(eid, replan=False, hint=''):
         store.save(plan_path, plan)
         m = store.meta(eid)
         for k in ('title', 'description', 'lesson'):
-            if not m.get(k) and plan.get(k): m[k] = plan[k]
+            if plan.get(k) and not (good_title(m.get(k)) if k == 'title' else m.get(k)): m[k] = plan[k]
         if not m.get('tags'): m['tags'] = plan.get('tags', [])
         if style: m['style_used'] = style.get('id')
         store.save_meta(eid, m)
@@ -129,7 +134,8 @@ def publish(eid):
     if s.get('subscribe_line', True): desc += f"\n\nاشترك في {s.get('brand', 'القناة')} عشان يوصلك الجديد"
     tags = list(dict.fromkeys((m.get('tags') or []) + s.get('default_tags', [])))
     desc += '\n\n' + ' '.join('#' + t.replace(' ', '_') for t in tags[:5])
-    title = (m.get('title') or 'قصة اليوم').strip()
+    plan = store.load(store.ep_file(eid, 'plan.json')) or {}
+    title = good_title(m.get('title')) or good_title(plan.get('title')) or 'قصة اليوم'
     if '#shorts' not in title.lower() and len(title) < 88: title += ' #shorts'
     set_status(eid, 'publishing')
     vid, priv = youtube_upload(video, title, desc, tags, s, m.get('ai_disclosure', s.get('ai_disclosure_default', False)))
