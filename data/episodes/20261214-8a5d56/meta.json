@@ -1,6 +1,6 @@
 {
  "id": "20261214-8a5d56",
- "status": "writing",
+ "status": "failed",
  "created": "2026-12-14T19:35:01Z",
  "style": "auto",
  "mascot_outro": true,
@@ -8,5 +8,8 @@
  "title": "",
  "source_name": "",
  "generated": true,
- "updated": "2026-12-14T19:35:01Z"
+ "updated": "2026-12-14T19:58:46Z",
+ "error": "Unterminated string starting at: line 1 column 47 (char 46)",
+ "failed_action": "topic",
+ "retries": 0
 }
