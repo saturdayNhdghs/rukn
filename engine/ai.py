@@ -111,8 +111,7 @@ def parse_json(text):
 
 
 # ---------------------------------------------------------------- voice (for topics without audio)
-def tts(text, out_mp3, voice='ar-SA-HamedNeural', rate='-5%'):
-    """Speak text with edge-tts. Returns transcript dict with word timings."""
+def _edge(text, out_mp3, voice, rate):
     import asyncio, edge_tts
 
     async def run():
@@ -125,18 +124,42 @@ def tts(text, out_mp3, voice='ar-SA-HamedNeural', rate='-5%'):
                     st = ch['offset'] / 1e7; du = ch['duration'] / 1e7
                     bounds.append({'type': ch['type'], 'word': ch['text'], 'start': st, 'end': st + du})
         return bounds
-    try:
-        bounds = asyncio.run(run())
-    except TypeError:   # older edge-tts without boundary arg
-        async def run2():
-            comm = edge_tts.Communicate(text, voice, rate=rate); b = []
-            with open(out_mp3, 'wb') as f:
-                async for ch in comm.stream():
-                    if ch['type'] == 'audio': f.write(ch['data'])
-                    elif 'Boundary' in ch['type']:
-                        st = ch['offset'] / 1e7; b.append({'type': ch['type'], 'word': ch['text'], 'start': st, 'end': st + ch['duration'] / 1e7})
-            return b
-        bounds = asyncio.run(run2())
+    return asyncio.run(run())
+
+
+def _even_bounds(text, mp3):
+    """No timing info: spread the words over the audio length by their size."""
+    import subprocess
+    dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', mp3],
+                               capture_output=True, text=True).stdout.strip() or 0)
+    toks = text.split(); tot = sum(len(t) + 2 for t in toks) or 1; t = 0.25; usable = max(dur - 0.5, 1); out = []
+    for w in toks:
+        d = usable * (len(w) + 2) / tot; out.append({'type': 'WordBoundary', 'word': w, 'start': t, 'end': t + d * 0.92}); t += d
+    return out
+
+
+def tts(text, out_mp3, voice='ar-SA-HamedNeural', rate='-5%'):
+    """Speak text (Microsoft voice, retried; Google voice as backup). Returns transcript dict with word timings."""
+    import time
+    bounds, err = None, None
+    for k in range(3):
+        try:
+            bounds = _edge(text, out_mp3, voice, rate)
+            if os.path.getsize(out_mp3) > 2000: break
+            bounds = None
+        except Exception as e:
+            err = e; print('edge-tts try', k + 1, 'failed:', e)
+        time.sleep(3 * (k + 1))
+    if not bounds:
+        try:
+            from gtts import gTTS
+            gTTS(text, lang='ar').save(out_mp3)
+            print('used Google voice backup')
+        except Exception as e:
+            raise RuntimeError(f'ما قدرت أطلّع صوت الراوي ({err or e})')
+        bounds = []
+    if not any(b['type'] == 'WordBoundary' for b in bounds) and not bounds:
+        bounds = _even_bounds(text, out_mp3)
     words = [b for b in bounds if b['type'] == 'WordBoundary']
     if not words:   # only sentences: spread words
         for b in bounds:

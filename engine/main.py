@@ -57,7 +57,9 @@ def topic(eid):
     """Episode from a text idea: the model writes the story, edge-tts reads it."""
     s = store.settings(); m = store.meta(eid)
     set_status(eid, 'writing')
-    st = planner.write_story(m.get('topic') or s.get('auto_topic_theme'), s)
+    st = planner.write_story(m.get('topic') or s.get('auto_topic_theme') or 'قصة قصيرة طريفة فيها عبرة', s)
+    if not isinstance(st, dict) or len(str(st.get('story', ''))) < 40:
+        raise RuntimeError('النموذج ما كتب قصة صالحة، جرّب مرة ثانية')
     mp3 = store.media_path(eid, 'audio.mp3')
     tr = ai.tts(st['story'], mp3, s.get('tts_voice', 'ar-SA-HamedNeural'))
     store.save(store.ep_file(eid, 'transcript.json'), tr)
@@ -185,7 +187,11 @@ def new_episode(**fields):
     return eid
 
 
+CUR = ''
+
+
 def prepare(day):
+    global CUR
     s = store.settings(); st = store.state()
     eid = next_episode()
     if not eid:
@@ -199,7 +205,9 @@ def prepare(day):
             notify('القائمة فاضية', 'ما فيه مقاطع ولا أفكار لحلقة اليوم. أضف من التطبيق.', link(), tags='warning', priority='high')
             return
         q = store.queue(); q['items'].append(eid); store.save_queue(q)
+        CUR = eid
         topic(eid)
+    CUR = eid
     m = store.meta(eid); m['day'] = day; store.save_meta(eid, m)
     st.setdefault('days', {})[day] = eid; store.save_state(st)
     render_ep(eid, replan=not os.path.exists(store.ep_file(eid, 'plan.json')))
@@ -223,6 +231,10 @@ def alert():
     notify('القائمة قربت تخلص', f'باقي {left} مقاطع و{len(q["ideas"])} أفكار. أضف مقاطع جديدة.', link(), tags='warning')
 
 
+AR = {'process': 'التفريغ', 'topic': 'كتابة القصة', 'prepare': 'تجهيز حلقة اليوم', 'render': 'الرسم', 'replan': 'إعادة الرسم',
+      'edit': 'التعديل', 'publish': 'النشر', 'style': 'الستايل', 'remind': 'التذكير', 'alert': 'التنبيه'}
+
+
 def main():
     action = sys.argv[1]; eid = sys.argv[2] if len(sys.argv) > 2 else ''; arg = sys.argv[3] if len(sys.argv) > 3 else ''
     try:
@@ -239,11 +251,12 @@ def main():
         else: raise SystemExit('unknown action ' + action)
     except Exception as e:
         traceback.print_exc()
-        if eid and action not in ('style', 'prepare', 'alert'):
+        target = CUR if action == 'prepare' else eid
+        if target and action not in ('style', 'alert'):
             try:
-                m = store.meta(eid); set_status(eid, 'failed', error=str(e)[:300], failed_action=action, retries=m.get('retries', 0) + (action == 'publish'))
+                m = store.meta(target); set_status(target, 'failed', error=str(e)[:300], failed_action='topic' if action == 'prepare' and m.get('generated') and not m.get('story') else ('render' if action == 'prepare' else action), retries=m.get('retries', 0) + (action == 'publish'))
             except Exception: pass
-        notify('صار خطأ', f'{action}: {str(e)[:200]}', link(eid) if eid else None, tags='x', priority='high')
+        notify('صار خطأ', f'{AR.get(action, action)}: {str(e)[:200]}', link(target) if target else None, tags='x', priority='high')
         raise SystemExit(1)
     finally:
         if os.path.isdir(store.MEDIA):
