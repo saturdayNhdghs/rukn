@@ -1,0 +1,152 @@
+{
+ "title": "",
+ "description": "",
+ "tags": [],
+ "lesson": "",
+ "characters": {
+  "teller": {
+   "name": "الراوي",
+   "type": "old_man",
+   "skin": "tan",
+   "top": "#f4f4f4",
+   "bottom": "#2f2f3a",
+   "pattern": "plain",
+   "head": "ghutra",
+   "head_color": "#ffffff",
+   "extras": [
+    "beard"
+   ]
+  }
+ },
+ "speakers": [
+  "teller",
+  "teller",
+  "teller",
+  "teller",
+  "teller",
+  "teller",
+  "teller",
+  "teller",
+  "teller",
+  "teller",
+  "teller"
+ ],
+ "scenes": [
+  {
+   "from": 0,
+   "bg": "room",
+   "night": false,
+   "dream": false,
+   "actors": [
+    {
+     "id": "teller",
+     "x": 0.5,
+     "pose": "sit",
+     "seat": "cushion",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "tea",
+     "x": 0.72,
+     "at": 0
+    }
+   ],
+   "effects": [],
+   "changes": []
+  },
+  {
+   "from": 3,
+   "bg": "garden",
+   "night": false,
+   "dream": false,
+   "actors": [
+    {
+     "id": "teller",
+     "x": 0.5,
+     "pose": "sit",
+     "seat": "cushion",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "tea",
+     "x": 0.72,
+     "at": 0
+    }
+   ],
+   "effects": [],
+   "changes": []
+  },
+  {
+   "from": 6,
+   "bg": "street",
+   "night": false,
+   "dream": false,
+   "actors": [
+    {
+     "id": "teller",
+     "x": 0.5,
+     "pose": "sit",
+     "seat": "cushion",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "tea",
+     "x": 0.72,
+     "at": 0
+    }
+   ],
+   "effects": [],
+   "changes": []
+  },
+  {
+   "from": 9,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "actors": [
+    {
+     "id": "teller",
+     "x": 0.5,
+     "pose": "sit",
+     "seat": "cushion",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "tea",
+     "x": 0.72,
+     "at": 0
+    }
+   ],
+   "effects": [],
+   "changes": []
+  }
+ ]
+}

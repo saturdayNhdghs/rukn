@@ -1,15 +1,19 @@
 {
  "id": "20261214-08bbcf",
- "status": "ready",
+ "status": "failed",
  "created": "2026-12-14T14:32:01.566Z",
  "title": "✨",
  "source_name": "د عمر عبدالكافي",
  "source_url": "",
  "style": "auto",
  "mascot_outro": true,
- "updated": "2026-12-14T14:45:09Z",
+ "updated": "2026-12-14T14:49:38Z",
  "duration": 50.739998,
  "flagged": 0,
  "text_reviewed": true,
- "lesson": ""
+ "lesson": "",
+ "tags": [],
+ "error": "[Errno 2] No such file or directory: '/home/runner/work/rukn/rukn/data/inbox'",
+ "failed_action": "replan",
+ "retries": 0
 }
