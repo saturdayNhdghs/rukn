@@ -1,19 +1,29 @@
 {
  "id": "20261214-08bbcf",
- "status": "needs_review",
+ "status": "rendered",
  "created": "2026-12-14T14:32:01.566Z",
  "title": "✨",
  "source_name": "د عمر عبدالكافي",
  "source_url": "",
  "style": "auto",
  "mascot_outro": true,
- "updated": "2026-12-14T15:15:31Z",
+ "updated": "2026-12-14T15:18:09Z",
  "duration": 50,
  "flagged": 11,
  "text_reviewed": true,
- "lesson": "",
- "tags": [],
+ "lesson": "لا تسرق ولا تتبع الأحلام الضارة",
+ "tags": [
+  "قصة",
+  "حكم",
+  "لص",
+  "حلم",
+  "مغامرة"
+ ],
  "error": "[Errno 2] No such file or directory: '/home/runner/work/rukn/rukn/data/inbox'",
  "failed_action": "replan",
- "retries": 0
+ "retries": 0,
+ "description": "يتسلل لص أعمى إلى بيت شيخ كبير، ويواجه عرضاً غامضاً يتسبب في كابوس لا يُنسى.",
+ "video_duration": 55.4,
+ "rendered_at": "2026-12-14T15:18:09Z",
+ "approved": false
 }

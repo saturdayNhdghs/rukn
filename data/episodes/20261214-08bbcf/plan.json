@@ -1,51 +1,107 @@
 {
- "title": "",
- "description": "",
- "tags": [],
- "lesson": "",
+ "title": "حكاية اللص الأعمى والكنز الملعون",
+ "description": "يتسلل لص أعمى إلى بيت شيخ كبير، ويواجه عرضاً غامضاً يتسبب في كابوس لا يُنسى.",
+ "tags": [
+  "قصة",
+  "حكم",
+  "لص",
+  "حلم",
+  "مغامرة"
+ ],
+ "lesson": "لا تسرق ولا تتبع الأحلام الضارة",
  "characters": {
-  "teller": {
-   "name": "الراوي",
+  "t1": {
+   "name": "اللص الأعمى",
+   "type": "man",
+   "skin": "brown",
+   "top": "#555555",
+   "bottom": "#333333",
+   "pattern": "plain",
+   "head": "none",
+   "head_color": "#000000",
+   "extras": []
+  },
+  "o1": {
+   "name": "الشيخ",
    "type": "old_man",
-   "skin": "tan",
-   "top": "#f4f4f4",
-   "bottom": "#2f2f3a",
+   "skin": "light",
+   "top": "#8B4513",
+   "bottom": "#A0522D",
    "pattern": "plain",
    "head": "ghutra",
-   "head_color": "#ffffff",
+   "head_color": "#000000",
    "extras": [
     "beard"
    ]
+  },
+  "w1": {
+   "name": "ابنة الشيخ",
+   "type": "woman",
+   "skin": "light",
+   "top": "#FFB6C1",
+   "bottom": "#FFC0CB",
+   "pattern": "plain",
+   "head": "hair",
+   "head_color": "#A0522D",
+   "extras": []
+  },
+  "a1": {
+   "name": "عبد الله",
+   "type": "man",
+   "skin": "tan",
+   "top": "#006400",
+   "bottom": "#228B22",
+   "pattern": "plain",
+   "head": "cap",
+   "head_color": "#000000",
+   "extras": []
   }
  },
  "speakers": [
-  "teller",
-  "teller",
-  "teller",
-  "teller",
-  "teller",
-  "teller",
-  "teller",
-  "teller",
-  "teller",
-  "teller",
-  "teller"
+  "narrator",
+  "narrator",
+  "narrator",
+  "w1",
+  "w1",
+  "w1",
+  "w1",
+  "w1",
+  "t1",
+  "t1",
+  "t1",
+  "a1",
+  "narrator",
+  "narrator",
+  "o1",
+  "t1",
+  "t1",
+  "t1"
  ],
  "scenes": [
   {
    "from": 0,
-   "bg": "room",
+   "bg": "house",
    "night": false,
    "dream": false,
    "actors": [
     {
-     "id": "teller",
-     "x": 0.5,
-     "pose": "sit",
-     "seat": "cushion",
+     "id": "t1",
+     "x": 0.2,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "left",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "o1",
+     "x": 0.6,
+     "pose": "stand",
      "facing": "left",
      "arms": "rest",
-     "expr": "happy",
+     "expr": "normal",
      "enter": "none",
      "exit": "none",
      "extras": []
@@ -53,9 +109,9 @@
    ],
    "props": [
     {
-     "type": "tea",
-     "x": 0.72,
-     "at": 0
+     "type": "door",
+     "x": 0.05,
+     "at": 0.0
     }
    ],
    "effects": [],
@@ -63,47 +119,39 @@
   },
   {
    "from": 3,
-   "bg": "garden",
+   "bg": "house",
    "night": false,
    "dream": false,
    "actors": [
     {
-     "id": "teller",
-     "x": 0.5,
-     "pose": "sit",
-     "seat": "cushion",
+     "id": "w1",
+     "x": 0.25,
+     "pose": "stand",
      "facing": "right",
-     "arms": "rest",
+     "arms": "talk",
      "expr": "happy",
+     "enter": "left",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "t1",
+     "x": 0.55,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "talk",
+     "expr": "sad",
      "enter": "none",
      "exit": "none",
      "extras": []
-    }
-   ],
-   "props": [
+    },
     {
-     "type": "tea",
-     "x": 0.72,
-     "at": 0
-    }
-   ],
-   "effects": [],
-   "changes": []
-  },
-  {
-   "from": 6,
-   "bg": "street",
-   "night": false,
-   "dream": false,
-   "actors": [
-    {
-     "id": "teller",
-     "x": 0.5,
-     "pose": "sit",
-     "seat": "cushion",
+     "id": "o1",
+     "x": 0.8,
+     "pose": "stand",
      "facing": "left",
      "arms": "rest",
-     "expr": "happy",
+     "expr": "normal",
      "enter": "none",
      "exit": "none",
      "extras": []
@@ -111,28 +159,32 @@
    ],
    "props": [
     {
-     "type": "tea",
-     "x": 0.72,
-     "at": 0
+     "type": "chest",
+     "x": 0.5,
+     "at": 0.0
+    },
+    {
+     "type": "money_bag",
+     "x": 0.58,
+     "at": 0.0
     }
    ],
    "effects": [],
    "changes": []
   },
   {
-   "from": 9,
-   "bg": "desert",
+   "from": 8,
+   "bg": "sea",
    "night": false,
-   "dream": false,
+   "dream": true,
    "actors": [
     {
-     "id": "teller",
+     "id": "t1",
      "x": 0.5,
-     "pose": "sit",
-     "seat": "cushion",
+     "pose": "stand",
      "facing": "right",
-     "arms": "rest",
-     "expr": "happy",
+     "arms": "think",
+     "expr": "scared",
      "enter": "none",
      "exit": "none",
      "extras": []
@@ -140,13 +192,162 @@
    ],
    "props": [
     {
-     "type": "tea",
-     "x": 0.72,
-     "at": 0
+     "type": "thought",
+     "on": "t1",
+     "at": 0.3,
+     "icon": "sea"
     }
    ],
    "effects": [],
    "changes": []
+  },
+  {
+   "from": 11,
+   "bg": "house",
+   "night": false,
+   "dream": false,
+   "actors": [
+    {
+     "id": "a1",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "top",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "o1",
+     "x": 0.7,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "t1",
+     "x": 0.5,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "changes": []
+  },
+  {
+   "from": 13,
+   "bg": "house",
+   "night": false,
+   "dream": false,
+   "actors": [
+    {
+     "id": "o1",
+     "x": 0.35,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "raise",
+     "expr": "angry",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "t1",
+     "x": 0.65,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "surrender",
+     "expr": "hurt",
+     "enter": "none",
+     "exit": "none",
+     "extras": [
+      "bandage"
+     ]
+    }
+   ],
+   "props": [],
+   "effects": [
+    {
+     "type": "fight",
+     "at": 0.2,
+     "until": 0.8,
+     "x": 0.5,
+     "ids": [
+      "o1",
+      "t1"
+     ]
+    }
+   ],
+   "changes": [
+    {
+     "id": "t1",
+     "at": 0.5,
+     "expr": "hurt",
+     "extras": [
+      "bandage"
+     ]
+    },
+    {
+     "id": "t1",
+     "at": 0.5,
+     "arms": "surrender"
+    },
+    {
+     "id": "t1",
+     "at": 0.5,
+     "pose": "stand"
+    },
+    {
+     "id": "t1",
+     "at": 0.5,
+     "expr": "hurt"
+    },
+    {
+     "id": "t1",
+     "at": 0.5,
+     "extras": [
+      "bandage"
+     ]
+    },
+    {
+     "id": "t1",
+     "at": 0.5,
+     "expr": "hurt"
+    },
+    {
+     "id": "t1",
+     "at": 0.5,
+     "arms": "surrender"
+    },
+    {
+     "id": "t1",
+     "at": 0.5,
+     "pose": "stand"
+    },
+    {
+     "id": "t1",
+     "at": 0.5,
+     "expr": "hurt"
+    },
+    {
+     "id": "t1",
+     "at": 0.5,
+     "extras": [
+      "bandage"
+     ]
+    }
+   ]
   }
  ]
 }
