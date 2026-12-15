@@ -18,5 +18,6 @@
  "tts_pace": "fast",
  "order": "seq",
  "sfx_level": "light",
- "factory": true
+ "factory": true,
+ "auto_topics": true
 }
