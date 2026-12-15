@@ -1,6 +1,6 @@
 {
  "id": "20261215-fd01b2",
- "status": "needs_review",
+ "status": "ready",
  "created": "2026-12-15T03:47:15.058Z",
  "title": "",
  "source_name": "",
@@ -15,5 +15,6 @@
   "out": 1676,
   "free": 0,
   "cost": 0.000916
- }
+ },
+ "text_reviewed": true
 }
