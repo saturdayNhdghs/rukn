@@ -7,14 +7,14 @@
  "source_url": "",
  "style": "cine_oil",
  "mascot_outro": false,
- "updated": "2026-12-15T19:13:33Z",
+ "updated": "2026-12-15T19:39:12Z",
  "duration": 91.52,
  "flagged": 0,
  "usage": {
-  "in": 127235,
-  "out": 114565,
+  "in": 138190,
+  "out": 126452,
   "free": 0,
-  "cost": 0.070006
+  "cost": 0.077045
  },
  "text_reviewed": true,
  "lesson": "من تحمّل أمانة الرعية خاف الله فيهم ولم يغفل عنهم.",
@@ -30,9 +30,9 @@
  "style_used": "cine_oil",
  "engine_used": "cine",
  "video_duration": 93.4,
- "rendered_at": "2026-12-15T19:13:33Z",
+ "rendered_at": "2026-12-15T19:39:12Z",
  "approved": false,
- "render_minutes": 5.8,
+ "render_minutes": 1.4,
  "gen_cost": {
   "usd": 0.8553,
   "img": 0.845,
