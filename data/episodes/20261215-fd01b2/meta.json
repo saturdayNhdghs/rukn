@@ -5,8 +5,8 @@
  "title": "",
  "source_name": "",
  "source_url": "",
- "style": "city3d",
- "mascot_outro": true,
+ "style": "cine_3d",
+ "mascot_outro": false,
  "updated": "2026-12-15T03:48:24Z",
  "duration": 91.52,
  "flagged": 0,
@@ -16,5 +16,7 @@
   "free": 0,
   "cost": 0.000916
  },
- "text_reviewed": true
+ "text_reviewed": true,
+ "lesson": "",
+ "q3d": "high"
 }
