@@ -5,7 +5,7 @@
  "title": "",
  "source_name": "",
  "source_url": "",
- "style": "hybrid",
+ "style": "toon3d",
  "mascot_outro": true,
  "updated": "2026-12-15T03:44:49Z",
  "duration": 59.559998,
@@ -16,5 +16,7 @@
   "free": 0,
   "cost": 0.001313
  },
- "text_reviewed": true
+ "text_reviewed": true,
+ "lesson": "",
+ "q3d": "max"
 }
