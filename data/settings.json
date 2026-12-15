@@ -22,5 +22,6 @@
  "auto_topics": false,
  "cine": {
   "enabled": false
- }
+ },
+ "quality_3d": "max"
 }
