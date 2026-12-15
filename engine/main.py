@@ -304,6 +304,7 @@ def next_episode():
     cands = [i for i in q['items'] if store.meta(i).get('status') in ('ready', 'needs_review', 'rendered') and not store.meta(i).get('deleted') and i not in days_used]
     if not cands: return None
     done = [i for i in cands if store.meta(i).get('status') == 'rendered']   # already drawn (factory mode) first
+    done = [i for i in done if store.meta(i).get('approved')] + [i for i in done if not store.meta(i).get('approved')]   # the ones you approved first
     ready = [i for i in cands if store.meta(i).get('status') == 'ready']
     pool = done or ready or cands
     return random.choice(pool) if s.get('order') == 'random' else pool[0]
@@ -320,7 +321,7 @@ def new_episode(**fields):
 CUR = ''
 
 
-def prepare(day):
+def prepare(day, now_pub=False):
     global CUR
     s = store.settings(); st = store.state()
     eid = next_episode()
@@ -342,13 +343,15 @@ def prepare(day):
     try:   # running close to (or after) the publish time: say so, so it doesn't look like nothing is happening
         tz = __import__('zoneinfo').ZoneInfo(s.get('timezone', 'Asia/Riyadh')); n = datetime.datetime.now(tz)
         hh, mm = [int(x) for x in str(s.get('publish_time', '18:00')).split(':')[:2]]
-        if n >= n.replace(hour=hh, minute=mm, second=0) - datetime.timedelta(minutes=45) and day == n.date().isoformat():
+        drawn = store.meta(eid).get('status') == 'rendered' and store.media_find(eid, 'video')
+        if not drawn and not now_pub and n >= n.replace(hour=hh, minute=mm, second=0) - datetime.timedelta(minutes=45) and day == n.date().isoformat():
             notify('بديت أجهز حلقة اليوم', f"وقت النشر {s.get('publish_time')} قريب، فبنشرها أول ما يخلص الرسم.", link(eid), tags='hourglass')
     except Exception as e:
         print('late notice skipped:', e)
     m = store.meta(eid); m['day'] = day; store.save_meta(eid, m)
     st.setdefault('days', {})[day] = eid; store.save_state(st)
-    if store.meta(eid).get('status') != 'rendered' or not store.media_find(eid, 'video'):
+    drew = store.meta(eid).get('status') != 'rendered' or not store.media_find(eid, 'video')
+    if drew:
         render_ep(eid, replan=not os.path.exists(store.ep_file(eid, 'plan.json')))
     m = store.meta(eid)
     # finished at or after the publish time (e.g. the time was set just before): publish now instead of missing the day
@@ -356,10 +359,12 @@ def prepare(day):
     hh, mm = [int(x) for x in str(s.get('publish_time', '18:00')).split(':')[:2]]
     pub = now.replace(hour=hh, minute=mm, second=0, microsecond=0)
     allowed = m.get('approved') or s.get('if_no_review') == 'auto' or s.get('factory')
+    if now_pub and m.get('status') == 'rendered':   # «انشرها الحين» from the app
+        publish(eid); return
     if allowed and now >= pub - datetime.timedelta(minutes=15) and day == now.date().isoformat():
         late = now > pub + datetime.timedelta(minutes=2)
         publish(eid, pub.isoformat())
-        if late: notify('انتشرت متأخر شوي', f"الرسم خلص الساعة {now:%H:%M} بعد وقت النشر {s.get('publish_time')}، فنشرتها على طول.", link(eid), tags='clock')
+        if late and drew: notify('انتشرت متأخر شوي', f"الرسم خلص الساعة {now:%H:%M} بعد وقت النشر {s.get('publish_time')}، فنشرتها على طول.", link(eid), tags='clock')
         return
     msg = f"{m.get('title') or 'حلقة اليوم'} جاهزة. "
     msg += 'بتنتظر موافقتك قبل النشر.' if (s.get('if_no_review') == 'wait' and not s.get('factory')) else f"بتنتشر تلقائي الساعة {s.get('publish_time')} لو ما عدّلت."
@@ -438,7 +443,7 @@ def main():
             print('already transcribed, skipping duplicate request'); return
         if action == 'process': process(eid)
         elif action == 'topic': topic(eid); render_ep(eid, replan=True)
-        elif action == 'prepare': prepare(eid or datetime.date.today().isoformat())
+        elif action == 'prepare': prepare(eid or datetime.date.today().isoformat(), now_pub=(arg == 'now'))
         elif action == 'render': render_ep(eid); notify('المعاينة جاهزة', store.meta(eid).get('title', ''), link(eid))
         elif action == 'replan': render_ep(eid, replan=True, hint=arg); notify('رسمت الحلقة من جديد', store.meta(eid).get('title', ''), link(eid))
         elif action == 'edit': edit(eid, arg)
