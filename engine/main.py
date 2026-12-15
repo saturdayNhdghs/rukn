@@ -157,6 +157,10 @@ def render_ep(eid, replan=False, hint=''):
     intro = store.media_find(eid, 'intro'); outro = store.media_find(eid, 'outro')
     out = store.media_path(eid, 'video.mp4')
     use3d = (style or {}).get('engine') == '3d' or m.get('engine') == '3d'
+    usetoon = not use3d and ((style or {}).get('engine') == 'toon3d' or m.get('engine') == 'toon3d')
+    if usetoon:
+        from . import toon3d as RT
+        style = {**(style or {}), 'budget_min': float(s.get('render_budget_min', 150))}
     if use3d: from . import render3d as R3
     if use3d: style = {**(style or {}), 'q3d': m.get('q3d') or s.get('quality_3d', 'high'), 'budget_min': float(s.get('render_budget_min', 110))}
     cache = os.path.dirname(store.media_path(eid, 'cache/x'))   # finished scenes are kept here: later edits redraw only what changed
@@ -170,7 +174,7 @@ def render_ep(eid, replan=False, hint=''):
     total = None; cs = s.get('cine') or {}
     paid_ok = cs.get('enabled') is not False   # the master switch for paid engines
     want_cine = paid_ok and ((m.get('engine') == 'cine') or ((style or {}).get('engine') == 'cine'))
-    if (style or {}).get('engine') == 'aiworld' and not use3d:
+    if (style or {}).get('engine') == 'aiworld' and not use3d and not usetoon:
         from . import gen, aiworld
         note = {}
         if not paid_ok: note['why'] = 'المحركات المدفوعة مطفية من الإعدادات'
@@ -209,6 +213,9 @@ def render_ep(eid, replan=False, hint=''):
             finally:
                 try: gen.save_spend(store, eid)
                 except Exception as e: print('spend not saved:', e)
+    if total is None and usetoon:
+        total = RT.render(plan, tr, audio, out, **kw)
+        m = store.meta(eid); m['engine_used'] = 'toon3d'; store.save_meta(eid, m)
     if total is None:
         total = (R3 if use3d else R).render(plan, tr, audio, out, **kw)
         if want_cine:
@@ -220,7 +227,7 @@ def render_ep(eid, replan=False, hint=''):
     if ok: cv2.imwrite(store.media_path(eid, 'thumb.jpg'), cv2.resize(fr, (270, 480)), [cv2.IMWRITE_JPEG_QUALITY, 80])
     took = (_t.time() - _start) / 60
     try:
-        stt = store.state(); k = 'render_min_3d' if use3d else 'render_min_2d'
+        stt = store.state(); k = 'render_min_3d' if use3d else 'render_min_toon' if usetoon else 'render_min_2d'
         stt[k] = round(took if not stt.get(k) else 0.6 * stt[k] + 0.4 * took, 1); store.save_state(stt)
     except Exception as e: print('timing not saved:', e)
     set_status(eid, 'rendered', video_duration=round(total, 1), rendered_at=store.now_iso(), approved=m.get('approved', False), render_minutes=round(took, 1))
@@ -557,6 +564,13 @@ def main():
 
 
 
+BUILTIN_STYLES.update({   # flat bean-head cards in an inked, painted 3D world (free: rendered on GitHub by three.js)
+    'toon3d': {'id': 'toon3d', 'name': 'كرتون 3D حكايات', 'engine': 'toon3d', 'line': 2,
+               'notes': 'Flat 2D bean-head cartoon characters (thick plum outlines, deadpan faces that react strongly) acting inside a colourful, '
+                        'inked 3D storybook world with gliding cameras and depth of field. Use many places, close-ups for reactions and punchlines, '
+                        'wide shots to set each place, and show every animal and object mentioned.',
+               'prefer_bgs': ['desert', 'market', 'street', 'house', 'room', 'palace', 'sea', 'garden']},
+})
 BUILTIN_STYLES.update({   # AI-painted worlds, our own animated characters on top
     'ai3d': {'id': 'ai3d', 'name': 'عالم AI ثلاثي الأبعاد', 'engine': 'aiworld', 'look': '3d', 'line': 2, 'sky': 'sunset',
              'notes': 'Flat 2D cartoon characters with clear outlines acting inside rich 3D animated-film worlds painted by AI. Use many different places.',
