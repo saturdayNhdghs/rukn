@@ -35,7 +35,7 @@
   "sky": "sunset",
   "notes": "Bedouin/rural Gulf world in 3D: desert, farms, palms, tents, mud houses. Men in white thobe with white ghutra or red shmagh, women in black abaya. Show every person, animal or object mentioned. Prefer close-ups on whoever speaks, cut every 2-3 s. Prefer bgs desert, house, street, market, room, palace.",
   "palette": {},
-  "pace": 1.0,
+  "pace": 1,
   "caption_size": 70,
   "prefer_bgs": [
    "desert",
@@ -45,5 +45,11 @@
    "room",
    "palace"
   ]
+ },
+ {
+  "id": "stf62607",
+  "owner_name": "",
+  "owner_notes": "",
+  "status": "analysing"
  }
 ]
