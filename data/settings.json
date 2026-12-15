@@ -17,5 +17,6 @@
  "default_style": "city3d",
  "tts_pace": "fast",
  "order": "seq",
- "sfx_level": "light"
+ "sfx_level": "light",
+ "factory": true
 }
