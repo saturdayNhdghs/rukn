@@ -1,11 +1,20 @@
 {
  "id": "20261215-755827",
- "status": "new",
+ "status": "needs_review",
  "created": "2026-12-15T02:55:42.346Z",
  "title": "",
  "source_name": "",
  "source_url": "",
  "style": "stf62607",
  "mascot_outro": true,
- "q3d": "high"
+ "q3d": "high",
+ "updated": "2026-12-15T03:20:31Z",
+ "duration": 41.52,
+ "flagged": 0,
+ "usage": {
+  "in": 552,
+  "out": 1483,
+  "free": 0,
+  "cost": 0.000797
+ }
 }
