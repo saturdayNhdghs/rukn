@@ -36,8 +36,8 @@
  "gen_cost": {
   "usd": 0.8553,
   "img": 0.845,
-  "video": 0.0,
-  "retries": 0.0,
+  "video": 0,
+  "retries": 0,
   "other": 0.0103
  },
  "cine_why": ""
