@@ -1,0 +1,456 @@
+{
+ "title": "سعيد بن جبير والحجاج: ضحكة أغاظت الطاغية",
+ "description": "موقف عجيب بين عالم جليل وحاكم متجبر، والتهديد ما خلّاه يخاف، والضحكة اللي خلت الحجاج يتنطط على كرسيه!",
+ "era": "old",
+ "tags": [
+  "سعيد بن جبير",
+  "الحجاج",
+  "قصص إسلامية",
+  "الحلم",
+  "عبرة",
+  "تاريخ"
+ ],
+ "lesson": "الحلم والثبات أقوى من الظلم والتهديد.",
+ "characters": {
+  "saeed": {
+   "name": "سعيد بن جبير",
+   "type": "man",
+   "skin": "tan",
+   "top": "#F4F1E8",
+   "bottom": "#F4F1E8",
+   "pattern": "plain",
+   "head": "turban",
+   "head_color": "#FFFFFF",
+   "extras": []
+  },
+  "hajjaj": {
+   "name": "الحجاج بن يوسف",
+   "type": "big_man",
+   "skin": "brown",
+   "top": "#2E4A3A",
+   "bottom": "#2E4A3A",
+   "pattern": "stripes",
+   "head": "turban",
+   "head_color": "#1E1E1E",
+   "extras": [
+    "beard",
+    "crown"
+   ]
+  },
+  "guard": {
+   "name": "حارس",
+   "type": "man",
+   "skin": "dark",
+   "top": "#7A2E2E",
+   "bottom": "#7A2E2E",
+   "pattern": "plain",
+   "head": "turban",
+   "head_color": "#2B2B2B",
+   "extras": [
+    "mustache"
+   ]
+  }
+ },
+ "speakers": [
+  "narrator",
+  "hajjaj",
+  "hajjaj",
+  "hajjaj",
+  "saeed",
+  "narrator",
+  "saeed"
+ ],
+ "scenes": [
+  {
+   "from": 0,
+   "bg": "palace",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "focus": "saeed",
+   "actors": [
+    {
+     "id": "saeed",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "hajjaj",
+     "x": 0.72,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "point",
+     "expr": "angry",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "chair"
+    },
+    {
+     "id": "guard",
+     "x": 0.88,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "copies": 2
+    }
+   ],
+   "props": [
+    {
+     "type": "throne",
+     "x": 0.72,
+     "at": 0.0
+    },
+    {
+     "type": "question",
+     "on": "saeed",
+     "at": 0.3,
+     "until": 0.6
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "cinematic-drum-big",
+     "at": 0.1
+    }
+   ],
+   "changes": [
+    {
+     "id": "hajjaj",
+     "at": 0.5,
+     "expr": "angry",
+     "arms": "point"
+    }
+   ]
+  },
+  {
+   "from": 1,
+   "bg": "palace",
+   "night": false,
+   "dream": false,
+   "camera": "two",
+   "focus": "hajjaj",
+   "actors": [
+    {
+     "id": "saeed",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "hajjaj",
+     "x": 0.72,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "point",
+     "expr": "angry",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "chair"
+    }
+   ],
+   "props": [
+    {
+     "type": "throne",
+     "x": 0.72,
+     "at": 0.0
+    },
+    {
+     "type": "speech",
+     "on": "hajjaj",
+     "at": 0.2,
+     "text": "نار تلظى يا سعيد",
+     "until": 0.7
+    }
+   ],
+   "effects": [
+    {
+     "type": "flash",
+     "at": 0.1,
+     "until": 0.2
+    }
+   ],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "saeed",
+     "at": 0.6,
+     "expr": "normal",
+     "arms": "rest"
+    }
+   ]
+  },
+  {
+   "from": 2,
+   "bg": "palace",
+   "night": false,
+   "dream": false,
+   "camera": "close",
+   "focus": "hajjaj",
+   "actors": [
+    {
+     "id": "hajjaj",
+     "x": 0.6,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "point",
+     "expr": "angry",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "chair"
+    },
+    {
+     "id": "saeed",
+     "x": 0.25,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "throne",
+     "x": 0.6,
+     "at": 0.0
+    },
+    {
+     "type": "speech",
+     "on": "hajjaj",
+     "at": 0.15,
+     "text": "شقي بن كسير!",
+     "until": 0.7
+    },
+    {
+     "type": "exclaim",
+     "on": "hajjaj",
+     "at": 0.5,
+     "until": 0.8
+    }
+   ],
+   "effects": [
+    {
+     "type": "shake",
+     "at": 0.2,
+     "until": 0.5
+    }
+   ],
+   "sfx": [
+    {
+     "id": "swish-medium",
+     "at": 0.3
+    }
+   ],
+   "changes": [
+    {
+     "id": "hajjaj",
+     "at": 0.6,
+     "expr": "angry",
+     "arms": "angry"
+    }
+   ]
+  },
+  {
+   "from": 3,
+   "bg": "palace",
+   "night": false,
+   "dream": false,
+   "camera": "two",
+   "focus": "saeed",
+   "actors": [
+    {
+     "id": "hajjaj",
+     "x": 0.72,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "point",
+     "expr": "angry",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "chair"
+    },
+    {
+     "id": "saeed",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "talk",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "throne",
+     "x": 0.72,
+     "at": 0.0
+    },
+    {
+     "type": "speech",
+     "on": "saeed",
+     "at": 0.2,
+     "text": "الويل لك ولأمك!",
+     "until": 0.6
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "saeed",
+     "at": 0.6,
+     "expr": "happy",
+     "arms": "talk"
+    },
+    {
+     "id": "",
+     "at": 0.7,
+     "camera": "close",
+     "focus": "saeed"
+    }
+   ]
+  },
+  {
+   "from": 4,
+   "bg": "palace",
+   "night": false,
+   "dream": false,
+   "camera": "close",
+   "focus": "saeed",
+   "actors": [
+    {
+     "id": "saeed",
+     "x": 0.4,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "talk",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "hajjaj",
+     "x": 0.75,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "point",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "chair"
+    }
+   ],
+   "props": [
+    {
+     "type": "throne",
+     "x": 0.75,
+     "at": 0.0
+    },
+    {
+     "type": "speech",
+     "on": "saeed",
+     "at": 0.4,
+     "text": "أعجب من حلم الله!",
+     "until": 0.9
+    },
+    {
+     "type": "question",
+     "on": "hajjaj",
+     "at": 0.1,
+     "until": 0.4
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "pop-medium-bubble",
+     "at": 0.45
+    }
+   ],
+   "changes": [
+    {
+     "id": "hajjaj",
+     "at": 0.5,
+     "expr": "surprised",
+     "arms": "raise"
+    }
+   ]
+  },
+  {
+   "from": 5,
+   "bg": "palace",
+   "night": false,
+   "dream": false,
+   "camera": "close",
+   "focus": "hajjaj",
+   "actors": [
+    {
+     "id": "hajjaj",
+     "x": 0.6,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "angry",
+     "expr": "angry",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "chair"
+    },
+    {
+     "id": "saeed",
+     "x": 0.25,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "throne",
+     "x": 0.6,
+     "at": 0.0
+    },
+    {
+     "type": "thought",
+     "on": "saeed",
+     "at": 0.4,
+     "icon": "heart",
+     "until": 0.9
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": []
+  }
+ ]
+}

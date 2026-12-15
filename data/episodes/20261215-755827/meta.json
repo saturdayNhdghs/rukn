@@ -1,22 +1,36 @@
 {
  "id": "20261215-755827",
- "status": "ready",
+ "status": "rendered",
  "created": "2026-12-15T02:55:42.346Z",
- "title": "",
+ "title": "سعيد بن جبير والحجاج: ضحكة أغاظت الطاغية",
  "source_name": "",
  "source_url": "",
  "style": "stf62607",
  "mascot_outro": true,
  "q3d": "high",
- "updated": "2026-12-15T03:20:31Z",
+ "updated": "2026-12-15T03:37:34Z",
  "duration": 41.52,
  "flagged": 0,
  "usage": {
-  "in": 552,
-  "out": 1483,
+  "in": 12012,
+  "out": 11787,
   "free": 0,
-  "cost": 0.000797
+  "cost": 0.007095
  },
  "text_reviewed": true,
- "lesson": ""
+ "lesson": "الحلم والثبات أقوى من الظلم والتهديد.",
+ "description": "موقف عجيب بين عالم جليل وحاكم متجبر، والتهديد ما خلّاه يخاف، والضحكة اللي خلت الحجاج يتنطط على كرسيه!",
+ "tags": [
+  "سعيد بن جبير",
+  "الحجاج",
+  "قصص إسلامية",
+  "الحلم",
+  "عبرة",
+  "تاريخ"
+ ],
+ "style_used": "stf62607",
+ "video_duration": 44.7,
+ "rendered_at": "2026-12-15T03:37:34Z",
+ "approved": false,
+ "render_minutes": 0.7
 }
