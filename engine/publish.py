@@ -27,7 +27,7 @@ def youtube_upload(video_path, title, description, tags, settings, ai_disclosure
     return vid, priv
 
 
-def notify(title, message, click=None, tags='movie_camera', priority='default'):
+def notify(title, message, click=None, tags='movie_camera', priority='default', actions=None):
     topic = os.environ.get('NTFY_TOPIC', '').strip()
     if not topic:
         print('[notify]', title, message); return
@@ -35,6 +35,7 @@ def notify(title, message, click=None, tags='movie_camera', priority='default'):
     body = {'topic': topic, 'title': title, 'message': message, 'tags': [tags],
             'priority': {'low': 2, 'default': 3, 'high': 4}.get(priority, 3)}
     if click: body['click'] = click
+    if actions: body['actions'] = [{'action': 'view', 'label': l, 'url': u, 'clear': True} for l, u in actions]   # buttons under the notification
     if app: body['icon'] = app.rstrip('/') + '/icon-192.png?v=coffee'   # new address so ntfy fetches the new icon
     try:
         requests.post('https://ntfy.sh/', json=body, timeout=20)

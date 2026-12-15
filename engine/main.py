@@ -2,7 +2,7 @@
 
 actions: process, topic, prepare, render, replan, edit, publish, style, remind, alert
 """
-import shutil, json, os, random, subprocess, sys, tempfile, traceback, datetime
+import shutil, json, os, random, subprocess, sys, tempfile, time, traceback, datetime
 
 from . import store
 from . import ai, planner, render as R
@@ -17,6 +17,13 @@ def link(eid=None):
     except Exception: native = True
     if native: return 'rukn://app/' + (f'ep={eid}' if eid else '')
     return APP_URL + (f'#ep={eid}' if eid and APP_URL else '')
+
+
+def approve_link(eid):
+    """The «أوافق» button under a notification: opens the app, which approves the episode at once."""
+    try: native = store.settings().get('app_links', True)
+    except Exception: native = True
+    return ('rukn://app/' if native else APP_URL + '#') + f'approve={eid}'
 
 
 def good_title(t):
@@ -220,8 +227,21 @@ def edit(eid, arg):
     notify('التعديل جاهز', f"طبّقت: {a.get('request', '')[:80]}", link(eid))
 
 
-def publish(eid):
+def wait_until(iso, most=15):
+    """Sleep until the publish minute (at most `most` minutes), so it goes out on time."""
+    try:
+        t = datetime.datetime.fromisoformat(iso)
+        sec = (t - datetime.datetime.now(t.tzinfo)).total_seconds()
+        if 0 < sec <= most * 60:
+            print(f'waiting {sec / 60:.1f} min for the publish time'); time.sleep(sec)
+    except Exception as e:
+        print('wait skipped:', e)
+
+
+def publish(eid, at=''):
+    if at: wait_until(at)
     s = store.settings(); m = store.meta(eid)
+    if m.get('status') == 'published': print('already published'); return
     video = store.media_find(eid, 'video')
     if not video: render_ep(eid); video = store.media_find(eid, 'video'); m = store.meta(eid)
     desc = (m.get('description') or '').strip()
@@ -278,7 +298,9 @@ def swatches(frames, k=6):
 # ---------------------------------------------------------------- scheduling
 def next_episode():
     s = store.settings(); q = store.queue()
-    days_used = set((store.state().get('days') or {}).values())
+    days = store.state().get('days') or {}
+    today = datetime.datetime.now(__import__('zoneinfo').ZoneInfo(s.get('timezone', 'Asia/Riyadh'))).date().isoformat()
+    days_used = {v for d, v in days.items() if d == today}   # a drawn episode from a day that passed unpublished is used again
     cands = [i for i in q['items'] if store.meta(i).get('status') in ('ready', 'needs_review', 'rendered') and not store.meta(i).get('deleted') and i not in days_used]
     if not cands: return None
     done = [i for i in cands if store.meta(i).get('status') == 'rendered']   # already drawn (factory mode) first
@@ -317,21 +339,41 @@ def prepare(day):
         CUR = eid
         topic(eid)
     CUR = eid
+    try:   # running close to (or after) the publish time: say so, so it doesn't look like nothing is happening
+        tz = __import__('zoneinfo').ZoneInfo(s.get('timezone', 'Asia/Riyadh')); n = datetime.datetime.now(tz)
+        hh, mm = [int(x) for x in str(s.get('publish_time', '18:00')).split(':')[:2]]
+        if n >= n.replace(hour=hh, minute=mm, second=0) - datetime.timedelta(minutes=45) and day == n.date().isoformat():
+            notify('بديت أجهز حلقة اليوم', f"وقت النشر {s.get('publish_time')} قريب، فبنشرها أول ما يخلص الرسم.", link(eid), tags='hourglass')
+    except Exception as e:
+        print('late notice skipped:', e)
     m = store.meta(eid); m['day'] = day; store.save_meta(eid, m)
     st.setdefault('days', {})[day] = eid; store.save_state(st)
     if store.meta(eid).get('status') != 'rendered' or not store.media_find(eid, 'video'):
         render_ep(eid, replan=not os.path.exists(store.ep_file(eid, 'plan.json')))
     m = store.meta(eid)
+    # finished at or after the publish time (e.g. the time was set just before): publish now instead of missing the day
+    tz = __import__('zoneinfo').ZoneInfo(s.get('timezone', 'Asia/Riyadh')); now = datetime.datetime.now(tz)
+    hh, mm = [int(x) for x in str(s.get('publish_time', '18:00')).split(':')[:2]]
+    pub = now.replace(hour=hh, minute=mm, second=0, microsecond=0)
+    allowed = m.get('approved') or s.get('if_no_review') == 'auto' or s.get('factory')
+    if allowed and now >= pub - datetime.timedelta(minutes=15) and day == now.date().isoformat():
+        late = now > pub + datetime.timedelta(minutes=2)
+        publish(eid, pub.isoformat())
+        if late: notify('انتشرت متأخر شوي', f"الرسم خلص الساعة {now:%H:%M} بعد وقت النشر {s.get('publish_time')}، فنشرتها على طول.", link(eid), tags='clock')
+        return
     msg = f"{m.get('title') or 'حلقة اليوم'} جاهزة. "
     msg += 'بتنتظر موافقتك قبل النشر.' if (s.get('if_no_review') == 'wait' and not s.get('factory')) else f"بتنتشر تلقائي الساعة {s.get('publish_time')} لو ما عدّلت."
-    notify('حلقة اليوم جاهزة للمراجعة', msg, link(eid), tags='clapper', priority='high')
+    need = not (m.get('approved') or s.get('if_no_review') == 'auto' or s.get('factory'))
+    notify('حلقة اليوم جاهزة' + (' للمراجعة' if need else ''), msg, link(eid), tags='clapper', priority='high',
+           actions=[('أوافق ✓', approve_link(eid)), ('افتحها', link(eid))] if need else None)
 
 
 def remind(eid):
     st = store.state(); st.setdefault('reminded', {})[store.meta(eid).get('day', '')] = True
     st['reminded'] = dict(list(st['reminded'].items())[-10:]); store.save_state(st)
     m = store.meta(eid)
-    notify('الحلقة تنتظر موافقتك', f"{m.get('title') or 'حلقة اليوم'}: افتح التطبيق ووافق عشان تنتشر", link(eid), tags='hourglass')
+    notify('الحلقة تنتظر موافقتك', f"{m.get('title') or 'حلقة اليوم'}: اضغط «أوافق» وتنتشر على طول", link(eid), tags='hourglass',
+           priority='high', actions=[('أوافق ✓', approve_link(eid)), ('افتحها', link(eid))])
 
 
 def alert():
@@ -401,7 +443,7 @@ def main():
         elif action == 'replan': render_ep(eid, replan=True, hint=arg); notify('رسمت الحلقة من جديد', store.meta(eid).get('title', ''), link(eid))
         elif action == 'edit': edit(eid, arg)
         elif action == 'remix': remix(eid); notify('الصوت جاهز', 'عدّلت صوت الحلقة بدون ما أعيد الرسم', link(eid))
-        elif action == 'publish': publish(eid)
+        elif action == 'publish': publish(eid, arg if str(arg)[:2] == '20' else '')
         elif action == 'style': style(eid)
         elif action == 'remind': remind(eid)
         elif action == 'alert': alert()

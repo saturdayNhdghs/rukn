@@ -1,4 +1,4 @@
-"""Hourly scheduler. Standard library only, so it runs in seconds without installing anything.
+"""Scheduler (runs every 10 minutes). Standard library only, so it runs in seconds without installing anything.
 Prints the action the heavy job should run, as GitHub Actions outputs."""
 import datetime, os, sys
 from zoneinfo import ZoneInfo
@@ -24,6 +24,31 @@ def will_be_3d(s, q):
         return False
 
 
+def others_busy():
+    """Is another job already working? (then this check does nothing, so it never queues a second job behind it)"""
+    import json, urllib.request
+    tok, repo, me = os.environ.get('GH_TOKEN'), os.environ.get('GITHUB_REPOSITORY'), os.environ.get('GITHUB_RUN_ID')
+    if not tok or not repo: return False
+    try:
+        runs = []
+        for st in ('in_progress', 'queued', 'waiting', 'pending'):
+            req = urllib.request.Request(f'https://api.github.com/repos/{repo}/actions/runs?status={st}&per_page=30',
+                                         headers={'Authorization': 'Bearer ' + tok, 'Accept': 'application/vnd.github+json'})
+            runs += json.load(urllib.request.urlopen(req, timeout=15)).get('workflow_runs', [])
+        now = datetime.datetime.now(datetime.timezone.utc)
+        for r in runs:
+            if str(r.get('id')) == str(me) or r.get('name') != 'rukn': continue
+            if r.get('display_title') != 'tick': return True          # something you started from the app
+            t = datetime.datetime.fromisoformat((r.get('run_started_at') or r['created_at']).replace('Z', '+00:00'))
+            if (now - t).total_seconds() > 150: return True            # an earlier check that found work (e.g. drawing today's episode)
+    except Exception as e:
+        print('could not check running jobs:', e)
+    return False
+
+
+EARLY = 11   # minutes: a check this close to publish time starts the upload job, which waits for the exact minute
+
+
 def decide(now=None):
     s = store.settings(); st = store.state(); q = store.queue()
     tz = ZoneInfo(s.get('timezone', 'Asia/Riyadh'))
@@ -42,9 +67,10 @@ def decide(now=None):
             return 'prepare', day, ''
     else:
         m = store.meta(eid); status = m.get('status')
+        allowed = m.get('approved') or s.get('if_no_review') == 'auto' or s.get('factory')
+        if status == 'rendered' and allowed and now >= publish_dt - datetime.timedelta(minutes=EARLY):
+            return 'publish', eid, publish_dt.isoformat()
         if now >= publish_dt and status in ('rendered',):
-            if m.get('approved') or s.get('if_no_review') == 'auto' or s.get('factory'):
-                return 'publish', eid, ''
             if (st.get('reminded') or {}).get(day) is None:
                 return 'remind', eid, ''
         if status == 'failed' and m.get('failed_action') == 'publish' and now >= publish_dt and m.get('retries', 0) < 2:
@@ -56,7 +82,7 @@ def decide(now=None):
 
 
 if __name__ == '__main__':
-    a, i, g = decide()
+    a, i, g = ('', '', '') if others_busy() else decide()
     print('decided:', a or 'nothing', i)
     out = os.environ.get('GITHUB_OUTPUT')
     if out:
