@@ -3,19 +3,16 @@ run-name: "${{ github.event_name == 'workflow_dispatch' && format('{0} {1}', inp
 
 on:
   schedule:
-    - cron: '7 * * * *'        # every hour; the scheduler decides if there is work
+    - cron: '*/10 * * * *'     # every 10 minutes (free for a public repo); the scheduler decides if there is work
   workflow_dispatch:
     inputs:
       action: { description: 'process | topic | render | replan | edit | publish | style | prepare', required: true }
       id:     { description: 'episode or style id', required: false, default: '' }
       arg:    { description: 'extra (json)', required: false, default: '' }
 
-concurrency:
-  group: rukn
-  cancel-in-progress: false
-
 permissions:
   contents: write
+  actions: read
 
 jobs:
   decide:
@@ -33,6 +30,7 @@ jobs:
           IN_ACTION: ${{ inputs.action }}
           IN_ID: ${{ inputs.id }}
           IN_ARG: ${{ inputs.arg }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             {
@@ -47,6 +45,9 @@ jobs:
   work:
     needs: decide
     if: needs.decide.outputs.action != ''
+    concurrency:            # one heavy job at a time; the 10-minute checks don't queue up behind it
+      group: rukn
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:
