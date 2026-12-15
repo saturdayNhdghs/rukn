@@ -21,6 +21,6 @@
  "factory": true,
  "auto_topics": false,
  "cine": {
-  "enabled": false
+  "enabled": true
  }
 }
