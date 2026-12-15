@@ -3,7 +3,7 @@
  "publish_time": "18:00",
  "review_hours": 2,
  "if_no_review": "wait",
- "review_text": true,
+ "review_text": false,
  "alert_threshold": 2,
  "llm_provider": "claude",
  "claude_model": "claude-haiku-5-5",
