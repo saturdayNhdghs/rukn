@@ -14,7 +14,7 @@
  "subscribe_line": true,
  "credit_usd": 5,
  "credit_base": 0,
- "default_style": "city3d",
+ "default_style": "hybrid",
  "tts_pace": "fast",
  "order": "seq",
  "sfx_level": "light",
