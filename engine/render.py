@@ -471,6 +471,15 @@ class Renderer:
         fade = 0.0; white = False
         if Tg < self.intro:
             self.draw_card(c, Tg, self.intro, Tg, 'intro')
+        elif T < self.story_dur and getattr(self, 'cine', None):
+            arr = np.ndarray((H, W, 4), np.uint8, surf.get_data())
+            arr[..., :3] = self.cine.frame(T)[..., ::-1]; surf.mark_dirty()
+            hl = self.cine.holy(T)
+            if hl:   # prophets, messengers, angels: pure light in the empty space the picture keeps for them
+                holy_light(c, hl[0], hl[1], hl[2] * H / 420, T, 0.0)
+            g = cairo.LinearGradient(0, 1420, 0, 1920); g.add_color_stop_rgba(0, 0, 0, 0, 0); g.add_color_stop_rgba(.4, 0, 0, 0, .55); g.add_color_stop_rgba(1, 0, 0, 0, .8)
+            c.rectangle(0, 1420, W, 500); c.set_source(g); c.fill()
+            if T < 0.4 and self.intro > 0: fade = 1 - T / 0.4
         elif T < self.story_dur:
             for i, (t0, t1, sc) in enumerate(self.scenes):
                 if t0 <= T < t1 or (i == len(self.scenes) - 1 and T >= t0):
@@ -527,15 +536,15 @@ def add_sfx(R, wav, tmp, world=None, level='light'):
     if level == 'off': return wav
     try:
         from . import sfx as FX
-        fx = FX.build([(a, b, c) for a, b, c in R.scenes], R.story_dur, R.intro, R.total, os.path.join(tmp, 'fx.wav'), world, level)
+        fx = FX.build([(a, b, c) for a, b, c in (getattr(R, 'scenes_audio', None) or R.scenes)], R.story_dur, R.intro, R.total, os.path.join(tmp, 'fx.wav'), world, level)
         return FX.mix_under(wav, fx, os.path.join(tmp, 'final.wav'))
     except Exception as e:
         print('sound effects skipped:', e); return wav
 
 
 def render(plan, transcript, main_audio, out_path, style=None, mascot=None, lesson='', brand='ركن هادئ',
-           intro_audio=None, outro_audio=None, subscribe=True, preview=False, progress=None, sfx=True):
-    """Render full episode. preview=True makes a small fast version for the app."""
+           intro_audio=None, outro_audio=None, subscribe=True, preview=False, progress=None, sfx=True, cine=None):
+    """Render full episode. preview=True makes a small fast version for the app. cine: a cinematic manifest (paid pictures)."""
     tmp = tempfile.mkdtemp()
     outro_text_dur = 4.5 if (lesson or subscribe) and not outro_audio else 0
     wav, i_d, s_d, o_d = build_audio(main_audio, intro_audio, outro_audio, os.path.join(tmp, 'mix.wav'), outro_pad=outro_text_dur)
@@ -548,6 +557,11 @@ def render(plan, transcript, main_audio, out_path, style=None, mascot=None, less
             R.bgimgs = backgrounds(R.scenes, style, plan.get('era', 'modern'), tmp)
         except Exception as e:
             print('3D backgrounds failed, using drawn ones:', e)
+    if cine:
+        from .cine import Cine
+        man = cine(R) if callable(cine) else cine   # buys the pictures now that the timing is known
+        R.cine = Cine(man, R)
+        R.scenes_audio = R.cine.sound_scenes()
     if sfx: wav = add_sfx(R, wav, tmp, (style or {}).get('world'), sfx if isinstance(sfx, str) else 'light')
     n = int(total * FPS)
     vf = ['-vf', 'scale=540:960'] if preview else []

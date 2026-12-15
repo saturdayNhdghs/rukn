@@ -342,12 +342,18 @@ STYLE_SYS = """You analyse frames from a short video the channel owner likes, pl
  "sky": "sunset" or "day" or "night" (the usual outdoor sky in the frames),
  "line": 0..3 outline thickness around shapes (0 none, 1 thin, 2 medium, 3 thick),
  "shading": "flat" or "soft" or "toon" (how surfaces are shaded),
- "technique": "one short Arabic sentence describing how it is drawn (lines, shading, proportions, camera)"}
-Pick colours that echo the frames. JSON only."""
+ "technique": "one short Arabic sentence describing how it is drawn (lines, shading, proportions, camera)",
+ "dna": {"identity": "<English: what this look IS, e.g. hand-painted anime feature film / photoreal epic / stylized 3D animation>",
+         "palette": "<English colour words>", "lighting": "...", "materials": "...", "textures": "...", "environment": "<the kind of worlds it shows>",
+         "characters": "<how people are designed: proportions, faces, clothing>", "camera": "<shot sizes and moves it likes>", "lens": "...",
+         "composition": "...", "motion": "...", "atmosphere": "...", "vfx": "<particles, glow, rain...>", "quality": "<render quality words>",
+         "negative": "<what must never appear in this look>"}}
+The "dna" is a precise, reusable recipe (English, a short phrase per field) so a picture generator can repaint ANY story in exactly this look.
+Describe the look only, never the video's specific characters, brands or names. JSON only."""
 
 
 def analyse_style(frames, notes, settings):
-    st = ai.chat(STYLE_SYS, 'Owner notes: ' + (notes or 'none'), settings, max_tokens=1200, images=frames)
+    st = ai.chat(STYLE_SYS, 'Owner notes: ' + (notes or 'none'), settings, max_tokens=2200, images=frames)
     pal = {k: _hex(v, None) for k, v in (st.get('palette') or {}).items()}
     return {'name': str(st.get('name', 'ستايل جديد'))[:30], 'notes': str(st.get('notes', ''))[:600] + ('\n' + notes if notes else ''),
             'palette': {k: v for k, v in pal.items() if v}, 'pace': _num(st.get('pace', 1), 0.7, 1.5, 1),
@@ -356,7 +362,8 @@ def analyse_style(frames, notes, settings):
             'engine': {'3d': '3d', 'hybrid': 'hybrid'}.get(str(st.get('engine', '')).lower(), '2d'),
             'sky': st.get('sky') if st.get('sky') in ('sunset', 'day', 'night') else 'sunset',
             'line': int(_num(st.get('line', 2), 0, 3, 2)), 'shading': st.get('shading') if st.get('shading') in ('flat', 'soft', 'toon') else 'soft',
-            'technique': str(st.get('technique', ''))[:160]}
+            'technique': str(st.get('technique', ''))[:160],
+            'dna': {k: str(v)[:200] for k, v in (st.get('dna') or {}).items() if isinstance(v, (str, int, float)) and str(v).strip()}}
 
 
 FIX_SYS = """You correct Arabic speech-to-text output. The audio is a short spoken story (often Egyptian or Gulf dialect, sometimes a sheikh telling a funny story).

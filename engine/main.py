@@ -162,10 +162,36 @@ def render_ep(eid, replan=False, hint=''):
     os.makedirs(cache, exist_ok=True)
     style = {**(style or {}), '_cache': cache}
     import time as _t; _start = _t.time()
-    total = (R3 if use3d else R).render(plan, tr, audio, out, style=style, mascot=s.get('mascot'),
-                     lesson=m.get('lesson', '') if m.get('mascot_outro', s.get('mascot_outro', True)) else '',
-                     brand=s.get('brand', 'ركن هادئ'), intro_audio=intro, outro_audio=outro,
-                     subscribe=s.get('subscribe_line', True) and m.get('mascot_outro', True), sfx=m.get('sfx_level') or s.get('sfx_level', 'light'))
+    kw = dict(style=style, mascot=s.get('mascot'),
+              lesson=m.get('lesson', '') if m.get('mascot_outro', s.get('mascot_outro', True)) else '',
+              brand=s.get('brand', 'ركن هادئ'), intro_audio=intro, outro_audio=outro,
+              subscribe=s.get('subscribe_line', True) and m.get('mascot_outro', True), sfx=m.get('sfx_level') or s.get('sfx_level', 'light'))
+    total = None; cs = s.get('cine') or {}
+    want_cine = (m.get('engine') == 'cine') or ((style or {}).get('engine') == 'cine') or (cs.get('enabled') and m.get('engine') not in ('free', '3d', '2d'))
+    if want_cine:
+        from . import gen, cine as C
+        if not gen.available():
+            print('cinematic engine is on but FAL_KEY is not set: using the free engine')
+        else:
+            try:
+                total = R.render(plan, tr, audio, out, cine=lambda RR: C.prepare(plan, tr, s, style, cache, store, RR), **kw)
+                m = store.meta(eid); m['engine_used'] = 'cine'; store.save_meta(eid, m)
+            except gen.BudgetError as e:
+                print('cinematic engine stopped by the budget:', e)
+                stt = store.state()
+                if stt.get('budget_noted') != datetime.date.today().isoformat():
+                    notify('الميزانية وصلت حدها', f'{e}. رسمت الحلقة بالمحرك المجاني، وما انصرف شي زيادة. تقدر ترفع الحد من الإعدادات.', link(eid), tags='moneybag')
+                    stt['budget_noted'] = datetime.date.today().isoformat(); store.save_state(stt)
+            except Exception as e:
+                import traceback; traceback.print_exc()
+                print('cinematic engine failed, using the free engine:', e)
+            finally:
+                try: gen.save_spend(store, eid)
+                except Exception as e: print('spend not saved:', e)
+    if total is None:
+        total = (R3 if use3d else R).render(plan, tr, audio, out, **kw)
+        if want_cine:
+            m = store.meta(eid); m['engine_used'] = 'free'; store.save_meta(eid, m)
     import cv2  # thumbnail for the app
     cap = cv2.VideoCapture(out); cap.set(cv2.CAP_PROP_POS_MSEC, min(total * 400, 20000)); ok, fr = cap.read()
     if ok: cv2.imwrite(store.media_path(eid, 'thumb.jpg'), cv2.resize(fr, (270, 480)), [cv2.IMWRITE_JPEG_QUALITY, 80])
@@ -283,7 +309,44 @@ def style(sid):
     os.remove(src)
     st.update(res); st['status'] = 'ready'; st['name'] = st.get('owner_name') or res['name']
     store.save_styles(styles)
-    notify('الستايل جاهز', f"انحفظ ستايل: {st['name']}")
+    tested = style_test(sid, quiet=True) if res.get('dna') else False
+    notify('الستايل جاهز', f"انحفظ ستايل: {st['name']}" + ('. وفيه صورة تجربة بالمحرك السينمائي، شوفها في الستايلات.' if tested else ''))
+
+
+def style_test(sid, quiet=False):
+    """A showcase picture of a style with the cinematic engine (the owner's style or a demo one)."""
+    from . import gen, cine as C
+    if not gen.available():
+        if quiet: return False
+        raise RuntimeError('المحرك السينمائي يحتاج مفتاح FAL_KEY في أسرار GitHub')
+    st = dict(C.CINE_STYLES[sid]) if sid in C.CINE_STYLES else next((x for x in store.styles() if x.get('id') == sid), None)
+    if not st: raise RuntimeError('الستايل غير موجود')
+    demo_ = sid in C.CINE_STYLES
+    out = store.media_path('styles', f'{sid}.jpg' if demo_ else f'{sid}_cine.jpg')
+    try:
+        C.demo(store, st, out, use_ref=not demo_)   # a demo style's first picture becomes its own reference later
+        if not demo_:
+            styles = store.styles()
+            for x in styles:
+                if x.get('id') == sid: x['cine_test'] = True
+            store.save_styles(styles)
+        return True
+    except gen.BudgetError as e:
+        if quiet: print('style test skipped:', e); return False
+        raise
+    finally:
+        gen.save_spend(store)
+
+
+def cine_demo(which=''):
+    """Showcase pictures for the demo cinematic styles that don't have one yet."""
+    from . import cine as C
+    ids = [which] if which in C.CINE_STYLES else [k for k in C.CINE_STYLES if not os.path.exists(store.media_path('styles', f'{k}.jpg')) or which == 'all']
+    done = 0
+    for k in ids:
+        try: style_test(k); done += 1
+        except Exception as e: print('demo failed:', k, e)
+    notify('صور الستايلات السينمائية جاهزة', f'رسمت {done} من {len(ids)}. افتح الستايلات وشوفها.', link(), tags='art')
 
 
 def swatches(frames, k=6):
@@ -410,7 +473,7 @@ def save_usage(eid):
 
 
 AR = {'remix': 'تعديل الصوت', 'process': 'التفريغ', 'topic': 'كتابة القصة', 'prepare': 'تجهيز حلقة اليوم', 'render': 'الرسم', 'replan': 'إعادة الرسم',
-      'edit': 'التعديل', 'publish': 'النشر', 'style': 'الستايل', 'remind': 'التذكير', 'alert': 'التنبيه'}
+      'edit': 'التعديل', 'publish': 'النشر', 'style': 'الستايل', 'style_test': 'صورة التجربة', 'cine_demo': 'صور الستايلات', 'remind': 'التذكير', 'alert': 'التنبيه'}
 
 
 BUILTIN_STYLES = {
@@ -450,13 +513,15 @@ def main():
         elif action == 'remix': remix(eid); notify('الصوت جاهز', 'عدّلت صوت الحلقة بدون ما أعيد الرسم', link(eid))
         elif action == 'publish': publish(eid, arg if str(arg)[:2] == '20' else '')
         elif action == 'style': style(eid)
+        elif action == 'style_test': style_test(eid); notify('صورة التجربة جاهزة', 'افتح الستايلات وشوفها', link(), tags='art')
+        elif action == 'cine_demo': cine_demo(eid)
         elif action == 'remind': remind(eid)
         elif action == 'alert': alert()
         else: raise SystemExit('unknown action ' + action)
     except Exception as e:
         traceback.print_exc()
         target = CUR if action == 'prepare' else eid
-        if target and action not in ('style', 'alert'):
+        if target and action not in ('style', 'alert', 'style_test', 'cine_demo'):
             try:
                 m = store.meta(target); set_status(target, 'failed', error=str(e)[:300], failed_action='topic' if action == 'prepare' and m.get('generated') and not m.get('story') else ('render' if action == 'prepare' else action), retries=m.get('retries', 0) + (action == 'publish'))
             except Exception: pass
@@ -468,5 +533,14 @@ def main():
             store.media_commit()
 
 
+
+try:   # the cinematic demo styles are built-in too
+    from .cine import CINE_STYLES as _CS
+    BUILTIN_STYLES.update({k: dict(v) for k, v in _CS.items()})
+except Exception as _e:
+    print('cinematic styles not loaded:', _e)
+
+
 if __name__ == '__main__':
     main()
+
