@@ -1,20 +1,20 @@
 {
  "id": "20261214-7e761c",
- "status": "rendering",
+ "status": "rendered",
  "created": "2026-12-14T22:01:00.148Z",
  "title": "راعي الغنم ودعوة بلسانٍ بلا قلب",
  "source_name": "د عمر عبدالكافي",
  "source_url": "https://youtube.com/shorts/jZg6BE1qtWU?si=k9AIkHAPcbUqEZyi",
  "style": "city3d_night",
  "mascot_outro": true,
- "updated": "2026-12-15T01:41:46Z",
+ "updated": "2026-12-15T02:47:07Z",
  "duration": 41.1,
  "flagged": 0,
  "usage": {
-  "in": 23446,
-  "out": 21072,
+  "in": 34478,
+  "out": 32125,
   "free": 0,
-  "cost": 0.012881
+  "cost": 0.019511
  },
  "text_reviewed": true,
  "lesson": "الإخلاص أن يكون العمل لله وحده، فالدعاء بالقلب قبل اللسان.",
@@ -30,7 +30,7 @@
  ],
  "style_used": "city3d_night",
  "video_duration": 46.9,
- "rendered_at": "2026-12-15T01:38:16Z",
+ "rendered_at": "2026-12-15T02:47:07Z",
  "approved": false,
- "render_minutes": 2.9
+ "render_minutes": 54.6
 }
