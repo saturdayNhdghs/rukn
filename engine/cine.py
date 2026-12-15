@@ -160,26 +160,70 @@ def check(images, shots, settings):
         print('picture check skipped:', e); return [True] * len(shots), [''] * len(shots)
 
 
+# how much money each level spends, and on what (prices per episode of about a minute)
+PROFILES = {
+    'eco_max': {'shots': 8, 'fast': True, 'refs': False, 'sref': False, 'hero': False},    # ~0.15 SAR: quick pictures, our camera does the rest
+    'eco': {'shots': 8, 'fast': False, 'refs': False, 'sref': False, 'hero': False},       # ~0.9 SAR: good pictures, characters kept by description
+    'balanced': {'shots': 10, 'fast': False, 'refs': True, 'sref': True, 'hero': False},   # ~2 SAR: same faces in every shot, the style's own picture as a guide
+    'full': {'shots': 10, 'fast': False, 'refs': True, 'sref': True, 'hero': True},        # ~3 SAR: plus the hero shot as real video
+}
+
+
+def _scene_keys(plan):
+    return [hashlib.sha1(json.dumps(sc, sort_keys=True, default=str).encode()).hexdigest()[:10] for sc in plan.get('scenes', [])]
+
+
+def redirect(old, plan, tr, settings, style, max_shots, changed):
+    """An edit changed some scenes: re-plan only their shots and keep every other shot word for word (so its picture is reused)."""
+    keep = [s for s in old['shots'] if s.get('scene') not in changed]
+    user = (f'Story lines:\n{planner.transcript_lines(tr)}\n\nThe current shot list (keep these EXACTLY, same prompts):\n'
+            + json.dumps({'look': old['look'], 'characters': old['characters'], 'shots': [{k: v for k, v in s.items() if k in ('scene', 'at', 'type', 'prompt', 'chars', 'camera', 'transition', 'grade', 'focus', 'holy', 'hero', 'motion')} for s in old['shots']]}, ensure_ascii=False)
+            + f'\n\nScenes {sorted(changed)} were changed by the owner: their content is now\n'
+            + json.dumps({i: plan['scenes'][i] for i in sorted(changed) if i < len(plan.get('scenes', []))}, ensure_ascii=False)
+            + f'\n\nReturn the full JSON: unchanged shots identical, new shots only for scenes {sorted(changed)}. At most {max_shots} shots.')
+    sl = ai.chat(DIRECTOR, user, settings, max_tokens=7000)
+    shots = [s for s in sl.get('shots', []) if isinstance(s, dict) and s.get('prompt')][:max_shots]
+    if not shots: return old
+    return {**old, 'look': sl.get('look') or old['look'], 'characters': {**old['characters'], **(sl.get('characters') or {})}, 'shots': shots}
+
+
 def prepare(plan, tr, settings, style, cache, store, R):
-    """Plan the shots and buy the pictures (cached: a re-render pays nothing again). Returns the manifest."""
+    """Plan the shots and buy the pictures. Pictures are kept by their exact prompt, so a re-render or an edit
+    pays only for shots that really changed. Returns the manifest."""
     cs = settings.get('cine') or {}
-    max_shots = int(cs.get('shots', 10))
+    prof = PROFILES.get(cs.get('profile', 'eco'), PROFILES['eco'])
+    max_shots = int(cs.get('shots') or prof['shots'])
     d = os.path.join(cache, 'cine'); os.makedirs(d, exist_ok=True)
     mpath = os.path.join(d, 'manifest.json')
-    key = hashlib.sha1(json.dumps([plan.get('scenes'), tr.get('segments', [{}])[-1].get('end'), (style or {}).get('id'), max_shots], sort_keys=True, default=str).encode()).hexdigest()[:12]
+    skeys = _scene_keys(plan)
+    key = hashlib.sha1(json.dumps([tr.get('segments', [{}])[-1].get('end'), (style or {}).get('id'), max_shots, cs.get('profile', 'eco')], sort_keys=True, default=str).encode()).hexdigest()[:12]
     man = json.load(open(mpath)) if os.path.exists(mpath) else None
-    if not man or man.get('key') != key:
-        man = {'key': key, **direct(plan, tr, settings, style, max_shots)}
-        json.dump(man, open(mpath, 'w'), ensure_ascii=False)
+    old = man
+    if man and man.get('key') == key and man.get('scenes') == skeys and not plan.get('_fresh'):
+        pass                                              # nothing changed: everything is reused
+    elif man and man.get('key') == key and len(man.get('scenes') or []) == len(skeys) and not plan.get('_fresh'):
+        changed = {i for i, (a, b) in enumerate(zip(man['scenes'], skeys)) if a != b}
+        print(f'scenes {sorted(changed)} changed: re-planning only their shots')
+        try: man = {**redirect(man, plan, tr, settings, style, max_shots, changed), 'key': key, 'scenes': skeys}
+        except Exception as e: print('partial re-plan failed, planning all again:', e); man = None
+    else:
+        man = None
+    if man is None or not man.get('shots'):
+        man = {'key': key, 'scenes': skeys, 'refs': (old or {}).get('refs', {}) if (old or {}).get('key') == key else {},
+               'lib': (old or {}).get('lib', {}), **direct(plan, tr, settings, style, max_shots)}
+    json.dump(man, open(mpath, 'w'), ensure_ascii=False)
     shots = man['shots']; look = look_of(style) if (style or {}).get('dna') else man['look']
-    sref = style_ref(store, style)
+    sref = style_ref(store, style) if prof['sref'] else None
+    if not prof['hero']:
+        for s in shots: s['hero'] = False
     # the budget: estimate first, refuse before spending
-    refs_needed = [c for c in man['characters'] if sum(c in (s.get('chars') or []) for s in shots) >= 2
+    refs_needed = [c for c in man['characters'] if prof['refs'] and sum(c in (s.get('chars') or []) for s in shots) >= 2
                    and (plan.get('characters', {}).get(c, {}).get('type') != 'light')]
     todo = [s for s in shots if not (s.get('img') and os.path.exists(os.path.join(d, s['img'])))]
-    est = gen.estimate(len([s for s in todo if not set(s.get('chars') or []) & set(refs_needed)]) + len([c for c in refs_needed if c not in (man.get('refs') or {})]),
-                       len([s for s in todo if set(s.get('chars') or []) & set(refs_needed)]),
-                       6 if any(s.get('hero') and not s.get('clip') for s in shots) else 0)
+    plain = len([s for s in todo if not set(s.get('chars') or []) & set(refs_needed)]); new_refs = len([c for c in refs_needed if c not in (man.get('refs') or {})])
+    est = gen.estimate(0 if sref else plain + new_refs,
+                       len([s for s in todo if set(s.get('chars') or []) & set(refs_needed)]) + ((plain + new_refs) if sref else 0),
+                       6 if any(s.get('hero') and not s.get('clip') for s in shots) else 0, fast=prof['fast'])
     left = gen.left_usd(store)
     print(f'cinematic episode: {len(shots)} shots, estimated ${est:.2f} ({est * gen.SAR:.1f} SAR), budget left ${left:.2f}')
     if est > left: raise gen.BudgetError(f'تكلفة الحلقة المتوقعة {est * gen.SAR:.1f} ريال، والباقي من ميزانية الشهر {left * gen.SAR:.1f} ريال')
@@ -198,8 +242,15 @@ def prepare(plan, tr, settings, style, cache, store, R):
         looks = '; '.join(f'{c}: {man["characters"][c]}' for c in (s.get('chars') or []) if c in man['characters'])
         pr = ('Keep this exact character (same face, beard, clothes and colours) and place them in a completely new scene: ' if who else (STYLE_REF if sref else '')) + \
             _clean(s['prompt'], holy_names) + (f'. Characters: {looks}' if looks else '') + (' The marked spot is empty open space bathed in soft light, no person there.' if s.get('holy') else '') + (f'. {fix}' if fix else '') + tail
-        p, url = gen.image(store, pr, os.path.join(d, f's{i:02d}.jpg'), ref_url=man['refs'][who[0]] if who else sref, seed=hash((key, i, retry)) % 100000, retry=retry)
-        s['img'] = os.path.basename(p); s['url'] = url
+        ref = man['refs'][who[0]] if who else sref
+        h = hashlib.sha1(json.dumps([pr, (ref or '')[:200], prof['fast'], retry]).encode()).hexdigest()[:12]
+        lib = man.setdefault('lib', {})
+        if not retry and h in lib and os.path.exists(os.path.join(d, lib[h]['img'])):   # the same picture was bought before
+            s['img'], s['url'] = lib[h]['img'], lib[h]['url']; s['checked'] = lib[h].get('checked', False); s.pop('depth', None); s.pop('clip', None)
+            json.dump(man, open(mpath, 'w'), ensure_ascii=False); return
+        p, url = gen.image(store, pr, os.path.join(d, f'p_{h}.jpg'), ref_url=ref, seed=int(h[:6], 16) % 100000, retry=retry, fast=prof['fast'])
+        s['img'] = os.path.basename(p); s['url'] = url; s.pop('depth', None); s.pop('clip', None)
+        lib[h] = {'img': s['img'], 'url': url}
         json.dump(man, open(mpath, 'w'), ensure_ascii=False)
     for i, s in enumerate(shots):
         if not (s.get('img') and os.path.exists(os.path.join(d, s['img']))): paint(i, s); s.pop('checked', None)
@@ -216,19 +267,25 @@ def prepare(plan, tr, settings, style, cache, store, R):
                     if not ok2[0]: shots[i]['weak'] = True
                 except gen.BudgetError: shots[i]['weak'] = True
             shots[i]['checked'] = True
+            for v in man.get('lib', {}).values():
+                if v['img'] == shots[i]['img']: v['checked'] = True
         json.dump(man, open(mpath, 'w'), ensure_ascii=False)
     # 4) depth maps for the 2.5D camera
     for i, s in enumerate(shots):
         if s.get('url') and not (s.get('depth') and os.path.exists(os.path.join(d, s['depth']))):
-            p = gen.depth(store, s['url'], os.path.join(d, f'd{i:02d}.png'))
+            dn = 'd_' + s['img'].rsplit('.', 1)[0] + '.png'
+            if os.path.exists(os.path.join(d, dn)): s['depth'] = dn; continue
+            p = gen.depth(store, s['url'], os.path.join(d, dn))
             if p: s['depth'] = os.path.basename(p)
     # 5) the hero shot becomes real motion
     for i, s in enumerate(shots):
         if s.get('hero') and not (s.get('clip') and os.path.exists(os.path.join(d, s['clip']))) and not s.get('weak'):
+            cn = 'v_' + s['img'].rsplit('.', 1)[0] + '.mp4'
+            if os.path.exists(os.path.join(d, cn)): s['clip'] = cn; continue
             try:
                 gen.video(store, s['url'], (s.get('motion') or 'subtle natural motion, cloth and dust moving in the wind') + ', slow cinematic camera, no text',
-                          os.path.join(d, f'hero{i:02d}.mp4'), 6)
-                s['clip'] = f'hero{i:02d}.mp4'
+                          os.path.join(d, cn), 6)
+                s['clip'] = cn
             except gen.BudgetError as e:
                 print('hero clip skipped:', e)
             except Exception as e:

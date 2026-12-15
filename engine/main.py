@@ -136,6 +136,7 @@ def render_ep(eid, replan=False, hint=''):
     if replan or not plan:
         plan = planner.make_plan(tr, s, style, hint)
         store.save(plan_path, plan)
+        plan['_fresh'] = True   # «draw it again completely»: the cinematic shots are planned from scratch too
         m = store.meta(eid)
         for k in ('title', 'description', 'lesson'):
             if plan.get(k) and not (good_title(m.get(k)) if k == 'title' else m.get(k)): m[k] = plan[k]
@@ -167,16 +168,35 @@ def render_ep(eid, replan=False, hint=''):
               brand=s.get('brand', 'ركن هادئ'), intro_audio=intro, outro_audio=outro,
               subscribe=s.get('subscribe_line', True) and m.get('mascot_outro', True), sfx=m.get('sfx_level') or s.get('sfx_level', 'light'))
     total = None; cs = s.get('cine') or {}
-    want_cine = (m.get('engine') == 'cine') or ((style or {}).get('engine') == 'cine') or (cs.get('enabled') and m.get('engine') not in ('free', '3d', '2d'))
+    paid_ok = cs.get('enabled') is not False   # the master switch for paid engines
+    want_cine = paid_ok and ((m.get('engine') == 'cine') or ((style or {}).get('engine') == 'cine'))
+    if (style or {}).get('engine') == 'aiworld' and not use3d:
+        from . import gen, aiworld
+        note = {}
+        if not paid_ok: note['why'] = 'المحركات المدفوعة مطفية من الإعدادات'
+        elif not gen.available(): note['why'] = 'مفتاح FAL_KEY مو موجود في أسرار GitHub (أو اسمه غلط)'
+        else: kw['world_ai'] = lambda RR: aiworld.backgrounds(plan, tr, s, style, cache, store, RR.scenes, note)
+        try:
+            total = R.render(plan, tr, audio, out, **kw)
+        finally:
+            try: gen.save_spend(store, eid)
+            except Exception as e: print('spend not saved:', e)
+        m = store.meta(eid); m['engine_used'] = 'aiworld' if note.get('ok') else 'free'; m['cine_why'] = '' if note.get('ok') else note.get('why', '')
+        store.save_meta(eid, m)
+        if not note.get('ok') and note.get('why') and not note.get('budget') and paid_ok:
+            notify('انرسمت بالخلفيات العادية', f"ما قدرت أرسم العالم بالذكاء الاصطناعي: {note['why']}", link(eid), tags='warning')
     if want_cine:
         from . import gen, cine as C
+        why = None
         if not gen.available():
+            why = 'مفتاح FAL_KEY مو موجود في أسرار GitHub (أو اسمه غلط)'
             print('cinematic engine is on but FAL_KEY is not set: using the free engine')
         else:
             try:
                 total = R.render(plan, tr, audio, out, cine=lambda RR: C.prepare(plan, tr, s, style, cache, store, RR), **kw)
-                m = store.meta(eid); m['engine_used'] = 'cine'; store.save_meta(eid, m)
+                m = store.meta(eid); m['engine_used'] = 'cine'; m['cine_why'] = ''; store.save_meta(eid, m)
             except gen.BudgetError as e:
+                why = str(e)
                 print('cinematic engine stopped by the budget:', e)
                 stt = store.state()
                 if stt.get('budget_noted') != datetime.date.today().isoformat():
@@ -184,6 +204,7 @@ def render_ep(eid, replan=False, hint=''):
                     stt['budget_noted'] = datetime.date.today().isoformat(); store.save_state(stt)
             except Exception as e:
                 import traceback; traceback.print_exc()
+                why = f'خطأ في المحرك السينمائي: {str(e)[:200]}'
                 print('cinematic engine failed, using the free engine:', e)
             finally:
                 try: gen.save_spend(store, eid)
@@ -191,7 +212,9 @@ def render_ep(eid, replan=False, hint=''):
     if total is None:
         total = (R3 if use3d else R).render(plan, tr, audio, out, **kw)
         if want_cine:
-            m = store.meta(eid); m['engine_used'] = 'free'; store.save_meta(eid, m)
+            m = store.meta(eid); m['engine_used'] = 'free'; m['cine_why'] = why or ''; store.save_meta(eid, m)
+            if why and 'الميزانية' not in why and 'ميزانية' not in why:
+                notify('انرسمت بالمحرك المجاني', f'ما قدرت أرسمها سينمائي: {why}', link(eid), tags='warning')
     import cv2  # thumbnail for the app
     cap = cv2.VideoCapture(out); cap.set(cv2.CAP_PROP_POS_MSEC, min(total * 400, 20000)); ok, fr = cap.read()
     if ok: cv2.imwrite(store.media_path(eid, 'thumb.jpg'), cv2.resize(fr, (270, 480)), [cv2.IMWRITE_JPEG_QUALITY, 80])
@@ -533,6 +556,15 @@ def main():
             store.media_commit()
 
 
+
+BUILTIN_STYLES.update({   # AI-painted worlds, our own animated characters on top
+    'ai3d': {'id': 'ai3d', 'name': 'عالم AI ثلاثي الأبعاد', 'engine': 'aiworld', 'look': '3d', 'line': 2, 'sky': 'sunset',
+             'notes': 'Flat 2D cartoon characters with clear outlines acting inside rich 3D animated-film worlds painted by AI. Use many different places.',
+             'prefer_bgs': ['desert', 'market', 'house', 'street', 'garden', 'room', 'palace', 'sea']},
+    'ai2d': {'id': 'ai2d', 'name': 'رسم يدوي AI', 'engine': 'aiworld', 'look': '2d', 'line': 2, 'sky': 'sunset',
+             'notes': 'Flat 2D cartoon characters inside hand-painted 2D animation backgrounds painted by AI. Use many different places.',
+             'prefer_bgs': ['desert', 'market', 'house', 'street', 'garden', 'room', 'palace', 'sea']},
+})
 
 try:   # the cinematic demo styles are built-in too
     from .cine import CINE_STYLES as _CS

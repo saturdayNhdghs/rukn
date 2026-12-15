@@ -61,6 +61,9 @@ JSON shape (fill the keys in this order; think through the story first):
 }}
 
 Rules (this is a YouTube Short: it must never be boring):
+- VARIETY: every character must look clearly different (body type, age, skin tone, beard, headwear and clothes colours); never dress two people alike.
+  Vary the places too: move the story through different backgrounds when the words allow (inside/outside, day/night, desert/market/house/garden),
+  and never keep the same background for more than two scenes in a row unless the story stays in one room.
 - Read the WHOLE story first. Then go line by line: what is said in a segment is exactly what is on screen during it.
   If a line mentions people ("his courtiers told him", "the soldiers came", "the people laughed"), those people APPEAR in that scene
   (make a character for them and use "copies" for a group). If it mentions an object (gold, a letter, food, a camel), show the prop.
@@ -204,6 +207,34 @@ def _holy(name, era):
     return era == 'old' and any(n == h or n.startswith(h + ' ') for h in HOLY_OLD)
 
 
+CLOTHES = ['#8C4A2F', '#3F6E5A', '#2F4C7A', '#7A2E3B', '#C9A227', '#5B4A8B', '#D9CBB0', '#1F5C66', '#A0522D', '#6B7F3A', '#E8E2D4', '#4A4A52', '#B5651D', '#8E9AAF']
+HEADCOL = ['#F2EFE6', '#C9302C', '#2B2B36', '#D8C8A8', '#3B5E8C', '#6E4B2A', '#E9D9B5', '#1E1E24']
+
+
+def diversify(chars):
+    """No two people look alike: different clothes colours, headwear colours, skin, and beards for the men."""
+    import random as _r
+    rnd = _r.Random(len(chars) * 7 + sum(len(k) for k in chars))
+    used_top, used_head, used_look = set(), set(), set()
+    skins = ['light', 'tan', 'brown', 'dark']
+    for i, (cid, c) in enumerate(chars.items()):
+        if c.get('type') == 'light': continue
+        if c['top'].upper() in used_top:
+            c['top'] = next((x for x in rnd.sample(CLOTHES, len(CLOTHES)) if x not in used_top), c['top'])
+        used_top.add(c['top'].upper())
+        look = (c['type'], c['head'], c['head_color'].upper())
+        if look in used_look or (c['head'] != 'none' and c['head_color'].upper() in used_head and i > 0):
+            if c['head'] in ('ghutra', 'turban', 'scarf', 'hair'):
+                pool = ['#F2EFE6', '#C9302C', '#E9D9B5', '#D8C8A8', '#B23A3A'] if c['head'] == 'ghutra' else HEADCOL   # a ghutra is white, red or cream
+                c['head_color'] = next((x for x in rnd.sample(pool, len(pool)) if x not in used_head), c['head_color'])
+        used_head.add(c['head_color'].upper()); used_look.add((c['type'], c['head'], c['head_color'].upper()))
+        if i > 0 and all(x.get('skin') == c['skin'] for x in list(chars.values())[:i] if x.get('type') != 'light') and rnd.random() < 0.5:
+            c['skin'] = rnd.choice([k for k in skins if k != c['skin']])
+        if c['type'] in ('man', 'old_man') and not ({'beard', 'mustache'} & set(c['extras'])) and rnd.random() < 0.6:
+            c['extras'] = c['extras'] + [rnd.choice(['beard', 'mustache'])]
+    return chars
+
+
 def sanitize(p, tr):
     n = len(tr['segments'])
     out = {'title': str(p.get('title', ''))[:90], 'description': str(p.get('description', ''))[:600], 'era': 'old' if p.get('era') == 'old' else 'modern',
@@ -219,6 +250,7 @@ def sanitize(p, tr):
                       'extras': [e for e in (c.get('extras') or []) if e in EXTRAS]}
         if _holy(chars[cid]['name'], 'old' if p.get('era') == 'old' else 'modern'): chars[cid]['type'] = 'light'
     if not chars: return fallback(tr)
+    diversify(chars)
     out['characters'] = chars
     sp = [s if s in chars else 'narrator' for s in (p.get('speakers') or [])][:n]
     out['speakers'] = sp + ['narrator'] * (n - len(sp))

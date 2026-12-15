@@ -543,7 +543,7 @@ def add_sfx(R, wav, tmp, world=None, level='light'):
 
 
 def render(plan, transcript, main_audio, out_path, style=None, mascot=None, lesson='', brand='ركن هادئ',
-           intro_audio=None, outro_audio=None, subscribe=True, preview=False, progress=None, sfx=True, cine=None):
+           intro_audio=None, outro_audio=None, subscribe=True, preview=False, progress=None, sfx=True, cine=None, world_ai=None):
     """Render full episode. preview=True makes a small fast version for the app. cine: a cinematic manifest (paid pictures)."""
     tmp = tempfile.mkdtemp()
     outro_text_dur = 4.5 if (lesson or subscribe) and not outro_audio else 0
@@ -557,6 +557,9 @@ def render(plan, transcript, main_audio, out_path, style=None, mascot=None, less
             R.bgimgs = backgrounds(R.scenes, style, plan.get('era', 'modern'), tmp)
         except Exception as e:
             print('3D backgrounds failed, using drawn ones:', e)
+    if world_ai:   # AI-painted places behind our animated characters ({} on any problem: the drawn places are used)
+        bg = world_ai(R)
+        if bg: R.bgimgs = bg
     if cine:
         from .cine import Cine
         man = cine(R) if callable(cine) else cine   # buys the pictures now that the timing is known

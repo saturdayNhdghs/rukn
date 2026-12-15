@@ -12,11 +12,12 @@ SAR = 3.75   # riyals per dollar (fixed peg)
 # models we use, with list prices as a fallback when the live price can't be read (USD)
 MODELS = {
     'img': 'fal-ai/flux/dev',                       # worlds and places: per megapixel
+    'img_fast': 'fal-ai/flux/schnell',              # the economy pictures: about a tenth of the price
     'img_ref': 'fal-ai/flux-pro/kontext',           # the same character again, from a reference picture: per image
     'depth': 'fal-ai/imageutils/depth',             # depth map for the 2.5D camera
     'video': 'fal-ai/ltx-2/image-to-video/fast',    # the hero shot: per second
 }
-LIST_PRICE = {'fal-ai/flux/dev': 0.025, 'fal-ai/flux-pro/kontext': 0.04, 'fal-ai/imageutils/depth': 0.002,
+LIST_PRICE = {'fal-ai/flux/schnell': 0.003, 'fal-ai/flux/dev': 0.025, 'fal-ai/flux-pro/kontext': 0.04, 'fal-ai/imageutils/depth': 0.002,
               'fal-ai/ltx-2/image-to-video/fast': 0.04}
 
 SPENT = {'img': 0.0, 'video': 0.0, 'other': 0.0, 'retries': 0.0}   # this run, by kind (USD)
@@ -128,11 +129,14 @@ def guard(store, usd):
     if usd > left_usd(store): raise BudgetError(f'ميزانية الشهر ما تكفي (${usd:.2f} مطلوبة)')
 
 
-def image(store, prompt, out_jpg, ref_url=None, seed=None, retry=False):
+def image(store, prompt, out_jpg, ref_url=None, seed=None, retry=False, fast=False):
     """One 9:16 picture. With ref_url the same character is kept (Kontext). Returns (path, url)."""
     if ref_url:
         model = MODELS['img_ref']; cost = price(model)
         args = {'prompt': prompt, 'image_url': ref_url, 'aspect_ratio': '9:16', 'output_format': 'jpeg', 'safety_tolerance': '2'}
+    elif fast:
+        model = MODELS['img_fast']; cost = price(model)
+        args = {'prompt': prompt, 'image_size': {'width': 768, 'height': 1344}, 'num_inference_steps': 4, 'enable_safety_checker': True, 'output_format': 'jpeg'}
     else:
         model = MODELS['img']; cost = price(model) * 1   # 768x1344 is just under one megapixel
         args = {'prompt': prompt, 'image_size': {'width': 768, 'height': 1344}, 'num_inference_steps': 28,
@@ -146,7 +150,7 @@ def image(store, prompt, out_jpg, ref_url=None, seed=None, retry=False):
     except Exception as e:
         if not (ref_url or '').startswith('data:'): raise
         print('reference picture refused, painting without it:', e)
-        return image(store, prompt.split(': ', 1)[-1] if prompt.startswith('Use exactly') else prompt, out_jpg, None, seed, retry)
+        return image(store, prompt.split(': ', 1)[-1] if prompt.startswith('Use exactly') else prompt, out_jpg, None, seed, retry, fast)
     charge(store, 'img', cost, retry)
     url = j['images'][0]['url']
     return fetch(url, out_jpg), url
@@ -174,8 +178,8 @@ def video(store, url, prompt, out_mp4, seconds=6):
     return fetch(j['video']['url'], out_mp4)
 
 
-def estimate(n_images, n_ref, hero_seconds, retries=0.15):
+def estimate(n_images, n_ref, hero_seconds, retries=0.15, fast=False):
     """Expected cost of one episode (USD)."""
-    base = n_images * price(MODELS['img']) + n_ref * price(MODELS['img_ref']) + (n_images + n_ref) * price(MODELS['depth']) \
+    base = n_images * price(MODELS['img_fast' if fast else 'img']) + n_ref * price(MODELS['img_ref']) + (n_images + n_ref) * price(MODELS['depth']) \
         + hero_seconds * price(MODELS['video'])
     return round(base * (1 + retries), 3)
