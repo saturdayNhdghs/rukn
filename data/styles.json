@@ -50,6 +50,37 @@
   "id": "stf62607",
   "owner_name": "",
   "owner_notes": "",
-  "status": "analysing"
+  "status": "ready",
+  "name": "غروب القطار",
+  "notes": "Calm, nostalgic lo-fi mood: a lone young man with headphones gazes out a train window at a blurred orange sunset through dark pine silhouettes. Slow, quiet pacing with minimal movement; motion comes from the soft blur of passing trees. Warm amber rim light against a dark interior, with a cozy, melancholic tone.",
+  "palette": {
+   "wall_top": "#2a1d16",
+   "wall_bottom": "#3a2618",
+   "floor": "#1f1510",
+   "rug": "#2b1b12",
+   "chair": "#3a2416",
+   "sky": "#f0922a",
+   "card_top": "#f5a040",
+   "card_bottom": "#7a3b18"
+  },
+  "pace": 0.8,
+  "caption_size": 64,
+  "prefer_bgs": [
+   "garden",
+   "desert"
+  ],
+  "engine": "2d",
+  "sky": "sunset",
+  "line": 2,
+  "shading": "soft",
+  "technique": "رسم أنمي مسطح بخطوط خارجية سميكة نسبياً، مع تظليل ناعم وتوهج برتقالي على حواف الشخصية، وخلفية ضبابية بعمق ميداني، وكاميرا ثابتة بزاوية جانبية قريبة من الشخصية.",
+  "swatches": [
+   "#0E0E07",
+   "#1D180F",
+   "#422B1A",
+   "#F39435",
+   "#C57238",
+   "#7B4724"
+  ]
  }
 ]
