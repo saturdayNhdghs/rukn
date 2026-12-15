@@ -15,5 +15,6 @@
  "credit_usd": 5,
  "credit_base": 0,
  "default_style": "city3d",
- "tts_pace": "fast"
+ "tts_pace": "fast",
+ "order": "random"
 }
