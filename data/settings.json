@@ -19,5 +19,8 @@
  "order": "seq",
  "sfx_level": "light",
  "factory": true,
- "auto_topics": false
+ "auto_topics": false,
+ "cine": {
+  "enabled": true
+ }
 }
