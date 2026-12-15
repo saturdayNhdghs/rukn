@@ -1,25 +1,25 @@
 {
- "title": "قصة الراعي وموسى: معنى الإخلاص لله",
- "description": "راعي غنم في الصحراء يدعو بحرقة، ويمر عليه نبي الله موسى... فماذا سمع منه؟",
+ "title": "راعي الغنم والإخلاص لله",
+ "description": "قصة قصيرة من بني إسرائيل عن راعٍ يدعو بحرقة، ومفاجأة تكشف أين كان قلبه حقًا.",
  "era": "old",
  "tags": [
-  "قصص_الأنبياء",
-  "بني_إسرائيل",
+  "قصص",
+  "بني إسرائيل",
   "الإخلاص",
-  "قصص_إسلامية",
-  "عبرة"
+  "موسى",
+  "قصص قبل النوم"
  ],
- "lesson": "الإخلاص أن تكون لله وبالله ومع الله وفي الله.",
+ "lesson": "الإخلاص أن يكون القلب لله وحده، لا لغيره.",
  "characters": {
   "shepherd": {
    "name": "الراعي",
    "type": "man",
-   "skin": "tan",
-   "top": "#8B5A2B",
-   "bottom": "#5a3e2b",
+   "skin": "brown",
+   "top": "#F5F5F0",
+   "bottom": "#F5F5F0",
    "pattern": "plain",
-   "head": "turban",
-   "head_color": "#e8e0d0",
+   "head": "ghutra",
+   "head_color": "#B22222",
    "extras": [
     "beard"
    ]
@@ -53,11 +53,12 @@
   "narrator",
   "voice",
   "musa",
-  "voice",
-  "voice",
-  "voice",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
   "shepherd",
-  "voice",
+  "shepherd",
   "narrator",
   "narrator"
  ],
@@ -72,7 +73,7 @@
    "actors": [
     {
      "id": "shepherd",
-     "x": 0.35,
+     "x": 0.4,
      "pose": "stand",
      "facing": "right",
      "arms": "raise",
@@ -83,27 +84,25 @@
     },
     {
      "id": "musa",
-     "x": [
-      0.85,
-      0.6
-     ],
+     "x": 0.75,
      "pose": "stand",
      "facing": "left",
      "arms": "rest",
      "expr": "normal",
      "enter": "right",
      "exit": "none",
-     "extras": [],
-     "move": [
-      0.0,
-      0.6
-     ]
+     "extras": []
     }
    ],
    "props": [
     {
+     "type": "flock",
+     "x": 0.15,
+     "at": 0.0
+    },
+    {
      "type": "palm",
-     "x": 0.85,
+     "x": 0.88,
      "at": 0.0
     }
    ],
@@ -135,16 +134,69 @@
     {
      "type": "speech",
      "on": "shepherd",
-     "at": 0.1,
-     "text": "لو الأمر إليّ!"
+     "at": 0.0,
+     "text": "لو الأمر إليّ لاستجبت"
     }
    ],
    "effects": [],
    "sfx": [],
-   "changes": []
+   "changes": [
+    {
+     "id": "shepherd",
+     "at": 0.5,
+     "expr": "sparkle"
+    }
+   ]
   },
   {
    "from": 2,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "two",
+   "focus": "musa",
+   "actors": [
+    {
+     "id": "shepherd",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "talk",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "musa",
+     "x": 0.7,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "shimmer-medium-sparkle",
+     "at": 0.3
+    }
+   ],
+   "changes": [
+    {
+     "id": "musa",
+     "at": 0.6,
+     "expr": "normal"
+    }
+   ]
+  },
+  {
+   "from": 3,
    "bg": "desert",
    "night": false,
    "dream": false,
@@ -167,38 +219,35 @@
     {
      "type": "speech",
      "on": "musa",
-     "at": 0.2,
+     "at": 0.0,
      "text": "خلقت العبادة ولا أنا؟"
     },
     {
      "type": "question",
      "on": "musa",
-     "at": 0.6,
-     "until": 0.9
+     "at": 0.5
     }
    ],
    "effects": [],
-   "sfx": [],
-   "changes": [
+   "sfx": [
     {
-     "id": "musa",
-     "at": 0.6,
-     "expr": "surprised",
-     "arms": "think"
+     "id": "pop-medium-bubble",
+     "at": 0.0
     }
-   ]
+   ],
+   "changes": []
   },
   {
    "from": 4,
    "bg": "desert",
    "night": false,
    "dream": false,
-   "camera": "close",
+   "camera": "two",
    "focus": "musa",
    "actors": [
     {
-     "id": "musa",
-     "x": 0.5,
+     "id": "shepherd",
+     "x": 0.25,
      "pose": "stand",
      "facing": "right",
      "arms": "talk",
@@ -212,13 +261,36 @@
     {
      "type": "speech",
      "on": "musa",
-     "at": 0.2,
+     "at": 0.0,
      "text": "أنت يا رب"
+    },
+    {
+     "type": "star",
+     "x": 0.5,
+     "at": 0.2,
+     "y": 0.3
     }
    ],
-   "effects": [],
-   "sfx": [],
-   "changes": []
+   "effects": [
+    {
+     "type": "flash",
+     "at": 0.0,
+     "until": 0.3
+    }
+   ],
+   "sfx": [
+    {
+     "id": "cinematic-drum-big",
+     "at": 0.0
+    }
+   ],
+   "changes": [
+    {
+     "id": "musa",
+     "at": 0.5,
+     "expr": "happy"
+    }
+   ]
   },
   {
    "from": 5,
@@ -233,7 +305,7 @@
      "x": 0.3,
      "pose": "stand",
      "facing": "right",
-     "arms": "rest",
+     "arms": "lap",
      "expr": "sad",
      "enter": "none",
      "exit": "none",
@@ -253,16 +325,21 @@
    ],
    "props": [
     {
-     "type": "speech",
-     "on": "voice",
-     "at": 0.3,
-     "text": "قلبه عند غنمه"
+     "type": "thought",
+     "on": "shepherd",
+     "at": 0.1,
+     "icon": "heart_sheep"
     },
     {
-     "type": "question",
-     "on": "shepherd",
-     "at": 0.6,
-     "until": 0.8
+     "type": "flock",
+     "x": 0.8,
+     "at": 0.1
+    },
+    {
+     "type": "heart",
+     "x": 0.5,
+     "at": 0.4,
+     "y": 0.3
     }
    ],
    "effects": [],
@@ -272,9 +349,57 @@
      "id": "shepherd",
      "at": 0.5,
      "expr": "sad",
-     "arms": "rest"
+     "arms": "lap"
     }
    ]
+  },
+  {
+   "from": 7,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "two",
+   "focus": "shepherd",
+   "actors": [
+    {
+     "id": "shepherd",
+     "x": 0.35,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "cheeks",
+     "expr": "scared",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "musa",
+     "x": 0.7,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "talk",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "sweat",
+     "on": "shepherd",
+     "at": 0.2
+    }
+   ],
+   "effects": [
+    {
+     "type": "shake",
+     "at": 0.3,
+     "until": 0.5
+    }
+   ],
+   "sfx": [],
+   "changes": []
   },
   {
    "from": 8,
@@ -289,7 +414,7 @@
      "x": 0.5,
      "pose": "stand",
      "facing": "right",
-     "arms": "talk",
+     "arms": "point",
      "expr": "normal",
      "enter": "none",
      "exit": "none",
@@ -300,14 +425,8 @@
     {
      "type": "speech",
      "on": "shepherd",
-     "at": 0.2,
-     "text": "99% لله!"
-    },
-    {
-     "type": "exclaim",
-     "on": "shepherd",
-     "at": 0.7,
-     "until": 0.9
+     "at": 0.1,
+     "text": "99% لله، و1% ليشوفني"
     }
    ],
    "effects": [],
@@ -315,8 +434,8 @@
    "changes": [
     {
      "id": "shepherd",
-     "at": 0.6,
-     "expr": "surprised",
+     "at": 0.7,
+     "expr": "sad",
      "arms": "cheeks"
     }
    ]
@@ -334,7 +453,7 @@
      "x": 0.3,
      "pose": "stand",
      "facing": "right",
-     "arms": "think",
+     "arms": "cheeks",
      "expr": "sad",
      "enter": "none",
      "exit": "none",
@@ -346,7 +465,7 @@
      "pose": "stand",
      "facing": "left",
      "arms": "point",
-     "expr": "normal",
+     "expr": "angry",
      "enter": "none",
      "exit": "none",
      "extras": []
@@ -355,9 +474,9 @@
    "props": [
     {
      "type": "speech",
-     "on": "voice",
-     "at": 0.2,
-     "text": "خلّي محمد يديك"
+     "on": "musa",
+     "at": 0.3,
+     "text": "الإخلاص يا راعي"
     }
    ],
    "effects": [],
@@ -369,50 +488,15 @@
      "expr": "sad",
      "arms": "cheeks"
     }
-   ]
-  },
-  {
-   "from": 10,
-   "bg": "desert",
-   "night": false,
-   "dream": false,
-   "camera": "wide",
-   "focus": "shepherd",
-   "actors": [
-    {
-     "id": "shepherd",
-     "x": 0.35,
-     "pose": "stand",
-     "facing": "right",
-     "arms": "raise",
-     "expr": "happy",
-     "enter": "none",
-     "exit": "none",
-     "extras": []
-    },
+   ],
+   "changes": [
     {
      "id": "musa",
-     "x": 0.7,
-     "pose": "stand",
-     "facing": "left",
-     "arms": "hold",
-     "expr": "happy",
-     "enter": "none",
-     "exit": "fade",
-     "extras": []
+     "at": 0.5,
+     "expr": "normal",
+     "arms": "rest"
     }
-   ],
-   "props": [
-    {
-     "type": "hearts",
-     "on": "shepherd",
-     "at": 0.3,
-     "until": 0.9
-    }
-   ],
-   "effects": [],
-   "sfx": [],
-   "changes": []
+   ]
   },
   {
    "from": 11,
@@ -427,17 +511,58 @@
      "x": 0.4,
      "pose": "stand",
      "facing": "right",
-     "arms": "hold",
+     "arms": "rest",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "musa",
+     "x": 0.7,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
      "expr": "happy",
      "enter": "none",
      "exit": "fade",
      "extras": []
     }
    ],
+   "props": [
+    {
+     "type": "flock",
+     "x": 0.15,
+     "at": 0.0
+    },
+    {
+     "type": "palm",
+     "x": 0.88,
+     "at": 0.0
+    },
+    {
+     "type": "heart",
+     "x": 0.5,
+     "at": 0.5,
+     "y": 0.3
+    }
+   ],
    "props": [],
    "effects": [],
-   "sfx": [],
-   "changes": []
+   "sfx": [
+    {
+     "id": "celebration-applause-small",
+     "at": 0.6
+    }
+   ],
+   "changes": [
+    {
+     "id": "shepherd",
+     "at": 0.4,
+     "expr": "love",
+     "arms": "hold"
+    }
+   ]
   }
  ]
 }
