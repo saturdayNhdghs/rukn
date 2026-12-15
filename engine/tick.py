@@ -43,7 +43,7 @@ def decide(now=None):
     else:
         m = store.meta(eid); status = m.get('status')
         if now >= publish_dt and status in ('rendered',):
-            if m.get('approved') or s.get('if_no_review') == 'auto':
+            if m.get('approved') or s.get('if_no_review') == 'auto' or s.get('factory'):
                 return 'publish', eid, ''
             if (st.get('reminded') or {}).get(day) is None:
                 return 'remind', eid, ''

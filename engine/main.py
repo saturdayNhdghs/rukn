@@ -12,6 +12,10 @@ APP_URL = os.environ.get('APP_URL', '')
 
 
 def link(eid=None):
+    """Tapping a notification opens the Android app itself (rukn://), never a web page."""
+    try: native = store.settings().get('app_links', True)
+    except Exception: native = True
+    if native: return 'rukn://app/' + (f'ep={eid}' if eid else '')
     return APP_URL + (f'#ep={eid}' if eid and APP_URL else '')
 
 
@@ -51,8 +55,14 @@ def process(eid):
     tr = planner.fix_transcript(tr, s, ctx)
     store.save(store.ep_file(eid, 'transcript.json'), tr)
     flagged = sum(1 for x in tr['segments'] if x.get('flag'))
-    st = 'needs_review' if s.get('review_text', True) else 'ready'
+    factory = bool(s.get('factory'))
+    st = 'needs_review' if (s.get('review_text', True) and not factory) else 'ready'
     set_status(eid, st, duration=tr['segments'][-1]['end'] if tr['segments'] else 0, flagged=flagged)
+    if factory:   # factory mode: transcribe -> draw straight away, no review
+        global CUR; CUR = eid
+        render_ep(eid, replan=True)
+        notify('حلقة جاهزة', f"{store.meta(eid).get('title') or 'مقطع جديد'}: انرسمت وتنتظر دورها في النشر", link(eid))
+        return
     if st == 'needs_review':
         notify('النص جاهز للمراجعة', f"{m.get('title') or 'مقطع جديد'}: {len(tr['segments'])} سطر، منها {flagged} تحتاج نظرة", link(eid))
 
@@ -268,10 +278,12 @@ def swatches(frames, k=6):
 # ---------------------------------------------------------------- scheduling
 def next_episode():
     s = store.settings(); q = store.queue()
-    cands = [i for i in q['items'] if store.meta(i).get('status') in ('ready', 'needs_review') and not store.meta(i).get('deleted')]
+    days_used = set((store.state().get('days') or {}).values())
+    cands = [i for i in q['items'] if store.meta(i).get('status') in ('ready', 'needs_review', 'rendered') and not store.meta(i).get('deleted') and i not in days_used]
     if not cands: return None
+    done = [i for i in cands if store.meta(i).get('status') == 'rendered']   # already drawn (factory mode) first
     ready = [i for i in cands if store.meta(i).get('status') == 'ready']
-    pool = ready or cands
+    pool = done or ready or cands
     return random.choice(pool) if s.get('order') == 'random' else pool[0]
 
 
@@ -307,10 +319,11 @@ def prepare(day):
     CUR = eid
     m = store.meta(eid); m['day'] = day; store.save_meta(eid, m)
     st.setdefault('days', {})[day] = eid; store.save_state(st)
-    render_ep(eid, replan=not os.path.exists(store.ep_file(eid, 'plan.json')))
+    if store.meta(eid).get('status') != 'rendered' or not store.media_find(eid, 'video'):
+        render_ep(eid, replan=not os.path.exists(store.ep_file(eid, 'plan.json')))
     m = store.meta(eid)
     msg = f"{m.get('title') or 'حلقة اليوم'} جاهزة. "
-    msg += 'بتنتظر موافقتك قبل النشر.' if s.get('if_no_review') == 'wait' else f"بتنتشر تلقائي الساعة {s.get('publish_time')} لو ما عدّلت."
+    msg += 'بتنتظر موافقتك قبل النشر.' if (s.get('if_no_review') == 'wait' and not s.get('factory')) else f"بتنتشر تلقائي الساعة {s.get('publish_time')} لو ما عدّلت."
     notify('حلقة اليوم جاهزة للمراجعة', msg, link(eid), tags='clapper', priority='high')
 
 
