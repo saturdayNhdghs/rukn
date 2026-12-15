@@ -32,12 +32,12 @@
  "video_duration": 93.4,
  "rendered_at": "2026-12-15T18:51:30Z",
  "approved": false,
- "render_minutes": 9.0,
+ "render_minutes": 9,
  "gen_cost": {
   "usd": 0.5507,
   "img": 0.545,
-  "video": 0.0,
-  "retries": 0.0,
+  "video": 0,
+  "retries": 0,
   "other": 0.0057
  },
  "cine_why": ""
