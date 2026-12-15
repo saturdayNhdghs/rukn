@@ -1,22 +1,36 @@
 {
  "id": "20261215-fd01b2",
- "status": "ready",
+ "status": "rendered",
  "created": "2026-12-15T03:47:15.058Z",
- "title": "",
+ "title": "الخليفة الذي بكى على رعيته",
  "source_name": "",
  "source_url": "",
  "style": "cine_3d",
  "mascot_outro": false,
- "updated": "2026-12-15T03:48:24Z",
+ "updated": "2026-12-15T18:08:55Z",
  "duration": 91.52,
  "flagged": 0,
  "usage": {
-  "in": 779,
-  "out": 1676,
+  "in": 11491,
+  "out": 11283,
   "free": 0,
-  "cost": 0.000916
+  "cost": 0.006791
  },
  "text_reviewed": true,
- "lesson": "",
- "q3d": "high"
+ "lesson": "من تحمّل أمانة الرعية خاف الله فيهم ولم يغفل عنهم.",
+ "q3d": "high",
+ "description": "خليفة عاش في زمن قديم، دخل غرفته وحده، فلاحظت زوجته أمرًا غريبًا في وجهه… فماذا كان يفكر فيه؟",
+ "tags": [
+  "قصص إسلامية",
+  "عمر بن عبد العزيز",
+  "الخليفة",
+  "العدل",
+  "قصص عبرة"
+ ],
+ "style_used": "cine_3d",
+ "engine_used": "free",
+ "video_duration": 93.4,
+ "rendered_at": "2026-12-15T18:08:55Z",
+ "approved": false,
+ "render_minutes": 1.9
 }

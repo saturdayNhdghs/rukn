@@ -1,0 +1,274 @@
+{
+ "title": "الخليفة الذي بكى على رعيته",
+ "description": "خليفة عاش في زمن قديم، دخل غرفته وحده، فلاحظت زوجته أمرًا غريبًا في وجهه… فماذا كان يفكر فيه؟",
+ "era": "old",
+ "tags": [
+  "قصص إسلامية",
+  "عمر بن عبد العزيز",
+  "الخليفة",
+  "العدل",
+  "قصص عبرة"
+ ],
+ "lesson": "من تحمّل أمانة الرعية خاف الله فيهم ولم يغفل عنهم.",
+ "characters": {
+  "umar": {
+   "name": "عمر بن عبد العزيز",
+   "type": "man",
+   "skin": "tan",
+   "top": "#F4E9D8",
+   "bottom": "#2f2f3a",
+   "pattern": "plain",
+   "head": "turban",
+   "head_color": "#1F6F6B",
+   "extras": [
+    "beard"
+   ]
+  },
+  "fatima": {
+   "name": "فاطمة بنت عبد الملك",
+   "type": "woman",
+   "skin": "light",
+   "top": "#E07A5F",
+   "bottom": "#2f2f3a",
+   "pattern": "plain",
+   "head": "scarf",
+   "head_color": "#F2CC8F",
+   "extras": []
+  }
+ },
+ "speakers": [
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "fatima",
+  "narrator",
+  "fatima",
+  "fatima",
+  "fatima",
+  "fatima",
+  "fatima",
+  "fatima",
+  "fatima",
+  "fatima",
+  "umar",
+  "umar",
+  "umar",
+  "umar",
+  "umar",
+  "umar",
+  "umar",
+  "umar",
+  "umar",
+  "umar",
+  "umar",
+  "umar",
+  "umar"
+ ],
+ "scenes": [
+  {
+   "from": 0,
+   "bg": "house",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "focus": "umar",
+   "actors": [
+    {
+     "id": "umar",
+     "x": [
+      0.1,
+      0.5
+     ],
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "left",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.0,
+      0.7
+     ]
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": []
+  },
+  {
+   "from": 2,
+   "bg": "room",
+   "night": true,
+   "dream": false,
+   "camera": "wide",
+   "focus": "umar",
+   "actors": [
+    {
+     "id": "umar",
+     "x": 0.4,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "cushion"
+    }
+   ],
+   "props": [
+    {
+     "type": "lamp",
+     "x": 0.8,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": []
+  },
+  {
+   "from": 3,
+   "bg": "room",
+   "night": true,
+   "dream": false,
+   "camera": "two",
+   "focus": "fatima",
+   "actors": [
+    {
+     "id": "umar",
+     "x": 0.35,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "cushion"
+    },
+    {
+     "id": "fatima",
+     "x": [
+      0.85,
+      0.65
+     ],
+     "pose": "stand",
+     "facing": "left",
+     "arms": "talk",
+     "expr": "normal",
+     "enter": "right",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.0,
+      0.5
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "lamp",
+     "x": 0.8,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": []
+  },
+  {
+   "from": 6,
+   "bg": "room",
+   "night": true,
+   "dream": false,
+   "camera": "two",
+   "focus": "umar",
+   "actors": [
+    {
+     "id": "fatima",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "talk",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "umar",
+     "x": 0.65,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "think",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "cushion"
+    }
+   ],
+   "props": [
+    {
+     "type": "lamp",
+     "x": 0.85,
+     "at": 0.0
+    },
+    {
+     "type": "heart",
+     "x": 0.6,
+     "at": 0.8,
+     "y": 0.35,
+     "scale": 0.6,
+     "until": 0.95
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "umar",
+     "at": 0.3,
+     "expr": "sad",
+     "arms": "think"
+    },
+    {
+     "id": "",
+     "at": 0.45,
+     "camera": "close",
+     "focus": "umar"
+    },
+    {
+     "id": "umar",
+     "at": 0.55,
+     "expr": "sad",
+     "arms": "cheeks"
+    },
+    {
+     "id": "",
+     "at": 0.7,
+     "camera": "two",
+     "focus": "fatima"
+    },
+    {
+     "id": "fatima",
+     "at": 0.8,
+     "expr": "sad",
+     "arms": "cheeks"
+    },
+    {
+     "id": "",
+     "at": 0.9,
+     "camera": "close",
+     "focus": "umar"
+    }
+   ]
+  }
+ ]
+}
