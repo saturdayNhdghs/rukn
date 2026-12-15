@@ -7,14 +7,14 @@
  "source_url": "",
  "style": "ai2d",
  "mascot_outro": false,
- "updated": "2026-12-15T18:51:30Z",
+ "updated": "2026-12-15T19:01:33Z",
  "duration": 91.52,
  "flagged": 0,
  "usage": {
-  "in": 69056,
-  "out": 60587,
+  "in": 82599,
+  "out": 73847,
   "free": 0,
-  "cost": 0.037199
+  "cost": 0.045183
  },
  "text_reviewed": true,
  "lesson": "من تحمّل أمانة الرعية خاف الله فيهم ولم يغفل عنهم.",
@@ -30,14 +30,14 @@
  "style_used": "ai2d",
  "engine_used": "aiworld",
  "video_duration": 93.4,
- "rendered_at": "2026-12-15T18:51:30Z",
+ "rendered_at": "2026-12-15T19:01:33Z",
  "approved": false,
- "render_minutes": 9,
+ "render_minutes": 6.2,
  "gen_cost": {
-  "usd": 0.5507,
-  "img": 0.545,
-  "video": 0,
-  "retries": 0,
+  "usd": 0.6507,
+  "img": 0.645,
+  "video": 0.0,
+  "retries": 0.0,
   "other": 0.0057
  },
  "cine_why": ""
