@@ -1,4 +1,5 @@
 name: rukn
+run-name: "${{ github.event_name == 'workflow_dispatch' && format('{0} {1}', inputs.action, inputs.id) || 'tick' }}"
 
 on:
   schedule:
