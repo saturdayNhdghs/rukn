@@ -14,7 +14,7 @@
  "subscribe_line": true,
  "credit_usd": 5,
  "credit_base": 0,
- "default_style": "hybrid",
+ "default_style": "toon3d",
  "tts_pace": "fast",
  "order": "seq",
  "sfx_level": "light",
