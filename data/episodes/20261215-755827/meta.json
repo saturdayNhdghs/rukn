@@ -8,14 +8,14 @@
  "style": "hybrid",
  "mascot_outro": true,
  "q3d": "high",
- "updated": "2026-12-15T03:37:34Z",
+ "updated": "2026-12-15T13:34:35Z",
  "duration": 41.52,
  "flagged": 0,
  "usage": {
-  "in": 12012,
-  "out": 11787,
+  "in": 23864,
+  "out": 22775,
   "free": 0,
-  "cost": 0.007095
+  "cost": 0.013774
  },
  "text_reviewed": true,
  "lesson": "الحلم والثبات أقوى من الظلم والتهديد.",
@@ -28,9 +28,9 @@
   "عبرة",
   "تاريخ"
  ],
- "style_used": "stf62607",
+ "style_used": "hybrid",
  "video_duration": 44.7,
- "rendered_at": "2026-12-15T03:37:34Z",
+ "rendered_at": "2026-12-15T13:34:34Z",
  "approved": false,
- "render_minutes": 0.7
+ "render_minutes": 2.8
 }
