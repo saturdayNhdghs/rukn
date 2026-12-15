@@ -1,13 +1,13 @@
 {
  "id": "20261214-7e761c",
- "status": "rendered",
+ "status": "published",
  "created": "2026-12-14T22:01:00.148Z",
  "title": "راعي الغنم ودعوة بلسانٍ بلا قلب",
  "source_name": "د عمر عبدالكافي",
  "source_url": "https://youtube.com/shorts/jZg6BE1qtWU?si=k9AIkHAPcbUqEZyi",
  "style": "city3d_night",
  "mascot_outro": true,
- "updated": "2026-12-15T03:19:24Z",
+ "updated": "2026-12-15T14:09:33Z",
  "duration": 41.1,
  "flagged": 0,
  "usage": {
@@ -32,5 +32,9 @@
  "video_duration": 46.9,
  "rendered_at": "2026-12-15T03:19:24Z",
  "approved": true,
- "render_minutes": 25.5
+ "render_minutes": 25.5,
+ "day": "2026-12-15",
+ "youtube_id": "XO__19YP5VE",
+ "privacy": "public",
+ "published_at": "2026-12-15T14:09:33Z"
 }
