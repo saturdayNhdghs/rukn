@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')
 from engine import store  # noqa: E402  (store uses the standard library only)
 
 
-THREE_D = {'badia3d', 'city3d', 'city3d_night'}
+THREE_D = {'badia3d', 'city3d', 'city3d_night'}   # 'hybrid' draws only a few 3D backgrounds, so it is quick
 
 
 def will_be_3d(s, q):

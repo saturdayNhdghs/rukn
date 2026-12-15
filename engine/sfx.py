@@ -156,13 +156,16 @@ AMB = {'desert': 'desert', 'street': 'city', 'market': 'market', 'house': 'city'
 LEVEL = {'desert': 0.16, 'city': 0.14, 'market': 0.13, 'sea': 0.17, 'garden': 0.13, 'room': 0.06, 'night': 0.10}
 
 
-def build(scenes, story_dur, intro, total, out_wav, world=None):
+def build(scenes, story_dur, intro, total, out_wav, world=None, level='light'):
     """scenes: [(t0, t1, scene_dict)] in story time. Returns path of the effects track (same length as the video)."""
     n = int(total * SR) + SR; mix = np.zeros(n, np.float32)
 
+    master = {'off': 0.0, 'light': 0.32, 'normal': 0.6}.get(level, 0.32)
+    light = level != 'normal'
+
     def put(x, at, gain):
         s = int(max(at, 0) * SR); e = min(n, s + len(x))
-        if e > s: mix[s:e] += x[: e - s] * gain
+        if e > s: mix[s:e] += x[: e - s] * gain * master
 
     def hit(sid, at, gain=1.0, fallback=None):
         """Place a library sound so its sync point lands exactly on `at`."""
@@ -174,24 +177,25 @@ def build(scenes, story_dur, intro, total, out_wav, world=None):
         d = t1 - t0 + 0.6
         kind = 'night' if sc.get('night') and sc.get('bg') not in ('room', 'palace') else AMB.get(world if world == 'city' and sc.get('bg') in ('street', 'house', 'market') else sc.get('bg', 'room'), 'room')
         b = bed(kind, d) * _env(int(d * SR) + 1, 0.3, 0.5)
-        put(b, intro + t0 - 0.2, LEVEL.get(kind, 0.1) * 0.75)
+        put(b, intro + t0 - 0.2, LEVEL.get(kind, 0.1) * (0.45 if light else 0.75))
         T0 = intro + t0; dur = t1 - t0
-        if i == 0: hit('boom-hit-soft', T0 + 0.05, 0.55)
-        else: hit('whoosh-medium-soft', T0, 0.8, whoosh())
-        if sc.get('camera') == 'close' and i > 0: hit('swish-soft', T0 + 0.12, 0.5)
+        if i == 0: hit('boom-hit-soft', T0 + 0.05, 0.35)
+        elif not light or i % 2 == 0 or sc.get('dream'): hit('whoosh-medium-soft', T0, 0.5, whoosh())   # light: a soft whoosh on every other cut
         for e in sc.get('effects') or []:
             at = T0 + float(e.get('at', 0) or 0) * dur; ty = e.get('type')
-            if ty in ('shake', 'fight'): hit('impact-deep-hard', at, 0.9, impact())
-            elif ty == 'flash': hit('riser-2s-soft', at, 0.7, riser()); hit('cinematic-drum-big', at, 0.8, impact(0.8))
-            elif ty == 'door_open': put(door(), at, 0.6); hit('foley-wood-touch', at, 0.6)
-        for p in sc.get('props') or []:
-            at = T0 + float(p.get('at', 0) or 0) * dur; ty = p.get('type')
-            if ty in ('thought', 'speech'): hit('pop-medium-bubble', at, 0.7, pop())
-            elif ty in ('coins', 'money_bag', 'chest'): hit('money-coins-pour', at, 0.6, sparkle())
-            elif ty in ('star', 'heart', 'key', 'crown'): hit('shimmer-medium-sparkle', at, 0.6, sparkle())
-        for x in sc.get('sfx') or []:   # sounds the director chose for this moment
-            hit(x.get('id'), T0 + float(x.get('at', 0) or 0) * dur, 0.85)
-    if total - (intro + story_dur) > 1: hit('shimmer-long-soft', intro + story_dur + 0.2, 0.5)
+            if ty in ('shake', 'fight'): hit('impact-medium-firm' if light else 'impact-deep-hard', at, 0.7, impact())
+            elif ty == 'flash': hit('cinematic-drum-big', at, 0.55, impact(0.8)) if light else (hit('riser-2s-soft', at, 0.6, riser()), hit('cinematic-drum-big', at, 0.7))
+            elif ty == 'door_open': hit('foley-wood-touch', at, 0.6, door())
+        if not light:
+            for p in sc.get('props') or []:
+                at = T0 + float(p.get('at', 0) or 0) * dur; ty = p.get('type')
+                if ty in ('thought', 'speech'): hit('pop-medium-bubble', at, 0.5, pop())
+                elif ty in ('coins', 'money_bag', 'chest'): hit('money-coins-pour', at, 0.5, sparkle())
+                elif ty in ('star', 'heart', 'key', 'crown'): hit('shimmer-medium-sparkle', at, 0.5, sparkle())
+        for x in (sc.get('sfx') or [])[: 1 if light else 3]:   # the director's chosen sound for this moment
+            hit(x.get('id'), T0 + float(x.get('at', 0) or 0) * dur, 0.7)
+    if total - (intro + story_dur) > 1: hit('shimmer-long-soft', intro + story_dur + 0.2, 0.4)
+    if master == 0: mix[:] = 0
     import wave
     pcm = (np.clip(mix, -1, 1) * 32767).astype(np.int16)
     with wave.open(out_wav, 'wb') as w:
@@ -202,7 +206,7 @@ def build(scenes, story_dur, intro, total, out_wav, world=None):
 def mix_under(voice_wav, fx_wav, out_wav):
     """Voice on top; effects duck automatically when someone speaks."""
     fc = ('[1:a]aformat=channel_layouts=stereo,volume=1.0[fx];[0:a]asplit=2[v][sc];'
-          '[fx][sc]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[fxd];'
+          '[fx][sc]sidechaincompress=threshold=0.02:ratio=10:attack=15:release=500[fxd];'
           '[v][fxd]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[out]')
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', voice_wav, '-i', fx_wav, '-filter_complex', fc, '-map', '[out]', out_wav], check=True)
     return out_wav

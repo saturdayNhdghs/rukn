@@ -277,6 +277,15 @@ def glow(sc):
         print('glow skipped:', e)
 
 
+def gold():
+    """Polished gold: metallic and shiny."""
+    m = bpy.data.materials.get('gold_metal')
+    if m: return m
+    m = mat('gold_metal', hex2('#E0B04A'), rough=0.22)
+    m.node_tree.nodes['Principled BSDF'].inputs['Metallic'].default_value = 1.0
+    return m
+
+
 def noline(ob):
     """Keep an object out of the ink outlines (used for the light figures)."""
     col = bpy.data.collections.get('noline')

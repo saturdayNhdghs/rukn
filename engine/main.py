@@ -141,11 +141,14 @@ def render_ep(eid, replan=False, hint=''):
     use3d = (style or {}).get('engine') == '3d' or m.get('engine') == '3d'
     if use3d: from . import render3d as R3
     if use3d: style = {**(style or {}), 'q3d': m.get('q3d') or s.get('quality_3d', 'high'), 'budget_min': float(s.get('render_budget_min', 110))}
+    cache = os.path.dirname(store.media_path(eid, 'cache/x'))   # finished scenes are kept here: later edits redraw only what changed
+    os.makedirs(cache, exist_ok=True)
+    style = {**(style or {}), '_cache': cache}
     import time as _t; _start = _t.time()
     total = (R3 if use3d else R).render(plan, tr, audio, out, style=style, mascot=s.get('mascot'),
                      lesson=m.get('lesson', '') if m.get('mascot_outro', s.get('mascot_outro', True)) else '',
                      brand=s.get('brand', 'ركن هادئ'), intro_audio=intro, outro_audio=outro,
-                     subscribe=s.get('subscribe_line', True) and m.get('mascot_outro', True), sfx=s.get('sfx', True))
+                     subscribe=s.get('subscribe_line', True) and m.get('mascot_outro', True), sfx=m.get('sfx_level') or s.get('sfx_level', 'light'))
     import cv2  # thumbnail for the app
     cap = cv2.VideoCapture(out); cap.set(cv2.CAP_PROP_POS_MSEC, min(total * 400, 20000)); ok, fr = cap.read()
     if ok: cv2.imwrite(store.media_path(eid, 'thumb.jpg'), cv2.resize(fr, (270, 480)), [cv2.IMWRITE_JPEG_QUALITY, 80])
@@ -158,8 +161,47 @@ def render_ep(eid, replan=False, hint=''):
     return plan
 
 
+SOUND_WORDS = ('مؤثر', 'المؤثرات', 'اصوات', 'أصوات', 'الصوت', 'موسيقى', 'ساوند', 'sfx')
+
+
+def sound_request(text):
+    """'remove the sound effects' -> 'off', 'lower them' -> 'light', 'make them clearer' -> 'normal'; None if not about sound."""
+    t = text or ''
+    if not any(w in t for w in SOUND_WORDS): return None
+    if any(w in t for w in ('الغ', 'ألغ', 'شيل', 'احذف', 'بدون', 'وقف', 'امسح', 'لا تحط')): return 'off'
+    if any(w in t for w in ('ارفع', 'زيد', 'زود', 'علّ', 'اوضح', 'أوضح', 'واضح')): return 'normal'
+    if any(w in t for w in ('خفف', 'اخفض', 'أخفض', 'وطي', 'نزّل', 'نزل', 'قلل', 'هادي', 'خفيف')): return 'light'
+    return None
+
+
+def remix(eid):
+    """Rebuild only the sound (voice + effects at the episode's level) and put it on the finished picture: takes seconds."""
+    s = store.settings(); m = store.meta(eid)
+    video = store.media_find(eid, 'video')
+    if not video: return render_ep(eid)
+    tr = store.load(store.ep_file(eid, 'transcript.json')); plan = store.load(store.ep_file(eid, 'plan.json'))
+    tmp = tempfile.mkdtemp()
+    intro = store.media_find(eid, 'intro'); outro = store.media_find(eid, 'outro')
+    lesson = m.get('lesson', '') if m.get('mascot_outro', s.get('mascot_outro', True)) else ''
+    subscribe = s.get('subscribe_line', True) and m.get('mascot_outro', True)
+    wav, i_d, s_d, o_d = R.build_audio(_audio(eid), intro, outro, os.path.join(tmp, 'mix.wav'), outro_pad=4.5 if (lesson or subscribe) and not outro else 0)
+    rr = R.Renderer(plan, tr, find_style(m, s), None, lesson, s.get('brand', 'ركن هادئ'), i_d, o_d, None, s_d, subscribe)
+    wav = R.add_sfx(rr, wav, tmp, (find_style(m, s) or {}).get('world'), m.get('sfx_level') or s.get('sfx_level', 'light'))
+    out = os.path.join(tmp, 'v.mp4')
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', video, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
+                    '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', out], check=True)
+    shutil.move(out, video)
+    set_status(eid, 'rendered', rendered_at=store.now_iso())
+
+
 def edit(eid, arg):
     a = json.loads(arg or '{}'); s = store.settings()
+    lvl = sound_request(a.get('request', ''))
+    if lvl:   # only the sound changes: no new drawing
+        m = store.meta(eid); m['sfx_level'] = lvl; store.save_meta(eid, m)
+        remix(eid)
+        notify('التعديل جاهز', {'off': 'شلت المؤثرات الصوتية', 'light': 'خففت المؤثرات الصوتية', 'normal': 'وضّحت المؤثرات الصوتية'}[lvl], link(eid))
+        return
     tr = store.load(store.ep_file(eid, 'transcript.json'))
     plan = store.load(store.ep_file(eid, 'plan.json')) or planner.make_plan(tr, s)
     new = planner.edit_plan(plan, tr, int(a.get('scene', -1)), a.get('request', ''), s)
@@ -307,12 +349,12 @@ def save_usage(eid):
         print('usage not saved:', e)
 
 
-AR = {'process': 'التفريغ', 'topic': 'كتابة القصة', 'prepare': 'تجهيز حلقة اليوم', 'render': 'الرسم', 'replan': 'إعادة الرسم',
+AR = {'remix': 'تعديل الصوت', 'process': 'التفريغ', 'topic': 'كتابة القصة', 'prepare': 'تجهيز حلقة اليوم', 'render': 'الرسم', 'replan': 'إعادة الرسم',
       'edit': 'التعديل', 'publish': 'النشر', 'style': 'الستايل', 'remind': 'التذكير', 'alert': 'التنبيه'}
 
 
 BUILTIN_STYLES = {
-    'badia3d': {'id': 'badia3d', 'name': 'بادية ثلاثي الأبعاد', 'engine': '3d', 'world': 'badia', 'sky': 'sunset', 'line': 2,
+    'badia3d': {'id': 'badia3d', 'name': 'بادية 3D', 'engine': '3d', 'world': 'badia', 'sky': 'sunset', 'line': 2,
                 'notes': 'Bedouin/rural Gulf world: desert, farms, palms, tents, mud houses. Show every person, animal or object mentioned. '
                          'Prefer bgs desert, house, street, market, room, palace.', 'prefer_bgs': ['desert', 'house', 'market', 'room', 'palace']},
     'city3d': {'id': 'city3d', 'name': 'مدينة واقعية', 'engine': '3d', 'world': 'city', 'sky': 'sunset', 'line': 0,
@@ -321,6 +363,12 @@ BUILTIN_STYLES = {
     'city3d_night': {'id': 'city3d_night', 'name': 'مدينة بالليل', 'engine': '3d', 'world': 'city', 'sky': 'night', 'line': 0,
                      'notes': 'The same modern city at night: lit windows, street lamps, neon shop signs. Prefer bgs street, market, room.',
                      'prefer_bgs': ['street', 'market', 'room']},
+    'hybrid_badia': {'id': 'hybrid_badia', 'name': 'عالم 3D · بادية', 'engine': 'hybrid', 'world': 'badia', 'sky': 'sunset', 'line': 3,
+                     'notes': 'Flat 2D cartoon characters with bold outlines in a 3D Bedouin and old-Arabia world: desert, tents, palms, flocks, mud towns.',
+                     'prefer_bgs': ['desert', 'market', 'house', 'garden', 'room', 'palace']},
+    'hybrid': {'id': 'hybrid', 'name': 'عالم 3D · مدينة', 'engine': 'hybrid', 'world': 'city', 'sky': 'sunset', 'line': 3,
+               'notes': 'Flat 2D cartoon characters with bold outlines inside a rich 3D world (real grass, sea, sky, shiny gold, real shadows). '
+                        'Show every person, place and object mentioned.', 'prefer_bgs': ['garden', 'market', 'desert', 'palace', 'room', 'sea', 'street']},
     'classic2d': None,
 }
 
@@ -339,6 +387,7 @@ def main():
         elif action == 'render': render_ep(eid); notify('المعاينة جاهزة', store.meta(eid).get('title', ''), link(eid))
         elif action == 'replan': render_ep(eid, replan=True, hint=arg); notify('رسمت الحلقة من جديد', store.meta(eid).get('title', ''), link(eid))
         elif action == 'edit': edit(eid, arg)
+        elif action == 'remix': remix(eid); notify('الصوت جاهز', 'عدّلت صوت الحلقة بدون ما أعيد الرسم', link(eid))
         elif action == 'publish': publish(eid)
         elif action == 'style': style(eid)
         elif action == 'remind': remind(eid)

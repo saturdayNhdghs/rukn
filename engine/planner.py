@@ -17,9 +17,10 @@ SFX_MENU = {   # professional CC0 sounds (wyzowl sfx-kit); the director picks th
     'celebration-applause-small': 'praise, applause', 'celebration-popper': 'celebration, wedding, good news',
     'notification-failure-fall': 'comic failure, plan backfires', 'mechanical-lock-heavy': 'lock, prison, heavy door shuts',
     'foley-wood-touch': 'knock on a door or wood', 'foley-fabric-slide': 'sneaking, clothes rustle'}
-PROPS = ['throne', 'scroll', 'coins', 'chest', 'money_bag', 'sack', 'table', 'tea', 'food', 'book', 'lamp', 'door', 'heart', 'star', 'phone', 'key', 'camel', 'palm']
+PROPS = ['throne', 'scroll', 'coins', 'chest', 'money_bag', 'sack', 'table', 'tea', 'food', 'book', 'lamp', 'door', 'heart', 'star', 'phone', 'key', 'camel', 'palm',
+         'sheep', 'flock', 'goat', 'cow', 'horse', 'dog', 'cat', 'birds']
 HEAD_PROPS = ['question', 'exclaim', 'hearts', 'dizzy', 'sweat', 'thought', 'speech']
-ICONS = ['storm', 'heart', 'coin', 'sea', 'food', 'house', 'idea', 'question']
+ICONS = ['storm', 'heart', 'coin', 'sea', 'food', 'house', 'idea', 'question', 'sheep', 'flock', 'goat', 'cow', 'camel', 'horse', 'heart_sheep', 'money', 'family', 'moon']
 EFFECTS = ['shake', 'fight', 'flash', 'rain', 'door_open']
 HEADS = ['hair', 'beanie', 'cap', 'ghutra', 'turban', 'scarf', 'none']
 EXTRAS = ['mask', 'beard', 'mustache', 'glasses', 'crown', 'bandage', 'sweat', 'tear']
@@ -73,6 +74,14 @@ Rules (this is a YouTube Short: it must never be boring):
   Gulf man = white thobe (no "bottom") + ghutra/shmagh; Egyptian villager = galabiya (no "bottom", head "none" or "turban");
   modern man = shirt "top" + trousers "bottom" + head "hair"; old men get "beard"; kings get "crown"; thieves a "mask";
   women: abaya/dress "top" + "scarf" head in a fitting colour; children are boy/girl. Use different skins and colours per character.
+- Be a CREATIVE director: turn hidden meanings into pictures. If a line says someone's heart or mind is with something
+  ("his heart is with his sheep", "he only thinks of money"), show it: a "thought" bubble with the right icon (heart_sheep, flock, money, family...)
+  and/or a cut-away scene to that thing (the flock grazing, the money). Show every animal and object that is mentioned (flock, camel, goat...).
+  Memories and imagination are "dream" scenes. Small symbolic touches (hearts, question marks, sweat, stars) make it feel alive.
+- ACT the feelings like a good animator: every actor has an "expr" that fits the line (happy, sad, angry, scared, surprised, love, hurt...),
+  use "changes" to switch faces at the emotional beat (surprise -> sad, angry -> calm), give listeners a REACTION face to what they hear,
+  and pick arms that sell the feeling (sad -> "lap", angry -> "angry", shock -> "raise", fear -> "cheeks"). Touching moments get a slow close-up.
+- Sound effects are subtle: use "sfx" only for a clear, important sound (0 or 1 per scene).
 - Max 3 different characters per scene (groups via "copies" do not count). Same look for a character in every scene. Spread actors x 0.15-0.85.
 - A lying character (pose lie) needs x 0.4-0.6. Characters who talk face each other. Sitting needs a seat.
 - The narrator/storyteller is NOT drawn unless he is part of the events.
@@ -329,7 +338,7 @@ STYLE_SYS = """You analyse frames from a short video the channel owner likes, pl
 {"name": "short Arabic name", "notes": "English notes for the scene director about mood, pace and look",
  "palette": {"wall_top": "#hex", "wall_bottom": "#hex", "floor": "#hex", "rug": "#hex", "chair": "#hex", "sky": "#hex", "card_top": "#hex", "card_bottom": "#hex"},
  "pace": 0.8..1.4, "caption_size": 60..84, "prefer_bgs": subset of ["room","palace","house","street","market","desert","sea","garden"],
- "engine": "3d" if the frames are 3D-rendered (depth, lighting, shadows, 3D models), otherwise "2d",
+ "engine": "3d" if everything is 3D-rendered, "hybrid" if the characters are flat 2D cartoons but the places are 3D-rendered (depth, real light and shadows), otherwise "2d",
  "sky": "sunset" or "day" or "night" (the usual outdoor sky in the frames),
  "line": 0..3 outline thickness around shapes (0 none, 1 thin, 2 medium, 3 thick),
  "shading": "flat" or "soft" or "toon" (how surfaces are shaded),
@@ -344,7 +353,7 @@ def analyse_style(frames, notes, settings):
             'palette': {k: v for k, v in pal.items() if v}, 'pace': _num(st.get('pace', 1), 0.7, 1.5, 1),
             'caption_size': int(_num(st.get('caption_size', 70), 56, 90, 70)),
             'prefer_bgs': [b for b in (st.get('prefer_bgs') or []) if b in BGS],
-            'engine': '3d' if str(st.get('engine', '')).lower() == '3d' else '2d',
+            'engine': {'3d': '3d', 'hybrid': 'hybrid'}.get(str(st.get('engine', '')).lower(), '2d'),
             'sky': st.get('sky') if st.get('sky') in ('sunset', 'day', 'night') else 'sunset',
             'line': int(_num(st.get('line', 2), 0, 3, 2)), 'shading': st.get('shading') if st.get('shading') in ('flat', 'soft', 'toon') else 'soft',
             'technique': str(st.get('technique', ''))[:160]}

@@ -210,6 +210,70 @@ class Renderer:
         v = float(self.env[i]) if i >= 0 else 0
         return min(1.0, v * 1.1) if v > 0.12 else 0.0
 
+    def head_props(self, c, sc, u, T, heads):
+        """Thought and speech bubbles, hearts, question marks… next to a head (used by 2D, hybrid and 3D)."""
+        for p in sc.get('props', []):
+            if not p.get('on'): continue
+            if p['on'] not in heads: continue
+            a = pop(u, p.get('at', 0)) * (1 - ease((u - p.get('until', 2)) / 0.05))
+            if a <= 0: continue
+            hx, hy = heads[p['on']]; typ = p.get('type')
+            if typ == 'question': D.qmark(c, hx + 40, hy - 180, a)
+            elif typ == 'exclaim': D.bang(c, hx + 40, hy - 170, a)
+            elif typ == 'hearts':
+                for i in range(4):
+                    q = ((T * 0.8) + i * 0.25) % 1
+                    D.heart(c, hx + 60 * math.sin(i * 2 + T * 3), hy - 120 - q * 260, 26 + (i * 7) % 14)
+            elif typ == 'dizzy':
+                for i in range(3):
+                    ang = T * 4 + i * 2 * PI / 3
+                    D.star(c, hx + 100 * math.cos(ang), hy - 80 + 26 * math.sin(ang), 20, ang)
+            elif typ == 'sweat':
+                c.new_path(); c.move_to(hx + 90, hy - 60); c.curve_to(hx + 105, hy - 35, hx + 110, hy - 20, hx + 95, hy - 15)
+                c.curve_to(hx + 80, hy - 20, hx + 83, hy - 35, hx + 90, hy - 60); D.fs(c, D.hexc('#8fd3ff'), 3)
+            elif typ == 'thought':
+                zoom = max(c.get_matrix()[0], 0.5); k = min(1.0, 1.1 / zoom)   # in close-ups the bubble stays bubble-sized on screen
+                tx = hx + 150 * k; ty = hy - 330 * k
+                x0, y0 = c.device_to_user(250, 200); x1, _ = c.device_to_user(W - 250, 0)
+                tx = min(max(tx, x0), x1); ty = max(ty, y0)
+                c.save(); c.translate(tx, ty); c.scale(k, k); c.translate(-tx, -ty)
+                D.thought(c, tx, ty, p.get('icon', 'question'), min(1, a), T); c.restore()
+            elif typ == 'speech':
+                text = str(p.get('text', ''))[:40]
+                img = self.text_cached(('sp', text), lambda: wrap_block(text, 800, 64, (20, 16, 30, 255), 520))
+                bw, bh = img.shape[1] + 80, img.shape[0] + 50
+                bx = min(max(hx, bw / 2 + 30), W - bw / 2 - 30); by = max(hy - 260, c.device_to_user(0, 200)[1])
+                D.speech_box(c, bx, by, bw, bh, hx, hy - 110, a)
+                dx, dy = c.user_to_device(bx, by)
+                self.overlays.append((img, int(dx - img.shape[1] / 2), int(dy - img.shape[0] / 2 - 4), a))
+
+    def _blit_bg(self, c, path):
+        if not hasattr(self, '_bgsurf'): self._bgsurf = {}
+        s = self._bgsurf.get(path)
+        if s is None:
+            import cv2
+            im = cv2.imread(path)
+            bgra = np.ascontiguousarray(np.dstack([im, np.full(im.shape[:2], 255, np.uint8)]))
+            s = (cairo.ImageSurface.create_for_data(memoryview(bgra.reshape(-1)), cairo.FORMAT_RGB24, im.shape[1], im.shape[0], im.shape[1] * 4), bgra)
+            self._bgsurf[path] = s
+        surf = s[0]
+        c.save(); c.scale(W / surf.get_width(), H / surf.get_height())
+        c.set_source_surface(surf, 0, 0); c.get_source().set_filter(cairo.FILTER_GOOD); c.paint(); c.restore()
+
+    def _shadow(self, c, spec, st, interior, night):
+        """Shadow of the 2D character cast on the 3D ground, matching the scene light (long and soft at sunset, short indoors)."""
+        x, yf = st['x'], st['y']
+        shx, sy, a = (0.3, -0.18, 0.38) if interior else ((0.2, -0.22, 0.22) if night else (0.9, -0.32, 0.45))
+        c.save()
+        c.translate(x, yf); c.transform(cairo.Matrix(1, 0, shx, sy, 0, 0)); c.translate(-x, -yf)
+        c.push_group()
+        D.person(c, spec, x, yf, st['scale'], st['facing'], st['pose'], st['phase'], st['arms'],
+                 st['expr'], 0, 0, 0.8, st['bob'], st['lean'], st['osc'])
+        pat = c.pop_group()
+        for dx, k in ((0, 1.0), (4, 0.45), (-4, 0.45)):   # same light as the 3D world; a little softness at the edges
+            c.save(); c.translate(dx, 0); c.set_source_rgba(0.06, 0.04, 0.03, a * k); c.mask(pat); c.restore()
+        c.restore()
+
     def text_cached(self, key, fn):
         if key not in self._txt: self._txt[key] = fn()
         return self._txt[key]
@@ -258,7 +322,10 @@ class Renderer:
         for ef in sc.get('effects', []):
             if ef.get('type') == 'door_open':
                 a = ef.get('at', 0.5); door = ease((u - a) / 0.08) - ease((u - ef.get('until', a + 0.3)) / 0.08)
-        D.bg(c, bgname, T, self.pal, night, door)
+        if getattr(self, 'bgimgs', None) and id(sc) in self.bgimgs:
+            self._blit_bg(c, self.bgimgs[id(sc)])   # hybrid: rich 3D world behind the 2D characters
+        else:
+            D.bg(c, bgname, T, self.pal, night, door)
         fight = None; fight_ids = set()
         for ef in sc.get('effects', []):
             if ef.get('type') == 'fight' and ef.get('at', 0) <= u <= ef.get('until', 1):
@@ -277,6 +344,8 @@ class Renderer:
             spec = st['spec']
             if st['alpha'] < 1:
                 c.push_group()
+            if getattr(self, 'bgimgs', None) and spec.get('type') != 'light' and st['alpha'] >= 1:
+                self._shadow(c, spec, st, interior, night)
             if spec.get('type') == 'light':   # prophets, messengers, angels: light, never a body or a face
                 holy_light(c, st['x'], st['y'], st['scale'], T, st['mouth'])
             else:
@@ -288,41 +357,15 @@ class Renderer:
         if fight:
             D.fight_cloud(c, T, float(fight.get('x', 0.45)) * W, floor - 250)
         # head-attached props
-        for p in sc.get('props', []):
-            if not p.get('on'): continue
-            if p['on'] not in heads: continue
-            a = pop(u, p.get('at', 0)) * (1 - ease((u - p.get('until', 2)) / 0.05))
-            if a <= 0: continue
-            hx, hy = heads[p['on']]; typ = p.get('type')
-            if typ == 'question': D.qmark(c, hx + 40, hy - 180, a)
-            elif typ == 'exclaim': D.bang(c, hx + 40, hy - 170, a)
-            elif typ == 'hearts':
-                for i in range(4):
-                    q = ((T * 0.8) + i * 0.25) % 1
-                    D.heart(c, hx + 60 * math.sin(i * 2 + T * 3), hy - 120 - q * 260, 26 + (i * 7) % 14)
-            elif typ == 'dizzy':
-                for i in range(3):
-                    ang = T * 4 + i * 2 * PI / 3
-                    D.star(c, hx + 100 * math.cos(ang), hy - 80 + 26 * math.sin(ang), 20, ang)
-            elif typ == 'sweat':
-                c.new_path(); c.move_to(hx + 90, hy - 60); c.curve_to(hx + 105, hy - 35, hx + 110, hy - 20, hx + 95, hy - 15)
-                c.curve_to(hx + 80, hy - 20, hx + 83, hy - 35, hx + 90, hy - 60); D.fs(c, D.hexc('#8fd3ff'), 3)
-            elif typ == 'thought':
-                tx = min(max(hx + 120, 320), 700)
-                D.thought(c, tx, hy - 330, p.get('icon', 'question'), min(1, a), T)
-            elif typ == 'speech':
-                text = str(p.get('text', ''))[:40]
-                img = self.text_cached(('sp', text), lambda: wrap_block(text, 800, 64, (20, 16, 30, 255), 520))
-                bw, bh = img.shape[1] + 80, img.shape[0] + 50
-                bx = min(max(hx, bw / 2 + 30), W - bw / 2 - 30); by = hy - 260
-                D.speech_box(c, bx, by, bw, bh, hx, hy - 110, a)
-                dx, dy = c.user_to_device(bx, by)
-                self.overlays.append((img, int(dx - img.shape[1] / 2), int(dy - img.shape[0] / 2 - 4), a))
+        self.head_props(c, sc, u, T, heads)
         if sc.get('dream'):
             g = cairo.RadialGradient(540, 960, 400, 540, 960, 1100); g.add_color_stop_rgba(0, 1, 1, 1, 0); g.add_color_stop_rgba(1, .85, .9, 1, .85)
             c.rectangle(-200, -200, W + 400, H + 400); c.set_source(g); c.fill()
         if bgname == 'sea':
-            D.waves(c, T, 1240, D.hexc('#1f4f8f'), 40, 2); D.waves(c, T, 1420, D.hexc('#163f78'), 34, 4, 0.015)
+            hyb = bool(getattr(self, 'bgimgs', None))
+            if hyb: c.push_group()
+            D.waves(c, T, 1240, D.hexc('#1F6E8C' if hyb else '#1f4f8f'), 40, 2); D.waves(c, T, 1420, D.hexc('#185a74' if hyb else '#163f78'), 34, 4, 0.015)
+            if hyb: c.pop_group_to_source(); c.paint_with_alpha(0.8)
         for ef in sc.get('effects', []):
             if ef.get('type') == 'rain':
                 rnd = random.Random(int(T * 20))
@@ -480,10 +523,11 @@ def build_audio(main_audio, intro=None, outro=None, out_wav=None, outro_pad=0.0,
     return out_wav, intro_d, story_d, outro_d
 
 
-def add_sfx(R, wav, tmp, world=None):
+def add_sfx(R, wav, tmp, world=None, level='light'):
+    if level == 'off': return wav
     try:
         from . import sfx as FX
-        fx = FX.build([(a, b, c) for a, b, c in R.scenes], R.story_dur, R.intro, R.total, os.path.join(tmp, 'fx.wav'), world)
+        fx = FX.build([(a, b, c) for a, b, c in R.scenes], R.story_dur, R.intro, R.total, os.path.join(tmp, 'fx.wav'), world, level)
         return FX.mix_under(wav, fx, os.path.join(tmp, 'final.wav'))
     except Exception as e:
         print('sound effects skipped:', e); return wav
@@ -498,7 +542,13 @@ def render(plan, transcript, main_audio, out_path, style=None, mascot=None, less
     env = envelope(wav)
     R = Renderer(plan, transcript, style, mascot, lesson, brand, i_d, o_d, env, s_d, subscribe)
     total = R.total
-    if sfx: wav = add_sfx(R, wav, tmp, (style or {}).get('world'))
+    if (style or {}).get('engine') == 'hybrid':
+        try:
+            from .render3d import backgrounds
+            R.bgimgs = backgrounds(R.scenes, style, plan.get('era', 'modern'), tmp)
+        except Exception as e:
+            print('3D backgrounds failed, using drawn ones:', e)
+    if sfx: wav = add_sfx(R, wav, tmp, (style or {}).get('world'), sfx if isinstance(sfx, str) else 'light')
     n = int(total * FPS)
     vf = ['-vf', 'scale=540:960'] if preview else []
     crf = '28' if preview else '20'

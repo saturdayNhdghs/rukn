@@ -429,12 +429,65 @@ def prop(c, kind, x, y, s=1.0, t=0.0, arg=None):
         for dx in (-80, -40, 50, 90): limb(c, [(dx, -130), (dx, 0)], 22, hexc('#b88e58'))
         limb(c, [(110, -190), (170, -300)], 34, hexc('#c8a06a')); ell(c, 190, -305, 40, 26); fs(c, hexc('#c8a06a'))
         circ(c, 200, -315, 5); c.set_source_rgb(*INK); c.fill()
+    elif kind in ('sheep', 'goat', 'cow', 'dog', 'cat', 'horse'):
+        animal(c, kind, 0, 0, 1.0, t)
+    elif kind == 'flock':   # a few sheep grazing together
+        for i, (dx, dy, sc_) in enumerate(((-150, -20, 0.8), (40, -35, 0.75), (180, -10, 0.85), (-30, 10, 0.95))):
+            animal(c, 'sheep', dx, dy, sc_, t + i * 0.7, -1 if i % 2 else 1)
+    elif kind == 'birds':
+        for i in range(4):
+            bx = -150 + i * 90 + 30 * math.sin(t + i); by = -520 - 40 * math.sin(t * 1.3 + i * 2); w2 = 26 + 8 * math.sin(t * 8 + i)
+            c.new_path(); c.move_to(bx - w2, by); c.curve_to(bx - w2 / 2, by - 18, bx - 6, by - 14, bx, by); c.curve_to(bx + 6, by - 14, bx + w2 / 2, by - 18, bx + w2, by)
+            c.set_source_rgb(*INK); _lw(c, 6); c.stroke()
     elif kind == 'palm':
         limb(c, [(0, 0), (10, -200), (25, -380)], 34, hexc('#8a5a3c'))
         for a in range(6):
             ang = -PI / 2 + (a - 2.5) * 0.55
             c.new_path(); c.move_to(25, -380); c.curve_to(25 + 90 * math.cos(ang - .3), -380 + 90 * math.sin(ang - .3), 25 + 170 * math.cos(ang), -380 + 120 * math.sin(ang) + 60, 25 + 200 * math.cos(ang), -380 + 140 * math.sin(ang) + 90)
             c.set_source_rgb(*INK); _lw(c, 30); c.stroke_preserve(); c.set_source_rgb(*hexc('#3e8a4f')); _lw(c, 20); c.stroke()
+    c.restore()
+
+
+def animal(c, kind, x, y, s=1.0, t=0.0, face=1):
+    """Simple cartoon animals standing on the floor at (x, y). face: 1 looks right, -1 left."""
+    c.save(); c.translate(x, y); c.scale(s * face, s)
+    bob = 3 * math.sin(t * 3)
+    if kind == 'sheep':
+        for dx in (-45, -15, 25, 50): limb(c, [(dx, -60), (dx, 0)], 14, hexc('#3b3533'))
+        cloud(c, 0, -105 + bob, 190, 110, hexc('#F4F1EA'), 6, n=10, seed=3)
+        ell(c, 98, -125 + bob, 34, 42); fs(c, hexc('#3b3533'))
+        ell(c, 72, -140 + bob, 20, 10); fs(c, hexc('#3b3533'))
+        circ(c, 108, -132 + bob, 6); c.set_source_rgb(1, 1, 1); c.fill(); circ(c, 110, -132 + bob, 3); c.set_source_rgb(0, 0, 0); c.fill()
+    elif kind == 'goat':
+        for dx in (-45, -15, 25, 50): limb(c, [(dx, -70), (dx, 0)], 13, hexc('#5a4030'))
+        ell(c, 0, -110 + bob, 95, 50); fs(c, hexc('#8a6a4a'))
+        ell(c, 100, -150 + bob, 30, 40); fs(c, hexc('#8a6a4a'))
+        limb(c, [(92, -185 + bob), (70, -230 + bob)], 9, hexc('#d8c8a8')); limb(c, [(108, -185 + bob), (95, -232 + bob)], 9, hexc('#d8c8a8'))
+        limb(c, [(110, -115 + bob), (114, -90 + bob)], 8, hexc('#ece4d4'))
+        circ(c, 110, -155 + bob, 5); c.set_source_rgb(0, 0, 0); c.fill()
+    elif kind == 'cow':
+        for dx in (-70, -35, 40, 75): limb(c, [(dx, -90), (dx, 0)], 20, hexc('#f2efe8'))
+        ell(c, 0, -150 + bob, 135, 70); fs(c, hexc('#f2efe8'))
+        for (sx, sy, r) in ((-50, -165, 28), (20, -130, 22), (70, -170, 18)): ell(c, sx, sy + bob, r, r * 0.8); c.set_source_rgb(*hexc('#2a2626')); c.fill()
+        ell(c, 140, -185 + bob, 45, 40); fs(c, hexc('#f2efe8')); ell(c, 158, -168 + bob, 30, 20); fs(c, hexc('#e8a0a0'))
+        limb(c, [(125, -222 + bob), (110, -250 + bob)], 9, hexc('#d8c8a8')); limb(c, [(155, -222 + bob), (170, -250 + bob)], 9, hexc('#d8c8a8'))
+        circ(c, 150, -195 + bob, 6); c.set_source_rgb(0, 0, 0); c.fill()
+    elif kind == 'horse':
+        for dx in (-70, -35, 45, 80): limb(c, [(dx, -110), (dx, 0)], 18, hexc('#6b4226'))
+        ell(c, 0, -170 + bob, 125, 60); fs(c, hexc('#8b5a2b'))
+        limb(c, [(100, -200 + bob), (150, -290 + bob)], 46, hexc('#8b5a2b')); ell(c, 175, -300 + bob, 48, 26); fs(c, hexc('#8b5a2b'))
+        limb(c, [(85, -215 + bob), (130, -300 + bob)], 14, hexc('#2b1a10')); limb(c, [(-120, -180 + bob), (-150, -90 + bob)], 16, hexc('#2b1a10'))
+        circ(c, 178, -310 + bob, 5); c.set_source_rgb(0, 0, 0); c.fill()
+    elif kind in ('dog', 'cat'):
+        col = hexc('#a0703a' if kind == 'dog' else '#9a9a9a')
+        for dx in (-35, -15, 20, 38): limb(c, [(dx, -45), (dx, 0)], 11, col)
+        ell(c, 0, -65 + bob, 60, 30); fs(c, col)
+        ell(c, 62, -95 + bob, 30, 26); fs(c, col)
+        if kind == 'dog': ell(c, 50, -112 + bob, 10, 20); fs(c, hexc('#6b4a26'))
+        else:
+            for ex in (48, 72): c.new_path(); c.move_to(ex - 10, -110 + bob); c.line_to(ex, -132 + bob); c.line_to(ex + 10, -110 + bob); c.close_path(); fs(c, col, 5)
+        limb(c, [(-58, -70 + bob), (-85, -100 + 10 * math.sin(t * 6))], 8, col)
+        circ(c, 70, -100 + bob, 4); c.set_source_rgb(0, 0, 0); c.fill()
     c.restore()
 
 
@@ -459,6 +512,21 @@ def thought(c, x, y, icon='question', a=1.0, t=0.0, w=400, h=280):
     elif icon == 'house':
         c.rectangle(x - 70, y - 20, 140, 100); fs(c, hexc('#c9a27a'))
         c.new_path(); c.move_to(x - 90, y - 20); c.line_to(x, y - 90); c.line_to(x + 90, y - 20); c.close_path(); fs(c, hexc('#8a3b2e'))
+    elif icon in ('sheep', 'goat', 'cow', 'camel', 'horse'):
+        if icon == 'camel': c.save(); c.translate(x - 30, y + 90); c.scale(0.45, 0.45); prop(c, 'camel', 0, 0, 1.0, t); c.restore()
+        else: animal(c, icon, x - 20, y + 75, 0.7, t)
+    elif icon == 'flock':
+        for i, dx in enumerate((-90, 10, 100)): animal(c, 'sheep', x + dx - 20, y + 70 - (i % 2) * 20, 0.5, t + i)
+    elif icon == 'heart_sheep':   # "his heart is with his sheep"
+        heart(c, x - 75, y - 10, 42); animal(c, 'sheep', x + 30, y + 70, 0.55, t)
+    elif icon == 'money':
+        for i in range(3): coin(c, x - 50 + i * 50, y + 10 - (i % 2) * 20, 34)
+        heart(c, x + 90, y - 60, 22)
+    elif icon == 'family':
+        for i, (dx, r) in enumerate(((-80, 34), (0, 40), (75, 26))):
+            circ(c, x + dx, y - 30 - r * 0.2, r * 0.6); fs(c, hexc('#e2a878'), 5); rr(c, x + dx - r * 0.6, y + 5, r * 1.2, r * 1.6, 12); fs(c, hexc(['#4a78c2', '#a35bb8', '#e0a458'][i]), 5)
+    elif icon == 'moon':
+        circ(c, x, y, 70); c.set_source_rgb(*hexc('#ffe9a8')); c.fill(); circ(c, x + 30, y - 18, 62); c.set_source_rgb(1, 1, 1); c.fill()
     elif icon == 'idea':
         circ(c, x, y - 20, 55); fs(c, hexc('#ffe27a')); rr(c, x - 28, y + 32, 56, 36, 8); fs(c, hexc('#9aa'))
     else: qmark(c, x, y + 20, 1.1, hexc('#f2b544'))
