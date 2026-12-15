@@ -1,25 +1,32 @@
 {
- "title": "الخليفة الذي بكى من أجل الرعية",
- "description": "قصة خليفة عظيم وقف في خلوته يتفكر في أحوال الرعية، فدخلت عليه زوجته لتجده يبكي. هل تعرف سبب دموعه؟",
- "era": "old",
- "tags": [
-  "قصص إسلامية",
-  "عمر بن عبدالعزيز",
-  "الخليفة",
-  "عبرة",
-  "رسوم متحركة"
- ],
- "lesson": "الحاكم أمانة ثقيلة، ويجب أن يخاف من الله في رعيته.",
+ "title": "",
+ "description": "",
+ "era": "modern",
+ "tags": [],
+ "lesson": "",
  "characters": {
-  "umar": {
-   "name": "عمر بن عبدالعزيز",
-   "type": "man",
+  "teller": {
+   "name": "الراوي",
+   "type": "old_man",
    "skin": "tan",
-   "top": "#F4E7C5",
-   "bottom": "#8B5E3C",
+   "top": "#f4f4f4",
+   "bottom": "#2f2f3a",
+   "pattern": "plain",
+   "head": "ghutra",
+   "head_color": "#ffffff",
+   "extras": [
+    "beard"
+   ]
+  },
+  "umar": {
+   "name": "عمر بن عبد العزيز",
+   "type": "man",
+   "skin": "brown",
+   "top": "#2e6b4f",
+   "bottom": "#3b2f1e",
    "pattern": "plain",
    "head": "turban",
-   "head_color": "#2E6F73",
+   "head_color": "#d9b44a",
    "extras": [
     "beard"
    ]
@@ -28,181 +35,89 @@
    "name": "فاطمة بنت عبد الملك",
    "type": "woman",
    "skin": "light",
-   "top": "#E07A5F",
-   "bottom": "#2E6F73",
+   "top": "#c2185b",
+   "bottom": "#7a1f3d",
    "pattern": "plain",
    "head": "scarf",
-   "head_color": "#F2C14E",
+   "head_color": "#f3e5ab",
    "extras": []
   },
-  "rasul": {
-   "name": "رسول الله صلى الله عليه وسلم",
+  "poor": {
+   "name": "الفقراء والمظلومون",
+   "type": "old_man",
+   "skin": "dark",
+   "top": "#8a6e4b",
+   "bottom": "#4a3b2a",
+   "pattern": "plain",
+   "head": "turban",
+   "head_color": "#d8d8d8",
+   "extras": [
+    "beard"
+   ]
+  },
+  "nabi": {
+   "name": "رسول الله",
    "type": "light",
    "skin": "light",
-   "top": "#FFF8DC",
-   "bottom": "#FFF8DC",
+   "top": "#ffffff",
+   "bottom": "#ffffff",
    "pattern": "plain",
    "head": "none",
-   "head_color": "#FFFFFF",
+   "head_color": "#ffffff",
    "extras": []
   }
  },
  "speakers": [
-  "narrator",
-  "narrator",
-  "narrator",
-  "narrator",
-  "narrator",
-  "narrator",
-  "narrator",
-  "fatima",
-  "narrator",
-  "narrator",
-  "narrator",
-  "narrator",
-  "narrator",
-  "narrator",
-  "fatima",
-  "fatima",
-  "umar",
-  "umar",
-  "umar",
-  "umar",
-  "umar",
-  "umar",
-  "umar",
-  "umar",
-  "umar",
-  "umar",
-  "umar",
-  "umar",
-  "umar"
+  "teller",
+  "teller",
+  "teller",
+  "teller",
+  "teller",
+  "teller",
+  "teller",
+  "teller",
+  "teller",
+  "teller",
+  "teller",
+  "teller",
+  "teller",
+  "teller",
+  "teller",
+  "teller",
+  "teller",
+  "teller",
+  "teller",
+  "teller",
+  "teller",
+  "teller",
+  "teller",
+  "teller",
+  "teller",
+  "teller",
+  "teller",
+  "teller",
+  "teller"
  ],
  "scenes": [
   {
    "from": 0,
-   "bg": "house",
-   "night": false,
-   "dream": false,
-   "camera": "wide",
-   "focus": "umar",
-   "actors": [
-    {
-     "id": "umar",
-     "x": [
-      0.1,
-      0.4
-     ],
-     "pose": "stand",
-     "facing": "right",
-     "arms": "rest",
-     "expr": "normal",
-     "enter": "left",
-     "exit": "none",
-     "extras": [],
-     "move": [
-      0.0,
-      0.8
-     ]
-    }
-   ],
-   "props": [
-    {
-     "type": "lamp",
-     "x": 0.85,
-     "at": 0.0
-    }
-   ],
-   "effects": [],
-   "sfx": [],
-   "changes": []
-  },
-  {
-   "from": 1,
-   "bg": "room",
-   "night": false,
-   "dream": false,
-   "camera": "wide",
-   "focus": "umar",
-   "actors": [
-    {
-     "id": "umar",
-     "x": 0.4,
-     "pose": "stand",
-     "facing": "right",
-     "arms": "rest",
-     "expr": "normal",
-     "enter": "none",
-     "exit": "none",
-     "extras": []
-    }
-   ],
-   "props": [],
-   "effects": [],
-   "sfx": [],
-   "changes": []
-  },
-  {
-   "from": 3,
    "bg": "room",
    "night": false,
    "dream": false,
    "camera": "two",
-   "focus": "fatima",
+   "focus": "umar",
    "actors": [
     {
      "id": "umar",
      "x": 0.4,
-     "pose": "stand",
+     "pose": "sit",
      "facing": "right",
      "arms": "rest",
      "expr": "normal",
      "enter": "none",
-     "exit": "none",
-     "extras": []
-    },
-    {
-     "id": "fatima",
-     "x": [
-      0.9,
-      0.7
-     ],
-     "pose": "stand",
-     "facing": "left",
-     "arms": "talk",
-     "expr": "normal",
-     "enter": "right",
      "exit": "none",
      "extras": [],
-     "move": [
-      0.0,
-      0.5
-     ]
-    }
-   ],
-   "props": [],
-   "effects": [],
-   "sfx": [],
-   "changes": []
-  },
-  {
-   "from": 6,
-   "bg": "room",
-   "night": false,
-   "dream": false,
-   "camera": "close",
-   "focus": "fatima",
-   "actors": [
-    {
-     "id": "umar",
-     "x": 0.3,
-     "pose": "stand",
-     "facing": "right",
-     "arms": "rest",
-     "expr": "sad",
-     "enter": "none",
-     "exit": "none",
-     "extras": []
+     "seat": "cushion"
     },
     {
      "id": "fatima",
@@ -210,8 +125,8 @@
      "pose": "stand",
      "facing": "left",
      "arms": "talk",
-     "expr": "surprised",
-     "enter": "none",
+     "expr": "normal",
+     "enter": "right",
      "exit": "none",
      "extras": []
     }
@@ -219,33 +134,22 @@
    "props": [],
    "effects": [],
    "sfx": [],
-   "changes": [
-    {
-     "id": "fatima",
-     "at": 0.1,
-     "expr": "surprised"
-    },
-    {
-     "id": "fatima",
-     "at": 0.6,
-     "expr": "normal"
-    }
-   ]
+   "changes": []
   },
   {
-   "from": 9,
+   "from": 7,
    "bg": "room",
    "night": false,
    "dream": false,
-   "camera": "wide",
+   "camera": "two",
    "focus": "umar",
    "actors": [
     {
      "id": "umar",
-     "x": 0.45,
+     "x": 0.4,
      "pose": "sit",
-     "facing": "left",
-     "arms": "lap",
+     "facing": "right",
+     "arms": "think",
      "expr": "sad",
      "enter": "none",
      "exit": "none",
@@ -254,11 +158,11 @@
     },
     {
      "id": "fatima",
-     "x": 0.78,
+     "x": 0.7,
      "pose": "stand",
      "facing": "left",
-     "arms": "rest",
-     "expr": "normal",
+     "arms": "cheeks",
+     "expr": "surprised",
      "enter": "none",
      "exit": "none",
      "extras": []
@@ -266,19 +170,20 @@
    ],
    "props": [
     {
-     "type": "lamp",
-     "x": 0.15,
-     "at": 0.0
+     "type": "exclaim",
+     "on": "fatima",
+     "at": 0.2,
+     "until": 0.4
     }
    ],
    "effects": [],
    "sfx": [],
    "changes": [
     {
-     "id": "umar",
-     "at": 0.5,
+     "id": "fatima",
+     "at": 0.6,
      "expr": "sad",
-     "arms": "lap"
+     "arms": "cheeks"
     }
    ]
   },
@@ -292,11 +197,11 @@
    "actors": [
     {
      "id": "umar",
-     "x": 0.3,
+     "x": 0.4,
      "pose": "sit",
      "facing": "right",
      "arms": "talk",
-     "expr": "sad",
+     "expr": "normal",
      "enter": "none",
      "exit": "none",
      "extras": [],
@@ -304,23 +209,12 @@
     },
     {
      "id": "fatima",
-     "x": 0.6,
-     "pose": "stand",
-     "facing": "left",
-     "arms": "talk",
-     "expr": "surprised",
-     "enter": "none",
-     "exit": "none",
-     "extras": []
-    },
-    {
-     "id": "rasul",
-     "x": 0.85,
+     "x": 0.7,
      "pose": "stand",
      "facing": "left",
      "arms": "talk",
      "expr": "normal",
-     "enter": "fade",
+     "enter": "none",
      "exit": "none",
      "extras": []
     }
@@ -329,68 +223,117 @@
     {
      "type": "question",
      "on": "fatima",
-     "at": 0.02,
-     "until": 0.12
-    },
-    {
-     "type": "speech",
-     "on": "fatima",
-     "at": 0.03,
-     "text": "يا أمير المؤمنين! أحدث شيء؟",
-     "until": 0.18
+     "at": 0.05,
+     "until": 0.25
     },
     {
      "type": "speech",
      "on": "umar",
-     "at": 0.25,
+     "at": 0.4,
      "text": "إني وليت أمر الأمة",
-     "until": 0.5
-    },
-    {
-     "type": "thought",
-     "on": "umar",
-     "at": 0.5,
-     "icon": "family",
-     "until": 0.75
+     "until": 0.9
     }
    ],
    "effects": [],
    "sfx": [],
-   "changes": [
-    {
-     "id": "",
-     "at": 0.2,
-     "camera": "close",
-     "focus": "umar"
-    },
+   "changes": []
+  },
+  {
+   "from": 21,
+   "bg": "desert",
+   "night": false,
+   "dream": true,
+   "camera": "wide",
+   "focus": "umar",
+   "actors": [
     {
      "id": "umar",
-     "at": 0.22,
+     "x": 0.25,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "think",
      "expr": "sad",
-     "arms": "talk"
+     "enter": "none",
+     "exit": "none",
+     "extras": []
     },
+    {
+     "id": "poor",
+     "x": 0.6,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "hold",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "copies": 3
+    },
+    {
+     "id": "nabi",
+     "x": 0.85,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "raise",
+     "expr": "normal",
+     "enter": "fade",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "thought",
+     "on": "umar",
+     "at": 0.1,
+     "icon": "family"
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "whoosh-slow-medium",
+     "at": 0.05
+    }
+   ],
+   "changes": [
+    {
+     "id": "nabi",
+     "at": 0.6,
+     "expr": "normal",
+     "arms": "raise"
+    }
+   ]
+  },
+  {
+   "from": 28,
+   "bg": "room",
+   "night": false,
+   "dream": false,
+   "camera": "close",
+   "focus": "umar",
+   "actors": [
+    {
+     "id": "umar",
+     "x": 0.5,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "cheeks",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "cushion"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": [
     {
      "id": "umar",
      "at": 0.5,
-     "expr": "sad",
-     "arms": "think"
-    },
-    {
-     "id": "",
-     "at": 0.6,
-     "camera": "two",
-     "focus": "umar"
-    },
-    {
-     "id": "",
-     "at": 0.9,
-     "camera": "close",
-     "focus": "umar"
-    },
-    {
-     "id": "umar",
-     "at": 0.92,
-     "expr": "sad",
+     "expr": "hurt",
      "arms": "lap"
     }
    ]

@@ -7,14 +7,14 @@
  "source_url": "",
  "style": "ai2d",
  "mascot_outro": false,
- "updated": "2026-12-15T18:26:09Z",
+ "updated": "2026-12-15T18:51:30Z",
  "duration": 91.52,
  "flagged": 0,
  "usage": {
-  "in": 55358,
-  "out": 44880,
+  "in": 69056,
+  "out": 60587,
   "free": 0,
-  "cost": 0.027976
+  "cost": 0.037199
  },
  "text_reviewed": true,
  "lesson": "من تحمّل أمانة الرعية خاف الله فيهم ولم يغفل عنهم.",
@@ -27,17 +27,18 @@
   "العدل",
   "قصص عبرة"
  ],
- "style_used": "cine_3d",
- "engine_used": "cine",
+ "style_used": "ai2d",
+ "engine_used": "aiworld",
  "video_duration": 93.4,
- "rendered_at": "2026-12-15T18:26:09Z",
+ "rendered_at": "2026-12-15T18:51:30Z",
  "approved": false,
- "render_minutes": 7.4,
+ "render_minutes": 9.0,
  "gen_cost": {
-  "usd": 0.4257,
-  "img": 0.42,
-  "video": 0,
-  "retries": 0,
+  "usd": 0.5507,
+  "img": 0.545,
+  "video": 0.0,
+  "retries": 0.0,
   "other": 0.0057
- }
+ },
+ "cine_why": ""
 }
