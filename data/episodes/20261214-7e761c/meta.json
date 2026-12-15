@@ -7,14 +7,14 @@
  "source_url": "https://youtube.com/shorts/jZg6BE1qtWU?si=k9AIkHAPcbUqEZyi",
  "style": "hybrid_badia",
  "mascot_outro": true,
- "updated": "2026-12-15T00:13:37Z",
+ "updated": "2026-12-15T01:33:41Z",
  "duration": 41.1,
  "flagged": 0,
  "usage": {
-  "in": 11451,
-  "out": 11167,
+  "in": 21971,
+  "out": 21957,
   "free": 0,
-  "cost": 0.006729
+  "cost": 0.013176
  },
  "text_reviewed": true,
  "lesson": "الإخلاص أن يكون العمل لله وحده، فالدعاء بالقلب قبل اللسان.",
@@ -30,7 +30,7 @@
  ],
  "style_used": "city3d",
  "video_duration": 46.9,
- "rendered_at": "2026-12-15T00:13:37Z",
+ "rendered_at": "2026-12-15T01:33:41Z",
  "approved": false,
- "render_minutes": 35
+ "render_minutes": 74.4
 }
