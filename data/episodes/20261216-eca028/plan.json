@@ -1,79 +1,46 @@
 {
- "title": "العالم والأعرابي ودعوة في الصحراء",
- "description": "قصة عالم ورجل أعرابي بسيط، وكلمات دعاء صادقة وصلت إلى الجنة. هل تعرف قيمة الدعوة الصادقة؟",
- "era": "old",
- "tags": [
-  "قصص إسلامية",
-  "عبرة",
-  "الأعرابي",
-  "الدعاء",
-  "حكايات قديمة",
-  "الجنة"
- ],
- "lesson": "الدعاء الصادق من القلب يبلغ صاحبه الجنة ولو كان صاحبه لا يحسن الدعاء",
+ "title": "",
+ "description": "",
+ "era": "modern",
+ "tags": [],
+ "lesson": "",
  "characters": {
-  "scholar": {
-   "name": "العالم",
-   "type": "man",
-   "skin": "tan",
-   "top": "#5a3e2b",
-   "bottom": "#e8e0cc",
-   "pattern": "plain",
-   "head": "turban",
-   "head_color": "#f2efe6",
-   "extras": [
-    "beard"
-   ]
-  },
-  "friend": {
-   "name": "الصاحب",
-   "type": "man",
-   "skin": "dark",
-   "top": "#2e86ab",
-   "bottom": "#34495e",
-   "pattern": "plain",
-   "head": "hair",
-   "head_color": "#1b1b1b",
-   "extras": [
-    "beard"
-   ]
-  },
-  "bedouin": {
-   "name": "الأعرابي",
+  "teller": {
+   "name": "الراوي",
    "type": "old_man",
-   "skin": "brown",
-   "top": "#c0392b",
-   "bottom": "#7a5c3a",
-   "pattern": "stripes",
+   "skin": "tan",
+   "top": "#f4f4f4",
+   "bottom": "#2f2f3a",
+   "pattern": "plain",
    "head": "ghutra",
-   "head_color": "#d9a441",
+   "head_color": "#ffffff",
    "extras": [
-    "mustache"
+    "beard"
    ]
   }
  },
  "speakers": [
-  "narrator",
-  "narrator",
-  "narrator",
-  "narrator",
-  "narrator",
-  "narrator",
-  "narrator",
-  "bedouin",
-  "bedouin",
-  "narrator",
-  "narrator",
-  "scholar",
-  "narrator",
-  "narrator",
-  "narrator",
-  "narrator",
-  "narrator",
-  "scholar",
-  "bedouin",
-  "bedouin",
-  "narrator"
+  "teller",
+  "teller",
+  "teller",
+  "teller",
+  "teller",
+  "teller",
+  "teller",
+  "teller",
+  "teller",
+  "teller",
+  "teller",
+  "teller",
+  "teller",
+  "teller",
+  "teller",
+  "teller",
+  "teller",
+  "teller",
+  "teller",
+  "teller",
+  "teller"
  ],
  "scenes": [
   {
@@ -82,76 +49,96 @@
    "night": false,
    "dream": false,
    "camera": "wide",
-   "actors": [
-    {
-     "id": "scholar",
-     "x": 0.3,
-     "pose": "stand",
-     "facing": "right",
-     "arms": "rest",
-     "expr": "normal",
-     "enter": "none",
-     "exit": "none",
-     "extras": []
-    },
-    {
-     "id": "friend",
-     "x": 0.5,
-     "pose": "lie",
-     "facing": "right",
-     "arms": "rest",
-     "expr": "normal",
-     "enter": "none",
-     "exit": "none",
-     "extras": []
-    },
-    {
-     "id": "bedouin",
-     "x": [
-      0.9,
-      0.68
-     ],
-     "pose": "stand",
-     "facing": "left",
-     "arms": "talk",
-     "expr": "normal",
-     "enter": "right",
-     "exit": "none",
-     "extras": [],
-     "move": [
-      0.3,
-      0.6
-     ]
-    }
-   ],
+   "actors": [],
    "props": [
     {
      "type": "palm",
-     "x": 0.88,
+     "x": 0.85,
      "at": 0.0
-    },
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "riser-2s-soft",
+     "at": 0.6
+    }
+   ],
+   "changes": []
+  },
+  {
+   "from": 5,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "two",
+   "actors": [],
+   "props": [
     {
      "type": "camel",
-     "x": 0.82,
-     "at": 0.3,
-     "until": 0.6
+     "x": 0.88,
+     "at": 0.0,
+     "until": 0.5
     }
    ],
    "effects": [],
    "sfx": [],
-   "changes": [
+   "changes": []
+  },
+  {
+   "from": 10,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "two",
+   "actors": [],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": []
+  },
+  {
+   "from": 15,
+   "bg": "market",
+   "night": false,
+   "dream": false,
+   "camera": "two",
+   "actors": [],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": []
+  },
+  {
+   "from": 20,
+   "bg": "palace",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
     {
-     "id": "friend",
-     "at": 0.7,
-     "expr": "sleepy"
-    },
-    {
-     "id": "scholar",
-     "at": 0.75,
-     "expr": "sad",
-     "arms": "lap"
+     "id": "teller",
+     "x": 0.5,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "cushion"
     }
-   ]
+   ],
+   "props": [
+    {
+     "type": "tea",
+     "x": 0.72,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": []
   }
  ]
 }
