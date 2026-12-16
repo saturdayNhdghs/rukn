@@ -160,7 +160,7 @@ def render_ep(eid, replan=False, hint=''):
     usetoon = not use3d and ((style or {}).get('engine') == 'toon3d' or m.get('engine') == 'toon3d')
     if usetoon:
         from . import toon3d as RT
-        style = {**(style or {}), 'budget_min': float(s.get('render_budget_min', 150))}
+        style = {**(style or {}), 'budget_min': float(s.get('toon_budget_min', 30))}   # small enough that it drops to 900p/720p on slow runners
     if use3d: from . import render3d as R3
     if use3d: style = {**(style or {}), 'q3d': m.get('q3d') or s.get('quality_3d', 'high'), 'budget_min': float(s.get('render_budget_min', 110))}
     cache = os.path.dirname(store.media_path(eid, 'cache/x'))   # finished scenes are kept here: later edits redraw only what changed
