@@ -1,5 +1,5 @@
 """Ask the text model to turn a transcript into a cartoon scene plan, and to edit scenes on request."""
-import re, copy, json, random
+import re, copy, json, random, math
 from . import ai
 from .draw import TYPES, ARMS, EXPRS, FLOOR, SKINS
 
@@ -25,6 +25,7 @@ EFFECTS = ['shake', 'fight', 'flash', 'rain', 'door_open']
 HEADS = ['hair', 'beanie', 'cap', 'ghutra', 'turban', 'scarf', 'none']
 EXTRAS = ['mask', 'beard', 'mustache', 'glasses', 'crown', 'bandage', 'sweat', 'tear']
 
+STANDARD_PACE = "Use 8 to 16 scenes, each covering 1 to 3 segments."
 SCHEMA = f"""
 You are the director of a short vertical cartoon (YouTube Short) made from an Arabic story audio.
 You get the transcript split into numbered segments. Plan the cartoon as JSON ONLY, no prose.
@@ -68,7 +69,7 @@ Rules (this is a YouTube Short: it must never be boring):
   If a line mentions people ("his courtiers told him", "the soldiers came", "the people laughed"), those people APPEAR in that scene
   (make a character for them and use "copies" for a group). If it mentions an object (gold, a letter, food, a camel), show the prop.
   If someone speaks, show THAT character speaking (camera close or two), with a short "speech" bubble for punchlines and key lines.
-- Pace: a new scene or a camera cut every 2-5 seconds. Use 8 to 16 scenes, each covering 1 to 3 segments.
+- Pace: a new scene or a camera cut every 2-5 seconds. {STANDARD_PACE}
   Alternate wide shots (set the place) with close-ups (reactions, punchlines) and two-shots (dialogue). Use "pan" for travel or crowds.
 - Faces always react: use "changes" for surprise, anger, fear, joy at the exact moment the words say it. Funny moments get exaggerated reactions
   (exclaim/question/sweat/dizzy bubbles, shake effect).
@@ -144,6 +145,184 @@ def _sync_cues(plan, tr):
                 change['at'] = (segments[cue]['start'] - start) / (end - start)
 
 
+# Work in transcript coordinates, including the gap from the last scene to EOF.
+# A single long line can't be split at a segment boundary; cut inside it instead.
+MAX_SCENE_SECONDS = 6
+MAX_HOLD = 5
+CREATIVE_PACING = SCHEMA.replace(
+    STANDARD_PACE,
+    'Cover the entire transcript through its LAST line, 1-3 lines per scene, at most 6 seconds '
+    'unless a single line runs longer. Use extra cuts inside long lines.'
+)
+CREATIVE_SCHEMA = CREATIVE_PACING + CREATIVE_DIRECTION + """
+Keep JSON compact. Omit unused and default fields. Use a new scene for changes of place,
+time, reality or cast, including the return from a memory. Distinguish an actual journey
+from a place merely mentioned in dialogue. Never substitute an unrelated set for a cut.
+An actor's exit or another's arrival must visibly change the staging. Separate walking
+companions on screen. Keep dialogue natural and hold quiet moments without extra effects.
+"""
+
+
+def _coverage(tr, starts):
+    """Keep the director's cuts. Split only overlong spans at real transcript boundaries."""
+    segments = tr['segments']
+    times = [s['start'] for s in segments] + [segments[-1]['end']]
+    times[0] = 0
+    boundaries = sorted({0, len(segments), *starts})
+    windows = {}
+    for first, end in zip(boundaries, boundaries[1:]):
+        while first < end:
+            stop = min(first + 3, end)
+            while stop > first + 1 and times[stop] - times[first] > MAX_SCENE_SECONDS:
+                stop -= 1
+            windows[first] = stop
+            first = stop
+    return windows
+
+
+def _usable_scenes(draft, n, cast):
+    scenes = {}
+    for sc in draft.get('scenes') or []:
+        if not isinstance(sc, dict) or sc.get('bg') not in BGS:
+            continue
+        try:
+            start = int(str(sc.get('from')))
+        except ValueError:
+            continue
+        if not 0 <= start < n:
+            continue
+        actors = sc.get('actors') or []
+        if any(not isinstance(a, dict) or a.get('id') not in cast for a in actors):
+            continue
+        if not actors and not any(isinstance(p, dict) and p.get('type') in PROPS for p in sc.get('props') or []):
+            continue
+        scenes[start] = {**sc, 'from': start}
+    return scenes
+
+
+def _complete_scenes(draft, tr, settings, user):
+    """Recover missing spans even if a truncated model reply parsed as valid JSON."""
+    n = len(tr['segments'])
+    cast = {k: v for k, v in (draft.get('characters') or {}).items() if isinstance(v, dict)}
+    scenes = _usable_scenes(draft, n, cast)
+    windows = _coverage(tr, scenes)
+    missing = [i for i in windows if i not in scenes]
+    speakers = ((draft.get('speakers') or []) + ['narrator'] * n)[:n]
+    for pos in range(0, len(missing), 7):
+        batch = missing[pos:pos + 7]
+        targets = {i: windows[i] - 1 for i in batch}
+        context = [(i, sc['bg'], [a['id'] for a in sc.get('actors') or []])
+                   for i, sc in sorted(scenes.items())]
+        print('creative: recovering missing lines (inclusive)', targets, flush=True)
+        request = (user + '\nExisting cast: ' + json.dumps(cast, ensure_ascii=False) +
+                   '\nExisting scenes [from, place, actors]: ' + json.dumps(context, ensure_ascii=False) +
+                   '\nMissing ranges {from: last segment inclusive}: ' + json.dumps(targets))
+        repair = ai.chat(CREATIVE_SCHEMA + """
+Fill ONLY the missing ranges. Start a scene at each required absolute "from" index. Add an
+extra scene within a range if the story changes location or time. Match each beat to the
+words there, showing the actions and reactions. Reuse cast IDs.
+Return only {"characters": {only new characters}, "scenes": [...],
+"voices": {"absolute segment index": "speaker id or narrator"}}. Do not renumber.
+""", request, settings, max_tokens=5500)
+        for cid, ch in (repair.get('characters') or {}).items():
+            if isinstance(ch, dict):
+                cast.setdefault(cid, ch)
+        fixed = _usable_scenes(repair, n, cast)
+        for first in batch:
+            if first not in fixed:
+                sec = round(tr['segments'][first]['start'])
+                raise ValueError(f'ما اكتملت المشاهد عند الثانية {sec}. أعد كتابة المشاهد.')
+            for i in range(first, windows[first]):
+                if i in fixed:
+                    scenes[i] = fixed[i]
+                speakers[i] = (repair.get('voices') or {}).get(str(i), speakers[i])
+    if not cast or not scenes:
+        raise ValueError('الخطة بلا شخصيات أو مشاهد')
+    draft.update(characters=cast, speakers=speakers, scenes=[scenes[i] for i in sorted(scenes)])
+    _sync_cues(draft, tr)
+    return sanitize(draft, tr, strict=True)
+
+
+def _separate_pair(actors):
+    """Keep overlapping faces readable while preserving travel and deliberate crossings."""
+    if len(actors) != 2 or any(a['pose'] == 'lie' for a in actors):
+        return
+    paths = [a['x'] if isinstance(a['x'], list) else [a['x']] * 2 for a in actors]
+    gap = [b - a for a, b in zip(*paths)]
+    if max(map(abs, gap)) >= .27 or gap[0] * gap[1] < 0:
+        return
+    left, right = (0, 1) if sum(gap) >= 0 else (1, 0)
+    for t in (0, 1):
+        mid = min(.72, max(.28, (paths[left][t] + paths[right][t]) / 2))
+        paths[left][t], paths[right][t] = mid - .16, mid + .16
+    for actor, path in zip(actors, paths):
+        actor['x'] = path if isinstance(actor['x'], list) else path[0]
+
+
+def _direct_cuts(plan, tr):
+    """Vary repeated framings and fill long holds without moving the story to a different set."""
+    segments = tr['segments']
+    scenes = plan['scenes']
+    previous = None
+    for index, sc in enumerate(scenes):
+        start = segments[sc['from']]['start'] if index else 0
+        end = (segments[scenes[index + 1]['from']]['start'] if index + 1 < len(scenes)
+               else segments[-1]['end'])
+        duration = end - start
+        actors = sc['actors']
+        _separate_pair(actors)
+        ids = [a['id'] for a in actors if a['pose'] != 'lie']
+        # A close-up tracks a fixed head position. Never target a walking or prone actor.
+        stable = [a['id'] for a in actors if a['id'] in ids and not isinstance(a['x'], list)
+                  and a['enter'] == a['exit'] == 'none']
+        changes = sorted(sc['changes'], key=lambda c: c['at'])
+        cuts = [sc] + [c for c in changes if c.get('camera')]
+        place = (sc['bg'], sc['night'], sc['dream'])
+        cast = tuple(sorted(a['id'] for a in actors))
+
+        def frame(cut, at):
+            hidden = {c.get('id') for c in changes if c['at'] <= at and c.get('hide')}
+            present = [cid for cid in ids if cid not in hidden]
+            safe = [cid for cid in stable if cid in present]
+            t = start + at * duration
+            speaker = next((sp for s, sp in zip(segments, plan['speakers'])
+                            if s['start'] <= t < s['end'] and sp in safe), None)
+            target = cut.get('focus') or sc.get('focus')
+            if target not in safe:
+                target = speaker or next(iter(safe), None)
+            mode = cut.get('camera')
+            if (mode == 'two' and len(present) < 2) or (mode == 'close' and not target):
+                mode = 'wide'
+            # For a repeated composition, prefer the speaking face, then the listener.
+            if not mode or previous == (place, cast, mode, target if mode == 'close' else None):
+                last = previous[-1] if previous else None
+                target = next((x for x in [speaker, target, *safe] if x and x != last), None)
+                if last and len(present) > 1 and speaker != target:
+                    mode = 'two'
+                elif target:
+                    mode = 'close'
+                elif previous and previous[2] == 'wide':
+                    mode = 'pan'
+                else:
+                    mode = 'wide'
+            cut['camera'] = mode
+            if mode == 'close':
+                cut['focus'] = target
+            return (place, cast, mode, target if mode == 'close' else None)
+
+        for j, cut in enumerate(cuts):
+            a = cut.get('at', 0)
+            b = cuts[j + 1]['at'] if j + 1 < len(cuts) else 1
+            previous = frame(cut, a)
+            count = math.ceil((b - a) * duration / MAX_HOLD)
+            for k in range(1, count):
+                extra = {'at': a + (b - a) * k / count}
+                previous = frame(extra, extra['at'])
+                changes.append(extra)
+        sc['changes'] = sorted(changes, key=lambda c: c['at'])
+    return plan
+
+
 def make_plan(tr, settings, style=None, hint=''):
     user = 'Segments:\n' + transcript_lines(tr)
     if style and style.get('notes'): user += '\n\nVisual style notes from the channel owner: ' + style['notes']
@@ -151,26 +330,32 @@ def make_plan(tr, settings, style=None, hint=''):
     if hint: user += '\n\nExtra instruction: ' + hint
     try:
         creative = settings.get('creative_scenes') is True
-        system = SCHEMA + CREATIVE_DIRECTION if creative else SCHEMA
-        draft = ai.chat(system, user, settings, max_tokens=7000)
         if creative:
-            _sync_cues(draft, tr)
-        plan = sanitize(draft, tr)
+            guide = '\nSuggested scene start indices: ' + str(list(_coverage(tr, [])))
+            draft = ai.chat(CREATIVE_SCHEMA, user + guide, settings, max_tokens=7000)
+            plan = _complete_scenes(draft, tr, settings, user)
+        else:
+            plan = sanitize(ai.chat(SCHEMA, user, settings, max_tokens=7000), tr)
         try: plan = check_plan(plan, tr, settings)
         except Exception as e: print('scene check skipped:', e)
-        return plan
+        return _direct_cuts(plan, tr) if creative else plan
     except Exception as e:
+        if settings.get('creative_scenes') is True:
+            raise RuntimeError(f'توقّف الرسم لأن كتابة المشاهد لم تكتمل. {e}') from e
         print('planner failed, using fallback:', e)
         return fallback(tr)
 
 
-CHECK_SYS = SCHEMA + """
+CHECK_RULES = """
 You are now the SECOND director checking a finished plan against the words, line by line, like a strict film editor.
 For every scene, read the lines it covers. The picture must show exactly what is being said at that moment:
 the people named are on screen (groups via "copies"), the place matches, objects mentioned appear as props,
 the action said is the pose/arms/effect, the one speaking gets the close-up or a two-shot, and the sound effects fit.
 Fix only scenes that do not match. Return JSON: {"fixes": [ {"scene": <index>, "new": <the full corrected scene object>} ],
 "characters": {<only NEW characters you needed>}}. Keep "from" of each fixed scene unchanged. Return {"fixes": []} if all match."""
+
+
+CHECK_SYS = SCHEMA + CHECK_RULES
 
 
 def check_plan(plan, tr, settings):
@@ -183,7 +368,7 @@ def check_plan(plan, tr, settings):
     user = ('Characters:\n' + json.dumps(plan.get('characters', {}), ensure_ascii=False) + '\n\n' + '\n'.join(view))
     system = CHECK_SYS
     if settings.get('creative_scenes') is True:
-        system += CREATIVE_REVIEW
+        system = CREATIVE_PACING + CHECK_RULES + CREATIVE_REVIEW
         user += '\n\nTimed transcript:\n' + transcript_lines(tr)
     out = ai.chat(system, user, settings, max_tokens=7000)
     fixes = [f for f in (out.get('fixes') or []) if isinstance(f, dict) and isinstance(f.get('new'), dict)]
@@ -193,6 +378,11 @@ def check_plan(plan, tr, settings):
         i = int(f.get('scene', -1))
         if 0 <= i < len(new['scenes']): f['new']['from'] = new['scenes'][i]['from']; new['scenes'][i] = f['new']
     print(f'scene check: fixed {len(fixes)} scene(s)')
+    if settings.get('creative_scenes') is True:
+        if len(_usable_scenes(new, n, new['characters'])) != len(scenes):
+            raise ValueError('invalid scene correction')
+        _sync_cues(new, tr)
+        return sanitize(new, tr, strict=True)
     return sanitize(new, tr)
 
 
@@ -289,7 +479,7 @@ def diversify(chars):
     return chars
 
 
-def sanitize(p, tr):
+def sanitize(p, tr, strict=False):
     n = len(tr['segments'])
     out = {'title': str(p.get('title', ''))[:90], 'description': str(p.get('description', ''))[:600], 'era': 'old' if p.get('era') == 'old' else 'modern',
            'tags': [str(t)[:30] for t in (p.get('tags') or [])][:8], 'lesson': str(p.get('lesson', ''))[:120]}
@@ -303,7 +493,9 @@ def sanitize(p, tr):
                       'head': c.get('head') if c.get('head') in HEADS else 'hair', 'head_color': _hex(c.get('head_color'), '#2b2b36'),
                       'extras': [e for e in (c.get('extras') or []) if e in EXTRAS]}
         if _holy(chars[cid]['name'], 'old' if p.get('era') == 'old' else 'modern'): chars[cid]['type'] = 'light'
-    if not chars: return fallback(tr)
+    if not chars:
+        if strict: raise ValueError('لا توجد شخصيات صالحة')
+        return fallback(tr)
     diversify(chars)
     out['characters'] = chars
     sp = [s if s in chars else 'narrator' for s in (p.get('speakers') or [])][:n]
@@ -371,7 +563,9 @@ def sanitize(p, tr):
         s['changes'] = chs
         scenes.append(s)
     scenes.sort(key=lambda z: z['from'])
-    if not scenes: return fallback(tr)
+    if not scenes:
+        if strict: raise ValueError('لا توجد مشاهد صالحة')
+        return fallback(tr)
     scenes[0]['from'] = 0
     out['scenes'] = scenes
     return out

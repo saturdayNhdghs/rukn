@@ -162,6 +162,9 @@ def ensure_browser():
         subprocess.run([sys.executable, '-m', 'playwright', 'install', '--with-deps', 'chromium'], check=True)
 
 
+# Linux runners often have a much faster Mesa renderer. Keep SwiftShader for
+# machines without EGL and for retrying a worker after a graphics failure.
+EGL_ARGS = ['--use-gl=angle', '--use-angle=gl-egl', '--ignore-gpu-blocklist']
 ARGS = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']
 
 
@@ -172,7 +175,32 @@ class _Quiet(http.server.SimpleHTTPRequestHandler):
         self.send_header('Cache-Control', 'no-store'); super().end_headers()
 
 
-def render_frames(web, out, frames, quality=0.93, log=None):
+def _open_page(playwright, url, errors, portable):
+    options = [ARGS] if portable or not sys.platform.startswith('linux') else [EGL_ARGS, ARGS]
+    for args in options:
+        browser = None
+        try:
+            browser = playwright.chromium.launch(args=args)
+            page = browser.new_page(viewport={'width': 1080, 'height': 1920})
+            page.on('pageerror', lambda e: errors.append(str(e)))
+            page.on('console', lambda m: m.type == 'error' and errors.append(m.text))
+            page.goto(url)
+            if args == EGL_ARGS and not page.evaluate("!!document.createElement('canvas').getContext('webgl2')"):
+                raise RuntimeError('no WebGL2 context')
+            page.wait_for_function('window.ready || window.err', timeout=60000 if args == EGL_ARGS else 240000)
+            err = page.evaluate('window.err || null')
+            if err:
+                raise RuntimeError(f'toon3d page error: {err} {errors[-3:]}')
+            return browser, page
+        except Exception as exc:
+            if browser:
+                browser.close()
+            if args == ARGS:
+                raise
+            print('toon3d: EGL unavailable, switching to SwiftShader:', str(exc)[:150], flush=True)
+
+
+def render_frames(web, out, frames, quality=0.93, log=None, portable=False):
     """Render the listed frames of the page in web/ to out/f0000.jpg… (one browser)."""
     from playwright.sync_api import sync_playwright
     os.makedirs(out, exist_ok=True)
@@ -182,64 +210,116 @@ def render_frames(web, out, frames, quality=0.93, log=None):
     errs = []
     try:
         with sync_playwright() as p:
-            b = p.chromium.launch(args=ARGS)
-            pg = b.new_page(viewport={'width': 1080, 'height': 1920})
-            pg.on('pageerror', lambda e: errs.append(str(e)))
-            pg.on('console', lambda m: (m.type == 'error') and errs.append(m.text))
-            pg.goto(f'http://127.0.0.1:{srv.server_port}/index.html')
-            pg.wait_for_function('window.ready || window.err', timeout=240000)
-            err = pg.evaluate('window.err || null')
-            if err: raise RuntimeError(f'toon3d page error: {err} {errs[:3]}')
+            url = f'http://127.0.0.1:{srv.server_port}/index.html'
+            b, pg = _open_page(p, url, errs, portable)
             t0 = time.time()
             for n, f in enumerate(frames):
                 path = os.path.join(out, f'f{f:05d}.jpg')
                 if os.path.exists(path): continue
-                d = pg.evaluate('([f, q]) => { window.renderFrame(f); return document.getElementById("c").toDataURL("image/jpeg", q); }', [f, quality])
+                d = pg.evaluate('''([f, q]) => {
+                    window.renderFrame(f);
+                    const c = document.getElementById("c"), d = c.toDataURL("image/jpeg", q);
+                    if (c.getContext("webgl2").isContextLost() || d === "data:,") {
+                        throw Error("WebGL context lost");
+                    }
+                    return d;
+                }''', [f, quality])
                 tmp = path + '.part'
                 with open(tmp, 'wb') as fh: fh.write(base64.b64decode(d.split(',', 1)[1]))
                 os.replace(tmp, path)
-                if log and (n % 60 == 0): log(n, len(frames), time.time() - t0)
+                if log: log(n + 1, len(frames), time.time() - t0)
             b.close()
     finally:
         srv.shutdown()
+        srv.server_close()
     if errs and not os.listdir(out): raise RuntimeError('toon3d: ' + '; '.join(errs[:3]))
     return errs
 
 
-def render_all(web, out, total, workers=None, quality=0.93, progress=None):
-    """All story frames, split over several browsers (each one is single-threaded most of the time)."""
-    workers = workers or int(os.environ.get('TOON3D_WORKERS') or max(1, min(4, (os.cpu_count() or 2) // 1)))
-    frames = list(range(total))
-    chunks = [frames[i::workers] for i in range(workers)]   # interleaved: every worker covers the whole film, so the work evens out
-    t0 = time.time()
-    if workers == 1:
-        render_frames(web, out, frames, quality, log=lambda n, N, dt: print(f'  toon3d {n}/{N} frames, {dt / max(n, 1):.2f} s/frame', flush=True))
-    else:
-        # one browser per process (separate python processes, so nothing here needs a __main__ guard)
-        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+def render_all(web, out, frames, workers=None, quality=0.93, progress=None):
+    """Render the selected source frames and retry only missing files once."""
+    if isinstance(frames, int):
+        frames = list(range(frames))
+    workers = workers or int(os.environ.get('TOON3D_WORKERS') or max(1, min(4, os.cpu_count() or 2)))
+    os.makedirs(out, exist_ok=True)
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    t0 = time.monotonic()
+    total = len(frames)
+
+    def pending():
+        return [f for f in frames if not os.path.isfile(os.path.join(out, f'f{f:05d}.jpg'))]
+
+    def report(done):
+        print(f'  toon3d {done}/{total} frames, {(time.monotonic() - t0) / 60:.1f} min', flush=True)
+        if progress:
+            progress(done / max(total, 1))
+
+    for attempt in range(2):
+        todo = pending()
+        if not todo:
+            break
+        if attempt:
+            print(f'toon3d: retrying {len(todo)} frames on SwiftShader', flush=True)
+        if workers <= 1 or len(todo) == 1:
+            def log(n, count, dt):
+                if n % 60 == 0:
+                    report(total - count + n)
+            try:
+                render_frames(web, out, todo, quality, log=log, portable=bool(attempt))
+            except Exception:
+                if attempt:
+                    raise
+            continue
         procs = []
-        for i, c in enumerate(chunks):
-            job = os.path.join(out, f'.job{i}.json'); os.makedirs(out, exist_ok=True)
-            json.dump({'web': web, 'out': out, 'frames': c, 'q': quality}, open(job, 'w'))
+        for i in range(min(workers, len(todo))):
+            job = os.path.join(out, f'.job{i}.json')
+            with open(job, 'w') as stream:
+                json.dump({'web': web, 'out': out, 'frames': todo[i::workers], 'q': quality,
+                           'portable': bool(attempt)}, stream)
             procs.append(subprocess.Popen([sys.executable, '-m', 'engine.toon3d', 'worker', job], cwd=root))
-        for attempt in range(2):
-            while any(p.poll() is None for p in procs):
-                time.sleep(30)
-                done = len(glob.glob(os.path.join(out, 'f*.jpg')))
-                print(f'  toon3d {done}/{total} frames, {(time.time() - t0) / 60:.1f} min', flush=True)
-                if progress: progress(done / max(total, 1))
-            bad = [i for i, p in enumerate(procs) if p.returncode != 0]
-            if not bad: break
-            print(f'toon3d: {len(bad)} browser(s) stopped, trying their frames again', flush=True)   # frames already drawn are kept
-            procs = [subprocess.Popen([sys.executable, '-m', 'engine.toon3d', 'worker', os.path.join(out, f'.job{i}.json')], cwd=root) for i in bad]
-    missing = [f for f in frames if not os.path.exists(os.path.join(out, f'f{f:05d}.jpg'))]
-    if missing: raise RuntimeError(f'toon3d: {len(missing)} frames were not drawn')
-    print(f'toon3d: {total} frames in {(time.time() - t0) / 60:.1f} min', flush=True)
+        last = time.monotonic()
+        while any(p.poll() is None for p in procs):
+            time.sleep(1)
+            if time.monotonic() - last >= 30:
+                report(total - len(pending()))
+                last = time.monotonic()
+    missing = pending()
+    if missing:
+        raise RuntimeError(f'toon3d: {len(missing)} frames were not drawn')
+    report(total)
 
 
-def probe(web, out, n=3):
-    """Seconds per frame on this machine (a few frames from the middle of the film)."""
-    t0 = time.time(); render_frames(web, out, list(range(n)), 0.9); return (time.time() - t0) / n
+def probe(web, out, total):
+    """Measure steady frame cost separately from browser launch and shader compilation."""
+    times = []
+    sample = list(range(min(total, 4)))
+    for portable in (False, True):
+        try:
+            render_frames(web, out, sample, log=lambda n, count, dt: times.append(dt), portable=portable)
+            break
+        except Exception:
+            if portable:
+                raise
+            times.clear()
+            shutil.rmtree(out, ignore_errors=True)
+    if len(times) < 2:
+        return 0
+    return (times[-1] - times[0]) / (len(times) - 1)
+
+
+def _source_frames(stage, step):
+    """Keep exact shot/acting cues even when expensive animation is drawn on twos."""
+    total = stage['total']
+    if step == 1:
+        return list(range(total))
+    frames = set(range(0, total, step))
+    frames.add(total - 1)
+    for shot in stage['shots']:
+        frames.add(shot['a'])
+        frames.update(c['f'] for c in shot['changes'])
+        for key in ('fx', 'props', 'props3d', 'bubbles'):
+            frames.update(e['a'] for e in shot[key])
+    return sorted(f for f in frames if 0 <= f < total)
 
 
 class RendererToon(R2.Renderer):
@@ -250,25 +330,47 @@ class RendererToon(R2.Renderer):
         workers = int(os.environ.get('TOON3D_WORKERS') or max(1, min(4, os.cpu_count() or 2)))
         st = stage_plan(self, self.plan)
         total = st['total']
-        # pick the size that fits the time budget (the page scales ink and lens with the height)
-        for (w, h) in ((1080, 1920), (900, 1600), (720, 1280)):
+        # Start with the smallest supported size. One warm measurement is enough
+        # to choose a resolution without starting a browser for each candidate.
+        plan_path = os.path.join(web, 'plan.json')
+        def write_stage(w, h):
             st['w'], st['h'] = w, h
-            json.dump(st, open(os.path.join(web, 'plan.json'), 'w', encoding='utf-8'), ensure_ascii=False)
-            pdir = os.path.join(tmp, f'probe{w}')
-            spf = probe(web, pdir) * 1.15
-            est = spf * total / max(1, workers * 0.8)
-            print(f'toon3d: {w}x{h} ~{spf:.2f} s/frame, {total} frames, ~{est / 60:.0f} min with {workers} browsers (budget {budget / 60:.0f})', flush=True)
-            if est <= budget: break
+            with open(plan_path, 'w', encoding='utf-8') as stream:
+                json.dump(st, stream, ensure_ascii=False)
+        write_stage(720, 1280)
+        pdir = os.path.join(tmp, 'probe')
+        spf = probe(web, pdir, total)
+        # CPU rendering already uses multiple cores inside a single browser.
+        estimate = spf * total
+        w, h = next(((w, h) for w, h in ((1080, 1920), (900, 1600))
+                     if estimate * (w / 720) ** 2 * 1.15 <= budget), (720, 1280))
+        step = 2 if estimate > budget * 1.1 else 1
+        frames = _source_frames(st, step)
+        print(f'toon3d: {w}x{h}, {len(frames)} drawings for {total} frames, '
+              f'{spf:.2f}s per sample, {workers} workers', flush=True)
         self.frames_dir = os.path.join(tmp, 'frames')
         os.makedirs(self.frames_dir, exist_ok=True)
-        for f in glob.glob(os.path.join(pdir, '*.jpg')): shutil.copy(f, self.frames_dir)   # the probe frames are real frames
-        render_all(web, self.frames_dir, total, workers, progress=progress)
+        if w == 720:
+            for f in frames[:4]:
+                src = os.path.join(pdir, f'f{f:05d}.jpg')
+                if os.path.exists(src):
+                    shutil.copy(src, self.frames_dir)
+        else:
+            write_stage(w, h)
+        render_all(web, self.frames_dir, frames, workers, progress=progress)
         self.story_frames = total
+        self.sources = list(range(total))
+        if step == 2:
+            drawn = set(frames)
+            for i in range(1, total, 2):
+                if i not in drawn:
+                    self.sources[i] = i - 1
         self._cache = {}
 
     def story_img(self, T):
         import cv2
         i = min(max(int(round(T * FPS)), 0), self.story_frames - 1)
+        i = self.sources[i]
         if i not in self._cache:
             if len(self._cache) > 4: self._cache.pop(next(iter(self._cache)))
             im = cv2.imread(os.path.join(self.frames_dir, f'f{i:05d}.jpg'))
@@ -310,4 +412,4 @@ def render(plan, transcript, main_audio, out_path, style=None, mascot=None, less
 if __name__ == '__main__':
     if len(sys.argv) > 2 and sys.argv[1] == 'worker':
         J = json.load(open(sys.argv[2]))
-        render_frames(J['web'], J['out'], J['frames'], J.get('q', 0.93))
+        render_frames(J['web'], J['out'], J['frames'], J.get('q', 0.93), portable=J.get('portable', False))
