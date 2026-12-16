@@ -31,6 +31,6 @@
  "engine_used": "toon3d",
  "video_duration": 64.8,
  "rendered_at": "2026-12-16T01:08:17Z",
- "approved": false,
+ "approved": true,
  "render_minutes": 69.1
 }
