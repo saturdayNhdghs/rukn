@@ -23,5 +23,5 @@
  "cine": {
   "enabled": false
  },
- "quality_3d": "max"
+ "quality_3d": "high"
 }
