@@ -1,46 +1,79 @@
 {
- "title": "",
- "description": "",
- "era": "modern",
- "tags": [],
- "lesson": "",
+ "title": "دعوة الأعرابي التي أدخلت صاحبه الجنة",
+ "description": "قصة عالم في الصحراء، ورجل أعرابي بسيط، ودعوة صادقة غيّرت مصير صديق راحل. هل تعرف ما الذي رآه العالم في منامه؟",
+ "era": "old",
+ "tags": [
+  "قصص_قديمة",
+  "قصص_إسلامية",
+  "الصحراء",
+  "دعاء",
+  "عبرة",
+  "أعرابي"
+ ],
+ "lesson": "دعوة المخلص الصادقة قد تبلغ ما لا نتوقعه.",
  "characters": {
-  "teller": {
-   "name": "الراوي",
+  "alim": {
+   "name": "العالم",
    "type": "old_man",
    "skin": "tan",
-   "top": "#f4f4f4",
-   "bottom": "#2f2f3a",
+   "top": "#7A4E2D",
+   "bottom": "#E8DCC0",
    "pattern": "plain",
-   "head": "ghutra",
-   "head_color": "#ffffff",
+   "head": "turban",
+   "head_color": "#F5F1E6",
    "extras": [
     "beard"
+   ]
+  },
+  "sahib": {
+   "name": "الصديق",
+   "type": "man",
+   "skin": "light",
+   "top": "#C9A227",
+   "bottom": "#5A4636",
+   "pattern": "stripes",
+   "head": "hair",
+   "head_color": "#222222",
+   "extras": [
+    "beard"
+   ]
+  },
+  "aarabi": {
+   "name": "الأعرابي",
+   "type": "man",
+   "skin": "brown",
+   "top": "#B33A3A",
+   "bottom": "#3B2F2F",
+   "pattern": "plain",
+   "head": "ghutra",
+   "head_color": "#F2F2F2",
+   "extras": [
+    "mustache"
    ]
   }
  },
  "speakers": [
-  "teller",
-  "teller",
-  "teller",
-  "teller",
-  "teller",
-  "teller",
-  "teller",
-  "teller",
-  "teller",
-  "teller",
-  "teller",
-  "teller",
-  "teller",
-  "teller",
-  "teller",
-  "teller",
-  "teller",
-  "teller",
-  "teller",
-  "teller",
-  "teller"
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "aarabi",
+  "aarabi",
+  "narrator",
+  "narrator",
+  "alim",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "alim",
+  "aarabi",
+  "aarabi",
+  "narrator"
  ],
  "scenes": [
   {
@@ -49,36 +82,49 @@
    "night": false,
    "dream": false,
    "camera": "wide",
-   "actors": [],
-   "props": [],
-   "effects": [],
-   "sfx": [],
-   "changes": []
-  },
-  {
-   "from": 5,
-   "bg": "garden",
-   "night": false,
-   "dream": false,
-   "camera": "wide",
+   "focus": "alim",
    "actors": [
     {
-     "id": "teller",
-     "x": 0.5,
-     "pose": "sit",
+     "id": "alim",
+     "x": [
+      0.15,
+      0.35
+     ],
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "id": "sahib",
+     "x": [
+      0.25,
+      0.45
+     ],
+     "pose": "stand",
      "facing": "right",
      "arms": "rest",
      "expr": "happy",
      "enter": "none",
      "exit": "none",
      "extras": [],
-     "seat": "cushion"
+     "move": [
+      0.0,
+      1.0
+     ]
     }
    ],
    "props": [
     {
-     "type": "tea",
-     "x": 0.72,
+     "type": "palm",
+     "x": 0.88,
      "at": 0.0
     }
    ],
@@ -87,92 +133,229 @@
    "changes": []
   },
   {
-   "from": 10,
-   "bg": "street",
-   "night": false,
-   "dream": false,
-   "camera": "wide",
-   "actors": [
-    {
-     "id": "teller",
-     "x": 0.5,
-     "pose": "sit",
-     "facing": "left",
-     "arms": "rest",
-     "expr": "happy",
-     "enter": "none",
-     "exit": "none",
-     "extras": [],
-     "seat": "cushion"
-    }
-   ],
-   "props": [
-    {
-     "type": "tea",
-     "x": 0.72,
-     "at": 0.0
-    }
-   ],
-   "effects": [],
-   "sfx": [],
-   "changes": []
-  },
-  {
-   "from": 15,
+   "from": 3,
    "bg": "desert",
    "night": false,
    "dream": false,
-   "camera": "wide",
+   "camera": "close",
+   "focus": "sahib",
    "actors": [
     {
-     "id": "teller",
+     "id": "sahib",
      "x": 0.5,
-     "pose": "sit",
+     "pose": "lie",
      "facing": "right",
      "arms": "rest",
-     "expr": "happy",
+     "expr": "sad",
      "enter": "none",
      "exit": "none",
-     "extras": [],
-     "seat": "cushion"
+     "extras": []
+    },
+    {
+     "id": "alim",
+     "x": 0.25,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "lap",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
     }
    ],
    "props": [
     {
-     "type": "tea",
-     "x": 0.72,
+     "type": "palm",
+     "x": 0.88,
      "at": 0.0
     }
    ],
    "effects": [],
    "sfx": [],
-   "changes": []
+   "changes": [
+    {
+     "id": "alim",
+     "at": 0.5,
+     "expr": "sad",
+     "arms": "lap"
+    }
+   ]
   },
   {
-   "from": 20,
-   "bg": "palace",
+   "from": 5,
+   "bg": "desert",
    "night": false,
    "dream": false,
-   "camera": "wide",
+   "camera": "two",
+   "focus": "alim",
    "actors": [
     {
-     "id": "teller",
-     "x": 0.5,
-     "pose": "sit",
-     "facing": "left",
-     "arms": "rest",
-     "expr": "happy",
+     "id": "alim",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "raise",
+     "expr": "surprised",
      "enter": "none",
      "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "sahib",
+     "x": 0.5,
+     "pose": "lie",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "aarabi",
+     "x": [
+      0.9,
+      0.75
+     ],
+     "pose": "stand",
+     "facing": "left",
+     "arms": "talk",
+     "expr": "normal",
+     "enter": "right",
+     "exit": "none",
      "extras": [],
-     "seat": "cushion"
+     "move": [
+      0.0,
+      0.6
+     ]
     }
    ],
    "props": [
     {
-     "type": "tea",
+     "type": "camel",
+     "x": 0.92,
+     "at": 0.2,
+     "scale": 1.0
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "whoosh-slow-medium",
+     "at": 0.1
+    }
+   ],
+   "changes": [
+    {
+     "id": "alim",
+     "at": 0.5,
+     "expr": "normal",
+     "arms": "rest"
+    }
+   ]
+  },
+  {
+   "from": 7,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "two",
+   "focus": "alim",
+   "actors": [
+    {
+     "id": "alim",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "talk",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "aarabi",
      "x": 0.72,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "sahib",
+     "x": 0.5,
+     "pose": "lie",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "camel",
+     "x": 0.9,
      "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "alim",
+     "at": 0.3,
+     "expr": "normal",
+     "arms": "talk"
+    },
+    {
+     "id": "aarabi",
+     "at": 0.5,
+     "expr": "surprised"
+    }
+   ]
+  },
+  {
+   "from": 9,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "two",
+   "focus": "alim",
+   "actors": [
+    {
+     "id": "alim",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "talk",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "aarabi",
+     "x": 0.72,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "right",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "camel",
+     "x": 0.9,
+     "at": 0.0,
+     "until": 0.75
     }
    ],
    "effects": [],
