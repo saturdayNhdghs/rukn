@@ -1,13 +1,13 @@
 {
  "id": "20261215-9c2607",
- "status": "rendered",
+ "status": "published",
  "created": "2026-12-15T03:43:24.443Z",
  "title": "سؤال زيد الخير لرسول الله",
  "source_name": "",
  "source_url": "",
  "style": "toon3d",
  "mascot_outro": true,
- "updated": "2026-12-16T01:08:17Z",
+ "updated": "2026-12-16T14:20:06Z",
  "duration": 59.559998,
  "flagged": 0,
  "usage": {
@@ -32,5 +32,9 @@
  "video_duration": 64.8,
  "rendered_at": "2026-12-16T01:08:17Z",
  "approved": true,
- "render_minutes": 69.1
+ "render_minutes": 69.1,
+ "day": "2026-12-16",
+ "youtube_id": "MSinkRl89Zk",
+ "privacy": "public",
+ "published_at": "2026-12-16T14:20:06Z"
 }
