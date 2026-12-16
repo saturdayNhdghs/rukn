@@ -1,10 +1,35 @@
 {
  "id": "20261216-c779b6",
- "status": "new",
+ "status": "rendered",
  "created": "2026-12-16T01:11:36.144Z",
- "title": "",
+ "title": "عابر السبيل والناقة",
  "source_name": "",
  "source_url": "https://youtube.com/shorts/0fQvNXEuZg0?si=OqwWb7yG_wYuwnup",
  "style": "toon3d",
- "mascot_outro": true
+ "mascot_outro": true,
+ "updated": "2026-12-16T01:56:22Z",
+ "duration": 52.0,
+ "flagged": 0,
+ "description": "قصة أعرابي في الصحراء ساعد رجلاً يدّعي أنه عابر سبيل، فماذا فعل الرجل بناقته؟ حكاية قصيرة فيها حيلة وفطنة ومعروف.",
+ "lesson": "لا تنقطع أبواب المعروف بين الناس بسبب حيلة فرد.",
+ "tags": [
+  "قصص",
+  "حكايات",
+  "أعرابي",
+  "الصحراء",
+  "المعروف",
+  "حكمة"
+ ],
+ "style_used": "toon3d",
+ "engine_used": "toon3d",
+ "video_duration": 57.0,
+ "rendered_at": "2026-12-16T01:56:22Z",
+ "approved": false,
+ "render_minutes": 42.9,
+ "usage": {
+  "in": 10833,
+  "out": 11062,
+  "free": 0,
+  "cost": 0.006614
+ }
 }

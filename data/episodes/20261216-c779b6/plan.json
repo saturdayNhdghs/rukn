@@ -1,0 +1,149 @@
+{
+ "title": "عابر السبيل والناقة",
+ "description": "قصة أعرابي في الصحراء ساعد رجلاً يدّعي أنه عابر سبيل، فماذا فعل الرجل بناقته؟ حكاية قصيرة فيها حيلة وفطنة ومعروف.",
+ "era": "old",
+ "tags": [
+  "قصص",
+  "حكايات",
+  "أعرابي",
+  "الصحراء",
+  "المعروف",
+  "حكمة"
+ ],
+ "lesson": "لا تنقطع أبواب المعروف بين الناس بسبب حيلة فرد.",
+ "characters": {
+  "bedouin": {
+   "name": "الأعرابي",
+   "type": "man",
+   "skin": "tan",
+   "top": "#C9A36B",
+   "bottom": "#C9A36B",
+   "pattern": "plain",
+   "head": "ghutra",
+   "head_color": "#F4F1E8",
+   "extras": [
+    "beard"
+   ]
+  },
+  "traveler": {
+   "name": "المحتال",
+   "type": "man",
+   "skin": "light",
+   "top": "#3D5A80",
+   "bottom": "#2B2D42",
+   "pattern": "plain",
+   "head": "turban",
+   "head_color": "#8B2E1F",
+   "extras": [
+    "mustache"
+   ]
+  },
+  "needy": {
+   "name": "المحتاج",
+   "type": "man",
+   "skin": "brown",
+   "top": "#9C6644",
+   "bottom": "#4A4E69",
+   "pattern": "stripes",
+   "head": "hair",
+   "head_color": "#2B1B12",
+   "extras": [
+    "beard"
+   ]
+  },
+  "refuser": {
+   "name": "الرجل البخيل",
+   "type": "big_man",
+   "skin": "dark",
+   "top": "#2A9D8F",
+   "bottom": "#264653",
+   "pattern": "plain",
+   "head": "cap",
+   "head_color": "#E9C46A",
+   "extras": [
+    "mustache"
+   ]
+  }
+ },
+ "speakers": [
+  "narrator",
+  "traveler",
+  "narrator",
+  "traveler",
+  "narrator",
+  "bedouin",
+  "bedouin",
+  "bedouin",
+  "traveler",
+  "bedouin",
+  "bedouin",
+  "bedouin",
+  "bedouin",
+  "narrator"
+ ],
+ "scenes": [
+  {
+   "from": 0,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "two",
+   "focus": "bedouin",
+   "actors": [
+    {
+     "id": "bedouin",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "traveler",
+     "x": [
+      0.65,
+      0.5
+     ],
+     "pose": "stand",
+     "facing": "left",
+     "arms": "talk",
+     "expr": "happy",
+     "enter": "right",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.0,
+      0.5
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "camel",
+     "x": 0.5,
+     "at": 0.0,
+     "scale": 1.0
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "",
+     "at": 0.6,
+     "camera": "close",
+     "focus": "traveler"
+    },
+    {
+     "id": "bedouin",
+     "at": 0.85,
+     "expr": "sad",
+     "arms": "lap"
+    }
+   ]
+  }
+ ]
+}
