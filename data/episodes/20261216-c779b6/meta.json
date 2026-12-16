@@ -8,7 +8,7 @@
  "style": "toon3d",
  "mascot_outro": true,
  "updated": "2026-12-16T04:21:57Z",
- "duration": 52.0,
+ "duration": 52,
  "flagged": 0,
  "description": "قصة أعرابي في الصحراء ساعد رجلاً يدّعي أنه عابر سبيل، فماذا فعل الرجل بناقته؟ حكاية قصيرة فيها حيلة وفطنة ومعروف.",
  "lesson": "لا تنقطع أبواب المعروف بين الناس بسبب حيلة فرد.",
@@ -22,7 +22,7 @@
  ],
  "style_used": "toon3d",
  "engine_used": "toon3d",
- "video_duration": 57.0,
+ "video_duration": 57,
  "rendered_at": "2026-12-16T04:21:57Z",
  "approved": false,
  "render_minutes": 32.6,
@@ -31,5 +31,6 @@
   "out": 23109,
   "free": 0,
   "cost": 0.013672
- }
+ },
+ "q3d": "high"
 }
