@@ -23,7 +23,7 @@
  "video_duration": 65.1,
  "rendered_at": "2026-12-16T18:28:49Z",
  "approved": false,
- "render_minutes": 28.0,
+ "render_minutes": 28,
  "usage": {
   "in": 42383,
   "out": 53630,
