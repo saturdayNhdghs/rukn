@@ -7,7 +7,7 @@
  "source_url": "https://youtube.com/shorts/0fQvNXEuZg0?si=OqwWb7yG_wYuwnup",
  "style": "toon3d",
  "mascot_outro": true,
- "updated": "2026-12-16T01:56:22Z",
+ "updated": "2026-12-16T04:21:57Z",
  "duration": 52.0,
  "flagged": 0,
  "description": "قصة أعرابي في الصحراء ساعد رجلاً يدّعي أنه عابر سبيل، فماذا فعل الرجل بناقته؟ حكاية قصيرة فيها حيلة وفطنة ومعروف.",
@@ -23,13 +23,13 @@
  "style_used": "toon3d",
  "engine_used": "toon3d",
  "video_duration": 57.0,
- "rendered_at": "2026-12-16T01:56:22Z",
+ "rendered_at": "2026-12-16T04:21:57Z",
  "approved": false,
- "render_minutes": 42.9,
+ "render_minutes": 32.6,
  "usage": {
-  "in": 10833,
-  "out": 11062,
+  "in": 21177,
+  "out": 23109,
   "free": 0,
-  "cost": 0.006614
+  "cost": 0.013672
  }
 }
