@@ -23,5 +23,6 @@
  "cine": {
   "enabled": false
  },
- "quality_3d": "high"
+ "quality_3d": "high",
+ "creative_scenes": true
 }
