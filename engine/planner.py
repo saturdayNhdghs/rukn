@@ -99,13 +99,63 @@ def transcript_lines(tr):
     return '\n'.join(f"[{i}] ({s['start']:.1f}-{s['end']:.1f}s) {s['text']}" for i, s in enumerate(tr['segments']))
 
 
+CREATIVE_DIRECTION = """
+Creative direction for this episode. Keep all schema, accuracy, depiction and visual style rules.
+Read the entire transcript first. Silently identify the question the viewer wants answered,
+the exact line that changes our understanding, and the consequence. Never invent dialogue,
+events, reactions contrary to the narration, or a mystery where none exists.
+- Open on the most telling action or expression available in the FIRST line. Withhold the answer
+  until it is spoken. Let a real gesture, object or composition return at the end with new meaning.
+- Stage each beat as cause then consequence. Keep left/right positions, eyelines, props and
+  movement continuous across cuts. In dialogue establish both people in a two-shot, isolate
+  the speaker for the decisive words, then let the listener register them. Reserve the tightest
+  framing for the turn. Hold the final reaction long enough to read. Vary this pattern by story.
+- Example: for a question followed by an unexpected answer, hold the two-shot through the pause,
+  cut to the respondent on the answer, then change the listener's expression after the key phrase.
+  Encode this through actors, changes, camera and focus, never prose. Focus only on present actors.
+- For precise sync, a changes entry may include "cue": <absolute segment index within this scene>
+  alongside its normal fractional "at". This anchors the cut or gesture to that segment's START.
+  For a delayed reaction use only "at". Avoid rapid cuts, gratuitous effects and repeated bubbles.
+Return only the requested JSON.
+"""
+
+CREATIVE_REVIEW = """
+Also edit for dramatic timing. Preserve intentional holds and visual callbacks. Repair premature
+reveals, identical static coverage of consecutive beats, broken eyelines and close-ups targeting
+absent actors. Use the timed transcript to place a motivated reaction or cut in changes. Keep
+existing at fractions unless correcting timing. Return only fixes in the specified format.
+"""
+
+
+def _sync_cues(plan, tr):
+    """Translate optional dialogue cues into the renderer's scene-relative times."""
+    segments = tr['segments']
+    scenes = plan.get('scenes') or []
+    for i, scene in enumerate(scenes):
+        first = scene.get('from') if i else 0
+        stop = scenes[i + 1].get('from') if i + 1 < len(scenes) else len(segments)
+        if not (isinstance(first, int) and isinstance(stop, int) and 0 <= first < stop <= len(segments)):
+            continue
+        start = segments[first]['start'] if i else 0
+        end = segments[stop]['start'] if stop < len(segments) else segments[-1]['end']
+        for change in scene.get('changes') or []:
+            cue = change.pop('cue', None)
+            if type(cue) is int and first <= cue < stop and end > start:
+                change['at'] = (segments[cue]['start'] - start) / (end - start)
+
+
 def make_plan(tr, settings, style=None, hint=''):
     user = 'Segments:\n' + transcript_lines(tr)
     if style and style.get('notes'): user += '\n\nVisual style notes from the channel owner: ' + style['notes']
     if style and style.get('prefer_bgs'): user += '\nPreferred backgrounds: ' + ', '.join(style['prefer_bgs'])
     if hint: user += '\n\nExtra instruction: ' + hint
     try:
-        plan = sanitize(ai.chat(SCHEMA, user, settings, max_tokens=7000), tr)
+        creative = settings.get('creative_scenes') is True
+        system = SCHEMA + CREATIVE_DIRECTION if creative else SCHEMA
+        draft = ai.chat(system, user, settings, max_tokens=7000)
+        if creative:
+            _sync_cues(draft, tr)
+        plan = sanitize(draft, tr)
         try: plan = check_plan(plan, tr, settings)
         except Exception as e: print('scene check skipped:', e)
         return plan
@@ -131,7 +181,11 @@ def check_plan(plan, tr, settings):
         lines = ' / '.join(tr['segments'][k]['text'] for k in range(sc['from'], max(nxt, sc['from'] + 1)) if k < n)
         view.append(f'Scene {i} (lines {sc["from"]}-{max(nxt - 1, sc["from"])}): "{lines}"\n  plan: ' + json.dumps(sc, ensure_ascii=False))
     user = ('Characters:\n' + json.dumps(plan.get('characters', {}), ensure_ascii=False) + '\n\n' + '\n'.join(view))
-    out = ai.chat(CHECK_SYS, user, settings, max_tokens=7000)
+    system = CHECK_SYS
+    if settings.get('creative_scenes') is True:
+        system += CREATIVE_REVIEW
+        user += '\n\nTimed transcript:\n' + transcript_lines(tr)
+    out = ai.chat(system, user, settings, max_tokens=7000)
     fixes = [f for f in (out.get('fixes') or []) if isinstance(f, dict) and isinstance(f.get('new'), dict)]
     if not fixes: print('scene check: all scenes match'); return plan
     new = copy.deepcopy(plan); new['characters'].update(out.get('characters') or {})
