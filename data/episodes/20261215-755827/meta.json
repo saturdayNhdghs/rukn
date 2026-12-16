@@ -1,6 +1,6 @@
 {
  "id": "20261215-755827",
- "status": "rendered",
+ "status": "failed",
  "created": "2026-12-15T02:55:42.346Z",
  "title": "سعيد بن جبير والحجاج: ضحكة أغاظت الطاغية",
  "source_name": "",
@@ -32,5 +32,7 @@
  "video_duration": 44.7,
  "rendered_at": "2026-12-15T13:34:34Z",
  "approved": false,
- "render_minutes": 2.8
+ "render_minutes": 2.8,
+ "error": "أوقفتها أنت",
+ "failed_action": "replan"
 }
