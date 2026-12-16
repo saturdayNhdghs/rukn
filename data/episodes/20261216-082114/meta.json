@@ -1,10 +1,34 @@
 {
  "id": "20261216-082114",
- "status": "new",
+ "status": "rendered",
  "created": "2026-12-16T20:49:43.390Z",
- "title": "",
+ "title": "علي والدرع الحطمية",
  "source_name": "",
  "source_url": "",
  "style": "toon3d",
- "mascot_outro": true
+ "mascot_outro": true,
+ "updated": "2026-12-16T22:45:54Z",
+ "duration": 129.69449,
+ "flagged": 0,
+ "description": "قصة خجل علي رضي الله عنه وهو بيطلب يتجوز فاطمة، وإزاي درعه الغالية كانت المفاجأة!",
+ "lesson": "التضحية بالغالي في سبيل الله تعود بالقوة والبركة.",
+ "tags": [
+  "قصص الصحابة",
+  "علي بن أبي طالب",
+  "قصص إسلامية",
+  "الدرع الحطمية",
+  "خيبر"
+ ],
+ "style_used": "toon3d",
+ "engine_used": "toon3d",
+ "video_duration": 133.2,
+ "rendered_at": "2026-12-16T22:45:54Z",
+ "approved": false,
+ "render_minutes": 58.4,
+ "usage": {
+  "in": 34792,
+  "out": 31410,
+  "free": 0,
+  "cost": 0.019184
+ }
 }
