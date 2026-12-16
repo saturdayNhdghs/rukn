@@ -7,7 +7,7 @@
  "source_url": "",
  "style": "toon3d",
  "mascot_outro": true,
- "updated": "2026-12-16T17:56:54Z",
+ "updated": "2026-12-16T18:28:49Z",
  "duration": 61.859997,
  "flagged": 0,
  "description": "قصة عالم ورجل أعرابي بسيط، وكلمات دعاء صادقة وصلت إلى الجنة. هل تعرف قيمة الدعوة الصادقة؟",
@@ -21,14 +21,16 @@
   "الجنة"
  ],
  "video_duration": 65.1,
- "rendered_at": "2026-12-16T17:56:54Z",
+ "rendered_at": "2026-12-16T18:28:49Z",
  "approved": false,
- "render_minutes": 0.8,
+ "render_minutes": 28.0,
  "usage": {
-  "in": 26084,
-  "out": 32630,
+  "in": 42383,
+  "out": 53630,
   "free": 0,
-  "cost": 0.018923
+  "cost": 0.031053
  },
- "q3d": "high"
+ "q3d": "high",
+ "style_used": "toon3d",
+ "engine_used": "toon3d"
 }

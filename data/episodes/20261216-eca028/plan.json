@@ -50,35 +50,36 @@
    "dream": false,
    "camera": "wide",
    "actors": [],
-   "props": [
-    {
-     "type": "palm",
-     "x": 0.85,
-     "at": 0.0
-    }
-   ],
+   "props": [],
    "effects": [],
-   "sfx": [
-    {
-     "id": "riser-2s-soft",
-     "at": 0.6
-    }
-   ],
+   "sfx": [],
    "changes": []
   },
   {
    "from": 5,
-   "bg": "desert",
+   "bg": "garden",
    "night": false,
    "dream": false,
-   "camera": "two",
-   "actors": [],
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "teller",
+     "x": 0.5,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "cushion"
+    }
+   ],
    "props": [
     {
-     "type": "camel",
-     "x": 0.88,
-     "at": 0.0,
-     "until": 0.5
+     "type": "tea",
+     "x": 0.72,
+     "at": 0.0
     }
    ],
    "effects": [],
@@ -87,24 +88,62 @@
   },
   {
    "from": 10,
-   "bg": "desert",
+   "bg": "street",
    "night": false,
    "dream": false,
-   "camera": "two",
-   "actors": [],
-   "props": [],
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "teller",
+     "x": 0.5,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "cushion"
+    }
+   ],
+   "props": [
+    {
+     "type": "tea",
+     "x": 0.72,
+     "at": 0.0
+    }
+   ],
    "effects": [],
    "sfx": [],
    "changes": []
   },
   {
    "from": 15,
-   "bg": "market",
+   "bg": "desert",
    "night": false,
    "dream": false,
-   "camera": "two",
-   "actors": [],
-   "props": [],
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "teller",
+     "x": 0.5,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "cushion"
+    }
+   ],
+   "props": [
+    {
+     "type": "tea",
+     "x": 0.72,
+     "at": 0.0
+    }
+   ],
    "effects": [],
    "sfx": [],
    "changes": []
