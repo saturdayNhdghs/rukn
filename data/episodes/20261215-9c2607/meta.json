@@ -1,22 +1,36 @@
 {
  "id": "20261215-9c2607",
- "status": "ready",
+ "status": "rendered",
  "created": "2026-12-15T03:43:24.443Z",
- "title": "",
+ "title": "سؤال زيد الخير لرسول الله",
  "source_name": "",
  "source_url": "",
  "style": "toon3d",
  "mascot_outro": true,
- "updated": "2026-12-15T03:44:49Z",
+ "updated": "2026-12-16T01:08:17Z",
  "duration": 59.559998,
  "flagged": 0,
  "usage": {
-  "in": 646,
-  "out": 2497,
+  "in": 12522,
+  "out": 12389,
   "free": 0,
-  "cost": 0.001313
+  "cost": 0.007447
  },
  "text_reviewed": true,
- "lesson": "",
- "q3d": "max"
+ "lesson": "علامة حب الخير وطلبه والحنين إليه إذا فات هي علامة أن الله أراد صاحبه.",
+ "q3d": "max",
+ "description": "رحلة طويلة في الصحراء وسؤال عميق يحمل جوابه في القلب. هل تعرف علامة الله في من يريده؟",
+ "tags": [
+  "قصص_الصحابة",
+  "زيد_الخير",
+  "قصص_إسلامية",
+  "حكمة",
+  "رسول_الله"
+ ],
+ "style_used": "toon3d",
+ "engine_used": "toon3d",
+ "video_duration": 64.8,
+ "rendered_at": "2026-12-16T01:08:17Z",
+ "approved": false,
+ "render_minutes": 69.1
 }

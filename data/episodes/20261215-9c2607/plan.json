@@ -1,0 +1,468 @@
+{
+ "title": "سؤال زيد الخير لرسول الله",
+ "description": "رحلة طويلة في الصحراء وسؤال عميق يحمل جوابه في القلب. هل تعرف علامة الله في من يريده؟",
+ "era": "old",
+ "tags": [
+  "قصص_الصحابة",
+  "زيد_الخير",
+  "قصص_إسلامية",
+  "حكمة",
+  "رسول_الله"
+ ],
+ "lesson": "علامة حب الخير وطلبه والحنين إليه إذا فات هي علامة أن الله أراد صاحبه.",
+ "characters": {
+  "prophet": {
+   "name": "رسول الله",
+   "type": "light",
+   "skin": "light",
+   "top": "#ffffff",
+   "bottom": "#ffffff",
+   "pattern": "plain",
+   "head": "none",
+   "head_color": "#ffffff",
+   "extras": []
+  },
+  "zayd": {
+   "name": "زيد الخير",
+   "type": "light",
+   "skin": "tan",
+   "top": "#2e7d5b",
+   "bottom": "#6b4f2a",
+   "pattern": "plain",
+   "head": "ghutra",
+   "head_color": "#f5f5f0",
+   "extras": []
+  }
+ },
+ "speakers": [
+  "zayd",
+  "narrator",
+  "narrator",
+  "narrator",
+  "zayd",
+  "prophet",
+  "prophet",
+  "zayd",
+  "prophet",
+  "narrator"
+ ],
+ "scenes": [
+  {
+   "from": 0,
+   "bg": "house",
+   "night": false,
+   "dream": false,
+   "camera": "two",
+   "focus": "zayd",
+   "actors": [
+    {
+     "id": "zayd",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "talk",
+     "expr": "normal",
+     "enter": "fade",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "prophet",
+     "x": 0.7,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "fade",
+     "exit": "none",
+     "extras": [],
+     "scale": 1.05
+    }
+   ],
+   "props": [
+    {
+     "type": "speech",
+     "on": "zayd",
+     "at": 0.2,
+     "text": "ما علامة الله؟",
+     "until": 0.6
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "appear-poof",
+     "at": 0.0
+    }
+   ],
+   "changes": [
+    {
+     "id": "prophet",
+     "at": 0.5,
+     "expr": "normal",
+     "arms": "think"
+    }
+   ]
+  },
+  {
+   "from": 1,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "pan",
+   "focus": "zayd",
+   "actors": [
+    {
+     "id": "zayd",
+     "x": [
+      0.2,
+      0.45
+     ],
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "left",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.0,
+      1.0
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "camel",
+     "x": 0.7,
+     "at": 0.0,
+     "scale": 1.0
+    },
+    {
+     "type": "palm",
+     "x": 0.1,
+     "at": 0.0
+    },
+    {
+     "type": "question",
+     "on": "zayd",
+     "at": 0.3,
+     "until": 0.8
+    },
+    {
+     "type": "sweat",
+     "on": "zayd",
+     "at": 0.5,
+     "until": 0.9
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "whoosh-slow-medium",
+     "at": 0.0
+    }
+   ],
+   "changes": [
+    {
+     "id": "zayd",
+     "at": 0.6,
+     "expr": "sad",
+     "arms": "lap"
+    }
+   ]
+  },
+  {
+   "from": 3,
+   "bg": "house",
+   "night": false,
+   "dream": false,
+   "camera": "close",
+   "focus": "zayd",
+   "actors": [
+    {
+     "id": "zayd",
+     "x": 0.4,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "think",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "prophet",
+     "x": 0.7,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "question",
+     "on": "prophet",
+     "at": 0.2,
+     "until": 0.7
+    },
+    {
+     "type": "speech",
+     "on": "zayd",
+     "at": 0.7,
+     "text": "اسمي زيد الخير",
+     "until": 1.0
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "zayd",
+     "at": 0.5,
+     "expr": "happy",
+     "arms": "talk"
+    }
+   ]
+  },
+  {
+   "from": 5,
+   "bg": "house",
+   "night": false,
+   "dream": false,
+   "camera": "two",
+   "focus": "prophet",
+   "actors": [
+    {
+     "id": "zayd",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "prophet",
+     "x": 0.7,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "point",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "star",
+     "x": 0.3,
+     "at": 0.3,
+     "y": 0.35,
+     "scale": 1.2,
+     "until": 0.9
+    },
+    {
+     "type": "speech",
+     "on": "prophet",
+     "at": 0.1,
+     "text": "بل أنت زيد الخير",
+     "until": 0.5
+    },
+    {
+     "type": "exclaim",
+     "on": "zayd",
+     "at": 0.1,
+     "until": 0.4
+    },
+    {
+     "type": "speech",
+     "on": "zayd",
+     "at": 0.75,
+     "text": "أحب الخير",
+     "until": 1.0
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "shimmer-medium-sparkle",
+     "at": 0.3
+    }
+   ],
+   "changes": [
+    {
+     "id": "prophet",
+     "at": 0.55,
+     "expr": "normal",
+     "arms": "talk"
+    },
+    {
+     "id": "zayd",
+     "at": 0.7,
+     "expr": "happy",
+     "arms": "talk"
+    }
+   ]
+  },
+  {
+   "from": 7,
+   "bg": "house",
+   "night": false,
+   "dream": false,
+   "camera": "two",
+   "focus": "zayd",
+   "actors": [
+    {
+     "id": "zayd",
+     "x": 0.35,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "love",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "scale": 1.05
+    },
+    {
+     "id": "prophet",
+     "x": 0.75,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "talk",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "speech",
+     "on": "zayd",
+     "at": 0.1,
+     "text": "أحب الخير وأهله",
+     "until": 0.4
+    },
+    {
+     "type": "hearts",
+     "on": "zayd",
+     "at": 0.5,
+     "until": 1.0
+    },
+    {
+     "type": "thought",
+     "on": "zayd",
+     "at": 0.6,
+     "icon": "heart",
+     "until": 1.0
+    },
+    {
+     "type": "speech",
+     "on": "prophet",
+     "at": 0.7,
+     "text": "هي هي بعينها يا زيد",
+     "until": 1.0
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "riser-2s-soft",
+     "at": 0.0
+    }
+   ],
+   "changes": [
+    {
+     "id": "zayd",
+     "at": 0.7,
+     "expr": "sad",
+     "arms": "lap"
+    }
+   ]
+  },
+  {
+   "from": 8,
+   "bg": "house",
+   "night": false,
+   "dream": false,
+   "camera": "close",
+   "focus": "prophet",
+   "actors": [
+    {
+     "id": "prophet",
+     "x": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "talk",
+     "expr": "sparkle",
+     "enter": "none",
+     "exit": "fade",
+     "extras": [],
+     "scale": 1.1
+    },
+    {
+     "id": "zayd",
+     "x": 0.25,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "fade",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "speech",
+     "on": "prophet",
+     "at": 0.1,
+     "text": "ولو أرادك الله للآخرة",
+     "until": 0.5
+    },
+    {
+     "type": "star",
+     "x": 0.5,
+     "at": 0.6,
+     "y": 0.3,
+     "until": 1.0
+    },
+    {
+     "type": "speech",
+     "on": "prophet",
+     "at": 0.7,
+     "text": "الإجابة عندك هي كده",
+     "until": 1.0
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "celebration-applause-small",
+     "at": 0.7
+    },
+    {
+     "id": "boom-hit-soft",
+     "at": 0.85
+    }
+   ],
+   "changes": [
+    {
+     "id": "zayd",
+     "at": 0.4,
+     "expr": "happy",
+     "arms": "raise"
+    }
+   ]
+  }
+ ]
+}
