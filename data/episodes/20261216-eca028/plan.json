@@ -1,52 +1,49 @@
 {
- "title": "دعوة الأعرابي التي أدخلت صاحبه الجنة",
- "description": "قصة عالم في الصحراء، ورجل أعرابي بسيط، ودعوة صادقة غيّرت مصير صديق راحل. هل تعرف ما الذي رآه العالم في منامه؟",
+ "title": "الأعرابي الذي دعا لصاحبه",
+ "description": "قصة عالم في الصحراء ورجل أعرابي بسيط، ورؤيا في الجنة تكشف سر دعوة صادقة لم يتوقعها أحد.",
  "era": "old",
  "tags": [
-  "قصص_قديمة",
-  "قصص_إسلامية",
-  "الصحراء",
-  "دعاء",
-  "عبرة",
-  "أعرابي"
+  "قصص",
+  "حكايات_عربية",
+  "قصص_السلف",
+  "رؤيا",
+  "دعاء"
  ],
- "lesson": "دعوة المخلص الصادقة قد تبلغ ما لا نتوقعه.",
+ "lesson": "دعوة المسلم الصادقة لأخيه تنفعه ولو كان غائبا.",
  "characters": {
-  "alim": {
+  "s": {
    "name": "العالم",
-   "type": "old_man",
+   "type": "man",
    "skin": "tan",
-   "top": "#7A4E2D",
-   "bottom": "#E8DCC0",
+   "top": "#2E6F95",
+   "bottom": "#1F2A44",
    "pattern": "plain",
    "head": "turban",
-   "head_color": "#F5F1E6",
+   "head_color": "#F2EFE6",
    "extras": [
     "beard"
    ]
   },
-  "sahib": {
-   "name": "الصديق",
-   "type": "man",
-   "skin": "light",
-   "top": "#C9A227",
-   "bottom": "#5A4636",
-   "pattern": "stripes",
-   "head": "hair",
-   "head_color": "#222222",
-   "extras": [
-    "beard"
-   ]
-  },
-  "aarabi": {
-   "name": "الأعرابي",
+  "f": {
+   "name": "الصاحب",
    "type": "man",
    "skin": "brown",
-   "top": "#B33A3A",
-   "bottom": "#3B2F2F",
+   "top": "#B5651D",
+   "bottom": "#5A3E2B",
+   "pattern": "stripes",
+   "head": "cap",
+   "head_color": "#2F4F4F",
+   "extras": []
+  },
+  "a": {
+   "name": "الأعرابي",
+   "type": "old_man",
+   "skin": "dark",
+   "top": "#C9A227",
+   "bottom": "#2f2f3a",
    "pattern": "plain",
    "head": "ghutra",
-   "head_color": "#F2F2F2",
+   "head_color": "#D94F2B",
    "extras": [
     "mustache"
    ]
@@ -60,19 +57,19 @@
   "narrator",
   "narrator",
   "narrator",
-  "aarabi",
-  "aarabi",
+  "a",
+  "a",
   "narrator",
   "narrator",
-  "alim",
-  "narrator",
-  "narrator",
+  "s",
   "narrator",
   "narrator",
   "narrator",
-  "alim",
-  "aarabi",
-  "aarabi",
+  "s",
+  "narrator",
+  "s",
+  "a",
+  "a",
   "narrator"
  ],
  "scenes": [
@@ -82,13 +79,12 @@
    "night": false,
    "dream": false,
    "camera": "wide",
-   "focus": "alim",
    "actors": [
     {
-     "id": "alim",
+     "id": "s",
      "x": [
-      0.15,
-      0.35
+      0.2,
+      0.4
      ],
      "pose": "stand",
      "facing": "right",
@@ -99,61 +95,49 @@
      "extras": [],
      "move": [
       0.0,
-      1.0
+      0.6
      ]
     },
     {
-     "id": "sahib",
-     "x": [
-      0.25,
-      0.45
-     ],
+     "id": "f",
+     "x": 0.7,
      "pose": "stand",
-     "facing": "right",
+     "facing": "left",
      "arms": "rest",
      "expr": "happy",
      "enter": "none",
      "exit": "none",
-     "extras": [],
-     "move": [
-      0.0,
-      1.0
-     ]
+     "extras": []
     }
    ],
    "props": [
     {
      "type": "palm",
-     "x": 0.88,
+     "x": 0.9,
      "at": 0.0
     }
    ],
    "effects": [],
    "sfx": [],
-   "changes": []
+   "changes": [
+    {
+     "at": 0.5,
+     "camera": "close",
+     "focus": "f"
+    }
+   ]
   },
   {
    "from": 3,
    "bg": "desert",
    "night": false,
    "dream": false,
-   "camera": "close",
-   "focus": "sahib",
+   "camera": "wide",
+   "focus": "f",
    "actors": [
     {
-     "id": "sahib",
-     "x": 0.5,
-     "pose": "lie",
-     "facing": "right",
-     "arms": "rest",
-     "expr": "sad",
-     "enter": "none",
-     "exit": "none",
-     "extras": []
-    },
-    {
-     "id": "alim",
-     "x": 0.25,
+     "id": "s",
+     "x": 0.3,
      "pose": "stand",
      "facing": "right",
      "arms": "lap",
@@ -161,12 +145,65 @@
      "enter": "none",
      "exit": "none",
      "extras": []
+    },
+    {
+     "id": "f",
+     "x": 0.5,
+     "pose": "lie",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "hurt",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": []
+  },
+  {
+   "from": 5,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "s",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "a",
+     "x": [
+      0.85,
+      0.65
+     ],
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.2,
+      0.8
+     ]
     }
    ],
    "props": [
     {
-     "type": "palm",
-     "x": 0.88,
+     "type": "camel",
+     "x": 0.75,
      "at": 0.0
     }
    ],
@@ -174,83 +211,10 @@
    "sfx": [],
    "changes": [
     {
-     "id": "alim",
+     "id": "s",
      "at": 0.5,
-     "expr": "sad",
-     "arms": "lap"
-    }
-   ]
-  },
-  {
-   "from": 5,
-   "bg": "desert",
-   "night": false,
-   "dream": false,
-   "camera": "two",
-   "focus": "alim",
-   "actors": [
-    {
-     "id": "alim",
-     "x": 0.3,
-     "pose": "stand",
-     "facing": "right",
-     "arms": "raise",
      "expr": "surprised",
-     "enter": "none",
-     "exit": "none",
-     "extras": []
-    },
-    {
-     "id": "sahib",
-     "x": 0.5,
-     "pose": "lie",
-     "facing": "right",
-     "arms": "rest",
-     "expr": "sad",
-     "enter": "none",
-     "exit": "none",
-     "extras": []
-    },
-    {
-     "id": "aarabi",
-     "x": [
-      0.9,
-      0.75
-     ],
-     "pose": "stand",
-     "facing": "left",
-     "arms": "talk",
-     "expr": "normal",
-     "enter": "right",
-     "exit": "none",
-     "extras": [],
-     "move": [
-      0.0,
-      0.6
-     ]
-    }
-   ],
-   "props": [
-    {
-     "type": "camel",
-     "x": 0.92,
-     "at": 0.2,
-     "scale": 1.0
-    }
-   ],
-   "effects": [],
-   "sfx": [
-    {
-     "id": "whoosh-slow-medium",
-     "at": 0.1
-    }
-   ],
-   "changes": [
-    {
-     "id": "alim",
-     "at": 0.5,
-     "expr": "normal",
-     "arms": "rest"
+     "arms": "raise"
     }
    ]
   },
@@ -260,37 +224,26 @@
    "night": false,
    "dream": false,
    "camera": "two",
-   "focus": "alim",
+   "focus": "a",
    "actors": [
     {
-     "id": "alim",
+     "id": "s",
      "x": 0.3,
      "pose": "stand",
      "facing": "right",
-     "arms": "talk",
+     "arms": "rest",
      "expr": "normal",
      "enter": "none",
      "exit": "none",
      "extras": []
     },
     {
-     "id": "aarabi",
-     "x": 0.72,
+     "id": "a",
+     "x": 0.65,
      "pose": "stand",
      "facing": "left",
-     "arms": "rest",
+     "arms": "talk",
      "expr": "normal",
-     "enter": "none",
-     "exit": "none",
-     "extras": []
-    },
-    {
-     "id": "sahib",
-     "x": 0.5,
-     "pose": "lie",
-     "facing": "right",
-     "arms": "rest",
-     "expr": "sad",
      "enter": "none",
      "exit": "none",
      "extras": []
@@ -299,7 +252,7 @@
    "props": [
     {
      "type": "camel",
-     "x": 0.9,
+     "x": 0.8,
      "at": 0.0
     }
    ],
@@ -307,15 +260,10 @@
    "sfx": [],
    "changes": [
     {
-     "id": "alim",
-     "at": 0.3,
-     "expr": "normal",
-     "arms": "talk"
-    },
-    {
-     "id": "aarabi",
+     "id": "",
      "at": 0.5,
-     "expr": "surprised"
+     "camera": "close",
+     "focus": "a"
     }
    ]
   },
@@ -325,10 +273,10 @@
    "night": false,
    "dream": false,
    "camera": "two",
-   "focus": "alim",
+   "focus": "s",
    "actors": [
     {
-     "id": "alim",
+     "id": "s",
      "x": 0.3,
      "pose": "stand",
      "facing": "right",
@@ -339,27 +287,523 @@
      "extras": []
     },
     {
-     "id": "aarabi",
-     "x": 0.72,
+     "id": "a",
+     "x": 0.65,
      "pose": "stand",
      "facing": "left",
      "arms": "rest",
      "expr": "normal",
      "enter": "none",
-     "exit": "right",
+     "exit": "none",
      "extras": []
     }
    ],
    "props": [
     {
      "type": "camel",
-     "x": 0.9,
-     "at": 0.0,
-     "until": 0.75
+     "x": 0.8,
+     "at": 0.0
     }
    ],
    "effects": [],
    "sfx": [],
+   "changes": [
+    {
+     "at": 0.5,
+     "camera": "close",
+     "focus": "s"
+    }
+   ]
+  },
+  {
+   "from": 12,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "two",
+   "focus": "a",
+   "actors": [
+    {
+     "id": "s",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "a",
+     "x": [
+      0.55,
+      0.9
+     ],
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "right",
+     "extras": [],
+     "move": [
+      0.0,
+      1.0
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "camel",
+     "x": 0.8,
+     "at": 0.0,
+     "scale": 0.9,
+     "until": 0.85
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "s",
+     "at": 0.5,
+     "expr": "sad",
+     "arms": "lap"
+    }
+   ]
+  },
+  {
+   "from": 13,
+   "bg": "street",
+   "night": false,
+   "dream": false,
+   "camera": "pan",
+   "actors": [
+    {
+     "id": "s",
+     "x": [
+      0.2,
+      0.6
+     ],
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.0,
+      0.8
+     ]
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": []
+  },
+  {
+   "from": 14,
+   "bg": "garden",
+   "night": true,
+   "dream": true,
+   "camera": "wide",
+   "focus": "f",
+   "actors": [
+    {
+     "id": "s",
+     "x": 0.35,
+     "pose": "lie",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "sleepy",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "f",
+     "x": 0.65,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "talk",
+     "expr": "sparkle",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "heart",
+     "x": 0.5,
+     "at": 0.5,
+     "y": 0.3
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "whoosh-slow-medium",
+     "at": 0.0
+    }
+   ],
+   "changes": [
+    {
+     "id": "f",
+     "at": 0.2
+    }
+   ]
+  },
+  {
+   "from": 15,
+   "bg": "garden",
+   "night": false,
+   "dream": true,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "s",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "talk",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "f",
+     "x": 0.7,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "palm",
+     "x": 0.15,
+     "at": 0.0,
+     "scale": 1.0
+    },
+    {
+     "type": "star",
+     "x": 0.5,
+     "at": 0.3,
+     "y": 0.3
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "shimmer-medium-sparkle",
+     "at": 0.1
+    }
+   ],
+   "changes": [
+    {
+     "id": "f",
+     "at": 0.0,
+     "expr": "love",
+     "arms": "talk"
+    },
+    {
+     "at": 0.5,
+     "camera": "close",
+     "focus": "s"
+    }
+   ]
+  },
+  {
+   "from": 16,
+   "bg": "market",
+   "night": false,
+   "dream": false,
+   "camera": "two",
+   "focus": "a",
+   "actors": [
+    {
+     "id": "s",
+     "x": [
+      0.1,
+      0.3
+     ],
+     "pose": "stand",
+     "facing": "right",
+     "arms": "talk",
+     "expr": "normal",
+     "enter": "left",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.0,
+      0.5
+     ]
+    },
+    {
+     "id": "a",
+     "x": 0.7,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "food",
+     "x": 0.5,
+     "at": 0.0,
+     "scale": 0.8
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "at": 0.5,
+     "camera": "close",
+     "focus": "a"
+    }
+   ]
+  },
+  {
+   "from": 17,
+   "bg": "market",
+   "night": false,
+   "dream": false,
+   "camera": "two",
+   "actors": [
+    {
+     "id": "s",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "point",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "a",
+     "x": 0.7,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "question",
+     "on": "s",
+     "at": 0.4,
+     "until": 0.8
+    },
+    {
+     "type": "speech",
+     "on": "a",
+     "at": 0.7,
+     "text": "أنا لا أعرف",
+     "until": 1.0
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "a",
+     "at": 0.7,
+     "expr": "surprised",
+     "arms": "talk"
+    }
+   ]
+  },
+  {
+   "from": 18,
+   "bg": "market",
+   "night": false,
+   "dream": false,
+   "camera": "close",
+   "focus": "s",
+   "actors": [
+    {
+     "id": "s",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "think",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "a",
+     "x": 0.7,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "talk",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "speech",
+     "on": "a",
+     "at": 0.5,
+     "text": "يا رب، أنت كريم",
+     "until": 0.9
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "",
+     "at": 0.5,
+     "camera": "close",
+     "focus": "a"
+    },
+    {
+     "id": "a",
+     "at": 0.6,
+     "expr": "sparkle",
+     "arms": "raise"
+    }
+   ]
+  },
+  {
+   "from": 19,
+   "bg": "market",
+   "night": false,
+   "dream": false,
+   "camera": "two",
+   "focus": "a",
+   "actors": [
+    {
+     "id": "s",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "a",
+     "x": 0.7,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "hold",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "camel",
+     "x": 0.45,
+     "at": 0.0,
+     "until": 1.0
+    },
+    {
+     "type": "speech",
+     "on": "a",
+     "at": 0.2,
+     "text": "لذبحت له ناقة",
+     "until": 0.7
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "at": 0.5,
+     "camera": "close",
+     "focus": "a"
+    },
+    {
+     "id": "s",
+     "at": 0.6,
+     "expr": "love",
+     "arms": "cheeks"
+    }
+   ]
+  },
+  {
+   "from": 20,
+   "bg": "garden",
+   "night": false,
+   "dream": true,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "s",
+     "x": 0.65,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "f",
+     "x": 0.35,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "talk",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "heart",
+     "x": 0.5,
+     "at": 0.4,
+     "y": 0.3
+    },
+    {
+     "type": "star",
+     "x": 0.8,
+     "at": 0.6,
+     "y": 0.3
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "celebration-applause-small",
+     "at": 0.5
+    }
+   ],
    "changes": []
   }
  ]

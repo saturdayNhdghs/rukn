@@ -1,13 +1,13 @@
 {
  "id": "20261216-eca028",
- "status": "failed",
+ "status": "rendered",
  "created": "2026-12-16T17:48:07.908Z",
  "title": "العالم والأعرابي ودعوة في الصحراء",
  "source_name": "",
  "source_url": "",
  "style": "toon3d",
  "mascot_outro": true,
- "updated": "2026-12-16T22:48:27Z",
+ "updated": "2026-12-16T23:15:26Z",
  "duration": 61.859997,
  "flagged": 0,
  "description": "قصة عالم ورجل أعرابي بسيط، وكلمات دعاء صادقة وصلت إلى الجنة. هل تعرف قيمة الدعوة الصادقة؟",
@@ -21,14 +21,14 @@
   "الجنة"
  ],
  "video_duration": 65.1,
- "rendered_at": "2026-12-16T21:44:13Z",
+ "rendered_at": "2026-12-16T23:15:26Z",
  "approved": false,
- "render_minutes": 67.9,
+ "render_minutes": 18.5,
  "usage": {
-  "in": 72757,
-  "out": 87130,
+  "in": 114264,
+  "out": 119637,
   "free": 0,
-  "cost": 0.050841
+  "cost": 0.071245
  },
  "q3d": "high",
  "style_used": "toon3d",
