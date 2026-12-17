@@ -21,7 +21,8 @@
  "factory": true,
  "auto_topics": false,
  "cine": {
-  "enabled": false
+  "enabled": false,
+  "profile": "full"
  },
  "quality_3d": "high",
  "creative_scenes": true
