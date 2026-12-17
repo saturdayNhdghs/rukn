@@ -7,14 +7,14 @@
  "source_url": "",
  "style": "toon3d",
  "mascot_outro": false,
- "updated": "2026-12-17T11:13:20Z",
+ "updated": "2026-12-17T12:20:39Z",
  "duration": 91.52,
  "flagged": 0,
  "usage": {
-  "in": 184882,
-  "out": 159661,
+  "in": 243715,
+  "out": 185909,
   "free": 0,
-  "cost": 0.098319
+  "cost": 0.478465
  },
  "text_reviewed": true,
  "lesson": "من تحمّل أمانة الرعية خاف الله فيهم ولم يغفل عنهم.",
@@ -30,9 +30,9 @@
  "style_used": "toon3d",
  "engine_used": "toon3d",
  "video_duration": 93.4,
- "rendered_at": "2026-12-17T11:13:19Z",
+ "rendered_at": "2026-12-17T12:20:39Z",
  "approved": false,
- "render_minutes": 25.3,
+ "render_minutes": 14.9,
  "gen_cost": {
   "usd": 0.8553,
   "img": 0.845,
