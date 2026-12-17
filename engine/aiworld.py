@@ -9,7 +9,7 @@ One picture per distinct place, cached by its exact prompt: a re-render or an ed
 import hashlib, json, os
 import cv2, numpy as np
 
-from . import ai, gen, planner
+from . import ai, gen, planner, reverence
 
 W, H = 1080, 1920
 
@@ -20,7 +20,7 @@ LOOKS = {
            'storybook colours, classic animated feature background painting'),
 }
 
-PLACES_SYS = """You are the production designer of an animated Arabic story. Our own cartoon characters will be animated ON TOP of your backgrounds,
+PLACES_SYS = reverence.RULE + """You are the production designer of an animated Arabic story. Our own cartoon characters will be animated ON TOP of your backgrounds,
 so every background is an EMPTY place: absolutely no people, no animals in the foreground, no text or signs.
 For each scene write one background. Give scenes that happen in the same place the same "place" key (then the same painting is reused),
 but make the film visually rich: different places, times of day, angles and moods whenever the story moves.
@@ -69,14 +69,22 @@ def backgrounds(plan, tr, settings, style, cache, store, scenes, note):
     lpath = os.path.join(d, 'lib.json')
     lib = json.load(open(lpath)) if os.path.exists(lpath) else {}
     try:
-        places = plan_places(plan, tr, settings)
+        if all(sc.get('earth_only') for _, _, sc in scenes):
+            note['why'] = 'استُخدمت خلفيات المحرّك حفاظًا على حرمة المشاهد'
+            note['budget'] = True  # intentional local rendering, no failure notification
+            return {}
+        places = plan_places(plan, reverence.visual_transcript(plan, tr), settings)
         holy = planner.HOLY_ALWAYS
         jobs = {}   # prompt hash -> (prompt, [scene ids])
         for i, (t0, t1, sc) in enumerate(scenes):
+            if sc.get('earth_only'):
+                continue
             pl = places.get(i) or {'prompt': f'an empty {sc.get("bg", "room")}', 'place': sc.get('bg', 'room')}
             night = bool(sc.get('night') if sc.get('night') is not None else pl.get('night'))
             pr = (f'Empty background, no people: {pl["prompt"]}' + (', at night, moonlight and warm lamps' if night and 'night' not in pl['prompt'].lower() else '')
                   + f'. Eye-level wide view, flat open ground across the lower third, clear centre. {look}. No people, no characters, no text, no letters.')
+            if reverence.mentions(pr):
+                continue
             for n in holy: pr = pr.replace(n, '')
             h = hashlib.sha1(json.dumps([pr, fast]).encode()).hexdigest()[:12]
             jobs.setdefault(h, (pr, []))[1].append(id(sc))
@@ -100,6 +108,8 @@ def backgrounds(plan, tr, settings, style, cache, store, scenes, note):
                 for h, x in zip(new, r.get('results') or []):
                     if not x.get('ok', True):
                         print('background rejected:', x.get('fix')); raw = os.path.join(d, f'raw_{h}.jpg')
+                        if reverence.mentions(x.get('fix', '')):
+                            raise ValueError('وصف خلفية غير مسموح')
                         gen.image(store, jobs[h][0] + f'. {x.get("fix", "")}', raw, seed=int(h[6:12], 16) % 100000, retry=True, fast=fast)
                         _finish(raw, os.path.join(d, lib[h]))
             except gen.BudgetError: raise

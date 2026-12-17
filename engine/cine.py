@@ -8,7 +8,7 @@ import hashlib, json, math, os, random
 import numpy as np
 import cv2
 
-from . import ai, gen, planner
+from . import ai, gen, planner, reverence
 
 W, H = 1080, 1920
 M = 1.2                       # pictures are kept 20% bigger than the frame so the camera can move
@@ -18,7 +18,7 @@ CAMERAS = ['push_in', 'pull_out', 'pan_left', 'pan_right', 'tilt_up', 'tilt_down
 TRANSITIONS = ['cut', 'dissolve', 'dip', 'light', 'whip', 'match']
 GRADES = ['warm', 'cool', 'gold', 'night', 'neutral', 'faded']
 
-DIRECTOR = """You are the director and cinematographer of a premium vertical (9:16) YouTube Short: an Arabic story told by a narrator.
+DIRECTOR = reverence.RULE + """You are the director and cinematographer of a premium vertical (9:16) YouTube Short: an Arabic story told by a narrator.
 You do not draw. You plan SHOTS: for each shot an image generator paints one still, and our editor moves a 2.5D camera through it
 in sync with the narration. One shot (the hero) is turned into real motion video.
 
@@ -195,6 +195,7 @@ def prepare(plan, tr, settings, style, cache, store, R):
     max_shots = int(cs.get('shots') or prof['shots'])
     d = os.path.join(cache, 'cine'); os.makedirs(d, exist_ok=True)
     mpath = os.path.join(d, 'manifest.json')
+    tr = reverence.visual_transcript(plan, tr)
     skeys = _scene_keys(plan)
     key = hashlib.sha1(json.dumps([tr.get('segments', [{}])[-1].get('end'), (style or {}).get('id'), max_shots, cs.get('profile', 'eco')], sort_keys=True, default=str).encode()).hexdigest()[:12]
     man = json.load(open(mpath)) if os.path.exists(mpath) else None
@@ -211,8 +212,12 @@ def prepare(plan, tr, settings, style, cache, store, R):
     if man is None or not man.get('shots'):
         man = {'key': key, 'scenes': skeys, 'refs': (old or {}).get('refs', {}) if (old or {}).get('key') == key else {},
                'lib': (old or {}).get('lib', {}), **direct(plan, tr, settings, style, max_shots)}
+    # Also check cached and redirected shots, before any image, reference or clip calls.
+    reverence.screen_manifest(man, plan)
     json.dump(man, open(mpath, 'w'), ensure_ascii=False)
     shots = man['shots']; look = look_of(style) if (style or {}).get('dna') else man['look']
+    if reverence.mentions(look):
+        raise ValueError('وصف أسلوب غير مسموح')
     sref = style_ref(store, style) if prof['sref'] else None
     if not prof['hero']:
         for s in shots: s['hero'] = False
@@ -238,6 +243,8 @@ def prepare(plan, tr, settings, style, cache, store, R):
         man['refs'][c] = url; json.dump(man, open(mpath, 'w'), ensure_ascii=False)
     # 2) the shots
     def paint(i, s, fix='', retry=False):
+        if reverence.mentions(fix):
+            raise ValueError('تعديل صورة غير مسموح')
         who = [c for c in (s.get('chars') or []) if c in man['refs']]
         looks = '; '.join(f'{c}: {man["characters"][c]}' for c in (s.get('chars') or []) if c in man['characters'])
         pr = ('Keep this exact character (same face, beard, clothes and colours) and place them in a completely new scene: ' if who else (STYLE_REF if sref else '')) + \

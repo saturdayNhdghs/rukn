@@ -31,6 +31,7 @@ def stage_plan(rr, plan, w=1080, h=1920):
     """The planner's scenes -> the page's shots (frames, cameras, actors, props, bubbles, effects, who talks when)."""
     fr = lambda t: int(round(t * FPS))
     chars = {}
+    plan = getattr(rr, 'plan', plan)
     for cid, c in (plan.get('characters') or {}).items():
         t = c.get('type', 'man')
         O = {k: c.get(k) for k in ('type', 'skin', 'top', 'bottom', 'pattern', 'head', 'head_color') if c.get(k) not in (None, '')}
@@ -49,11 +50,16 @@ def stage_plan(rr, plan, w=1080, h=1920):
         shot = {'a': a, 'b': b, 'set': bg, 'time': 'night' if sc.get('night') else 'day', 'dream': bool(sc.get('dream')),
                 'cam': sc.get('camera') if sc.get('camera') in ('wide', 'close', 'two', 'pan') else 'wide', 'focus': sc.get('focus'),
                 'actors': [], 'changes': [], 'props': [], 'props3d': [], 'bubbles': [], 'fx': [], 'speakers': []}
-        if shot['dream'] != prev_dream: shot['flashIn'] = True
+        if sc.get('earth_only'):
+            shot['cut'] = True
+        elif shot['dream'] != prev_dream:
+            shot['flashIn'] = True
         prev_dream = shot['dream']
+        if 'dialogue' in sc:
+            shot.update(directed=True, cut=bool(sc.get('cut')))
         acts = [x for x in (sc.get('actors') or []) if x.get('id') in chars]
         for x in acts:
-            A = {k: x.get(k) for k in ('id', 'x', 'move', 'pose', 'seat', 'facing', 'arms', 'expr', 'enter', 'exit', 'copies', 'scale') if x.get(k) is not None}
+            A = {k: x.get(k) for k in ('id', 'x', 'move', 'pose', 'seat', 'facing', 'arms', 'expr', 'enter', 'exit', 'copies', 'scale', 'mount') if x.get(k) is not None}
             ex = [e for e in (x.get('extras') or []) if e in ('sweat', 'tear', 'bandage')]
             if ex: A['extras'] = ex
             if isinstance(A.get('x'), list) and len(A['x']) == 2: A['x'] = [float(A['x'][0]), float(A['x'][1])]
@@ -85,7 +91,7 @@ def stage_plan(rr, plan, w=1080, h=1920):
             typ = p.get('type'); pa, pb = at(p.get('at', 0)), at(p.get('until', 1)) if p.get('until') is not None else b
             if p.get('on') or typ in BUBBLES:
                 if typ in BUBBLES and p.get('on') in chars:
-                    shot['bubbles'].append({'kind': typ, 'on': p['on'], 'a': pa, 'b': max(pb, pa + 24), 'icon': p.get('icon') or 'idea', 'text': (p.get('text') or '')[:40]})
+                    shot['bubbles'].append({'kind': typ, 'on': p['on'], 'a': pa, 'b': (min(b, pb - 1) if shot.get('directed') and typ == 'speech' else max(pb, pa + 24)), 'icon': p.get('icon') or 'idea', 'text': (p.get('text') or '')[:40]})
                 continue
             if typ == 'throne' and p.get('_used'): continue
             x = float(p.get('x', 0.5))
@@ -107,9 +113,23 @@ def stage_plan(rr, plan, w=1080, h=1920):
             if typ == 'fight': E['x'] = float(e.get('x', 0.5)); E['ids'] = [i for i in e.get('ids') or [] if i in chars]
             shot['fx'].append(E)
         # who is talking, from the transcript segments and the planner's speaker list
+        if sc.get('offscreen'):
+            shots.append(shot)
+            continue
+        if 'dialogue' in sc:
+            # Exclusive ends prevent two mouths from moving on a change of speaker.
+            previous = a - 1
+            for turn in sc['dialogue']:
+                lo, hi = max(a, previous + 1, fr(turn['start'])), min(b, fr(turn['end']) - 1)
+                if lo <= hi and turn['who'] in chars:
+                    shot['speakers'].append({'id': turn['who'], 'a': lo, 'b': hi})
+                    previous = hi
+            shots.append(shot)
+            continue
         for i, s in enumerate(segs):
             spk = speakers[i] if i < len(speakers) else 'narrator'
             if spk not in chars: continue
+            if sc.get('earth_only') and spk not in {x['id'] for x in acts}: continue
             sa, sb = fr(s['start']), fr(s['end'])
             if sb < a or sa > b: continue
             for wd in (s.get('words') or [{'start': s['start'], 'end': s['end']}]):

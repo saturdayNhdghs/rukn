@@ -4,7 +4,7 @@ import numpy as np
 import cairocffi as cairo
 from PIL import Image, ImageDraw, ImageFont
 
-from . import draw as D
+from . import draw as D, reverence
 
 W, H, FPS = 1080, 1920, 30
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -158,6 +158,8 @@ def duration(path):
 class Renderer:
     def __init__(self, plan, transcript, style=None, mascot=None, lesson='', brand='ركن هادئ',
                  intro_dur=0.0, outro_dur=0.0, env=None, story_dur=None, subscribe=True):
+        # Covers old JSON plans and all renderers inheriting this timeline.
+        plan = reverence.guard(plan, transcript)
         self.plan = plan; self.style = style or {}; self.pal = self.style.get('palette', {})
         try:
             from . import draw as _D
@@ -184,6 +186,7 @@ class Renderer:
         self.chars = plan.get('characters', {})
         self.speakers = plan.get('speakers', [])
         self.scenes = self._timeline(plan.get('scenes', []))
+        self.earth_times = [(lo, hi) for lo, hi, sc in self.scenes if sc.get('earth_only')]
         self.overlays = []
         self._txt = {}
 
@@ -471,7 +474,8 @@ class Renderer:
         fade = 0.0; white = False
         if Tg < self.intro:
             self.draw_card(c, Tg, self.intro, Tg, 'intro')
-        elif T < self.story_dur and getattr(self, 'cine', None):
+        elif (T < self.story_dur and getattr(self, 'cine', None) and
+              not any(lo <= T < hi for lo, hi in self.earth_times)):
             arr = np.ndarray((H, W, 4), np.uint8, surf.get_data())
             arr[..., :3] = self.cine.frame(T)[..., ::-1]; surf.mark_dirty()
             hl = self.cine.holy(T)
@@ -485,6 +489,7 @@ class Renderer:
                 if t0 <= T < t1 or (i == len(self.scenes) - 1 and T >= t0):
                     self.draw_scene(c, sc, t0, t1, T, T)
                     dream = bool(sc.get('dream')); white = dream or (i > 0 and self.scenes[i - 1][2].get('dream'))
+                    if sc.get('earth_only'): white = False
                     fade = max(0, 1 - (T - t0) / 0.3) if (i > 0 or self.intro == 0) else max(0, 1 - (T - t0) / 0.3)
                     if i + 1 < len(self.scenes): fade = max(fade, max(0, 1 - (t1 - T) / 0.2) * 0.8)
                     break

@@ -5,7 +5,7 @@ actions: process, topic, prepare, render, replan, edit, publish, style, remind, 
 import shutil, json, os, random, subprocess, sys, tempfile, time, traceback, datetime
 
 from . import store
-from . import ai, planner, render as R
+from . import ai, planner, render as R, reverence
 from .publish import youtube_upload, notify
 
 APP_URL = os.environ.get('APP_URL', '')
@@ -59,7 +59,7 @@ def process(eid):
     set_status(eid, 'transcribing')
     ctx = ' '.join(x for x in (m.get('title', ''), m.get('source_name', ''), m.get('hint', '')) if x)
     tr = ai.transcribe(audio, prompt=ctx)
-    tr = planner.fix_transcript(tr, s, ctx)
+    tr = planner.fix_transcript(tr, s, ctx, protect=planner.story_mode(s, {'engine': m.get('style') or m.get('engine')}))
     store.save(store.ep_file(eid, 'transcript.json'), tr)
     flagged = sum(1 for x in tr['segments'] if x.get('flag'))
     factory = bool(s.get('factory'))
@@ -133,6 +133,10 @@ def render_ep(eid, replan=False, hint=''):
     plan_path = store.ep_file(eid, 'plan.json')
     plan = store.load(plan_path)
     set_status(eid, 'rendering')
+    directed = planner.story_mode(s, style) if replan or not plan else plan.get('direction')
+    if directed and not m.get('text_reviewed'):
+        from .director import protect_text
+        tr = protect_text(tr)
     if replan or not plan:
         plan = planner.make_plan(tr, s, style, hint)
         store.save(plan_path, plan)
@@ -143,6 +147,12 @@ def render_ep(eid, replan=False, hint=''):
         if not m.get('tags'): m['tags'] = plan.get('tags', [])
         if style: m['style_used'] = style.get('id')
         store.save_meta(eid, m)
+    else:
+        # Re-rendering a cached plan skips the text model. Enforce the same rule here.
+        clean = reverence.guard(plan, tr)
+        if clean != plan:
+            store.save(plan_path, clean)
+        plan = clean
     m = store.meta(eid)
     for kind in ('intro', 'outro'):
         if m.get(f'remove_{kind}'):
@@ -189,6 +199,10 @@ def render_ep(eid, replan=False, hint=''):
         store.save_meta(eid, m)
         if not note.get('ok') and note.get('why') and not note.get('budget') and paid_ok:
             notify('انرسمت بالخلفيات العادية', f"ما قدرت أرسم العالم بالذكاء الاصطناعي: {note['why']}", link(eid), tags='warning')
+    if want_cine and plan.get('scenes') and all(sc.get('earth_only') for sc in plan['scenes']):
+        # No paid visuals needed for an entirely local timeline.
+        want_cine = False
+        set_status(eid, 'rendering', engine_used='free', cine_why='رسم محلي للمشاهد المحمية')
     if want_cine:
         from . import gen, cine as C
         why = None
@@ -276,8 +290,16 @@ def edit(eid, arg):
         notify('التعديل جاهز', {'off': 'شلت المؤثرات الصوتية', 'light': 'خففت المؤثرات الصوتية', 'normal': 'وضّحت المؤثرات الصوتية'}[lvl], link(eid))
         return
     tr = store.load(store.ep_file(eid, 'transcript.json'))
-    plan = store.load(store.ep_file(eid, 'plan.json')) or planner.make_plan(tr, s)
-    new = planner.edit_plan(plan, tr, int(a.get('scene', -1)), a.get('request', ''), s)
+    m = store.meta(eid)
+    style = find_style(m, s) if m.get('style') == 'toon3d' else None
+    plan = store.load(store.ep_file(eid, 'plan.json'))
+    if not m.get('text_reviewed') and ((plan or {}).get('direction') or planner.story_mode(s, style)):
+        from .director import protect_text
+        tr = protect_text(tr)
+    index = int(a.get('scene', -1))
+    if not plan and index >= 0:
+        plan = planner.make_plan(tr, s, style)
+    new = planner.edit_plan(plan or {}, tr, index, a.get('request', ''), s, style)
     store.save(store.ep_file(eid, 'plan.json'), new)
     render_ep(eid)
     notify('التعديل جاهز', f"طبّقت: {a.get('request', '')[:80]}", link(eid))

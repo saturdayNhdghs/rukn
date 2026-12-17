@@ -1,6 +1,6 @@
 """Ask the text model to turn a transcript into a cartoon scene plan, and to edit scenes on request."""
 import re, copy, json, random, math
-from . import ai
+from . import ai, reverence
 from .draw import TYPES, ARMS, EXPRS, FLOOR, SKINS
 
 BGS = [b for b in FLOOR if b != 'card']
@@ -26,7 +26,7 @@ HEADS = ['hair', 'beanie', 'cap', 'ghutra', 'turban', 'scarf', 'none']
 EXTRAS = ['mask', 'beard', 'mustache', 'glasses', 'crown', 'bandage', 'sweat', 'tear']
 
 STANDARD_PACE = "Use 8 to 16 scenes, each covering 1 to 3 segments."
-SCHEMA = f"""
+SCHEMA = reverence.RULE + f"""
 You are the director of a short vertical cartoon (YouTube Short) made from an Arabic story audio.
 You get the transcript split into numbered segments. Plan the cartoon as JSON ONLY, no prose.
 
@@ -91,7 +91,7 @@ Rules (this is a YouTube Short: it must never be boring):
 - The narrator/storyteller is NOT drawn unless he is part of the events.
 - No gore or weapons in use; a beating is only the cartoon "fight" cloud. Historical rulers and ordinary people are fine as cartoons.
 - Prophets, messengers, angels and the Prophet's companions are NEVER drawn as people. Give such a character "type": "light"
-  (shown as a soft glowing light, no body or face). They can still be in scenes, speak and be the "focus" of a close-up.
+  (shown as a soft glowing light, no body or face). Only for those named people and angels. Never apply this to Allah.
 - Names in Arabic. Output strictly valid JSON.
 """
 
@@ -194,7 +194,7 @@ def _usable_scenes(draft, n, cast):
         actors = sc.get('actors') or []
         if any(not isinstance(a, dict) or a.get('id') not in cast for a in actors):
             continue
-        if not actors and not any(isinstance(p, dict) and p.get('type') in PROPS for p in sc.get('props') or []):
+        if not actors and not sc.get('earth_only') and not sc.get('offscreen') and not any(isinstance(p, dict) and p.get('type') in PROPS for p in sc.get('props') or []):
             continue
         scenes[start] = {**sc, 'from': start}
     return scenes
@@ -323,7 +323,18 @@ def _direct_cuts(plan, tr):
     return plan
 
 
+def story_mode(settings, style):
+    return settings.get('creative_scenes') is True and (style or {}).get('engine') == 'toon3d'
+
+
 def make_plan(tr, settings, style=None, hint=''):
+    return reverence.guard(_write_plan(tr, settings, style, hint), tr)
+
+
+def _write_plan(tr, settings, style=None, hint=''):
+    if story_mode(settings, style):
+        from . import director
+        return director.make_plan(tr, settings, style, hint)
     user = 'Segments:\n' + transcript_lines(tr)
     if style and style.get('notes'): user += '\n\nVisual style notes from the channel owner: ' + style['notes']
     if style and style.get('prefer_bgs'): user += '\nPreferred backgrounds: ' + ', '.join(style['prefer_bgs'])
@@ -391,7 +402,15 @@ You now EDIT ONE scene of an existing plan. Return JSON: {"scene": <the full upd
 Keep everything in the scene that the request does not ask to change. Keep "from" the same."""
 
 
-def edit_plan(plan, tr, scene_idx, request, settings):
+def edit_plan(plan, tr, scene_idx, request, settings, style=None):
+    clean = reverence.guard(plan, tr)
+    return reverence.guard(_edit(clean, tr, scene_idx, request, settings, style), tr)
+
+
+def _edit(plan, tr, scene_idx, request, settings, style=None):
+    if plan.get('direction') and 0 <= scene_idx < len(plan.get('scenes', [])):
+        from . import director
+        return director.edit(plan, tr, scene_idx, request, settings)
     if 0 <= scene_idx < len(plan.get('scenes', [])):
         sc = plan['scenes'][scene_idx]
         nxt = plan['scenes'][scene_idx + 1]['from'] if scene_idx + 1 < len(plan['scenes']) else len(tr['segments'])
@@ -410,7 +429,7 @@ def edit_plan(plan, tr, scene_idx, request, settings):
         except Exception as e:
             print('scene edit failed:', e)
             return plan
-    return make_plan(tr, settings, None, 'The owner asked for this change to the whole video: ' + request)
+    return make_plan(tr, settings, style if story_mode(settings, style) else None, 'The owner asked for this change to the whole video: ' + request)
 
 
 def _edit_plan_full(plan, tr, scene_idx, request, settings):
@@ -492,6 +511,8 @@ def sanitize(p, tr, strict=False):
                       'bottom': _hex(c.get('bottom'), '#2f2f3a'), 'pattern': 'stripes' if c.get('pattern') == 'stripes' else 'plain',
                       'head': c.get('head') if c.get('head') in HEADS else 'hair', 'head_color': _hex(c.get('head_color'), '#2b2b36'),
                       'extras': [e for e in (c.get('extras') or []) if e in EXTRAS]}
+        if reverence.forbidden(cid, c) or c.get('_offscreen'):
+            chars[cid]['_offscreen'] = True
         if _holy(chars[cid]['name'], 'old' if p.get('era') == 'old' else 'modern'): chars[cid]['type'] = 'light'
     if not chars:
         if strict: raise ValueError('لا توجد شخصيات صالحة')
@@ -506,6 +527,8 @@ def sanitize(p, tr, strict=False):
         s = {'from': int(_num(sc.get('from', 0), 0, max(n - 1, 0), 0)), 'bg': sc.get('bg') if sc.get('bg') in BGS else 'room',
              'night': bool(sc.get('night')), 'dream': bool(sc.get('dream')),
              'camera': sc.get('camera') if sc.get('camera') in ('wide', 'close', 'two', 'pan') else 'wide'}
+        for flag in ('earth_only', 'offscreen'):
+            if sc.get(flag) is True: s[flag] = True
         if sc.get('focus') in chars: s['focus'] = sc['focus']
         acts = []
         for a in (sc.get('actors') or [])[:4]:
@@ -517,6 +540,7 @@ def sanitize(p, tr, strict=False):
                   'expr': a.get('expr') if a.get('expr') in EXPRS else 'normal', 'enter': a.get('enter') if a.get('enter') in ('left', 'right', 'top', 'fade') else 'none',
                   'exit': a.get('exit') if a.get('exit') in ('left', 'right', 'fade') else 'none',
                   'extras': [e for e in (a.get('extras') or []) if e in EXTRAS]}
+            if a.get('mount') in ('camel', 'horse'): aa['mount'] = a['mount']
             if aa['pose'] == 'sit': aa['seat'] = a.get('seat') if a.get('seat') in ('chair', 'stool', 'cushion', 'none') else 'stool'
             if isinstance(a.get('move'), list) and len(a['move']) == 2: aa['move'] = [_num(a['move'][0], 0, 1, 0), _num(a['move'][1], 0, 1, .6)]
             if a.get('scale') is not None: aa['scale'] = _num(a['scale'], 0.6, 1.15, 0.9)
@@ -653,7 +677,7 @@ Use the context of the whole story. Add light punctuation (، . ؟). Do not add 
 Return JSON only: {"lines": ["fixed line 0", "fixed line 1", ...]} with EXACTLY the same number of lines, in the same order."""
 
 
-def fix_transcript(tr, settings, context=''):
+def fix_transcript(tr, settings, context='', protect=False):
     """Let the text model clean up recognition errors line by line. Keeps timings."""
     segs = tr.get('segments', [])
     if not segs: return tr
@@ -666,5 +690,14 @@ def fix_transcript(tr, settings, context=''):
     for s, new in zip(segs, out):
         new = str(new).strip()
         if new and new != s['text']:
-            s['raw'] = s['text']; s['text'] = new; s['words'] = []
+            if protect:
+                from .director import invented_attribution, words
+                if invented_attribution(s['text'], new):
+                    continue
+                keep_times = words(s['text']) == words(new)
+            else:
+                keep_times = False
+            s['raw'] = s['text']; s['text'] = new
+            if not keep_times:
+                s['words'] = []
     return tr
