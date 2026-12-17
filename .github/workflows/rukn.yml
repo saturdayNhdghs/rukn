@@ -3,10 +3,10 @@ run-name: "${{ github.event_name == 'workflow_dispatch' && format('{0} {1}', inp
 
 on:
   schedule:
-    - cron: '*/10 * * * *'     # every 10 minutes (free for a public repo); the scheduler decides if there is work
+    - cron: '2-59/5 * * * *'  # GitHub can delay scheduled events. 'check' uses the same decision path.
   workflow_dispatch:
     inputs:
-      action: { description: 'process | topic | render | replan | edit | publish | style | prepare', required: true }
+      action: { description: 'process | topic | render | replan | edit | publish | style | prepare | check', required: true }
       id:     { description: 'episode or style id', required: false, default: '' }
       arg:    { description: 'extra (json)', required: false, default: '' }
 
@@ -24,7 +24,9 @@ jobs:
       arg: ${{ steps.pick.outputs.arg }}
     steps:
       - uses: actions/checkout@v4
-        with: { sparse-checkout: "data\nengine" }
+        with:
+          ref: main
+          sparse-checkout: "data\nengine"
       - id: pick
         env:
           IN_ACTION: ${{ inputs.action }}
@@ -32,7 +34,7 @@ jobs:
           IN_ARG: ${{ inputs.arg }}
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "$IN_ACTION" != "check" ]; then
             {
               echo "action=$IN_ACTION"
               echo "id=$IN_ID"
@@ -52,7 +54,7 @@ jobs:
     timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
-        with: { fetch-depth: 1 }
+        with: { fetch-depth: 1, ref: main }
       - name: System packages
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libraqm0 libcairo2 libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxrender1 libxxf86vm1 libxfixes3 > /dev/null
       - uses: actions/setup-python@v5
@@ -69,6 +71,7 @@ jobs:
           ELEVEN_API_KEY: ${{ secrets.ELEVEN_API_KEY }}
           FAL_KEY: ${{ secrets.FAL_KEY }}
           APP_URL: ${{ vars.APP_URL }}
+          RUKN_CLOCK: ${{ github.event_name == 'schedule' || inputs.action == 'check' }}
           ACTION: ${{ needs.decide.outputs.action }}
           EP_ID: ${{ needs.decide.outputs.id }}
           ARG: ${{ needs.decide.outputs.arg }}
@@ -78,7 +81,16 @@ jobs:
           python -m engine.main "$ACTION" "$EP_ID" "$ARG"
       - name: Save data
         if: always()
+        env:
+          ACTION: ${{ needs.decide.outputs.action }}
+          EP_ID: ${{ needs.decide.outputs.id }}
         run: |
           git add -A data
-          git diff --cached --quiet || git commit -q -m "rukn: ${{ needs.decide.outputs.action }} ${{ needs.decide.outputs.id }}"
-          for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && break; sleep 5; done
+          git diff --cached --quiet && exit 0
+          git commit -q -m "rukn: $ACTION $EP_ID"
+          for i in 1 2 3; do
+            if git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main; then exit 0; fi
+            sleep 5
+          done
+          echo "::error::Could not save Rukn data"
+          exit 1
