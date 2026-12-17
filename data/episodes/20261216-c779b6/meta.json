@@ -1,13 +1,13 @@
 {
  "id": "20261216-c779b6",
- "status": "rendered",
+ "status": "published",
  "created": "2026-12-16T01:11:36.144Z",
  "title": "عابر السبيل والناقة",
  "source_name": "",
  "source_url": "https://youtube.com/shorts/0fQvNXEuZg0?si=OqwWb7yG_wYuwnup",
  "style": "toon3d",
  "mascot_outro": true,
- "updated": "2026-12-17T11:59:01Z",
+ "updated": "2026-12-17T13:35:34Z",
  "duration": 52,
  "flagged": 0,
  "description": "قصة أعرابي في الصحراء ساعد رجلاً يدّعي أنه عابر سبيل، فماذا فعل الرجل بناقته؟ حكاية قصيرة فيها حيلة وفطنة ومعروف.",
@@ -32,5 +32,9 @@
   "free": 0,
   "cost": 0.224824
  },
- "q3d": "high"
+ "q3d": "high",
+ "day": "2026-12-17",
+ "youtube_id": "jFv402QBT3s",
+ "privacy": "public",
+ "published_at": "2026-12-17T13:35:34Z"
 }
