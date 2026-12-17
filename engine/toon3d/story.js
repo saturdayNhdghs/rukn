@@ -62,6 +62,12 @@ const actorState = (shot, f) => {
   return list;
 };
 const zSlot = (i, n) => (n <= 1 ? 0 : [0.25, -0.45, 0.55, -0.85, 0.05][i % 5]);
+// Match the existing wide animal card (ground y=585) to the seated actor.
+const saddle = (a, ph = 0) => {
+  const camel = a.mount === 'camel', size = camel ? 1.55 : 1.50;
+  const lift = (camel ? 379 : 320) * DU * size;
+  return { size, y: lift - 0.18 * (a.scale || 1) + 0.035 * Math.sin(ph * 4 * Math.PI) };
+};
 const posOf = (shot, a, i, n, f) => {
   const span = shot.b - shot.a;
   let x = Array.isArray(a.x) ? a.x : [a.x ?? 0.5, a.x ?? 0.5];
@@ -70,9 +76,10 @@ const posOf = (shot, a, i, n, f) => {
   let X = (lerp(x[0], x[1], k) - 0.5) * SPREAD, Y = 0, alpha = 1, walking = x[0] !== x[1] && f > m0 && f < m1;
   // entrances and exits
   const ein = clamp((f - shot.a) / Math.max(8, span * 0.22)), eout = clamp((shot.b - f) / Math.max(8, span * 0.22));
+  const leave = shot.directed ? clamp((shot.b - f) / Math.max(10, span * 0.38)) : eout;
   const fin = clamp((f - shot.a) / 8), fout = clamp((shot.b - f) / 8);
   if (a.enter === 'left' || a.enter === 'right') { const s = a.enter === 'left' ? -1 : 1; X = lerp(s * 4.2, X, M.easeOut(ein)); walking = walking || ein < 1; }
-  if (a.exit === 'left' || a.exit === 'right') { const s = a.exit === 'left' ? -1 : 1; X = lerp(s * 4.2, X, M.easeOut(eout)); walking = walking || (eout < 1); }
+  if (a.exit === 'left' || a.exit === 'right') { const s = a.exit === 'left' ? -1 : 1; X = shot.directed ? lerp(s * 5.3, X, leave * (2 - leave)) : lerp(s * 4.2, X, M.easeOut(eout)); walking = walking || (leave < 1); }
   if (a.enter === 'fade') alpha *= fin; if (a.exit === 'fade') alpha *= fout;
   if (a.enter === 'top') Y = 4 * (1 - M.back(ein));
   const dir = Math.sign(x[1] - x[0]) || (a.enter === 'left' ? 1 : a.enter === 'right' ? -1 : a.exit === 'left' ? -1 : a.exit === 'right' ? 1 : 0);
@@ -89,13 +96,36 @@ const fromAz = (c, d, az, y) => [c[0] + d * Math.sin(rad(az)), y, c[2] + d * Mat
 /** keys for one framing from frame a to b; prev = camera at a for a glide in (same place) */
 const framing = (shot, mode, focus, a, b, r, first, T) => {
   const acts = actorState(shot, a).filter((x) => !x.hide);
-  const P = acts.map((x, i) => ({ id: x.id, ...posOf(shot, x, i, acts.length, a), ch: CH[x.id] || { O: { type: 'man' } }, sit: x.pose === 'sit', seatY: x.pose === 'sit' ? (x.seatY || 0) : 0 }));
+  const P = acts.map((x, i) => ({ id: x.id, ...posOf(shot, x, i, acts.length, a), ch: CH[x.id] || { O: { type: 'man' } }, sit: !!x.mount || x.pose === 'sit', seatY: x.mount ? saddle(x).y : x.pose === 'sit' ? (x.seatY || 0) : 0 }));
   const P1 = acts.map((x, i) => ({ id: x.id, ...posOf(shot, x, i, acts.length, b) }));
   const xs = [...P.map((p) => p.X), ...P1.map((p) => p.X)].filter((x) => Math.abs(x) < 3.5);
   const cx = xs.length ? (Math.min(...xs) + Math.max(...xs)) / 2 : 0, spread = xs.length ? Math.max(...xs) - Math.min(...xs) : 0;
   const F = P.find((p) => p.id === focus) || P[0];
   const dur = b - a;
   const glide = (k0, k1, ease = 'smooth', g = Math.min(dur, Math.max(24, dur * 0.7))) => [{ f: a, ...k0 }, { f: a + g, ...k1, ease }, ...(g < dur ? [{ f: b, ...k1 }] : [])];
+  const rider = acts.some((x) => x.mount);
+  const moving = acts.some((x) => Array.isArray(x.x) || ['left', 'right'].includes(x.exit) || ['left', 'right'].includes(x.enter));
+  const falling = (shot.changes || []).some((x) => x.pose === 'lie');
+  if (shot.directed && (moving || rider || falling) && mode !== 'close') {
+    // Keep departures visible. Tracking only follows the in-frame path, never an off-screen exit.
+    const bounds = [];
+    const anchor = (v) => (v - 0.5) * SPREAD;
+    for (const x of acts) {
+      const xs = Array.isArray(x.x) ? x.x : [x.x ?? 0.5];
+      const pad = x.mount ? 1.46 : falling ? 1.25 : 0.76;
+      for (const u of xs) bounds.push(anchor(u) - pad, anchor(u) + pad);
+    }
+    const low = Math.min(...bounds), high = Math.max(...bounds), center = (low + high) / 2;
+    const track = mode === 'pan' && acts.length === 1 && Array.isArray(acts[0].x);
+    const path = track ? acts[0].x : null;
+    const half = track ? (rider ? 1.78 : 1.44) : Math.max(1.6, (high - low) * 0.53);
+    const y = rider ? 1.42 : falling ? 0.95 : 1.14;
+    const fov = 42, d = half / ht(fov) + 0.5;
+    const key = (x, offset) => ({pos: [x + offset, y + 0.45, d], look: [x, y, 0], fov});
+    const keys = track ? [{f:a, ...key(anchor(path[0]), -0.15)}, {f:b, ...key(anchor(path[1]), 0.15)}]
+                       : glide(key(center, -0.45), key(center, 0.45), 'smooth', dur);
+    return { keys, dof: { focus: d, cinf: 1 }, focus: [center,y,0], mode: 'wide' };
+  }
   if (mode === 'close' && F) {
     const hy = (F.Y || 0) + headY(T, F.ch, F.sit) + (F.sit ? (F.seatY || 0) : 0);
     const head = [F.X, hy, F.Z];
@@ -194,7 +224,7 @@ export const frameState = (f, T) => {
     if (!facing) { const others = placed.filter((p) => p.a !== a); if (others.length) { const sx = scr(X, Z), o = others.sort((p, q2) => Math.abs(p.X - X) - Math.abs(q2.X - X))[0]; facing = Math.sign(scr(o.X, o.Z) - sx) || 1; } }
     if (walking && dir) facing = Math.sign(scr(X + dir, Z) - scr(X, Z)) || facing;
     let arms = T.ARMS[a.arms] || T.ARMS.rest; if (talk && (a.arms || 'rest') === 'rest') arms = T.ARMS.talk;
-    const run = a.pose === 'run', sit = a.pose === 'sit', lie = a.pose === 'lie';
+    const run = a.pose === 'run', sit = a.pose === 'sit' || !!a.mount, lie = a.pose === 'lie' && !a.mount;
     const st = walking || run ? walk(f, shot.a, run ? 2.4 : 1.1, 0.8) : null;
     const mo = talk ? q(mouthAt(f) > 0.55 ? 0.8 : mouthAt(f) > 0.18 ? 0.4 : 0, 1) : 0;
     let expr = a.expr || 'normal'; if (lie && expr === 'normal') expr = 'sleepy';
@@ -202,11 +232,32 @@ export const frameState = (f, T) => {
       tilt: q(id.tilt + (run ? 8 * (dir || 1) : 0) + (talk ? 1.5 * Math.sin(f * 0.21) : 0), 1), headTilt: q(id.headTilt + (talk ? 2.5 * Math.sin(f * 0.37) : 0), 1),
       bob: q(id.bob + (talk ? 0.008 * Math.abs(Math.sin(f * 0.5)) : 0), 3), step: st ? q(st.phase, 2) : 0, talk: mo, wv: q((f * 0.22) % 6.283, 1) };
     const O = a.extras ? { ...ch.O, extras: [...(ch.O.extras || []), ...a.extras] } : ch.O;
-    let y = Y, roll = 0, z = Z;
-    if (sit) y += a.seatY || 0;
-    if (lie) { roll = Math.PI / 2 * (X > 0 ? 1 : -1); y = 0.32; }
+    let y = Y, roll = 0, z = Z, x = X;
+    if (a.mount) {
+      const ph = walking ? q(walk(f, shot.a, run ? 3.4 : 1.75, 0.95).phase, 2) : 0;
+      const seat = saddle(a, ph);
+      const flip = dir ? dir < 0 : a.facing === 'left';
+      // Reuse the original animal drawing, gait and colours. Both cards share one path.
+      cards.push({ kind:'wide', key:'mount:' + a.mount + ':' + seed + ':' + ph,
+        draw: (p) => T.animal(p, a.mount, {seed, ph, eat:0}),
+        x:X, y:Y, z:Z - 0.06, s:seat.size, flip, tint, alpha });
+      x += (flip ? 1 : -1) * (a.mount === 'camel' ? 0.11 : 0.04);
+      y += seat.y;
+      o.step = 0;
+      o.facing = flip ? -1 : 1;
+      o.tilt += (flip ? -1 : 1) * (run ? 5 : 0);
+    } else if (sit) y += a.seatY || 0;
+    if (lie) {
+      const side = X > 0 ? 1 : -1;
+      const fall = shot.directed && shot.changes.find((c) => c.id === a.id && c.pose === 'lie');
+      const t = fall ? clamp((f - fall.f) / 12) : 1;
+      const k = t * t * (1.5 - 0.5 * t);
+      roll = side * Math.PI / 2 * k;
+      y = (shot.directed ? 0.39 : 0.32) * k;
+      if (shot.directed) x += side * 0.85 * k;
+    }
     const s = (ch.scale || 1) * (a.scale || 1);
-    cards.push(actorCard(T, { ...ch, O, scale: s }, o, [X, y, z], { tint, alpha, roll }));
+    cards.push(actorCard(T, { ...ch, O, scale: s }, o, [x, y, z], { tint, alpha, roll, blob: !a.mount }));
     // a crowd of look-alikes behind (courtiers, guards, people)
     const CROWD = ['#8c6a4a', '#5d7a8a', '#7a5a7a', '#6a7a4a', '#9a7a5a', '#4a5a7a'];
     for (let k = 0; k < Math.min(4, a.copies || 0); k++) {
@@ -223,7 +274,7 @@ export const frameState = (f, T) => {
     if (f < b.a || f > b.b) continue;
     const pl = placed.find((p) => p.a.id === b.on); if (!pl) continue;
     const ch = CH[b.on] || { O: { type: 'man' } };
-    const hy = headY(T, ch, pl.a.pose === 'sit') + (pl.a.seatY || 0);
+    const hy = headY(T, ch, pl.a.pose === 'sit' || !!pl.a.mount) + (pl.a.mount ? saddle(pl.a).y : pl.a.seatY || 0);
     const side = pl.X > 0.8 ? -1 : 1, pop = M.back(clamp((f - b.a) / 6));
     const t = q(((f - b.a) / 30) % 1, 2);
     const s = (b.kind === 'speech' ? 0.78 : b.kind === 'thought' ? 0.72 : 0.5) * pop;
@@ -262,6 +313,7 @@ export const frameState = (f, T) => {
   // the first frames of a new place get a short white flash when the plan asks for a jump in time
   if (shot.flashIn && f - shot.a < 6) flash = Math.max(flash, 0.7 * (1 - (f - shot.a) / 6));
   const dof = { ...seg.dof };
+  if (shot.directed) dof.cinf = Math.min(4, dof.cinf);
   if (seg.mode === 'close' || seg.mode === 'two') dof.focus = len(sub(C.pos, seg.focus));
   if (seg.glideIn && f < seg.a + seg.glideIn) dof.cinf *= smooth((f - seg.a) / seg.glideIn);
   return { set: shot.set, shot, shotIndex: si, light: L, cam: C, cards, dof, flash, rain, dream: shot.dream ? 1 : 0,
