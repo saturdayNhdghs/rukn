@@ -1,71 +1,81 @@
 {
- "title": "الأعرابي وعابر السبيل",
- "description": "أعرابي في الصحراء يساعد رجلاً قال إنه عابر سبيل، فماذا سيفعل الغريب بناقته؟",
+ "title": "لا تحدّث الناس بها",
+ "description": "أعرابي كريم يساعد عابر سبيل، فيحدث ما لم يتوقعه، ويطلب منه طلبًا غريبًا.",
  "era": "old",
  "tags": [
-  "حكاية",
-  "صحراء",
-  "أعرابي",
-  "عابر سبيل",
-  "أخلاق",
-  "حكم"
+  "قصص عربية",
+  "الكرم",
+  "المعروف",
+  "الصحراء",
+  "عبرة"
  ],
- "lesson": "الخير بين الناس لا ينبغي أن ينقطع بسبب خيانة فرد.",
+ "lesson": "لا تقطع المعروف بين الناس بحديثك عن خديعة وقعت لك.",
  "characters": {
-  "owner": {
+  "bedouin": {
    "name": "الأعرابي",
-   "type": "man",
+   "type": "old_man",
    "skin": "tan",
-   "top": "#f5f5f0",
-   "bottom": "#f5f5f0",
+   "top": "#f2efe6",
+   "bottom": "#2f2f3a",
    "pattern": "plain",
    "head": "ghutra",
-   "head_color": "#c0392b",
+   "head_color": "#ffffff",
    "extras": [
     "beard"
    ]
   },
-  "thief": {
+  "traveler": {
    "name": "عابر السبيل",
    "type": "man",
-   "skin": "light",
-   "top": "#6b4f2a",
-   "bottom": "#2f3e46",
-   "pattern": "plain",
+   "skin": "brown",
+   "top": "#8a5a2b",
+   "bottom": "#4a3a2a",
+   "pattern": "stripes",
    "head": "turban",
-   "head_color": "#1d3557",
+   "head_color": "#2f5d8a",
    "extras": [
     "mustache"
    ]
   },
-  "traveler": {
-   "name": "عابر آخر",
-   "type": "man",
-   "skin": "brown",
-   "top": "#8e5a3c",
-   "bottom": "#3d405b",
-   "pattern": "stripes",
+  "imagined_needy": {
+   "name": "المحتاج",
+   "type": "boy",
+   "skin": "dark",
+   "top": "#9c9a8a",
+   "bottom": "#5b4b3a",
+   "pattern": "plain",
    "head": "scarf",
-   "head_color": "#2a9d8f",
+   "head_color": "#b5532f",
+   "extras": []
+  },
+  "imagined_refuser": {
+   "name": "الرجل الرافض",
+   "type": "big_man",
+   "skin": "light",
+   "top": "#2e7d5b",
+   "bottom": "#2f2f3a",
+   "pattern": "plain",
+   "head": "cap",
+   "head_color": "#7a1f3d",
    "extras": [
-    "mustache"
+    "glasses"
    ]
   }
  },
  "speakers": [
   "narrator",
-  "thief",
+  "traveler",
   "narrator",
-  "thief",
   "narrator",
-  "owner",
-  "thief",
-  "thief",
-  "owner",
-  "owner",
-  "owner",
-  "owner",
-  "owner",
+  "narrator",
+  "bedouin",
+  "bedouin",
+  "bedouin",
+  "traveler",
+  "bedouin",
+  "narrator",
+  "imagined_refuser",
+  "bedouin",
   "narrator"
  ],
  "scenes": [
@@ -74,10 +84,80 @@
    "bg": "desert",
    "night": false,
    "dream": false,
-   "camera": "two",
+   "camera": "wide",
    "actors": [
     {
-     "id": "owner",
+     "id": "bedouin",
+     "x": [
+      0.3,
+      0.5
+     ],
+     "pose": "walk",
+     "facing": "right",
+     "arms": "point",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.4,
+      1.0
+     ]
+    },
+    {
+     "id": "traveler",
+     "x": [
+      0.88,
+      0.8
+     ],
+     "pose": "walk",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "sad",
+     "enter": "right",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.0,
+      0.6
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "camel",
+     "x": 0.2,
+     "at": 0.0
+    },
+    {
+     "type": "question",
+     "on": "bedouin",
+     "at": 0.3,
+     "until": 0.7
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "bedouin",
+     "at": 0.4,
+     "expr": "normal",
+     "arms": "rest"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 1,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "bedouin",
      "x": 0.3,
      "pose": "stand",
      "facing": "right",
@@ -88,15 +168,87 @@
      "extras": []
     },
     {
-     "id": "thief",
-     "x": 0.7,
+     "id": "traveler",
+     "x": 0.65,
      "pose": "stand",
      "facing": "left",
-     "arms": "rest",
-     "expr": "normal",
-     "enter": "none",
+     "arms": "point",
+     "expr": "sad",
+     "enter": "right",
      "exit": "none",
      "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "camel",
+     "x": 0.12,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "",
+     "at": 0.5,
+     "camera": "wide"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "traveler",
+     "quote": "أنا عابر سبيل.",
+     "start": 4.1455,
+     "end": 6.0
+    }
+   ],
+   "cut": false
+  },
+  {
+   "from": 2,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "pan",
+   "focus": "traveler",
+   "actors": [
+    {
+     "id": "traveler",
+     "x": [
+      0.44000000000000006,
+      0.785
+     ],
+     "pose": "walk",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "mount": "camel",
+     "move": [
+      0.2,
+      1.0
+     ]
+    },
+    {
+     "id": "bedouin",
+     "x": [
+      0.12000000000000002,
+      0.46499999999999997
+     ],
+     "pose": "walk",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.2,
+      1.0
+     ]
     }
    ],
    "props": [],
@@ -104,132 +256,46 @@
    "sfx": [],
    "changes": [
     {
-     "id": "owner",
-     "at": 0.6,
-     "expr": "surprised",
-     "arms": "raise"
-    }
-   ]
-  },
-  {
-   "from": 1,
-   "bg": "desert",
-   "night": false,
-   "dream": false,
-   "camera": "close",
-   "focus": "thief",
-   "actors": [
-    {
-     "id": "thief",
-     "x": 0.35,
-     "pose": "stand",
-     "facing": "right",
-     "arms": "talk",
-     "expr": "normal",
-     "enter": "none",
-     "exit": "none",
-     "extras": []
-    },
-    {
-     "id": "owner",
-     "x": 0.7,
-     "pose": "stand",
-     "facing": "left",
-     "arms": "rest",
-     "expr": "normal",
-     "enter": "none",
-     "exit": "none",
-     "extras": []
-    }
-   ],
-   "props": [
-    {
-     "type": "speech",
-     "on": "thief",
-     "at": 0.1,
-     "text": "أنا عابر سبيل",
-     "until": 0.9
-    }
-   ],
-   "effects": [],
-   "sfx": [],
-   "changes": []
-  },
-  {
-   "from": 2,
-   "bg": "desert",
-   "night": false,
-   "dream": false,
-   "camera": "wide",
-   "actors": [
-    {
-     "id": "owner",
-     "x": [
-      0.2,
-      0.4
-     ],
-     "pose": "stand",
-     "facing": "right",
-     "arms": "hold",
-     "expr": "happy",
-     "enter": "none",
-     "exit": "none",
-     "extras": [],
-     "move": [
-      0.0,
-      1.0
-     ]
-    },
-    {
-     "id": "thief",
-     "x": [
-      0.5,
-      0.7
-     ],
-     "pose": "stand",
-     "facing": "right",
-     "arms": "rest",
-     "expr": "normal",
-     "enter": "none",
-     "exit": "none",
-     "extras": [],
-     "move": [
-      0.0,
-      1.0
-     ]
-    }
-   ],
-   "props": [
-    {
-     "type": "camel",
-     "x": 0.6,
-     "at": 0.0
-    }
-   ],
-   "effects": [],
-   "sfx": [],
-   "changes": [
-    {
      "at": 0.5,
-     "camera": "pan"
+     "camera": "wide"
     }
-   ]
+   ],
+   "dialogue": [],
+   "cut": false
   },
   {
    "from": 3,
    "bg": "desert",
    "night": false,
    "dream": false,
-   "camera": "close",
-   "focus": "thief",
+   "camera": "wide",
    "actors": [
     {
-     "id": "thief",
-     "x": 0.5,
+     "id": "traveler",
+     "x": [
+      0.4,
+      0.88
+     ],
+     "pose": "run",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "right",
+     "extras": [],
+     "mount": "camel",
+     "move": [
+      0.3,
+      1.0
+     ]
+    },
+    {
+     "id": "bedouin",
+     "x": 0.25,
      "pose": "stand",
      "facing": "right",
-     "arms": "point",
-     "expr": "sparkle",
+     "arms": "raise",
+     "expr": "surprised",
      "enter": "none",
      "exit": "none",
      "extras": []
@@ -237,86 +303,90 @@
    ],
    "props": [
     {
-     "type": "speech",
-     "on": "thief",
-     "at": 0.2,
-     "text": "هذا عابر سبيل!"
-    },
-    {
-     "type": "camel",
-     "x": 0.5,
-     "at": 0.0
-    }
-   ],
-   "effects": [],
-   "sfx": [],
-   "changes": [
-    {
-     "id": "thief",
-     "at": 0.6,
-     "expr": "happy",
-     "arms": "rest"
-    }
-   ]
-  },
-  {
-   "from": 4,
-   "bg": "desert",
-   "night": false,
-   "dream": false,
-   "camera": "pan",
-   "actors": [
-    {
-     "id": "thief",
-     "x": [
-      0.3,
-      0.8
-     ],
-     "pose": "run",
-     "facing": "right",
-     "arms": "rest",
-     "expr": "happy",
-     "enter": "none",
-     "exit": "none",
-     "extras": [],
-     "move": [
-      0.0,
-      1.0
-     ]
-    }
-   ],
-   "props": [
-    {
-     "type": "camel",
-     "x": 0.6,
-     "at": 0.0
-    },
-    {
-     "type": "thought",
-     "on": "thief",
-     "at": 0.1,
-     "icon": "money"
+     "type": "exclaim",
+     "on": "bedouin",
+     "at": 0.4,
+     "until": 0.9
     }
    ],
    "effects": [],
    "sfx": [
     {
      "id": "swish-medium",
-     "at": 0.0
+     "at": 0.3
     }
    ],
-   "changes": []
+   "changes": [],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 4,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "bedouin",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "traveler",
+     "x": [
+      0.7,
+      0.85
+     ],
+     "pose": "run",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "right",
+     "extras": [],
+     "mount": "camel",
+     "move": [
+      0,
+      1
+     ]
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "bedouin",
+     "at": 0.5,
+     "expr": "sad",
+     "arms": "lap"
+    },
+    {
+     "id": "",
+     "at": 0.75,
+     "camera": "wide"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
   },
   {
    "from": 5,
    "bg": "desert",
    "night": false,
    "dream": false,
-   "camera": "two",
+   "camera": "wide",
    "actors": [
     {
-     "id": "owner",
-     "x": 0.3,
+     "id": "bedouin",
+     "x": 0.25,
      "pose": "stand",
      "facing": "right",
      "arms": "raise",
@@ -326,28 +396,38 @@
      "extras": []
     },
     {
-     "id": "thief",
-     "x": 0.7,
+     "id": "traveler",
+     "x": [
+      0.8,
+      0.7
+     ],
      "pose": "stand",
      "facing": "left",
-     "arms": "rest",
-     "expr": "scared",
+     "arms": "hold",
+     "expr": "surprised",
      "enter": "none",
      "exit": "none",
-     "extras": []
+     "extras": [],
+     "mount": "camel",
+     "move": [
+      0.3,
+      0.8
+     ]
     }
    ],
-   "props": [
-    {
-     "type": "speech",
-     "on": "owner",
-     "at": 0.2,
-     "text": "قف! لا تحدّث الناس"
-    }
-   ],
+   "props": [],
    "effects": [],
    "sfx": [],
-   "changes": []
+   "changes": [],
+   "dialogue": [
+    {
+     "who": "bedouin",
+     "quote": "قف، لا تحدّث الناس بهذا.",
+     "start": 18.3473,
+     "end": 21.26
+    }
+   ],
+   "cut": false
   },
   {
    "from": 6,
@@ -357,179 +437,68 @@
    "camera": "close",
    "actors": [
     {
-     "id": "owner",
+     "id": "bedouin",
      "x": 0.3,
      "pose": "stand",
      "facing": "right",
-     "arms": "talk",
-     "expr": "normal",
-     "enter": "none",
-     "exit": "none",
-     "extras": []
-    },
-    {
-     "id": "thief",
-     "x": 0.7,
-     "pose": "stand",
-     "facing": "left",
      "arms": "give",
      "expr": "sad",
      "enter": "none",
      "exit": "none",
      "extras": []
-    }
-   ],
-   "props": [
-    {
-     "type": "speech",
-     "on": "owner",
-     "at": 0.1,
-     "text": "خذها، لا أستطيع ألحق بك",
-     "until": 0.5
     },
     {
-     "type": "speech",
-     "on": "owner",
-     "at": 0.55,
-     "text": "لا تحدّث الناس بها",
-     "until": 0.95
-    }
-   ],
-   "effects": [],
-   "sfx": [],
-   "changes": [
-    {
-     "id": "thief",
-     "at": 0.55,
-     "expr": "scared",
-     "arms": "rest"
-    }
-   ],
-   "focus": "thief"
-  },
-  {
-   "from": 8,
-   "bg": "desert",
-   "night": false,
-   "dream": false,
-   "camera": "two",
-   "actors": [
-    {
-     "id": "owner",
-     "x": 0.4,
-     "pose": "stand",
-     "facing": "right",
-     "arms": "think",
-     "expr": "normal",
-     "enter": "none",
-     "exit": "none",
-     "extras": []
-    },
-    {
-     "id": "thief",
+     "id": "traveler",
      "x": 0.75,
      "pose": "stand",
      "facing": "left",
-     "arms": "talk",
-     "expr": "normal",
+     "arms": "hold",
+     "expr": "surprised",
      "enter": "none",
      "exit": "none",
-     "extras": []
+     "extras": [],
+     "mount": "camel"
     }
    ],
-   "props": [
-    {
-     "type": "speech",
-     "on": "thief",
-     "at": 0.1,
-     "text": "تخشى أن يعيّرك؟",
-     "until": 0.9
-    }
-   ],
+   "props": [],
    "effects": [],
    "sfx": [],
-   "changes": [
+   "changes": [],
+   "focus": "bedouin",
+   "dialogue": [
     {
-     "id": "owner",
-     "at": 0.5,
-     "expr": "surprised",
-     "arms": "talk"
-    },
-    {
-     "at": 0.5,
-     "camera": "close",
-     "focus": "owner"
+     "who": "bedouin",
+     "quote": "خذها، لا أستطيع ألحق بك الآن",
+     "start": 21.26,
+     "end": 23.827
     }
-   ]
+   ],
+   "cut": true
   },
   {
-   "from": 9,
+   "from": 7,
    "bg": "desert",
    "night": false,
    "dream": false,
-   "camera": "two",
-   "focus": "owner",
-   "actors": [
-    {
-     "id": "owner",
-     "x": 0.35,
-     "pose": "stand",
-     "facing": "right",
-     "arms": "talk",
-     "expr": "sad",
-     "enter": "none",
-     "exit": "none",
-     "extras": []
-    },
-    {
-     "id": "thief",
-     "x": 0.65,
-     "pose": "stand",
-     "facing": "left",
-     "arms": "think",
-     "expr": "surprised",
-     "enter": "none",
-     "exit": "none",
-     "extras": []
-    }
-   ],
-   "props": [
-    {
-     "type": "speech",
-     "on": "owner",
-     "at": 0.1,
-     "text": "أخشى أن ينقطع المعروف",
-     "until": 0.95
-    }
-   ],
-   "effects": [],
-   "sfx": [],
-   "changes": [
-    {
-     "id": "thief",
-     "at": 0.5,
-     "expr": "normal",
-     "arms": "rest"
-    }
-   ]
-  },
-  {
-   "from": 10,
-   "bg": "desert",
-   "night": false,
-   "dream": true,
    "camera": "wide",
    "actors": [
     {
-     "id": "owner",
-     "x": 0.3,
+     "id": "bedouin",
+     "x": [
+      0.3,
+      0.4
+     ],
      "pose": "stand",
      "facing": "right",
-     "arms": "talk",
-     "expr": "sad",
+     "arms": "point",
+     "expr": "normal",
      "enter": "none",
      "exit": "none",
-     "extras": []
+     "extras": [],
+     "move": [
+      0.0,
+      0.5
+     ]
     },
     {
      "id": "traveler",
@@ -537,148 +506,17 @@
      "pose": "stand",
      "facing": "left",
      "arms": "hold",
-     "expr": "scared",
-     "enter": "right",
+     "expr": "normal",
+     "enter": "none",
      "exit": "none",
-     "extras": []
+     "extras": [],
+     "mount": "camel"
     }
    ],
    "props": [
     {
      "type": "question",
-     "on": "owner",
-     "at": 0.2
-    }
-   ],
-   "effects": [],
-   "sfx": [
-    {
-     "id": "riser-2s-soft",
-     "at": 0.0
-    }
-   ],
-   "changes": [
-    {
-     "at": 0.5,
-     "camera": "close",
-     "focus": "owner"
-    },
-    {
-     "id": "traveler",
-     "at": 0.6,
-     "expr": "hurt",
-     "arms": "cheeks"
-    }
-   ]
-  },
-  {
-   "from": 11,
-   "bg": "desert",
-   "night": false,
-   "dream": false,
-   "camera": "two",
-   "actors": [
-    {
-     "id": "owner",
-     "x": 0.3,
-     "pose": "stand",
-     "facing": "right",
-     "arms": "talk",
-     "expr": "normal",
-     "enter": "none",
-     "exit": "none",
-     "extras": []
-    },
-    {
-     "id": "traveler",
-     "x": 0.7,
-     "pose": "stand",
-     "facing": "left",
-     "arms": "hold",
-     "expr": "sad",
-     "enter": "none",
-     "exit": "none",
-     "extras": []
-    }
-   ],
-   "props": [
-    {
-     "type": "thought",
      "on": "traveler",
-     "at": 0.3,
-     "icon": "question",
-     "until": 0.9
-    },
-    {
-     "type": "speech",
-     "on": "owner",
-     "at": 0.1,
-     "text": "ممكن يضحك عليه",
-     "until": 0.9
-    }
-   ],
-   "effects": [],
-   "sfx": [
-    {
-     "id": "pop-medium-bubble",
-     "at": 0.3
-    }
-   ],
-   "changes": [
-    {
-     "at": 0.5,
-     "camera": "close",
-     "focus": "owner"
-    },
-    {
-     "id": "traveler",
-     "at": 0.6,
-     "expr": "sad",
-     "arms": "lap"
-    }
-   ]
-  },
-  {
-   "from": 12,
-   "bg": "desert",
-   "night": false,
-   "dream": false,
-   "camera": "two",
-   "actors": [
-    {
-     "id": "owner",
-     "x": 0.3,
-     "pose": "stand",
-     "facing": "right",
-     "arms": "point",
-     "expr": "angry",
-     "enter": "none",
-     "exit": "none",
-     "extras": []
-    },
-    {
-     "id": "thief",
-     "x": 0.7,
-     "pose": "stand",
-     "facing": "left",
-     "arms": "rest",
-     "expr": "scared",
-     "enter": "none",
-     "exit": "none",
-     "extras": []
-    }
-   ],
-   "props": [
-    {
-     "type": "speech",
-     "on": "owner",
-     "at": 0.2,
-     "text": "أنت أخذتها، لا تحدّث!",
-     "until": 0.9
-    },
-    {
-     "type": "sweat",
-     "on": "thief",
      "at": 0.5
     }
    ],
@@ -686,36 +524,46 @@
    "sfx": [],
    "changes": [
     {
-     "id": "thief",
-     "at": 0.6,
-     "expr": "sad",
-     "arms": "rest"
+     "id": "traveler",
+     "at": 0.5,
+     "expr": "surprised"
     }
-   ]
+   ],
+   "dialogue": [
+    {
+     "who": "bedouin",
+     "quote": "لكن لا تحدّث الناس بها.",
+     "start": 24.28,
+     "end": 26.0
+    }
+   ],
+   "cut": true
   },
   {
-   "from": 13,
+   "from": 8,
    "bg": "desert",
    "night": false,
    "dream": false,
-   "camera": "wide",
+   "camera": "close",
+   "focus": "traveler",
    "actors": [
     {
-     "id": "owner",
-     "x": 0.35,
-     "pose": "stand",
-     "facing": "right",
-     "arms": "rest",
-     "expr": "sad",
-     "enter": "none",
-     "exit": "none",
-     "extras": []
-    },
-    {
-     "id": "thief",
+     "id": "traveler",
      "x": 0.65,
      "pose": "stand",
      "facing": "left",
+     "arms": "talk",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "mount": "camel"
+    },
+    {
+     "id": "bedouin",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
      "arms": "rest",
      "expr": "normal",
      "enter": "none",
@@ -726,7 +574,579 @@
    "props": [],
    "effects": [],
    "sfx": [],
-   "changes": []
+   "changes": [
+    {
+     "id": "",
+     "at": 0.75,
+     "camera": "two"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "traveler",
+     "quote": "تخشى أن يعيّرك أو أن تُعيّر أنها أخذت ناقتك وكذا؟",
+     "start": 26.4918,
+     "end": 32.0
+    }
+   ],
+   "cut": true
+  },
+  {
+   "from": 9,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "close",
+   "focus": "bedouin",
+   "actors": [
+    {
+     "id": "bedouin",
+     "x": 0.35,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "traveler",
+     "x": 0.75,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "hold",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "mount": "camel"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "bedouin",
+     "at": 0.5,
+     "expr": "normal",
+     "arms": "point"
+    },
+    {
+     "id": "",
+     "at": 0.7,
+     "camera": "wide"
+    },
+    {
+     "id": "traveler",
+     "at": 0.7,
+     "expr": "sad"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "bedouin",
+     "quote": "لا، أخشى أن ينقطع المعروف بين الناس.",
+     "start": 32.2128,
+     "end": 34.0
+    }
+   ],
+   "cut": true
+  },
+  {
+   "from": 10,
+   "bg": "desert",
+   "night": true,
+   "dream": true,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "imagined_needy",
+     "x": [
+      0.2,
+      0.35
+     ],
+     "pose": "stand",
+     "facing": "right",
+     "arms": "raise",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": [
+      "sweat"
+     ],
+     "move": [
+      0.0,
+      0.6
+     ]
+    },
+    {
+     "id": "imagined_refuser",
+     "x": 0.7,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "camel",
+     "x": 0.85,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "whoosh-slow-medium",
+     "at": 0.05
+    }
+   ],
+   "changes": [
+    {
+     "at": 0.5,
+     "camera": "close",
+     "focus": "imagined_refuser"
+    }
+   ],
+   "dialogue": [],
+   "cut": true
+  },
+  {
+   "from": 11,
+   "bg": "desert",
+   "night": true,
+   "dream": true,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "imagined_needy",
+     "x": 0.5,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "raise",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": [
+      "sweat"
+     ]
+    },
+    {
+     "id": "imagined_refuser",
+     "x": [
+      0.7,
+      0.85
+     ],
+     "pose": "stand",
+     "facing": "left",
+     "arms": "talk",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "left",
+     "extras": [],
+     "move": [
+      0.5,
+      1.0
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "camel",
+     "x": 0.9,
+     "at": 0.0
+    },
+    {
+     "type": "speech",
+     "on": "imagined_refuser",
+     "at": 0.08749999999999976,
+     "text": "يمكن يضحك عليه",
+     "until": 0.5
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "imagined_refuser",
+     "at": 0.5,
+     "expr": "angry",
+     "arms": "cross",
+     "facing": "right"
+    },
+    {
+     "id": "",
+     "at": 0.55,
+     "camera": "wide"
+    },
+    {
+     "id": "imagined_needy",
+     "at": 0.7,
+     "expr": "dizzy",
+     "arms": "rest",
+     "pose": "lie"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "imagined_refuser",
+     "quote": "لا، مثل فلان يمكن يضحك عليه، ويمكن يأخذ ناقتي وكذا",
+     "start": 40.525,
+     "end": 44.95
+    }
+   ],
+   "cut": false
+  },
+  {
+   "from": 12,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "bedouin",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "talk",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "traveler",
+     "x": 0.7,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "mount": "camel"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "",
+     "at": 0.05,
+     "camera": "close",
+     "focus": "bedouin"
+    },
+    {
+     "id": "bedouin",
+     "at": 0.15,
+     "arms": "hold"
+    },
+    {
+     "id": "bedouin",
+     "at": 0.5,
+     "arms": "point"
+    },
+    {
+     "id": "",
+     "at": 0.6,
+     "camera": "two"
+    },
+    {
+     "id": "traveler",
+     "at": 0.7,
+     "expr": "sad",
+     "arms": "lap"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "bedouin",
+     "quote": "لا تحدّث بها الناس، أنت أخذتها، وأنت هنا لا تحدّث الناس بها.",
+     "start": 46.0,
+     "end": 50.0
+    }
+   ],
+   "cut": true
+  },
+  {
+   "from": 13,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "bedouin",
+     "x": 0.25,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "traveler",
+     "x": [
+      0.45,
+      0.9
+     ],
+     "pose": "run",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "right",
+     "extras": [],
+     "mount": "camel",
+     "move": [
+      0.1,
+      1.0
+     ],
+     "scale": 0.8
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "bedouin",
+     "at": 0.6,
+     "expr": "happy"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
   }
- ]
+ ],
+ "direction": {
+  "version": 1,
+  "summary": "أعرابي يحمل عابر سبيل على ناقته كرمًا، فيستغل الرجل ذلك ويهرب بها. يناديه الأعرابي ويتركها له بشرط ألا يحدّث الناس بما جرى، لأنه يخشى أن ينقطع المعروف ويُترك المحتاج الصادق ليهلك.",
+  "roles": {
+   "bedouin": "أعرابي صاحب الناقة في الصحراء، كريم يساعد الغريب، وهو الذي يطلب كتمان الحادثة حرصًا على المعروف",
+   "traveler": "رجل يدّعي أنه عابر سبيل، يأخذ الناقة ويهرب بها، ويسأل الأعرابي عن سبب طلبه الكتمان",
+   "imagined_needy": "عابر سبيل محتاج فعلًا في مشهد متخيَّل، يطلب العون ولا يجده",
+   "imagined_refuser": "رجل في المشهد المتخيَّل سمع بالحادثة فيرفض أن يعين المحتاج خوفًا من الخديعة"
+  },
+  "beats": [
+   {
+    "i": 0,
+    "offscreen": false,
+    "action": "لقطة واسعة لصحراء ممتدة، وأعرابي يقف قرب ناقته فيرى من بعيد رجلًا يمشي وحيدًا متعبًا فيلتفت إليه ويتجه نحوه.",
+    "turns": [],
+    "motion": [
+     {
+      "id": "bedouin",
+      "verb": "walk"
+     },
+     {
+      "id": "traveler",
+      "verb": "walk"
+     }
+    ],
+    "world": "real",
+    "text": "أعرابي في صحرائه رأى عابر سبيل."
+   },
+   {
+    "i": 1,
+    "offscreen": false,
+    "action": "يقف الرجل المتعب أمام الأعرابي ويشير إلى نفسه وإلى الطريق خلفه، فيبدو محتاجًا، ويصغي الأعرابي إليه باهتمام.",
+    "turns": [
+     {
+      "who": "traveler",
+      "quote": "أنا عابر سبيل."
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "قال: أنا عابر سبيل."
+   },
+   {
+    "i": 2,
+    "offscreen": false,
+    "action": "يساعد الأعرابي الرجل على الصعود إلى ظهر الناقة. ثم يسيران في الرمال، فيمشي الأعرابي أحيانًا ويركب أحيانًا، ويتناوبان الركوب بينهما.",
+    "turns": [],
+    "motion": [
+     {
+      "id": "traveler",
+      "verb": "ride",
+      "animal": "camel"
+     },
+     {
+      "id": "bedouin",
+      "verb": "walk"
+     }
+    ],
+    "world": "real",
+    "text": "فحمله على ناقته، وبدأ يمشي تارة ويركب تارة."
+   },
+   {
+    "i": 3,
+    "offscreen": false,
+    "action": "ما إن يستقر الرجل على ظهر الناقة حتى يشدّ زمامها ويحثّها على الجري، فتنطلق مبتعدة وتثير الغبار، ويبقى الأعرابي واقفًا خلفه مذهولًا.",
+    "turns": [],
+    "motion": [
+     {
+      "id": "traveler",
+      "verb": "ride_away",
+      "animal": "camel"
+     }
+    ],
+    "world": "real",
+    "text": "فلما استوى على ظهرها هذا عابر سبيل أخذها وهرب"
+   },
+   {
+    "i": 4,
+    "offscreen": false,
+    "action": "يتأمل الأعرابي أثر الخطى وهو يبتعد، ثم تتضح الحقيقة في ملامحه: ما بدا حاجة لم يكن إلا حيلة للاستيلاء على ناقته، والرجل يمضي بعيدًا.",
+    "turns": [],
+    "motion": [
+     {
+      "id": "traveler",
+      "verb": "ride_away",
+      "animal": "camel"
+     }
+    ],
+    "world": "real",
+    "text": "هي حيلة لسرقته."
+   },
+   {
+    "i": 5,
+    "offscreen": false,
+    "action": "يرفع الأعرابي يده وينادي الرجل الهارب، فيتباطأ الرجل ويلتفت إليه.",
+    "turns": [
+     {
+      "who": "bedouin",
+      "quote": "قف، لا تحدّث الناس بهذا."
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "فقال: قف، لا تحدّث الناس بهذا."
+   },
+   {
+    "i": 6,
+    "offscreen": false,
+    "action": "يقف الأعرابي على قدميه في الرمال وقد أدرك أنه لا يلحق بالراكب، ويلوّح بيده كأنه يتخلى عن الناقة ويتركها له.",
+    "turns": [
+     {
+      "who": "bedouin",
+      "quote": "خذها، لا أستطيع ألحق بك الآن"
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "خذها، لا أستطيع ألحق بك الآن يعني."
+   },
+   {
+    "i": 7,
+    "offscreen": false,
+    "action": "يتقدم الأعرابي خطوة وملامحه جادة، ويشير بإصبعه إلى فمه طالبًا الكتمان، والرجل ينظر إليه حائرًا من الأعلى.",
+    "turns": [
+     {
+      "who": "bedouin",
+      "quote": "لكن لا تحدّث الناس بها."
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "لكن لا تحدّث الناس بها."
+   },
+   {
+    "i": 8,
+    "offscreen": false,
+    "action": "يميل الرجل على الناقة مستغربًا ويسأل الأعرابي عن سبب طلبه، وكأنه يتوقع أن يكون الخوف على سمعته. والأعرابي صامت ينظر إليه.",
+    "turns": [
+     {
+      "who": "traveler",
+      "quote": "تخشى أن يعيّرك أو أن تُعيّر أنها أخذت ناقتك وكذا؟"
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "قال: تخشى أن يعيّرك أو أن تُعيّر أنها أخذت ناقتك وكذا؟"
+   },
+   {
+    "i": 9,
+    "offscreen": false,
+    "action": "يهز الأعرابي رأسه نافيًا بهدوء، وتظهر في عينيه رحمة لا غضب، ثم يلتفت إلى الطريق الفارغ ليشير إلى من سيأتي بعده من المسافرين.",
+    "turns": [
+     {
+      "who": "bedouin",
+      "quote": "لا، أخشى أن ينقطع المعروف بين الناس."
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "قال: لا، أخشى أن ينقطع المعروف بين الناس."
+   },
+   {
+    "i": 10,
+    "offscreen": false,
+    "action": "مشهد متخيَّل: على طريق آخر في الصحراء يتعثر عابر سبيل محتاج فعلًا، منهك العطش، ويرفع يده طالبًا العون من رجل يقف قرب ناقته.",
+    "turns": [],
+    "motion": [],
+    "world": "imagined",
+    "text": "بمعنى إن يجد شخص آخر عابر سبيل فعلاً ومحتاج فعلاً،"
+   },
+   {
+    "i": 11,
+    "offscreen": false,
+    "action": "يتردد الرجل المتخيَّل وقد سمع بالقصة، فيتراجع عن مد يده ويدير ظهره، فيبقى المحتاج وحيدًا في الرمال وقد خارت قواه وبدأ يهلك. تبقى اللقطة على أثر الخذلان.",
+    "turns": [
+     {
+      "who": "imagined_refuser",
+      "quote": "لا، مثل فلان يمكن يضحك عليه، ويمكن يأخذ ناقتي وكذا"
+     }
+    ],
+    "motion": [
+     {
+      "id": "imagined_refuser",
+      "verb": "leave"
+     }
+    ],
+    "world": "imagined",
+    "text": "فيقول: لا، مثل فلان يمكن يضحك عليه، ويمكن يأخذ ناقتي وكذا، فيدعه ويهلك."
+   },
+   {
+    "i": 12,
+    "offscreen": false,
+    "action": "نعود إلى الواقع، فيكرر الأعرابي طلبه للرجل الواقف أمامه بوجه ثابت، ويضع يده على صدره ثم يشير إلى الناقة التي صارت في يد الرجل. والرجل ساكت وقد بدا عليه التأثر.",
+    "turns": [
+     {
+      "who": "bedouin",
+      "quote": "لا تحدّث بها الناس، أنت أخذتها، وأنت هنا لا تحدّث الناس بها."
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "لا تحدّث بها الناس، أنت أخذتها، وأنت هنا لا تحدّث الناس بها."
+   },
+   {
+    "i": 13,
+    "offscreen": false,
+    "action": "لقطة أخيرة واسعة: الأعرابي وحده على قدميه في الصحراء، والراكب يبتعد على الناقة حتى يصغر في الأفق، ويبقى الطريق مفتوحًا أمام المسافرين.",
+    "turns": [],
+    "motion": [
+     {
+      "id": "traveler",
+      "verb": "ride_away",
+      "animal": "camel"
+     }
+    ],
+    "world": "real",
+    "text": "فكانوا بهذه الصورة."
+   }
+  ]
+ }
 }
