@@ -24,6 +24,6 @@
   "enabled": false,
   "profile": "full"
  },
- "quality_3d": "high",
+ "quality_3d": "max",
  "creative_scenes": true
 }
