@@ -3,7 +3,7 @@ The story part is drawn in 3D; intro/outro cards, captions and sound reuse the 2
 import json, math, os, subprocess, sys, tempfile, time
 import numpy as np
 
-from . import render as R2
+from . import render as R2, progress as checkpoints
 
 
 def _bpy():
@@ -571,9 +571,15 @@ class Renderer3D(R2.Renderer):
         print(f'machine probe {probe:.2f}s/frame -> render {RWq}px, {F3q} fps, {SMq} samples, ~{probe * (RWq / 432) ** 2 * (0.35 + 0.65 * SMq / 3) * story * F3q / 60:.0f} min', flush=True)
         n_total = int(story * F3q) + 1; done = 0; t_start = time.time()
         cache = (self.style or {}).get('_cache'); used = set()
+        elapsed_story = 0
+        def timeline(seconds):
+            checkpoints.phase('blender', round(1000 * seconds), round(1000 * story))
+        timeline(0)
         for si, (t0, t1, sc) in enumerate(self.scenes):
             skey = self.scene_key(sc, t0, t1, RWq, F3q, SMq, line)
             if cache and self.from_cache(cache, skey, si, t0, t1, F3q, tmp):   # unchanged scene: reuse it, no drawing
+                elapsed_story += t1 - t0
+                timeline(elapsed_story)
                 used.add(skey); done += int(math.ceil(max(t1 - t0, 0.05) * F3q)); print(f'scene {si + 1}/{len(self.scenes)} reused', flush=True); continue
             W3.build(sc, self.style, self.plan.get('era', 'modern'))
             acts = sc.get('actors') or []
@@ -652,7 +658,10 @@ class Renderer3D(R2.Renderer):
                         heads[key2] = (v.x * R2.W, (1 - v.y) * R2.H)
                 bpy.ops.render.render(write_still=True)
                 self.frames.append((t, path, heads)); done += 1
+                if k % 3 == 0 or k + 1 == nf:
+                    timeline(elapsed_story + (t1 - t0) * (k + 1) / nf)
                 if progress and done % 15 == 0: progress(done / n_total)
+            elapsed_story += t1 - t0
             if cache:
                 try: self.to_cache(cache, skey, si, tmp); used.add(skey)
                 except Exception as e: print('scene cache skipped:', e)
@@ -821,15 +830,21 @@ def render(plan, transcript, main_audio, out_path, style=None, mascot=None, less
     outro_text_dur = 4.5 if (lesson or subscribe) and not outro_audio else 0
     wav, i_d, s_d, o_d = R2.build_audio(main_audio, intro_audio, outro_audio, os.path.join(tmp, 'mix.wav'), outro_pad=outro_text_dur)
     rr = Renderer3D(plan, transcript, style, mascot, lesson, brand, i_d, o_d, R2.envelope(wav), s_d, subscribe)
+    checkpoints.phase('probe')
     rr.prerender(tmp, samples, progress)
+    if sfx: checkpoints.phase('mix')
     if sfx: wav = R2.add_sfx(rr, wav, tmp, (style or {}).get('world'), sfx if isinstance(sfx, str) else 'light')
     FPS = R2.FPS; n = int(rr.total * FPS); tmp_out = out_path + '.part.mp4'
+    checkpoints.phase('encode', 0, n)
     pr = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{R2.W}x{R2.H}', '-r', str(FPS), '-i', '-',
                            '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p',
                            '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', tmp_out], stdin=subprocess.PIPE)
     for f in range(n):
         pr.stdin.write(np.ascontiguousarray(rr.frame(f / FPS)).tobytes())
+        if (f + 1) % 30 == 0:
+            checkpoints.phase('encode', f + 1, n)
     pr.stdin.close()
     if pr.wait() != 0: raise RuntimeError('ffmpeg failed')
     os.replace(tmp_out, out_path)
+    checkpoints.phase('encode', n, n)
     return rr.total

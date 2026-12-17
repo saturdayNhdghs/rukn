@@ -4,7 +4,7 @@ actions: process, topic, prepare, render, replan, edit, publish, style, remind, 
 """
 import shutil, json, os, random, subprocess, sys, tempfile, time, traceback, datetime
 
-from . import store
+from . import store, progress as checkpoints
 from . import ai, planner, render as R, reverence
 from .publish import youtube_upload, notify
 
@@ -54,11 +54,14 @@ def find_style(m, s):
 def process(eid):
     """Uploaded audio -> media branch -> transcript."""
     s = store.settings(); m = store.meta(eid)
+    checkpoints.phase('audio')
     audio = store.inbox_take(eid, 'audio') or store.media_find(eid, 'audio')
     if not audio: raise RuntimeError('ما لقيت ملف الصوت لهذي الحلقة')
     set_status(eid, 'transcribing')
     ctx = ' '.join(x for x in (m.get('title', ''), m.get('source_name', ''), m.get('hint', '')) if x)
+    checkpoints.phase('transcribe')
     tr = ai.transcribe(audio, prompt=ctx)
+    checkpoints.phase('correct')
     tr = planner.fix_transcript(tr, s, ctx, protect=planner.story_mode(s, {'engine': m.get('style') or m.get('engine')}))
     store.save(store.ep_file(eid, 'transcript.json'), tr)
     flagged = sum(1 for x in tr['segments'] if x.get('flag'))
@@ -78,6 +81,7 @@ def topic(eid):
     """Episode from a text idea: the model writes the story, edge-tts reads it."""
     s = store.settings(); m = store.meta(eid)
     set_status(eid, 'writing')
+    checkpoints.phase('story')
     st = planner.write_story(m.get('topic') or s.get('auto_topic_theme') or 'قصة قصيرة طريفة فيها عبرة', s, int(m.get('length') or s.get('story_seconds', 55)))
     if not isinstance(st, dict) or len(str(st.get('story', ''))) < 40:
         raise RuntimeError('النموذج ما كتب قصة صالحة، جرّب مرة ثانية')
@@ -91,6 +95,7 @@ def topic(eid):
 def voice(eid, story):
     """Narrator reads the story (with diacritics) -> audio.mp3 + timed transcript. Saved to the media branch at once."""
     s = store.settings(); m = store.meta(eid)
+    checkpoints.phase('narrate')
     mp3 = store.media_path(eid, 'audio.mp3')
     spoken = story
     if s.get('tashkeel', True):
@@ -125,6 +130,7 @@ def _audio(eid):
 
 
 def render_ep(eid, replan=False, hint=''):
+    checkpoints.phase('load')
     audio = _audio(eid)   # first: may re-record a lost narration, which also renews the transcript
     s = store.settings(); m = store.meta(eid)
     tr = store.load(store.ep_file(eid, 'transcript.json'))
@@ -138,6 +144,7 @@ def render_ep(eid, replan=False, hint=''):
         from .director import protect_text
         tr = protect_text(tr)
     if replan or not plan:
+        checkpoints.phase('script')
         plan = planner.make_plan(tr, s, style, hint)
         store.save(plan_path, plan)
         plan['_fresh'] = True   # «draw it again completely»: the cinematic shots are planned from scratch too
@@ -149,10 +156,12 @@ def render_ep(eid, replan=False, hint=''):
         store.save_meta(eid, m)
     else:
         # Re-rendering a cached plan skips the text model. Enforce the same rule here.
+        checkpoints.phase('reuse')
         clean = reverence.guard(plan, tr)
         if clean != plan:
             store.save(plan_path, clean)
         plan = clean
+    checkpoints.phase('setup')
     m = store.meta(eid)
     for kind in ('intro', 'outro'):
         if m.get(f'remove_{kind}'):
@@ -236,13 +245,25 @@ def render_ep(eid, replan=False, hint=''):
             m = store.meta(eid); m['engine_used'] = 'free'; m['cine_why'] = why or ''; store.save_meta(eid, m)
             if why and 'الميزانية' not in why and 'ميزانية' not in why:
                 notify('انرسمت بالمحرك المجاني', f'ما قدرت أرسمها سينمائي: {why}', link(eid), tags='warning')
+    checkpoints.phase('thumbnail')
     import cv2  # thumbnail for the app
     cap = cv2.VideoCapture(out); cap.set(cv2.CAP_PROP_POS_MSEC, min(total * 400, 20000)); ok, fr = cap.read()
     if ok: cv2.imwrite(store.media_path(eid, 'thumb.jpg'), cv2.resize(fr, (270, 480)), [cv2.IMWRITE_JPEG_QUALITY, 80])
     took = (_t.time() - _start) / 60
     try:
         stt = store.state(); k = 'render_min_3d' if use3d else 'render_min_toon' if usetoon else 'render_min_2d'
-        stt[k] = round(took if not stt.get(k) else 0.6 * stt[k] + 0.4 * took, 1); store.save_state(stt)
+        stt[k] = round(took if not stt.get(k) else 0.6 * stt[k] + 0.4 * took, 1)
+        # Keep the scheduler's existing fields. Learn minutes per minute of narration
+        # separately, excluding edits that may have reused cached scenes.
+        if plan.get('_fresh') and total > 0:
+            kind = ('3d_' + style['q3d'] if use3d else 'toon3d' if usetoon else
+                    'cine' if want_cine and not why else 'aiworld' if (style or {}).get('engine') == 'aiworld'
+                    else 'hybrid' if (style or {}).get('engine') == 'hybrid' else '2d')
+            history = stt.setdefault('render_rates', {})
+            seconds = float(tr['segments'][-1].get('end') or total)
+            if seconds >= 10:
+                history[kind] = (history.get(kind, []) + [round(60 * took / seconds, 2)])[-7:]
+        store.save_state(stt)
     except Exception as e: print('timing not saved:', e)
     set_status(eid, 'rendered', video_duration=round(total, 1), rendered_at=store.now_iso(), approved=m.get('approved', False), render_minutes=round(took, 1))
     return plan
@@ -264,6 +285,7 @@ def sound_request(text):
 def remix(eid):
     """Rebuild only the sound (voice + effects at the episode's level) and put it on the finished picture: takes seconds."""
     s = store.settings(); m = store.meta(eid)
+    checkpoints.phase('mix')
     video = store.media_find(eid, 'video')
     if not video: return render_ep(eid)
     tr = store.load(store.ep_file(eid, 'transcript.json')); plan = store.load(store.ep_file(eid, 'plan.json'))
@@ -299,27 +321,89 @@ def edit(eid, arg):
     index = int(a.get('scene', -1))
     if not plan and index >= 0:
         plan = planner.make_plan(tr, s, style)
+    checkpoints.phase('edit')
     new = planner.edit_plan(plan or {}, tr, index, a.get('request', ''), s, style)
     store.save(store.ep_file(eid, 'plan.json'), new)
     render_ep(eid)
     notify('التعديل جاهز', f"طبّقت: {a.get('request', '')[:80]}", link(eid))
 
 
-def wait_until(iso, most=15):
-    """Sleep until the publish minute (at most `most` minutes), so it goes out on time."""
-    try:
-        t = datetime.datetime.fromisoformat(iso)
-        sec = (t - datetime.datetime.now(t.tzinfo)).total_seconds()
-        if 0 < sec <= most * 60:
-            print(f'waiting {sec / 60:.1f} min for the publish time'); time.sleep(sec)
-    except Exception as e:
-        print('wait skipped:', e)
+def _slot_unchanged(eid, day):
+    """Recheck the relevant remote records without touching any staged work.
+    The initial episode/day assignment may still be local to this job.
+    """
+    if os.environ.get('GITHUB_ACTIONS') != 'true':
+        return True
+    head = store._git('rev-parse', 'HEAD').stdout.strip()
+    latest = store._git('ls-remote', '--heads', 'origin', 'refs/heads/main').stdout.split()
+    if not latest:
+        raise RuntimeError('تعذّر التحقق من بيانات موعد النشر')
+    if head == latest[0]:
+        return True
+    ref = 'refs/rukn/check-' + latest[0]
+    if store._git('rev-parse', '--verify', '--quiet', ref, check=False).returncode:
+        with store.FETCH_LOCK:
+            store._git('fetch', '--no-write-fetch-head', '--no-tags', '--depth=1', 'origin', 'refs/heads/main:' + ref)
+
+    def read(rev, path):
+        result = store._git('show', rev + ':data/' + path + '.json', check=False)
+        if result.returncode:
+            if store._git('ls-tree', '--name-only', rev, '--', 'data/' + path + '.json').stdout.strip():
+                raise RuntimeError('تعذّر قراءة بيانات النشر')
+            return {}
+        return json.loads(result.stdout)
+
+    def signature(rev):
+        s, state, q = read(rev, 'settings'), read(rev, 'state'), read(rev, 'queue')
+        timing = tuple(s.get(k, store.DEFAULT_SETTINGS.get(k)) for k in
+                       ('timezone', 'publish_time', 'if_no_review', 'factory', 'privacy'))
+        return (timing, (state.get('days') or {}).get(day), eid in (q.get('items') or []),
+                read(rev, 'episodes/' + eid + '/meta'))
+    return signature('HEAD') == signature(ref)
+
+
+def wait_until(eid, iso):
+    """Never upload before the local setting. Do not trust a stale dispatch."""
+    from zoneinfo import ZoneInfo
+    from .tick import EARLY
+    target = datetime.datetime.fromisoformat(iso)
+    if target.tzinfo is None:
+        raise ValueError('وقت النشر بلا منطقة زمنية')
+    waiting = False
+    while True:
+        s = store.settings()
+        tz = ZoneInfo(s.get('timezone', 'Asia/Riyadh'))
+        now = datetime.datetime.now(tz)
+        day = now.date().isoformat()
+        hour, minute = map(int, s.get('publish_time', '18:00').split(':')[:2])
+        slot = now.replace(hour=hour, minute=minute, second=0, microsecond=0)
+        m = store.meta(eid)
+        if (slot != target or (store.state().get('days') or {}).get(day) != eid or
+                m.get('deleted') or m.get('youtube_id') or m.get('status') in ('published','scheduled','check_youtube') or
+                not (m.get('approved') or s.get('if_no_review') == 'auto' or s.get('factory')) or
+                not _slot_unchanged(eid, day)):
+            print('slot changed, superseded or no longer approved, skipping upload')
+            if waiting:
+                checkpoints.phase('changed', partial=True)
+            return False
+        remaining = (slot - datetime.datetime.now(tz)).total_seconds()
+        if remaining <= 0:
+            return True
+        if remaining > EARLY * 60 + 2:
+            print('too early for the direct upload window')
+            return False
+        if not waiting:
+            checkpoints.phase('wait')
+            waiting = True
+        time.sleep(min(30, remaining))
 
 
 def publish(eid, at=''):
-    if at: wait_until(at)
     s = store.settings(); m = store.meta(eid)
-    if m.get('status') == 'published': print('already published'); return
+    if m.get('status') in ('published', 'scheduled', 'check_youtube') or m.get('youtube_id'):
+        print('already uploaded or needs review'); return
+    if m.get('deleted'): raise RuntimeError('الحلقة محذوفة')
+    # Cache the file before the deadline. No YouTube request is sent here.
     video = store.media_find(eid, 'video')
     if not video: render_ep(eid); video = store.media_find(eid, 'video'); m = store.meta(eid)
     desc = (m.get('description') or '').strip()
@@ -331,6 +415,12 @@ def publish(eid, at=''):
     plan = store.load(store.ep_file(eid, 'plan.json')) or {}
     title = good_title(m.get('title')) or good_title(plan.get('title')) or 'قصة اليوم'
     if '#shorts' not in title.lower() and len(title) < 88: title += ' #shorts'
+    if at:
+        if not wait_until(eid, at):
+            return
+    else:
+        _check_checkout()
+    checkpoints.phase('publish')
     set_status(eid, 'publishing')
     vid, priv = youtube_upload(video, title, desc, tags, s, m.get('ai_disclosure', s.get('ai_disclosure_default', False)))
     set_status(eid, 'published', youtube_id=vid, privacy=priv, published_at=store.now_iso())
@@ -340,6 +430,7 @@ def publish(eid, at=''):
 
 
 def style(sid):
+    checkpoints.phase('style')
     s = store.settings(); styles = store.styles()
     st = next((x for x in styles if x.get('id') == sid), None)
     if st is None: raise RuntimeError('الستايل غير موجود')
@@ -416,7 +507,7 @@ def next_episode():
     days = store.state().get('days') or {}
     today = datetime.datetime.now(__import__('zoneinfo').ZoneInfo(s.get('timezone', 'Asia/Riyadh'))).date().isoformat()
     days_used = {v for d, v in days.items() if d == today}   # a drawn episode from a day that passed unpublished is used again
-    cands = [i for i in q['items'] if store.meta(i).get('status') in ('ready', 'needs_review', 'rendered') and not store.meta(i).get('deleted') and i not in days_used]
+    cands = [i for i in q['items'] if store.meta(i).get('status') in ('ready', 'needs_review', 'rendered') and not store.meta(i).get('deleted') and not store.meta(i).get('youtube_id') and i not in days_used]
     if not cands: return None
     done = [i for i in cands if store.meta(i).get('status') == 'rendered']   # already drawn (factory mode) first
     done = [i for i in done if store.meta(i).get('approved')] + [i for i in done if not store.meta(i).get('approved')]   # the ones you approved first
@@ -439,7 +530,17 @@ CUR = ''
 def prepare(day, now_pub=False):
     global CUR
     s = store.settings(); st = store.state()
-    eid = next_episode()
+    checkpoints.phase('pick')
+    tz = __import__('zoneinfo').ZoneInfo(s.get('timezone', 'Asia/Riyadh'))
+    if day != datetime.datetime.now(tz).date().isoformat():
+        raise RuntimeError('تغيّر يوم النشر، راجع تاريخ الحلقة')
+    assigned = (st.get('days') or {}).get(day)
+    eid = assigned or next_episode()
+    if eid:
+        current = store.meta(eid)
+        if current.get('youtube_id') or current.get('status') in ('published', 'scheduled', 'check_youtube'):
+            print('day already served'); return
+        if current.get('deleted'): raise RuntimeError('حلقة اليوم محذوفة')
     if not eid:
         q = store.queue()
         if q['ideas']:
@@ -476,7 +577,8 @@ def prepare(day, now_pub=False):
     allowed = m.get('approved') or s.get('if_no_review') == 'auto' or s.get('factory')
     if now_pub and m.get('status') == 'rendered':   # «انشرها الحين» from the app
         publish(eid); return
-    if allowed and now >= pub - datetime.timedelta(minutes=15) and day == now.date().isoformat():
+    from .tick import EARLY
+    if allowed and now >= pub - datetime.timedelta(minutes=EARLY) and day == now.date().isoformat():
         late = now > pub + datetime.timedelta(minutes=2)
         publish(eid, pub.isoformat())
         if late and drew: notify('انتشرت متأخر شوي', f"الرسم خلص الساعة {now:%H:%M} بعد وقت النشر {s.get('publish_time')}، فنشرتها على طول.", link(eid), tags='clock')
@@ -549,7 +651,46 @@ BUILTIN_STYLES = {
 
 
 def main():
+    checkpoints.start()
+    try:
+        _run()
+    finally:
+        checkpoints.stop(sys.exc_info()[0] is not None)
+
+
+def _check_checkout():
+    # A queued workflow may point at the revision from before another upload.
+    # Never start a second publication from a stale checkout.
+    if os.environ.get('GITHUB_ACTIONS') != 'true': return
+    head = store._git('rev-parse', 'HEAD').stdout.strip()
+    latest = store._git('ls-remote', '--heads', 'origin', 'refs/heads/main').stdout.split()
+    if latest and latest[0] == head: return
+    if latest:
+        # A README change or a new upload in the inbox does not affect this decision.
+        ref = 'refs/rukn/verify-main'
+        with store.FETCH_LOCK:
+            store._git('fetch', '--no-write-fetch-head', '--no-tags', '--depth=1', 'origin', 'refs/heads/main:' + ref)
+        paths = ['data/settings.json', 'data/state.json', 'data/episodes', 'data/queue.json']
+        if not store._git('diff', '--name-only', 'HEAD', ref, '--', *paths).stdout.strip(): return
+    raise RuntimeError('تغيّرت بيانات ركن أثناء الانتظار. تحقّق من آخر عملية قبل إعادة المحاولة.')
+
+
+def _run():
     action = sys.argv[1]; eid = sys.argv[2] if len(sys.argv) > 2 else ''; arg = sys.argv[3] if len(sys.argv) > 3 else ''
+    # Re-evaluate after queueing on the current main branch. A manual upload,
+    # a time change or a revoked approval may have superseded the first check.
+    if action == 'check' or os.environ.get('RUKN_CLOCK') == 'true':
+        from .tick import decide
+        action, eid, arg = decide()
+        if not action:
+            print('nothing due')
+            return
+    if action in ('prepare', 'publish'):
+        try:
+            _check_checkout()
+        except Exception:
+            notify('توقّف النشر احتياطًا', 'تعذّر تأكيد آخر نسخة من بيانات الحلقة. راجع العمليات قبل المحاولة مجددًا.', link(), tags='warning')
+            raise
     try:
         cur = store.meta(eid) if eid and action in ('process', 'topic') else {}
         if action == 'topic' and cur.get('story') and cur.get('status') not in ('failed', 'new', 'writing'):
@@ -558,7 +699,9 @@ def main():
             print('already transcribed, skipping duplicate request'); return
         if action == 'process': process(eid)
         elif action == 'topic': topic(eid); render_ep(eid, replan=True)
-        elif action == 'prepare': prepare(eid or datetime.date.today().isoformat(), now_pub=(arg == 'now'))
+        elif action == 'prepare':
+            date = datetime.datetime.now(__import__('zoneinfo').ZoneInfo(store.settings().get('timezone', 'Asia/Riyadh'))).date()
+            prepare(eid or date.isoformat(), now_pub=(arg == 'now'))
         elif action == 'render': render_ep(eid); notify('المعاينة جاهزة', store.meta(eid).get('title', ''), link(eid))
         elif action == 'replan': render_ep(eid, replan=True, hint=arg); notify('رسمت الحلقة من جديد', store.meta(eid).get('title', ''), link(eid))
         elif action == 'edit': edit(eid, arg)
@@ -573,13 +716,19 @@ def main():
     except Exception as e:
         traceback.print_exc()
         target = CUR if action == 'prepare' else eid
-        if target and action not in ('style', 'alert', 'style_test', 'cine_demo'):
+        if action in ('publish','prepare') and target and store.meta(target).get('status') == 'publishing':
+            # Never retry an uncertain YouTube upload as a render.
+            set_status(target, 'check_youtube', error='تعذّر تأكيد الرفع. راجع YouTube Studio قبل أي محاولة جديدة.')
+            target = None
+        if target and not store.meta(target).get('youtube_id') and action not in ('style', 'alert', 'style_test', 'cine_demo'):
             try:
                 m = store.meta(target); set_status(target, 'failed', error=str(e)[:300], failed_action='topic' if action == 'prepare' and m.get('generated') and not m.get('story') else ('render' if action == 'prepare' else action), retries=m.get('retries', 0) + (action == 'publish'))
             except Exception: pass
         notify('صار خطأ', f'{AR.get(action, action)}: {str(e)[:200]}', link(target) if target else None, tags='x', priority='high')
         raise SystemExit(1)
     finally:
+        if sys.exc_info()[0] is None:
+            checkpoints.phase('save')
         save_usage(CUR if action == 'prepare' else eid)
         if os.path.isdir(store.MEDIA):
             store.media_commit()

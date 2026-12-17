@@ -2,7 +2,7 @@
 import os, requests
 
 
-def youtube_upload(video_path, title, description, tags, settings, ai_disclosure=False, publish_at=None):
+def youtube_upload(video_path, title, description, tags, settings, ai_disclosure=False):
     from google.oauth2.credentials import Credentials
     from googleapiclient.discovery import build
     from googleapiclient.http import MediaFileUpload
@@ -12,8 +12,6 @@ def youtube_upload(video_path, title, description, tags, settings, ai_disclosure
     yt = build('youtube', 'v3', credentials=creds, cache_discovery=False)
     status = {'privacyStatus': settings.get('privacy', 'public'), 'selfDeclaredMadeForKids': False,
               'containsSyntheticMedia': bool(ai_disclosure)}
-    if publish_at:
-        status['privacyStatus'] = 'private'; status['publishAt'] = publish_at
     body = {'snippet': {'title': title[:100], 'description': description[:4900], 'tags': tags[:15],
                         'categoryId': settings.get('category_id', '24'), 'defaultLanguage': 'ar', 'defaultAudioLanguage': 'ar'},
             'status': status}

@@ -8,7 +8,7 @@ Look and ink from the cartoon-short kit, built on github.com/mromidev/claude-ani
 import base64, functools, glob, hashlib, http.server, json, math, os, shutil, subprocess, sys, tempfile, threading, time
 import numpy as np
 
-from . import render as R2
+from . import render as R2, progress as checkpoints
 
 WEB = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'toon3d')
 FPS = R2.FPS
@@ -269,7 +269,10 @@ def render_all(web, out, frames, workers=None, quality=0.93, progress=None):
     def pending():
         return [f for f in frames if not os.path.isfile(os.path.join(out, f'f{f:05d}.jpg'))]
 
+    checkpoints.phase('draw', total - len(pending()), total)
+
     def report(done):
+        checkpoints.phase('draw', done, total)
         print(f'  toon3d {done}/{total} frames, {(time.monotonic() - t0) / 60:.1f} min', flush=True)
         if progress:
             progress(done / max(total, 1))
@@ -282,6 +285,8 @@ def render_all(web, out, frames, workers=None, quality=0.93, progress=None):
             print(f'toon3d: retrying {len(todo)} frames on SwiftShader', flush=True)
         if workers <= 1 or len(todo) == 1:
             def log(n, count, dt):
+                if n % 5 == 0:
+                    checkpoints.phase('draw', total - count + n, total)
                 if n % 60 == 0:
                     report(total - count + n)
             try:
@@ -297,12 +302,17 @@ def render_all(web, out, frames, workers=None, quality=0.93, progress=None):
                 json.dump({'web': web, 'out': out, 'frames': todo[i::workers], 'q': quality,
                            'portable': bool(attempt)}, stream)
             procs.append(subprocess.Popen([sys.executable, '-m', 'engine.toon3d', 'worker', job], cwd=root))
-        last = time.monotonic()
+        last = sample = time.monotonic()
         while any(p.poll() is None for p in procs):
             time.sleep(1)
-            if time.monotonic() - last >= 30:
-                report(total - len(pending()))
-                last = time.monotonic()
+            if time.monotonic() - sample >= 10:
+                sample = time.monotonic()
+                done = total - len(pending())
+                if sample - last >= 30:
+                    report(done)
+                    last = sample
+                else:
+                    checkpoints.phase('draw', done, total)
     missing = pending()
     if missing:
         raise RuntimeError(f'toon3d: {len(missing)} frames were not drawn')
@@ -414,17 +424,23 @@ def render(plan, transcript, main_audio, out_path, style=None, mascot=None, less
     outro_text_dur = 4.5 if (lesson or subscribe) and not outro_audio else 0
     wav, i_d, s_d, o_d = R2.build_audio(main_audio, intro_audio, outro_audio, os.path.join(tmp, 'mix.wav'), outro_pad=outro_text_dur)
     rr = RendererToon(plan, transcript, style, mascot, lesson, brand, i_d, o_d, R2.envelope(wav), s_d, subscribe)
+    checkpoints.phase('probe')
     rr.prerender(tmp, progress)
+    if sfx: checkpoints.phase('mix')
     if sfx: wav = R2.add_sfx(rr, wav, tmp, (style or {}).get('world'), sfx if isinstance(sfx, str) else 'light')
     n = int(rr.total * FPS); tmp_out = out_path + '.part.mp4'
+    checkpoints.phase('encode', 0, n)
     pr = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{R2.W}x{R2.H}', '-r', str(FPS), '-i', '-',
                            '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-pix_fmt', 'yuv420p',
                            '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', tmp_out], stdin=subprocess.PIPE)
     for f in range(n):
         pr.stdin.write(np.ascontiguousarray(rr.frame(f / FPS)).tobytes())
+        if (f + 1) % 30 == 0:
+            checkpoints.phase('encode', f + 1, n)
     pr.stdin.close()
     if pr.wait() != 0: raise RuntimeError('ffmpeg failed')
     os.replace(tmp_out, out_path)
+    checkpoints.phase('encode', n, n)
     shutil.rmtree(tmp, ignore_errors=True)
     return rr.total
 

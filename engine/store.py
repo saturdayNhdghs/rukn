@@ -1,5 +1,9 @@
 """Data stored in the repo: settings, queue, episodes, styles. Big files live on the 'media' branch."""
 import json, os, shutil, subprocess, time, uuid, datetime
+from threading import Lock
+
+# Shallow fetches share .git/shallow.lock even if they target different refs.
+FETCH_LOCK = Lock()
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 DATA = os.path.join(ROOT, 'data')
@@ -109,7 +113,8 @@ def media_open():
     os.makedirs(MEDIA, exist_ok=True)
     r = _git('ls-remote', '--heads', 'origin', 'media', check=False)
     if r.returncode == 0 and r.stdout.strip():
-        _git('fetch', '--depth', '1', 'origin', 'media')
+        with FETCH_LOCK:
+            _git('fetch', '--depth', '1', 'origin', 'media')
         _git('worktree', 'add', '-f', '--detach', MEDIA, 'FETCH_HEAD')
     else:
         _git('worktree', 'add', '-f', '--detach', MEDIA)

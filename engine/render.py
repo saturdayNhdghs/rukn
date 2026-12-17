@@ -4,7 +4,7 @@ import numpy as np
 import cairocffi as cairo
 from PIL import Image, ImageDraw, ImageFont
 
-from . import draw as D, reverence
+from . import draw as D, reverence, progress as checkpoints
 
 W, H, FPS = 1080, 1920, 30
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -556,6 +556,8 @@ def render(plan, transcript, main_audio, out_path, style=None, mascot=None, less
     env = envelope(wav)
     R = Renderer(plan, transcript, style, mascot, lesson, brand, i_d, o_d, env, s_d, subscribe)
     total = R.total
+    if world_ai or cine or (style or {}).get('engine') == 'hybrid':
+        checkpoints.phase('background')
     if (style or {}).get('engine') == 'hybrid':
         try:
             from .render3d import backgrounds
@@ -570,8 +572,10 @@ def render(plan, transcript, main_audio, out_path, style=None, mascot=None, less
         man = cine(R) if callable(cine) else cine   # buys the pictures now that the timing is known
         R.cine = Cine(man, R)
         R.scenes_audio = R.cine.sound_scenes()
+    if sfx: checkpoints.phase('mix')
     if sfx: wav = add_sfx(R, wav, tmp, (style or {}).get('world'), sfx if isinstance(sfx, str) else 'light')
     n = int(total * FPS)
+    checkpoints.phase('compose', 0, n)
     vf = ['-vf', 'scale=540:960'] if preview else []
     crf = '28' if preview else '20'
     tmp_out = out_path + '.part.mp4'
@@ -581,10 +585,12 @@ def render(plan, transcript, main_audio, out_path, style=None, mascot=None, less
                            '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', tmp_out], stdin=subprocess.PIPE)
     for f in range(n):
         pr.stdin.write(R.frame(f / FPS).tobytes())
+        if (f + 1) % 30 == 0: checkpoints.phase('compose', f + 1, n)
         if progress and f % 150 == 0: progress(f / n)
     pr.stdin.close()
     if pr.wait() != 0: raise RuntimeError('ffmpeg failed')
     os.replace(tmp_out, out_path)
+    checkpoints.phase('compose', n, n)
     return total
 
 

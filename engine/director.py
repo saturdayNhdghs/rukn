@@ -4,7 +4,7 @@ import json
 import re
 import unicodedata
 
-from . import ai, planner as P, reverence
+from . import ai, planner as P, reverence, progress as checkpoints
 
 WRITE = reverence.RULE + """
 You are an Arabic screenwriter for short, vertical, narrated films. Read the WHOLE timed
@@ -197,6 +197,7 @@ def _valid_turns(raw):
 
 def screenplay(tr, settings, context):
     roles, beats, summary = {}, {}, ''
+    checkpoints.phase('script', 0, len(tr['segments']))
     for batch in chunks(list(range(len(tr['segments']))), 24):
         needed = batch
         for attempt in range(2):
@@ -222,6 +223,7 @@ def screenplay(tr, settings, context):
                 break
         if needed:
             raise ValueError('السيناريو غير مكتمل عند المقطع ' + str(needed[0] + 1))
+        checkpoints.phase('script', len(beats), len(tr['segments']))
     if not roles and not all(b.get('offscreen') or reverence.mentions(tr['segments'][i]['text'])
                              for i, b in beats.items()):
         raise ValueError('تعذّر تحديد شخصيات القصة')
@@ -253,6 +255,7 @@ def _cast(entry, roles):
 
 def stage(script, settings, context):
     scenes, cast, meta = {}, {}, {}
+    checkpoints.phase('stage', 0, len(script['beats']))
     roles = script['roles']
     for batch in chunks(script['beats'], 12):
         indices = [b['i'] for b in batch]
@@ -281,6 +284,7 @@ def stage(script, settings, context):
                 break
         if missing:
             raise ValueError('لم تكتمل اللقطة عند المقطع ' + str(missing[0] + 1))
+        checkpoints.phase('stage', len(scenes), len(script['beats']))
     # Don't invent a look for an omitted character (especially a protected figure).
     used = {a['id'] for sc in scenes.values() for a in sc.get('actors', [])}
     used.update(t['who'] for b in script['beats'] for t in b['turns'])
@@ -514,7 +518,10 @@ def make_plan(tr, settings, style, hint):
             scenes=[{'from': b['i'], 'offscreen': True, 'bg': 'garden', 'actors': [], 'dialogue': []}
                     for b in script['beats']]), tr)
     draft = stage(script, settings, context)
+    checkpoints.phase('review')
     review(draft, script, tr, settings, context)
+    if script.get('review_incomplete'):
+        checkpoints.phase('review', partial=True)
     return finish(draft, script, tr)
 
 

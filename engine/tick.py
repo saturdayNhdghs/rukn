@@ -1,4 +1,4 @@
-"""Scheduler (runs every 10 minutes). Standard library only, so it runs in seconds without installing anything.
+"""Scheduler (driven by GitHub and independent clock checks). Standard library only, so it runs in seconds without installing anything.
 Prints the action the heavy job should run, as GitHub Actions outputs."""
 import datetime, os, sys
 from zoneinfo import ZoneInfo
@@ -38,7 +38,7 @@ def others_busy():
         now = datetime.datetime.now(datetime.timezone.utc)
         for r in runs:
             if str(r.get('id')) == str(me) or r.get('name') != 'rukn': continue
-            if r.get('display_title') != 'tick': return True          # something you started from the app
+            if (r.get('display_title') or '').split(' ', 1)[0] not in ('tick', 'check'): return True          # something you started from the app
             t = datetime.datetime.fromisoformat((r.get('run_started_at') or r['created_at']).replace('Z', '+00:00'))
             if (now - t).total_seconds() > 150: return True            # an earlier check that found work (e.g. drawing today's episode)
     except Exception as e:
@@ -46,7 +46,7 @@ def others_busy():
     return False
 
 
-EARLY = 11   # minutes: a check this close to publish time starts the upload job, which waits for the exact minute
+EARLY = 15   # minutes: a check this close to publish time starts the upload job, which waits for the exact minute
 
 
 def decide(now=None):
@@ -58,23 +58,32 @@ def decide(now=None):
     publish_dt = now.replace(hour=hh, minute=mm, second=0, microsecond=0)
     # start early enough: review time + how long the drawing takes for the style that will be used (learned from past runs)
     render_min = float(st.get('render_min_3d', 100)) if will_be_3d(s, q) else float(st.get('render_min_2d', 8))
+    if s.get('default_style') == 'toon3d':
+        render_min = max(render_min, float(st.get('render_min_toon') or 25))
     lead = max(1, float(s.get('review_hours', 2))) + (render_min + 15) / 60
     prep_dt = publish_dt - datetime.timedelta(hours=lead)
-    if prep_dt.date() < publish_dt.date(): prep_dt = publish_dt.replace(hour=0, minute=5)
+    if prep_dt.date() < publish_dt.date(): prep_dt = publish_dt.replace(hour=0, minute=0)
     eid = (st.get('days') or {}).get(day)
     if not eid:
         if prep_dt <= now < publish_dt + datetime.timedelta(hours=6):
-            return 'prepare', day, ''
+            # Do not repeatedly start a heavy job for an empty queue.
+            any_ready = any(not m.get('deleted') and not m.get('youtube_id') and
+                            m.get('status') in ('ready', 'needs_review', 'rendered')
+                            for m in (store.meta(i) for i in q.get('items', [])))
+            if any_ready or q.get('ideas') or s.get('auto_topics'):
+                return 'prepare', day, ''
     else:
         m = store.meta(eid); status = m.get('status')
+        if m.get('deleted') or m.get('youtube_id') or status in ('published', 'scheduled', 'check_youtube'):
+            return '', '', ''
         allowed = m.get('approved') or s.get('if_no_review') == 'auto' or s.get('factory')
         if status == 'rendered' and allowed and now >= publish_dt - datetime.timedelta(minutes=EARLY):
             return 'publish', eid, publish_dt.isoformat()
         if now >= publish_dt and status in ('rendered',):
             if (st.get('reminded') or {}).get(day) is None:
                 return 'remind', eid, ''
-        if status == 'failed' and m.get('failed_action') == 'publish' and now >= publish_dt and m.get('retries', 0) < 2:
-            return 'publish', eid, ''
+        if status == 'failed' and allowed and m.get('failed_action') == 'publish' and now >= publish_dt and m.get('retries', 0) < 2:
+            return 'publish', eid, publish_dt.isoformat()
     left = sum(1 for i in q['items'] if store.meta(i).get('status') in ('new', 'transcribing', 'needs_review', 'ready'))
     if left <= int(s.get('alert_threshold', 2)) and st.get('alerted') != day and now.hour >= 10 and not q['ideas']:
         return 'alert', '', ''
@@ -82,7 +91,10 @@ def decide(now=None):
 
 
 if __name__ == '__main__':
-    a, i, g = ('', '', '') if others_busy() else decide()
+    a, i, g = decide()
+    if a and others_busy():
+        print('another job is active')
+        a, i, g = '', '', ''
     print('decided:', a or 'nothing', i)
     out = os.environ.get('GITHUB_OUTPUT')
     if out:
