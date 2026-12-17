@@ -22,10 +22,10 @@
  ],
  "style_used": "toon3d",
  "engine_used": "toon3d",
- "video_duration": 57.0,
+ "video_duration": 57,
  "rendered_at": "2026-12-17T11:59:01Z",
- "approved": false,
- "render_minutes": 16.0,
+ "approved": true,
+ "render_minutes": 16,
  "usage": {
   "in": 80550,
   "out": 59177,
