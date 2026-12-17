@@ -1,6 +1,6 @@
 {
  "id": "20261215-755827",
- "status": "failed",
+ "status": "rendered",
  "created": "2026-12-15T02:55:42.346Z",
  "title": "سعيد بن جبير والحجاج: ضحكة أغاظت الطاغية",
  "source_name": "",
@@ -8,14 +8,14 @@
  "style": "toon3d",
  "mascot_outro": true,
  "q3d": "high",
- "updated": "2026-12-15T13:34:35Z",
+ "updated": "2026-12-17T12:41:36Z",
  "duration": 41.52,
  "flagged": 0,
  "usage": {
-  "in": 23864,
-  "out": 22775,
+  "in": 43433,
+  "out": 34631,
   "free": 0,
-  "cost": 0.013774
+  "cost": 0.171472
  },
  "text_reviewed": true,
  "lesson": "الحلم والثبات أقوى من الظلم والتهديد.",
@@ -28,11 +28,12 @@
   "عبرة",
   "تاريخ"
  ],
- "style_used": "hybrid",
+ "style_used": "toon3d",
  "video_duration": 44.7,
- "rendered_at": "2026-12-15T13:34:34Z",
+ "rendered_at": "2026-12-17T12:41:36Z",
  "approved": false,
- "render_minutes": 2.8,
+ "render_minutes": 14.9,
  "error": "أوقفتها أنت",
- "failed_action": "replan"
+ "failed_action": "replan",
+ "engine_used": "toon3d"
 }
