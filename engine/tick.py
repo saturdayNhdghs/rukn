@@ -1,32 +1,14 @@
 """Scheduler (driven by GitHub and independent clock checks). Standard library only, so it runs in seconds without installing anything.
 Prints the action the heavy job should run, as GitHub Actions outputs."""
-import datetime, os, sys
+import base64, datetime, http.client, json, os, sys, time, urllib.parse, urllib.request
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 from engine import store  # noqa: E402  (store uses the standard library only)
 
 
-THREE_D = {'badia3d', 'city3d', 'city3d_night'}   # 'hybrid' draws only a few 3D backgrounds, so it is quick
-
-
-def will_be_3d(s, q):
-    """Will today's episode be drawn in 3D? (looks at the next episode's style, or the default style)"""
-    try:
-        styles = {x.get('id'): x for x in store.styles()}
-        def is3d(sid): return sid in THREE_D or (styles.get(sid) or {}).get('engine') == '3d'
-        for i in q.get('items', []):
-            m = store.meta(i)
-            if m.get('status') in ('ready', 'needs_review', 'new', 'rendered'):
-                return is3d(m.get('style')) or m.get('engine') == '3d'
-        return is3d(s.get('default_style'))
-    except Exception:
-        return False
-
-
 def others_busy():
     """Is another job already working? (then this check does nothing, so it never queues a second job behind it)"""
-    import json, urllib.request
     tok, repo, me = os.environ.get('GH_TOKEN'), os.environ.get('GITHUB_REPOSITORY'), os.environ.get('GITHUB_RUN_ID')
     if not tok or not repo: return False
     try:
@@ -49,23 +31,137 @@ def others_busy():
 EARLY = 15   # minutes: a check this close to publish time starts the upload job, which waits for the exact minute
 
 
-def decide(now=None):
-    s = store.settings(); st = store.state(); q = store.queue()
+def window(s, now=None):
+    """One source of truth shared by the daily check, monitor and queued jobs."""
     tz = ZoneInfo(s.get('timezone', 'Asia/Riyadh'))
     now = now or datetime.datetime.now(tz)
+    hh, mm = map(int, str(s.get('publish_time', '18:00')).split(':')[:2])
+    slot = now.replace(hour=hh, minute=mm, second=0, microsecond=0)
+    hours = min(12, max(1, float(s.get('review_hours', 2))))
+    # The engine only assigns an episode on its publication date.
+    start = max(slot.replace(hour=0, minute=0), slot - datetime.timedelta(hours=hours))
+    return now, start, slot
+
+
+def api(path, body=None):
+    """Use only this run's short-lived GitHub token. No channel access."""
+    url = 'https://api.github.com/repos/' + os.environ['GITHUB_REPOSITORY'] + path
+    req = urllib.request.Request(url, data=json.dumps(body).encode() if body else None,
+        headers={'Authorization': 'Bearer ' + os.environ['GH_TOKEN'],
+                 'Accept': 'application/vnd.github+json', 'Cache-Control': 'no-cache',
+                 'Content-Type': 'application/json', 'X-GitHub-Api-Version': '2022-11-28'})
+    with urllib.request.urlopen(req, timeout=15) as response:
+        return json.loads(response.read() or b'{}')
+
+
+def remote(path):
+    item = api('/contents/data/' + path + '.json?ref=main')
+    return json.loads(base64.b64decode(item['content']))
+
+
+WORKFLOW = '/actions/workflows/rukn.yml'
+GRACE = datetime.timedelta(hours=6)
+LOOKAHEAD = datetime.timedelta(hours=5)
+
+
+def signal():
+    # Never send a publish command. Rukn re-checks the latest commit, queue,
+    # approvals and time, including once more after its serial work queue.
+    runs = api(WORKFLOW + '/runs?branch=main&per_page=100')['workflow_runs']
+    if any(r['status'] != 'completed' for r in runs):
+        return False
+    api(WORKFLOW + '/dispatches', {'ref':'main', 'inputs':{'action':'check'}})
+    return True
+
+
+def step(standby, cooldown):
+    """Return seconds to next read, the next allowed signal, and a short status."""
+    s = remote('settings')
+    now, start, slot = window(s)
+    if now >= slot + GRACE:
+        start += datetime.timedelta(days=1)
+        slot += datetime.timedelta(days=1)
+    if now < start:
+        if not standby or start - now > LOOKAHEAD:
+            return 0, cooldown, f'Next check {start:%F %H:%M}'
+        return min(300, (start-now).total_seconds()), cooldown, f'Standby until {start:%F %H:%M}'
+    day = slot.date().isoformat()
+    state = remote('state')
+    eid = (state.get('days') or {}).get(day)
+    if eid:
+        m = remote('episodes/' + urllib.parse.quote(str(eid), safe='') + '/meta')
+        status = m.get('status')
+        if m.get('deleted') or m.get('youtube_id') or status in ('published','scheduled','check_youtube'):
+            return 0, cooldown, 'Day closed. No upload requested.'
+    if standby:
+        return -1, cooldown, f'Check window open for {slot:%F %H:%M}'
+    remaining = (slot-now).total_seconds()
+    if eid:
+        allowed = m.get('approved') or s.get('factory') or s.get('if_no_review') == 'auto'
+        if status == 'rendered':
+            wait = remaining - (EARLY*60 if allowed else 0)
+            if wait > 0:
+                return min(60, wait), cooldown, f'Monitoring {slot:%H:%M}'
+            if not allowed and (state.get('reminded') or {}).get(day) is not None:
+                return 0, cooldown, 'Waiting for approval'
+        elif status == 'failed' and m.get('failed_action') == 'publish' and allowed and m.get('retries',0) < 2:
+            if remaining > 0:
+                return min(60, remaining), cooldown, 'Waiting for retry window'
+        elif status == 'failed':
+            return 0, cooldown, 'Review this episode in Rukn'
+        else:
+            return 60, cooldown, 'Episode is not ready'
+    else:
+        q = remote('queue')
+        if not q.get('items') and not q.get('ideas') and not s.get('auto_topics', True):
+            return 0, cooldown, 'Queue empty'
+    # Retry if a check was lost or delayed, but do not stack work or
+    # dispatch every minute for a queue which only has unprocessed items.
+    phase = 'prepare' if not eid else 'upload' if remaining > 0 else 'due'
+    key = (slot.isoformat(), eid, phase)
+    if cooldown and cooldown[0] == key and time.monotonic() < cooldown[1]:
+        return 60, cooldown, 'Waiting for check result'
+    if not signal():
+        return 30, cooldown, 'Rukn is working'
+    delay = 120 if remaining <= EARLY*60 else 600
+    return 30, (key, time.monotonic()+delay), f'Sent check at {now:%H:%M} for {slot:%H:%M}'
+
+
+def monitor(standby):
+    deadline = time.monotonic() + 320*60
+    last = cooldown = None
+    failures = 0
+    while time.monotonic() < deadline:
+        try:
+            delay, cooldown, status = step(standby, cooldown)
+            failures = 0
+        except (OSError, ValueError, KeyError, http.client.HTTPException) as e:
+            failures += 1
+            if failures >= 6 or getattr(e, 'code', None) in (401, 403, 422):
+                raise
+            print('Transient read or dispatch error:', type(e).__name__)
+            time.sleep(30)
+            continue
+        if status != last:
+            print(status)
+            last = status
+        if delay == -1:
+            with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+                f.write('ready=yes\n')
+            return
+        if delay == 0:
+            return
+        time.sleep(delay)
+    print('Handing over to next clock run')
+
+
+def decide(now=None):
+    s = store.settings(); st = store.state(); q = store.queue()
+    now, prep_dt, publish_dt = window(s, now)
     day = now.date().isoformat()
-    hh, mm = [int(x) for x in str(s.get('publish_time', '18:00')).split(':')[:2]]
-    publish_dt = now.replace(hour=hh, minute=mm, second=0, microsecond=0)
-    # start early enough: review time + how long the drawing takes for the style that will be used (learned from past runs)
-    render_min = float(st.get('render_min_3d', 100)) if will_be_3d(s, q) else float(st.get('render_min_2d', 8))
-    if s.get('default_style') == 'toon3d':
-        render_min = max(render_min, float(st.get('render_min_toon') or 25))
-    lead = max(1, float(s.get('review_hours', 2))) + (render_min + 15) / 60
-    prep_dt = publish_dt - datetime.timedelta(hours=lead)
-    if prep_dt.date() < publish_dt.date(): prep_dt = publish_dt.replace(hour=0, minute=0)
     eid = (st.get('days') or {}).get(day)
     if not eid:
-        if prep_dt <= now < publish_dt + datetime.timedelta(hours=6):
+        if prep_dt <= now < publish_dt + GRACE:
             # Do not repeatedly start a heavy job for an empty queue.
             any_ready = any(not m.get('deleted') and not m.get('youtube_id') and
                             m.get('status') in ('ready', 'needs_review', 'rendered')
@@ -91,6 +187,9 @@ def decide(now=None):
 
 
 if __name__ == '__main__':
+    if sys.argv[1:] in (['standby'], ['watch']):
+        monitor(sys.argv[1] == 'standby')
+        sys.exit(0)
     a, i, g = decide()
     if a and others_busy():
         print('another job is active')
