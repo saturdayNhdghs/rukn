@@ -1,0 +1,73 @@
+name: rukn-clock
+run-name: "ركن · متابعة موعد النشر"
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/settings.json'
+      - '.github/workflows/rukn-clock.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '19,49 * * * *'
+  workflow_run:
+    workflows: [rukn]
+    types: [completed]
+    branches: [main]
+
+# The clock has no access to the channel credentials and cannot edit data.
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  clock:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name != 'workflow_run' ||
+       (github.event.workflow_run.event == 'schedule' &&
+        github.event.workflow_run.head_repository.full_name == github.repository))
+    runs-on: ubuntu-latest
+    timeout-minutes: 335
+    concurrency:
+      group: rukn-standby
+      cancel-in-progress: ${{ github.event_name == 'push' }}
+    outputs:
+      ready: ${{ steps.arm.outputs.ready }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /engine/__init__.py
+            /engine/store.py
+            /engine/tick.py
+      - id: arm
+        name: انتظار بداية الفحص
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -u engine/tick.py standby
+
+  watch:
+    needs: clock
+    if: needs.clock.outputs.ready == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 335
+    concurrency:
+      group: rukn-monitor
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /engine/__init__.py
+            /engine/store.py
+            /engine/tick.py
+      - name: متابعة الحلقة حتى الرفع
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -u engine/tick.py watch
