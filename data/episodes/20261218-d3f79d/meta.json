@@ -1,13 +1,13 @@
 {
  "id": "20261218-d3f79d",
- "status": "rendered",
+ "status": "published",
  "created": "2026-12-18T09:59:37.570Z",
  "title": "ساعة الجمعة لا تضيعها",
  "source_name": "",
  "source_url": "https://youtube.com/shorts/U3y6zn5nzxw?si=lIGvar_xh0GnLDPY",
  "style": "toon3d",
  "mascot_outro": true,
- "updated": "2026-12-18T10:05:33Z",
+ "updated": "2026-12-18T11:30:02Z",
  "duration": 15.0199995,
  "flagged": 0,
  "description": "ساعة قصيرة تمرّ على الناس كل جمعة وهم لا ينتبهون. فماذا فعل هذا الرجل عندما أدرك قيمتها؟",
@@ -30,5 +30,9 @@
   "out": 5369,
   "free": 0,
   "cost": 0.083434
- }
+ },
+ "day": "2026-12-18",
+ "youtube_id": "IZCCTtsMjK8",
+ "privacy": "public",
+ "published_at": "2026-12-18T11:30:02Z"
 }
