@@ -1,10 +1,34 @@
 {
  "id": "20261218-d3f79d",
- "status": "new",
+ "status": "rendered",
  "created": "2026-12-18T09:59:37.570Z",
- "title": "",
+ "title": "ساعة الجمعة لا تضيعها",
  "source_name": "",
  "source_url": "https://youtube.com/shorts/U3y6zn5nzxw?si=lIGvar_xh0GnLDPY",
  "style": "toon3d",
- "mascot_outro": true
+ "mascot_outro": true,
+ "updated": "2026-12-18T10:05:33Z",
+ "duration": 15.0199995,
+ "flagged": 0,
+ "description": "ساعة قصيرة تمرّ على الناس كل جمعة وهم لا ينتبهون. فماذا فعل هذا الرجل عندما أدرك قيمتها؟",
+ "lesson": "اغتنم ساعة الجمعة بالدعاء في أي مكان.",
+ "tags": [
+  "ساعة الجمعة",
+  "الدعاء",
+  "يوم الجمعة",
+  "استجابة الدعاء",
+  "تذكير"
+ ],
+ "style_used": "toon3d",
+ "engine_used": "toon3d",
+ "video_duration": 20.1,
+ "rendered_at": "2026-12-18T10:05:32Z",
+ "approved": false,
+ "render_minutes": 4.0,
+ "usage": {
+  "in": 14872,
+  "out": 5369,
+  "free": 0,
+  "cost": 0.083434
+ }
 }

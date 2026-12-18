@@ -1,0 +1,235 @@
+{
+ "title": "ساعة الجمعة لا تضيعها",
+ "description": "ساعة قصيرة تمرّ على الناس كل جمعة وهم لا ينتبهون. فماذا فعل هذا الرجل عندما أدرك قيمتها؟",
+ "era": "modern",
+ "tags": [
+  "ساعة الجمعة",
+  "الدعاء",
+  "يوم الجمعة",
+  "استجابة الدعاء",
+  "تذكير"
+ ],
+ "lesson": "اغتنم ساعة الجمعة بالدعاء في أي مكان.",
+ "characters": {
+  "man_a": {
+   "name": "أبو خالد",
+   "type": "man",
+   "skin": "tan",
+   "top": "#f2efe6",
+   "bottom": "#2f2f3a",
+   "pattern": "plain",
+   "head": "ghutra",
+   "head_color": "#ffffff",
+   "extras": [
+    "mustache"
+   ]
+  },
+  "passersby": {
+   "name": "المارّة",
+   "type": "big_man",
+   "skin": "light",
+   "top": "#3a7bd5",
+   "bottom": "#4a4a58",
+   "pattern": "stripes",
+   "head": "cap",
+   "head_color": "#d9534f",
+   "extras": []
+  }
+ },
+ "speakers": [
+  "narrator",
+  "narrator",
+  "narrator"
+ ],
+ "scenes": [
+  {
+   "from": 0,
+   "bg": "street",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "passersby",
+     "x": [
+      0.2,
+      0.8
+     ],
+     "pose": "walk",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "normal",
+     "enter": "left",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.0,
+      1.0
+     ],
+     "copies": 3
+    },
+    {
+     "id": "man_a",
+     "x": [
+      0.4,
+      0.55
+     ],
+     "pose": "walk",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.0,
+      0.5
+     ]
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "man_a",
+     "at": 0.5,
+     "expr": "surprised",
+     "arms": "raise"
+    }
+   ],
+   "dialogue": [],
+   "cut": true,
+   "earth_only": true
+  },
+  {
+   "from": 1,
+   "bg": "room",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "focus": "man_a",
+   "actors": [
+    {
+     "id": "man_a",
+     "x": 0.5,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "lap",
+     "expr": "happy",
+     "enter": "fade",
+     "exit": "none",
+     "extras": [],
+     "seat": "cushion"
+    }
+   ],
+   "props": [
+    {
+     "type": "lamp",
+     "x": 0.8,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "man_a",
+     "at": 0.45,
+     "expr": "normal",
+     "arms": "hold",
+     "pose": "sit",
+     "seat": "chair"
+    },
+    {
+     "id": "",
+     "at": 0.5,
+     "camera": "pan",
+     "focus": "man_a"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 2,
+   "bg": "street",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "man_a",
+     "x": 0.5,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "raise",
+     "expr": "normal",
+     "enter": "fade",
+     "exit": "none",
+     "extras": [],
+     "seat": "chair"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "man_a",
+     "at": 0.7,
+     "expr": "happy"
+    }
+   ],
+   "dialogue": [],
+   "cut": true,
+   "earth_only": true
+  }
+ ],
+ "direction": {
+  "version": 1,
+  "summary": "الناس ينشغلون بأعمالهم ويمرّ عليهم وقت ساعة الجمعة دون أن ينتبهوا. رجل يتوقف ويدرك قيمتها، فيجلس في مصلاه في بيته ثم في سيارته، ويرفع يديه بالدعاء ويغتنم الوقت.",
+  "roles": {
+   "man_a": "رجل مسلم في منتصف العمر، هو المستمع المخاطَب بكلمة يا أخي، يتحول من الانشغال إلى اغتنام الساعة",
+   "passersby": "مارّة منشغلون بأعمالهم في يوم الجمعة، يمرّون بلا التفات ويمثّلون الناس الذين يضيّعون الساعة"
+  },
+  "beats": [
+   {
+    "i": 0,
+    "offscreen": false,
+    "action": "نهار الجمعة في شارع مزدحم. المارّة يسرعون بين المحال وفي أيديهم هواتفهم ولا يلتفت أحد إلى الوقت. يبطئ رجل في وسطهم ثم يتوقف، وتبدو على وجهه دهشة وهو يدرك أن شيئًا ثمينًا يمرّ بلا انتباه. يتابع المارّة طريقهم وهو واقف.",
+    "turns": [],
+    "motion": [
+     {
+      "id": "passersby",
+      "verb": "walk"
+     },
+     {
+      "id": "man_a",
+      "verb": "walk"
+     }
+    ],
+    "world": "real",
+    "text": "والله لو يعلم الناس ما في ساعة الجمعة ما تركوها لحظة. يا أخي،"
+   },
+   {
+    "i": 1,
+    "offscreen": false,
+    "action": "يجلس الرجل في مصلاه داخل بيته على الوسادة، هادئًا مطمئنًا. ثم في منتصف الجملة يجلس على كرسي ويمسك بيديه أمامه كأنه خلف مقود سيارته، والسكينة في وجهه واحدة في المكانين.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "اجلس في مصلاك في بيتك، أو في سيارتك، ليس لها مكان. ساعة"
+   },
+   {
+    "i": 2,
+    "offscreen": false,
+    "action": "يجلس الرجل في مكانه الهادئ ويرفع كفّيه ويغمض عينيه ويحرّك شفتيه بالدعاء بخشوع. تبقى الكاميرا على وجهه ويديه وخلفه شارع عادي، ثم تهدأ ملامحه شيئًا فشيئًا وهو يغتنم اللحظة.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "الجمعة، ادعُ الله بأي مكان فيها. استغل هذه"
+   }
+  ]
+ }
+}
