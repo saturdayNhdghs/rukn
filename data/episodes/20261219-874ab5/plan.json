@@ -1,0 +1,1643 @@
+{
+ "title": "الأعرابي وجائزة الأمير",
+ "description": "أعرابي يستوقف أميرًا كريمًا ليسمعه شعره، فيستقبله الأمير بسيفه. فماذا اختار الأعرابي حين خُيّر في جائزته؟",
+ "era": "old",
+ "tags": [
+  "قصص عربية",
+  "داود بن المهلب",
+  "الكرم",
+  "الشعر",
+  "حكايات"
+ ],
+ "lesson": "حسن الجواب قد يفوق حسن الشعر.",
+ "characters": {
+  "bedouin": {
+   "name": "الأعرابي",
+   "type": "man",
+   "skin": "tan",
+   "top": "#8d5a2b",
+   "bottom": "#6b4423",
+   "pattern": "plain",
+   "head": "ghutra",
+   "head_color": "#d9c9a0",
+   "extras": [
+    "mustache"
+   ]
+  },
+  "dawud": {
+   "name": "داود بن المهلب",
+   "type": "light",
+   "skin": "light",
+   "top": "#2e6b4f",
+   "bottom": "#2f2f3a",
+   "pattern": "plain",
+   "head": "turban",
+   "head_color": "#1f3d7a",
+   "extras": [
+    "beard"
+   ]
+  },
+  "guest": {
+   "name": "أحد الحضور",
+   "type": "old_man",
+   "skin": "dark",
+   "top": "#b5473a",
+   "bottom": "#2f2f3a",
+   "pattern": "plain",
+   "head": "turban",
+   "head_color": "#efe6cf",
+   "extras": [
+    "beard"
+   ]
+  }
+ },
+ "speakers": [
+  "narrator",
+  "bedouin",
+  "dawud",
+  "dawud",
+  "dawud",
+  "bedouin",
+  "bedouin",
+  "bedouin",
+  "bedouin",
+  "dawud",
+  "dawud",
+  "bedouin",
+  "narrator",
+  "narrator",
+  "guest",
+  "bedouin",
+  "narrator",
+  "narrator",
+  "narrator"
+ ],
+ "scenes": [
+  {
+   "from": 0,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "pan",
+   "focus": "dawud",
+   "actors": [
+    {
+     "id": "bedouin",
+     "x": 0.2,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "dawud",
+     "x": [
+      0.85,
+      0.6
+     ],
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "right",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.0,
+      1.0
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "exclaim",
+     "on": "bedouin",
+     "at": 0.4,
+     "until": 0.8
+    },
+    {
+     "type": "palm",
+     "x": 0.5,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "bedouin",
+     "at": 0.5,
+     "expr": "sparkle",
+     "arms": "point"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 1,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "bedouin",
+     "x": [
+      0.2,
+      0.45
+     ],
+     "pose": "walk",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.0,
+      0.3
+     ]
+    },
+    {
+     "id": "dawud",
+     "x": 0.62,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "palm",
+     "x": 0.88,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "swish-medium",
+     "at": 0.1
+    }
+   ],
+   "changes": [
+    {
+     "id": "bedouin",
+     "at": 0.45,
+     "arms": "raise"
+    },
+    {
+     "id": "dawud",
+     "at": 0.7,
+     "expr": "normal",
+     "arms": "cross"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "bedouin",
+     "quote": "قلت فيك ثلاثة أبيات",
+     "start": 5.3838,
+     "end": 7.68
+    }
+   ],
+   "cut": false
+  },
+  {
+   "from": 2,
+   "bg": "street",
+   "night": false,
+   "dream": false,
+   "camera": "two",
+   "actors": [
+    {
+     "id": "bedouin",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "scared",
+     "enter": "none",
+     "exit": "none",
+     "extras": [
+      "sweat"
+     ]
+    },
+    {
+     "id": "dawud",
+     "x": 0.65,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "raise",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "door",
+     "x": 0.85,
+     "at": 0.0
+    }
+   ],
+   "effects": [
+    {
+     "type": "door_open",
+     "at": 0.35,
+     "until": 0.45
+    },
+    {
+     "type": "door_open",
+     "at": 0.68,
+     "until": 0.78
+    }
+   ],
+   "sfx": [
+    {
+     "id": "foley-wood-touch",
+     "at": 0.35
+    }
+   ],
+   "changes": [
+    {
+     "id": "dawud",
+     "at": 0.4,
+     "hide": true,
+     "x": 0.85
+    },
+    {
+     "id": "bedouin",
+     "at": 0.55,
+     "arms": "cheeks"
+    },
+    {
+     "id": "dawud",
+     "at": 0.75,
+     "expr": "angry",
+     "arms": "hold",
+     "facing": "left",
+     "hide": false,
+     "x": 0.7
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "dawud",
+     "quote": "لحظة.",
+     "start": 8.1117,
+     "end": 8.6298
+    }
+   ],
+   "cut": false
+  },
+  {
+   "from": 3,
+   "bg": "street",
+   "night": false,
+   "dream": false,
+   "camera": "close",
+   "actors": [
+    {
+     "id": "bedouin",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "scared",
+     "enter": "none",
+     "exit": "none",
+     "extras": [
+      "sweat"
+     ]
+    },
+    {
+     "id": "dawud",
+     "x": 0.65,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "hold",
+     "expr": "angry",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "door",
+     "x": 0.9,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "bass-rumble-medium",
+     "at": 0.1
+    }
+   ],
+   "changes": [
+    {
+     "id": "",
+     "at": 0.3,
+     "camera": "two",
+     "focus": "dawud"
+    },
+    {
+     "id": "",
+     "at": 0.88,
+     "camera": "close",
+     "focus": "dawud"
+    },
+    {
+     "id": "bedouin",
+     "at": 0.88,
+     "expr": "scared",
+     "arms": "cheeks"
+    }
+   ],
+   "focus": "dawud",
+   "dialogue": [
+    {
+     "who": "dawud",
+     "quote": "قل، فإن كان ما تقول يستحق أن يُسمع",
+     "start": 13.0951,
+     "end": 17.9
+    }
+   ],
+   "cut": true
+  },
+  {
+   "from": 4,
+   "bg": "street",
+   "night": false,
+   "dream": false,
+   "camera": "two",
+   "actors": [
+    {
+     "id": "bedouin",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "cheeks",
+     "expr": "scared",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "dawud",
+     "x": 0.65,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "point",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "door",
+     "x": 0.9,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "cinematic-drum-big",
+     "at": 0.55
+    }
+   ],
+   "changes": [
+    {
+     "id": "dawud",
+     "at": 0.5,
+     "expr": "angry",
+     "arms": "angry"
+    },
+    {
+     "id": "",
+     "at": 0.55,
+     "camera": "close",
+     "focus": "dawud"
+    },
+    {
+     "id": "bedouin",
+     "at": 0.8,
+     "expr": "normal",
+     "arms": "rest",
+     "camera": "two"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "dawud",
+     "quote": "حكّمتك في جائزتك، وإن كان عكس ذلك قتلتك",
+     "start": 17.9,
+     "end": 21.42
+    }
+   ],
+   "cut": true
+  },
+  {
+   "from": 5,
+   "bg": "street",
+   "night": false,
+   "dream": false,
+   "camera": "close",
+   "actors": [
+    {
+     "id": "bedouin",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "talk",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "dawud",
+     "x": 0.68,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "hold",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "thought",
+     "on": "bedouin",
+     "at": 0.35,
+     "icon": "house",
+     "until": 0.9
+    },
+    {
+     "type": "door",
+     "x": 0.9,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "",
+     "at": 0.15,
+     "camera": "two",
+     "focus": "bedouin"
+    },
+    {
+     "id": "",
+     "at": 0.6,
+     "camera": "close",
+     "focus": "bedouin"
+    }
+   ],
+   "focus": "bedouin",
+   "dialogue": [
+    {
+     "who": "bedouin",
+     "quote": "أمنت بداود وجود يمينه من الحدث المخشي والبؤس والفقر",
+     "start": 23.2324,
+     "end": 27.88
+    }
+   ],
+   "cut": true
+  },
+  {
+   "from": 6,
+   "bg": "street",
+   "night": false,
+   "dream": false,
+   "camera": "two",
+   "actors": [
+    {
+     "id": "bedouin",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "talk",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "dawud",
+     "x": 0.68,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "hold",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "door",
+     "x": 0.9,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "",
+     "at": 0.25,
+     "camera": "close",
+     "focus": "bedouin"
+    },
+    {
+     "id": "",
+     "at": 0.6,
+     "camera": "two"
+    },
+    {
+     "id": "dawud",
+     "at": 0.65,
+     "expr": "happy",
+     "arms": "rest"
+    },
+    {
+     "id": "",
+     "at": 0.85,
+     "camera": "close",
+     "focus": "bedouin"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "bedouin",
+     "quote": "فأصبحت لا أخشى بداود نبوة من الحدثان إذ شددت به أزري",
+     "start": 27.88,
+     "end": 33.14
+    }
+   ],
+   "cut": true
+  },
+  {
+   "from": 7,
+   "bg": "street",
+   "night": false,
+   "dream": false,
+   "camera": "two",
+   "actors": [
+    {
+     "id": "bedouin",
+     "x": 0.2,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "talk",
+     "expr": "sparkle",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "dawud",
+     "x": 0.8,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "book",
+     "x": 0.5,
+     "at": 0.05,
+     "until": 0.28
+    },
+    {
+     "type": "star",
+     "x": 0.5,
+     "at": 0.28,
+     "y": 0.45,
+     "until": 0.5
+    },
+    {
+     "type": "throne",
+     "x": 0.5,
+     "at": 0.5,
+     "until": 0.75
+    },
+    {
+     "type": "door",
+     "x": 0.5,
+     "at": 0.75,
+     "until": 1.0
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "shimmer-medium-sparkle",
+     "at": 0.3
+    }
+   ],
+   "changes": [
+    {
+     "at": 0.5,
+     "camera": "close",
+     "focus": "bedouin"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "bedouin",
+     "quote": "له حكم لقمان وصورة يوسف وملك سليمان وعدل أبي بكر",
+     "start": 33.18,
+     "end": 39.3
+    }
+   ],
+   "cut": false
+  },
+  {
+   "from": 8,
+   "bg": "street",
+   "night": false,
+   "dream": false,
+   "camera": "two",
+   "actors": [
+    {
+     "id": "bedouin",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "talk",
+     "expr": "sparkle",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "dawud",
+     "x": 0.68,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "give",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "coins",
+     "x": 0.6,
+     "at": 0.25,
+     "until": 0.85
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "money-coins-pour",
+     "at": 0.25
+    }
+   ],
+   "changes": [
+    {
+     "id": "bedouin",
+     "at": 0.75,
+     "expr": "normal",
+     "arms": "rest"
+    },
+    {
+     "id": "",
+     "at": 0.78,
+     "camera": "close",
+     "focus": "bedouin"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "bedouin",
+     "quote": "فتى تفرّق الأموال من جود كفه كما يفرّ الشيطان من ليلة القدر",
+     "start": 39.3,
+     "end": 45.0
+    }
+   ],
+   "cut": false
+  },
+  {
+   "from": 9,
+   "bg": "street",
+   "night": false,
+   "dream": false,
+   "camera": "two",
+   "actors": [
+    {
+     "id": "bedouin",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "dawud",
+     "x": 0.68,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "door",
+     "x": 0.9,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "dawud",
+     "at": 0.5,
+     "arms": "point"
+    },
+    {
+     "id": "bedouin",
+     "at": 0.6,
+     "expr": "normal",
+     "arms": "think"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "dawud",
+     "quote": "حكمتك، احكم، ماذا تريد في جائزتك؟",
+     "start": 46.4732,
+     "end": 49.88
+    }
+   ],
+   "cut": false
+  },
+  {
+   "from": 10,
+   "bg": "street",
+   "night": false,
+   "dream": false,
+   "camera": "close",
+   "actors": [
+    {
+     "id": "bedouin",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "think",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "dawud",
+     "x": 0.68,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "talk",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "question",
+     "on": "bedouin",
+     "at": 0.85,
+     "until": 1.0
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "",
+     "at": 0.85,
+     "camera": "close",
+     "focus": "dawud"
+    }
+   ],
+   "focus": "dawud",
+   "dialogue": [
+    {
+     "who": "dawud",
+     "quote": "أتريد جائزتك على قدري أم على قدرك؟",
+     "start": 49.88,
+     "end": 52.54
+    }
+   ],
+   "cut": true
+  },
+  {
+   "from": 11,
+   "bg": "street",
+   "night": false,
+   "dream": false,
+   "camera": "two",
+   "focus": "bedouin",
+   "actors": [
+    {
+     "id": "bedouin",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "talk",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "dawud",
+     "x": 0.68,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "exclaim",
+     "on": "dawud",
+     "at": 0.8,
+     "until": 1.0
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "boom-hit-soft",
+     "at": 0.8
+    }
+   ],
+   "changes": [
+    {
+     "id": "",
+     "at": 0.8,
+     "camera": "close",
+     "focus": "bedouin"
+    },
+    {
+     "id": "dawud",
+     "at": 0.8,
+     "expr": "surprised",
+     "arms": "raise"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "bedouin",
+     "quote": "بل على قدري يا أمير",
+     "start": 53.08,
+     "end": 54.06
+    }
+   ],
+   "cut": true
+  },
+  {
+   "from": 12,
+   "bg": "street",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "bedouin",
+     "x": 0.4,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "dawud",
+     "x": 0.6,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "guest",
+     "x": 0.82,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "cheeks",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "copies": 3
+    }
+   ],
+   "props": [
+    {
+     "type": "question",
+     "on": "guest",
+     "at": 0.2,
+     "until": 0.9
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "bedouin",
+     "at": 0.5,
+     "expr": "surprised"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 13,
+   "bg": "street",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "dawud",
+     "x": 0.35,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "give",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "bedouin",
+     "x": 0.62,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "guest",
+     "x": 0.85,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "cheeks",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "money_bag",
+     "x": 0.5,
+     "at": 0.3,
+     "y": 0.6
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "money-coins-pour",
+     "at": 0.35
+    }
+   ],
+   "changes": [
+    {
+     "id": "bedouin",
+     "at": 0.4,
+     "expr": "happy",
+     "arms": "hold"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 14,
+   "bg": "street",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "guest",
+     "x": [
+      0.82,
+      0.62
+     ],
+     "pose": "walk",
+     "facing": "left",
+     "arms": "talk",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.0,
+      0.4
+     ]
+    },
+    {
+     "id": "bedouin",
+     "x": 0.35,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "question",
+     "on": "bedouin",
+     "at": 0.6,
+     "until": 1.0
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "",
+     "at": 0.5,
+     "camera": "wide"
+    },
+    {
+     "id": "",
+     "at": 0.85,
+     "camera": "wide"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "guest",
+     "quote": "لو قلت على قدر الأمير",
+     "start": 59.4892,
+     "end": 61.66
+    }
+   ],
+   "cut": false
+  },
+  {
+   "from": 15,
+   "bg": "street",
+   "night": false,
+   "dream": false,
+   "camera": "close",
+   "focus": "bedouin",
+   "actors": [
+    {
+     "id": "bedouin",
+     "x": 0.35,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "talk",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "dawud",
+     "x": 0.65,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "",
+     "at": 0.8,
+     "camera": "close",
+     "focus": "bedouin"
+    },
+    {
+     "id": "dawud",
+     "at": 0.82,
+     "expr": "surprised",
+     "arms": "raise"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "bedouin",
+     "quote": "علمت أن لا مال يكفي قدره",
+     "start": 62.54,
+     "end": 65.36
+    }
+   ],
+   "cut": true
+  },
+  {
+   "from": 16,
+   "bg": "street",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "guest",
+     "x": 0.25,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "think",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "copies": 2
+    },
+    {
+     "id": "bedouin",
+     "x": 0.5,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "dawud",
+     "x": 0.75,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "think",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "hearts",
+     "on": "guest",
+     "at": 0.4,
+     "until": 1.0
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "celebration-applause-small",
+     "at": 0.3
+    }
+   ],
+   "changes": [],
+   "dialogue": [],
+   "cut": true
+  },
+  {
+   "from": 17,
+   "bg": "street",
+   "night": false,
+   "dream": false,
+   "camera": "close",
+   "actors": [
+    {
+     "id": "bedouin",
+     "x": 0.35,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "bedouin",
+     "at": 0.8,
+     "expr": "happy"
+    }
+   ],
+   "dialogue": [],
+   "cut": true,
+   "earth_only": true,
+   "focus": "bedouin"
+  },
+  {
+   "from": 18,
+   "bg": "street",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "dawud",
+     "x": 0.65,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "give",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "bedouin",
+     "x": 0.35,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "guest",
+     "x": 0.85,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "cheeks",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "copies": 2
+    }
+   ],
+   "props": [
+    {
+     "type": "money_bag",
+     "x": 0.5,
+     "at": 0.1,
+     "scale": 1.4
+    },
+    {
+     "type": "coins",
+     "x": 0.45,
+     "at": 0.3
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "money-coins-pour",
+     "at": 0.2
+    },
+    {
+     "id": "shimmer-medium-sparkle",
+     "at": 0.6
+    }
+   ],
+   "changes": [
+    {
+     "id": "",
+     "at": 0.5,
+     "camera": "close",
+     "focus": "bedouin"
+    },
+    {
+     "id": "bedouin",
+     "at": 0.5,
+     "expr": "sparkle",
+     "arms": "raise"
+    }
+   ],
+   "dialogue": [],
+   "cut": true
+  }
+ ],
+ "direction": {
+  "version": 1,
+  "summary": "أعرابي يوقف داود بن المهلب في الطريق ليسمعه شعرًا فيه، فيستقبله داود بسيفه ويجعله حكمًا في جائزته. يعجبه الشعر ثم يخيّره بين جائزة على قدره أو على قدر الأعرابي. يختار الأعرابي أن تكون على قدر الأمير، فيعطيه داود عشرة آلاف، ثم يزيدها إلى مئة ألف حين يفهم حكمة جوابه.",
+  "roles": {
+   "bedouin": "أعرابي شاعر يوقف داود ويمدحه بشعره طمعًا في جائزته",
+   "dawud": "داود بن المهلب، أمير كريم يستمع للشاعر ويجازيه",
+   "guest": "أحد الحاضرين، يعلّق على اختيار الأعرابي ويسأله عنه"
+  },
+  "beats": [
+   {
+    "i": 0,
+    "offscreen": false,
+    "action": "في طريق مفتوح يسير داود بن المهلب بهدوء، ويلمحه أعرابي من بعيد فيتوقف وينظر إليه باهتمام.",
+    "turns": [],
+    "motion": [
+     {
+      "id": "dawud",
+      "verb": "walk"
+     }
+    ],
+    "world": "real",
+    "text": "هذا أعرابي رأى داود بن المهلب يمشي في الطريق"
+   },
+   {
+    "i": 1,
+    "offscreen": false,
+    "action": "يتقدم الأعرابي بسرعة ويمسك داود من كمه ليوقفه، ويرفع ثلاثة أصابع أمامه، فيتعجب داود.",
+    "turns": [
+     {
+      "who": "bedouin",
+      "quote": "قلت فيك ثلاثة أبيات"
+     }
+    ],
+    "motion": [
+     {
+      "id": "bedouin",
+      "verb": "walk"
+     }
+    ],
+    "world": "real",
+    "text": "فمسكه وقال: قلت فيك ثلاثة أبيات"
+   },
+   {
+    "i": 2,
+    "offscreen": false,
+    "action": "يرفع داود يده ليمهل الأعرابي ويدخل بيته. يبقى الأعرابي واقفًا عند الباب قلقًا، ثم يخرج داود وقد تقلد سيفه.",
+    "turns": [
+     {
+      "who": "dawud",
+      "quote": "لحظة."
+     }
+    ],
+    "motion": [
+     {
+      "id": "dawud",
+      "verb": "enter"
+     }
+    ],
+    "world": "real",
+    "text": "قال: لحظة. دخل بيته وتقلد سيفه وخرج"
+   },
+   {
+    "i": 3,
+    "offscreen": false,
+    "action": "يقف داود أمام الأعرابي ويده على مقبض السيف، ونظرته جادة. يبتلع الأعرابي ريقه وينتظر.",
+    "turns": [
+     {
+      "who": "dawud",
+      "quote": "قل، فإن كان ما تقول يستحق أن يُسمع"
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "فلما رآه قال: قل، فإن كان ما تقول يستحق أن يُسمع"
+   },
+   {
+    "i": 4,
+    "offscreen": false,
+    "action": "يشير داود بيده إلى الأعرابي كأنه يعطيه الحكم، ثم يضغط على مقبض السيف تحذيرًا. يتردد الأعرابي لحظة ثم يرفع رأسه ليبدأ.",
+    "turns": [
+     {
+      "who": "dawud",
+      "quote": "حكّمتك في جائزتك، وإن كان عكس ذلك قتلتك"
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "حكّمتك في جائزتك، وإن كان عكس ذلك قتلتك"
+   },
+   {
+    "i": 5,
+    "offscreen": false,
+    "action": "يتنحنح الأعرابي ويبدأ بإنشاد الشعر وعيناه على داود. نرى في الخلفية صورة خيالية لفقير يطمئن وتنفتح أمامه الأبواب.",
+    "turns": [
+     {
+      "who": "bedouin",
+      "quote": "أمنت بداود وجود يمينه من الحدث المخشي والبؤس والفقر"
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "فأنشده الأعرابي، قال: أمنت بداود وجود يمينه من الحدث المخشي والبؤس والفقر"
+   },
+   {
+    "i": 6,
+    "offscreen": false,
+    "action": "يواصل الأعرابي الإنشاد وقد زال خوفه وصار صوته ثابتًا. يخف توتر داود وتلين ملامحه وهو يصغي.",
+    "turns": [
+     {
+      "who": "bedouin",
+      "quote": "فأصبحت لا أخشى بداود نبوة من الحدثان إذ شددت به أزري"
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "فأصبحت لا أخشى بداود نبوة من الحدثان إذ شددت به أزري"
+   },
+   {
+    "i": 7,
+    "offscreen": false,
+    "action": "يستمر الإنشاد ويبتسم داود ابتسامة خفيفة. تعبر الشاشة صور رمزية بلا أشخاص: ميزان عدل متوازن، ووجه جميل في انعكاس الماء، وقصر عظيم، وباب ديوان مفتوح.",
+    "turns": [
+     {
+      "who": "bedouin",
+      "quote": "له حكم لقمان وصورة يوسف وملك سليمان وعدل أبي بكر"
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "له حكم لقمان وصورة يوسف وملك سليمان وعدل أبي بكر"
+   },
+   {
+    "i": 8,
+    "offscreen": false,
+    "action": "يفتح داود كفه فتتناثر منها الدنانير حتى لا يبقى فيها شيء. يختم الأعرابي البيت وينظر إلى وجه داود منتظرًا الحكم.",
+    "turns": [
+     {
+      "who": "bedouin",
+      "quote": "فتى تفرّق الأموال من جود كفه كما يفرّ الشيطان من ليلة القدر"
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "فتى تفرّق الأموال من جود كفه كما يفرّ الشيطان من ليلة القدر"
+   },
+   {
+    "i": 9,
+    "offscreen": false,
+    "action": "يرفع داود يده عن السيف ويبتسم راضيًا، ثم يشير إلى الأعرابي ليقول ما يريد. يتفاجأ الأعرابي ويتجه نظره إلى الأرض مفكرًا.",
+    "turns": [
+     {
+      "who": "dawud",
+      "quote": "حكمتك، احكم، ماذا تريد في جائزتك؟"
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "فقال له داود: حكمتك، احكم، ماذا تريد في جائزتك؟"
+   },
+   {
+    "i": 10,
+    "offscreen": false,
+    "action": "يمد داود يدًا نحو نفسه ثم يدًا نحو الأعرابي، ليرسم أمامه خيارين. يتأمل الأعرابي اليدين بتركيز.",
+    "turns": [
+     {
+      "who": "dawud",
+      "quote": "أتريد جائزتك على قدري أم على قدرك؟"
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "أتريد جائزتك على قدري أم على قدرك؟"
+   },
+   {
+    "i": 11,
+    "offscreen": false,
+    "action": "يرفع الأعرابي رأسه ويجيب بثقة، فيظهر على وجه داود شيء من الدهشة.",
+    "turns": [
+     {
+      "who": "bedouin",
+      "quote": "بل على قدري يا أمير"
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "قال: بل على قدري يا أمير"
+   },
+   {
+    "i": 12,
+    "offscreen": false,
+    "action": "يتبادل الحاضرون حول المكان نظرات الاستغراب ويهمسون، ويرمقون الأعرابي بدهشة.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "استغرب الناس"
+   },
+   {
+    "i": 13,
+    "offscreen": false,
+    "action": "يأمر داود بإحضار كيس المال، فيضعه في يد الأعرابي. يتسلمه الأعرابي شاكرًا، والحاضرون ما زالوا مندهشين.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "فأعطاه عشرة آلاف"
+   },
+   {
+    "i": 14,
+    "offscreen": false,
+    "action": "يقترب أحد الحاضرين من الأعرابي ويسأله بدهشة وعتاب، وقد خالف جوابه ما ظنه الناس.",
+    "turns": [
+     {
+      "who": "guest",
+      "quote": "لو قلت على قدر الأمير"
+     }
+    ],
+    "motion": [
+     {
+      "id": "guest",
+      "verb": "walk"
+     }
+    ],
+    "world": "real",
+    "text": "فقال له أحد الحضور: لو قلت على قدر الأمير"
+   },
+   {
+    "i": 15,
+    "offscreen": false,
+    "action": "يبتسم الأعرابي بهدوء ويلتفت إلى داود وهو يجيب. يظهر الفهم على وجوه الحاضرين، ويرتفع حاجبا داود إعجابًا.",
+    "turns": [
+     {
+      "who": "bedouin",
+      "quote": "علمت أن لا مال يكفي قدره"
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "قال: علمت أن لا مال يكفي قدره"
+   },
+   {
+    "i": 16,
+    "offscreen": false,
+    "action": "يتبادل الحاضرون نظرات الإعجاب ويهزون رؤوسهم استحسانًا. وداود صامت لا يزال يفكر في الجواب.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "يا سلام"
+   },
+   {
+    "i": 17,
+    "offscreen": false,
+    "action": "تبقى الكاميرا على ردّ فعل الحاضرين في المكان.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "فقال له داود: والله لقولك هذا أعظم من شعرك"
+   },
+   {
+    "i": 18,
+    "offscreen": false,
+    "action": "يأمر داود بإحضار مال أكثر، فيوضع أمام الأعرابي كيس كبير. يحمله الأعرابي بيدين مرتجفتين ويشكر داود، والحاضرون يراقبون بدهشة.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "وأعطاه مئة ألف"
+   }
+  ]
+ }
+}
