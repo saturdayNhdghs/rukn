@@ -7,7 +7,7 @@
  "source_url": "",
  "style": "toon3d",
  "mascot_outro": true,
- "updated": "2026-12-19T22:57:58Z",
+ "updated": "2026-12-19T23:27:24Z",
  "duration": 72.0,
  "flagged": 0,
  "description": "أعرابي يستوقف أميرًا كريمًا ليسمعه شعره، فيستقبله الأمير بسيفه. فماذا اختار الأعرابي حين خُيّر في جائزته؟",
@@ -22,13 +22,13 @@
  "style_used": "toon3d",
  "engine_used": "toon3d",
  "video_duration": 78.2,
- "rendered_at": "2026-12-19T22:57:58Z",
+ "rendered_at": "2026-12-19T23:27:24Z",
  "approved": false,
- "render_minutes": 16.8,
+ "render_minutes": 22.9,
  "usage": {
-  "in": 38667,
-  "out": 20319,
+  "in": 77531,
+  "out": 39138,
   "free": 0,
-  "cost": 0.280524
+  "cost": 0.546442
  }
 }

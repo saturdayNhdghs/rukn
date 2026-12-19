@@ -4,18 +4,18 @@
  ],
  "usage": {
   "2026-12": {
-   "in": 643739,
-   "out": 503462,
+   "in": 682603,
+   "out": 522281,
    "free": 0,
-   "cost": 1.770199,
-   "runs": 33
+   "cost": 2.036117,
+   "runs": 34
   },
   "total": {
-   "in": 643739,
-   "out": 503462,
+   "in": 682603,
+   "out": 522281,
    "free": 0,
-   "cost": 1.770199,
-   "runs": 33
+   "cost": 2.036117,
+   "runs": 34
   }
  },
  "render_min_3d": 34.2,
@@ -37,7 +37,7 @@
    "eps": 4
   }
  },
- "render_min_toon": 15.7,
+ "render_min_toon": 18.6,
  "render_rates": {
   "toon3d": [
    15.97,
