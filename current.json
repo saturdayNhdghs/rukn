@@ -1,1 +1,1 @@
-{"format":"rukn-progress-1","run":"50546477025","attempt":1,"steps":[{"key":"audio","at":1797718484},{"key":"transcribe","at":1797718506},{"key":"correct","at":1797718508},{"key":"load","at":1797718522}],"updated":1797718522}
+{"format":"rukn-progress-1","run":"50546477025","attempt":1,"steps":[{"key":"audio","at":1797718484},{"key":"transcribe","at":1797718506},{"key":"correct","at":1797718508},{"key":"load","at":1797718522},{"key":"script","at":1797718522,"done":0,"total":31}],"updated":1797718522}
