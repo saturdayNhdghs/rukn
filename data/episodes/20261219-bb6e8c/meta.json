@@ -1,10 +1,34 @@
 {
  "id": "20261219-bb6e8c",
- "status": "new",
+ "status": "rendered",
  "created": "2026-12-19T22:13:46.646Z",
- "title": "",
+ "title": "السليك بن السلكة وبنت عمه",
  "source_name": "",
  "source_url": "",
  "style": "toon3d",
- "mascot_outro": true
+ "mascot_outro": true,
+ "updated": "2026-12-19T22:37:53Z",
+ "duration": 74.64,
+ "flagged": 0,
+ "description": "صعلوك تطارده القبائل، وحب يقف في طريقه رجال كثيرون. فماذا فعل حين ضاق به الطريق؟",
+ "lesson": "شدة الحب قد تدفع صاحبه إلى قرار مؤلم.",
+ "tags": [
+  "قصص عربية",
+  "السليك بن السلكة",
+  "الصعاليك",
+  "قصص التراث",
+  "الشعر العربي"
+ ],
+ "style_used": "toon3d",
+ "engine_used": "toon3d",
+ "video_duration": 79.8,
+ "rendered_at": "2026-12-19T22:37:53Z",
+ "approved": false,
+ "render_minutes": 19.2,
+ "usage": {
+  "in": 62570,
+  "out": 30665,
+  "free": 0,
+  "cost": 0.43179
+ }
 }

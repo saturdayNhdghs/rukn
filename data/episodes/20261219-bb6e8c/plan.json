@@ -1,0 +1,2379 @@
+{
+ "title": "السليك بن السلكة وبنت عمه",
+ "description": "صعلوك تطارده القبائل، وحب يقف في طريقه رجال كثيرون. فماذا فعل حين ضاق به الطريق؟",
+ "era": "old",
+ "tags": [
+  "قصص عربية",
+  "السليك بن السلكة",
+  "الصعاليك",
+  "قصص التراث",
+  "الشعر العربي"
+ ],
+ "lesson": "شدة الحب قد تدفع صاحبه إلى قرار مؤلم.",
+ "characters": {
+  "suleik": {
+   "name": "السليك بن السلكة",
+   "type": "man",
+   "skin": "tan",
+   "top": "#8a6d4b",
+   "bottom": "#5b4636",
+   "pattern": "plain",
+   "head": "turban",
+   "head_color": "#a63d2f",
+   "extras": [
+    "mustache"
+   ]
+  },
+  "cousin": {
+   "name": "بنت عمه",
+   "type": "woman",
+   "skin": "light",
+   "top": "#2f5d8a",
+   "bottom": "#2f2f3a",
+   "pattern": "plain",
+   "head": "scarf",
+   "head_color": "#c2185b",
+   "extras": []
+  },
+  "uncle": {
+   "name": "العم",
+   "type": "old_man",
+   "skin": "brown",
+   "top": "#e8e2d0",
+   "bottom": "#2f2f3a",
+   "pattern": "plain",
+   "head": "ghutra",
+   "head_color": "#f4f1ea",
+   "extras": [
+    "beard"
+   ]
+  },
+  "enemies": {
+   "name": "طلاب الثأر",
+   "type": "big_man",
+   "skin": "dark",
+   "top": "#3e3a36",
+   "bottom": "#2b2b2b",
+   "pattern": "stripes",
+   "head": "cap",
+   "head_color": "#4a2f1f",
+   "extras": [
+    "beard"
+   ]
+  }
+ },
+ "speakers": [
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "suleik",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "suleik",
+  "suleik",
+  "suleik",
+  "cousin",
+  "cousin",
+  "cousin",
+  "narrator",
+  "narrator",
+  "narrator",
+  "suleik",
+  "suleik",
+  "suleik",
+  "suleik",
+  "suleik",
+  "suleik",
+  "narrator"
+ ],
+ "scenes": [
+  {
+   "from": 0,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "suleik",
+     "x": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "sneak",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "palm",
+     "x": 0.85,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "suleik",
+     "at": 0.5,
+     "expr": "scared",
+     "facing": "right"
+    },
+    {
+     "id": "",
+     "at": 0.5,
+     "camera": "close",
+     "focus": "suleik"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 1,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "pan",
+   "actors": [
+    {
+     "id": "enemies",
+     "x": 0.65,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "point",
+     "expr": "angry",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "copies": 3
+    }
+   ],
+   "props": [
+    {
+     "type": "camel",
+     "x": 0.25,
+     "at": 0.0
+    },
+    {
+     "type": "palm",
+     "x": 0.88,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "bass-rumble-medium",
+     "at": 0.3
+    }
+   ],
+   "changes": [
+    {
+     "id": "enemies",
+     "at": 0.6,
+     "arms": "angry"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 2,
+   "bg": "street",
+   "night": false,
+   "dream": false,
+   "camera": "two",
+   "actors": [
+    {
+     "id": "suleik",
+     "x": 0.25,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "cousin",
+     "x": 0.7,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "hold",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "door",
+     "x": 0.88,
+     "at": 0.0
+    },
+    {
+     "type": "hearts",
+     "on": "suleik",
+     "at": 0.4
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "suleik",
+     "at": 0.4,
+     "expr": "love"
+    },
+    {
+     "id": "cousin",
+     "at": 0.6,
+     "expr": "love",
+     "arms": "lap"
+    }
+   ],
+   "dialogue": [],
+   "cut": true
+  },
+  {
+   "from": 3,
+   "bg": "house",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "suleik",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "uncle",
+     "x": 0.6,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "cross",
+     "expr": "angry",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "cousin",
+     "x": 0.85,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "lap",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "door",
+     "x": 0.93,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "uncle",
+     "at": 0.5,
+     "facing": "right"
+    },
+    {
+     "id": "suleik",
+     "at": 0.55,
+     "expr": "sad"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 4,
+   "bg": "house",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "suleik",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "uncle",
+     "x": 0.6,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "point",
+     "expr": "angry",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "enemies",
+     "x": 0.85,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "angry",
+     "enter": "fade",
+     "exit": "none",
+     "extras": [],
+     "scale": 0.7,
+     "copies": 3
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "suleik",
+     "at": 0.5,
+     "expr": "sad",
+     "arms": "lap"
+    },
+    {
+     "id": "uncle",
+     "at": 0.5,
+     "arms": "rest"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 5,
+   "bg": "house",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "suleik",
+     "x": 0.4,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "angry",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "uncle",
+     "x": [
+      0.6,
+      0.75
+     ],
+     "pose": "stand",
+     "facing": "left",
+     "arms": "cheeks",
+     "expr": "scared",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.2,
+      0.5
+     ]
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "bass-rumble-medium",
+     "at": 0.2
+    }
+   ],
+   "changes": [
+    {
+     "id": "uncle",
+     "at": 0.7,
+     "expr": "sad",
+     "arms": "rest"
+    },
+    {
+     "id": "",
+     "at": 0.7,
+     "camera": "close",
+     "focus": "suleik"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 6,
+   "bg": "house",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "suleik",
+     "x": 0.33999999999999997,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "angry",
+     "expr": "angry",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "uncle",
+     "x": 0.66,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "cheeks",
+     "expr": "scared",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": [],
+   "dialogue": [
+    {
+     "who": "suleik",
+     "quote": "والله أذبحك",
+     "start": 14.28,
+     "end": 14.84
+    }
+   ],
+   "cut": true,
+   "earth_only": true
+  },
+  {
+   "from": 7,
+   "bg": "house",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "uncle",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "give",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "cousin",
+     "x": [
+      0.45,
+      0.6
+     ],
+     "pose": "stand",
+     "facing": "right",
+     "arms": "lap",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.4,
+      0.8
+     ]
+    },
+    {
+     "id": "suleik",
+     "x": 0.75,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "hold",
+     "expr": "angry",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "cousin",
+     "at": 0.8,
+     "arms": "hold"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 8,
+   "bg": "street",
+   "night": false,
+   "dream": false,
+   "camera": "pan",
+   "focus": "suleik",
+   "actors": [
+    {
+     "id": "uncle",
+     "x": 0.15,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "suleik",
+     "x": [
+      0.45,
+      0.8
+     ],
+     "pose": "walk",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.1,
+      1.0
+     ]
+    },
+    {
+     "id": "cousin",
+     "x": [
+      0.3,
+      0.65
+     ],
+     "pose": "walk",
+     "facing": "right",
+     "arms": "lap",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.1,
+      1.0
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "door",
+     "x": 0.08,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 9,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "pan",
+   "actors": [
+    {
+     "id": "suleik",
+     "x": 0.35,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "cousin",
+     "x": 0.2,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "cheeks",
+     "expr": "scared",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "enemies",
+     "x": [
+      0.85,
+      0.7
+     ],
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "angry",
+     "enter": "right",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.1,
+      0.7
+     ],
+     "copies": 4
+    }
+   ],
+   "props": [
+    {
+     "type": "exclaim",
+     "on": "suleik",
+     "at": 0.4
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "bass-rumble-medium",
+     "at": 0.1
+    }
+   ],
+   "changes": [],
+   "focus": "enemies",
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 10,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "suleik",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "angry",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "cousin",
+     "x": 0.15,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "cheeks",
+     "expr": "scared",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "enemies",
+     "x": [
+      0.8,
+      0.65
+     ],
+     "pose": "stand",
+     "facing": "left",
+     "arms": "angry",
+     "expr": "angry",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.0,
+      0.6
+     ],
+     "copies": 4
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "",
+     "at": 0.5,
+     "camera": "close",
+     "focus": "suleik"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 11,
+   "bg": "desert",
+   "night": false,
+   "dream": true,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "suleik",
+     "x": 0.6,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "hold",
+     "expr": "angry",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "enemies",
+     "x": 0.28,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "angry",
+     "expr": "angry",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "copies": 4
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "whoosh-slow-medium",
+     "at": 0.05
+    }
+   ],
+   "changes": [
+    {
+     "id": "",
+     "at": 0.55,
+     "camera": "close",
+     "focus": "suleik"
+    }
+   ],
+   "dialogue": [],
+   "cut": true
+  },
+  {
+   "from": 12,
+   "bg": "desert",
+   "night": false,
+   "dream": true,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "suleik",
+     "x": 0.55,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "hold",
+     "expr": "angry",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "enemies",
+     "x": [
+      0.35,
+      0.15
+     ],
+     "pose": "stand",
+     "facing": "right",
+     "arms": "surrender",
+     "expr": "scared",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.1,
+      0.9
+     ],
+     "copies": 4
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "suleik",
+     "at": 0.5,
+     "expr": "normal",
+     "arms": "raise"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 13,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "suleik",
+     "x": 0.42,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "scared",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "cousin",
+     "x": 0.55,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "scared",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "enemies",
+     "x": 0.82,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "cross",
+     "expr": "angry",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "copies": 4
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "bass-rumble-medium",
+     "at": 0.1
+    }
+   ],
+   "changes": [
+    {
+     "id": "suleik",
+     "at": 0.6,
+     "expr": "sad",
+     "arms": "lap"
+    }
+   ],
+   "dialogue": [],
+   "cut": true
+  },
+  {
+   "from": 14,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "two",
+   "actors": [
+    {
+     "id": "suleik",
+     "x": 0.32999999999999996,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "cousin",
+     "x": 0.65,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "hold",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "",
+     "at": 0.5,
+     "camera": "close",
+     "focus": "suleik"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 15,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "suleik",
+     "x": 0.4,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "talk",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "cousin",
+     "x": 0.58,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "enemies",
+     "x": 0.85,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "cross",
+     "expr": "angry",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "copies": 3
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": [],
+   "dialogue": [
+    {
+     "who": "suleik",
+     "quote": "إني أضن بك على هؤلاء",
+     "start": 35.2,
+     "end": 38.12
+    }
+   ],
+   "cut": false
+  },
+  {
+   "from": 16,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "close",
+   "focus": "suleik",
+   "actors": [
+    {
+     "id": "suleik",
+     "x": 0.4,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "talk",
+     "expr": "angry",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "cousin",
+     "x": 0.58,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "enemies",
+     "x": 0.85,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "cross",
+     "expr": "angry",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "copies": 3
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "suleik",
+     "at": 0.3,
+     "expr": "angry",
+     "facing": "right"
+    },
+    {
+     "id": "suleik",
+     "at": 0.65,
+     "expr": "sad",
+     "arms": "lap"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "suleik",
+     "quote": "ولا أحب أن تبقي لهم",
+     "start": 38.12,
+     "end": 40.36
+    }
+   ],
+   "cut": true
+  },
+  {
+   "from": 17,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "focus": "suleik",
+   "actors": [
+    {
+     "id": "suleik",
+     "x": 0.4,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "cousin",
+     "x": 0.58,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "enemies",
+     "x": 0.85,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "cross",
+     "expr": "angry",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "copies": 3
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "suleik",
+     "at": 0.6,
+     "expr": "hurt"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "suleik",
+     "quote": "وأحب أن أقدمك أمامي.",
+     "start": 40.36,
+     "end": 42.2
+    }
+   ],
+   "cut": true
+  },
+  {
+   "from": 18,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "close",
+   "focus": "cousin",
+   "actors": [
+    {
+     "id": "suleik",
+     "x": 0.4,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "hurt",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "cousin",
+     "x": 0.58,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "enemies",
+     "x": 0.85,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "cross",
+     "expr": "angry",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "copies": 3
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "cousin",
+     "at": 0.5,
+     "arms": "talk"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "cousin",
+     "quote": "افعل ذلك",
+     "start": 42.7894,
+     "end": 43.76
+    }
+   ],
+   "cut": true
+  },
+  {
+   "from": 19,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "suleik",
+     "x": 0.4,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "scared",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "cousin",
+     "x": 0.58,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "talk",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "enemies",
+     "x": 0.85,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "cross",
+     "expr": "angry",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "copies": 3
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "suleik",
+     "at": 0.4,
+     "expr": "hurt"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "cousin",
+     "quote": "ولو لم تفعله أنت",
+     "start": 43.76,
+     "end": 45.14
+    }
+   ],
+   "cut": true
+  },
+  {
+   "from": 20,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "suleik",
+     "x": 0.4,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "lap",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "cousin",
+     "x": 0.58,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "talk",
+     "expr": "angry",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "enemies",
+     "x": [
+      0.9,
+      0.76
+     ],
+     "pose": "walk",
+     "facing": "left",
+     "arms": "cross",
+     "expr": "angry",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.0,
+      0.8
+     ],
+     "copies": 3
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "cousin",
+     "at": 0.6,
+     "expr": "normal",
+     "arms": "rest"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "cousin",
+     "quote": "لفعلته أنا بعدك.",
+     "start": 45.14,
+     "end": 46.34
+    }
+   ],
+   "cut": false
+  },
+  {
+   "from": 21,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "suleik",
+     "x": 0.38,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "raise",
+     "expr": "hurt",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "cousin",
+     "x": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "enemies",
+     "x": 0.82,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "cheeks",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "copies": 3
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "cinematic-drum-big",
+     "at": 0.5
+    }
+   ],
+   "changes": [
+    {
+     "id": "cousin",
+     "at": 0.7,
+     "expr": "sleepy",
+     "pose": "lie"
+    },
+    {
+     "id": "suleik",
+     "at": 0.7,
+     "expr": "sad",
+     "arms": "lap"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 22,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "focus": "suleik",
+   "actors": [
+    {
+     "id": "suleik",
+     "x": 0.38,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "lap",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "none"
+    },
+    {
+     "id": "cousin",
+     "x": 0.5,
+     "pose": "lie",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "sleepy",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "enemies",
+     "x": 0.82,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "copies": 3
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": [],
+   "dialogue": [],
+   "cut": true
+  },
+  {
+   "from": 23,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "close",
+   "focus": "suleik",
+   "actors": [
+    {
+     "id": "suleik",
+     "x": 0.38,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "raise",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "none"
+    },
+    {
+     "id": "cousin",
+     "x": 0.5,
+     "pose": "lie",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "sleepy",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "enemies",
+     "x": 0.82,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "copies": 3
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "",
+     "at": 0.5,
+     "camera": "wide"
+    }
+   ],
+   "dialogue": [],
+   "cut": true
+  },
+  {
+   "from": 24,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "focus": "suleik",
+   "actors": [
+    {
+     "id": "suleik",
+     "x": 0.38,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "lap",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "none"
+    },
+    {
+     "id": "cousin",
+     "x": 0.52,
+     "pose": "lie",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "sleepy",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "enemies",
+     "x": 0.82,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "copies": 3
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "suleik",
+     "at": 0.6,
+     "expr": "sad",
+     "arms": "hold"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "suleik",
+     "quote": "قد بات سيفي في مجال وشاحها",
+     "start": 51.52,
+     "end": 53.76
+    }
+   ],
+   "cut": true
+  },
+  {
+   "from": 25,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "close",
+   "focus": "suleik",
+   "actors": [
+    {
+     "id": "suleik",
+     "x": 0.4,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "give",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "none"
+    },
+    {
+     "id": "cousin",
+     "x": 0.55,
+     "pose": "lie",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "sleepy",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "suleik",
+     "at": 0.6,
+     "arms": "lap"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "suleik",
+     "quote": "ومدامعي تجري على خديها،",
+     "start": 53.76,
+     "end": 56.48
+    }
+   ],
+   "cut": true
+  },
+  {
+   "from": 26,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "focus": "suleik",
+   "actors": [
+    {
+     "id": "suleik",
+     "x": 0.38,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "raise",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "cousin",
+     "x": 0.5,
+     "pose": "lie",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "sleepy",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "enemies",
+     "x": 0.82,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "copies": 3
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": [],
+   "dialogue": [
+    {
+     "who": "suleik",
+     "quote": "فوحق نعليها وما وطئ الثرى",
+     "start": 56.48,
+     "end": 59.4
+    }
+   ],
+   "cut": true
+  },
+  {
+   "from": 27,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "close",
+   "focus": "suleik",
+   "actors": [
+    {
+     "id": "suleik",
+     "x": 0.4,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "cousin",
+     "x": 0.55,
+     "pose": "lie",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "sleepy",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "enemies",
+     "x": 0.82,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "copies": 3
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "enemies",
+     "at": 0.5,
+     "expr": "sad",
+     "facing": "right"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "suleik",
+     "quote": "شيء أعز عليّ من نعليها،",
+     "start": 59.4,
+     "end": 61.86
+    }
+   ],
+   "cut": true
+  },
+  {
+   "from": 28,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "focus": "suleik",
+   "actors": [
+    {
+     "id": "suleik",
+     "x": 0.38,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "give",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "none"
+    },
+    {
+     "id": "cousin",
+     "x": 0.52,
+     "pose": "lie",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "sleepy",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "swish-medium",
+     "at": 0.5
+    }
+   ],
+   "changes": [
+    {
+     "id": "suleik",
+     "at": 0.5,
+     "expr": "sad",
+     "arms": "raise"
+    },
+    {
+     "at": 0.5,
+     "camera": "close",
+     "focus": "suleik"
+    },
+    {
+     "id": "suleik",
+     "at": 0.75,
+     "expr": "sad",
+     "arms": "lap"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "suleik",
+     "quote": "ما كان قتليها لأني لم أكن أبكي إذا سقط الذباب عليها،",
+     "start": 61.86,
+     "end": 66.98
+    }
+   ],
+   "cut": true
+  },
+  {
+   "from": 29,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "suleik",
+     "x": 0.33,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "give",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "none"
+    },
+    {
+     "id": "cousin",
+     "x": 0.45,
+     "pose": "lie",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "sleepy",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "enemies",
+     "x": 0.8,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "copies": 3
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "foley-fabric-slide",
+     "at": 0.55
+    }
+   ],
+   "changes": [
+    {
+     "id": "enemies",
+     "at": 0.3,
+     "expr": "surprised"
+    },
+    {
+     "id": "suleik",
+     "at": 0.5,
+     "expr": "sad",
+     "arms": "hold"
+    },
+    {
+     "id": "",
+     "at": 0.7,
+     "camera": "close",
+     "focus": "suleik"
+    },
+    {
+     "id": "suleik",
+     "at": 0.75,
+     "expr": "sad",
+     "arms": "lap"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "suleik",
+     "quote": "لكن ضننت على العيون بحسنها وأنفت من نظر الحسود إليها.",
+     "start": 66.98,
+     "end": 71.36
+    }
+   ],
+   "cut": false
+  },
+  {
+   "from": 30,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "pan",
+   "focus": "suleik",
+   "actors": [
+    {
+     "id": "suleik",
+     "x": [
+      0.33,
+      0.6
+     ],
+     "pose": "run",
+     "facing": "right",
+     "arms": "angry",
+     "expr": "angry",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.2,
+      0.5
+     ]
+    },
+    {
+     "id": "cousin",
+     "x": 0.45,
+     "pose": "lie",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "sleepy",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "enemies",
+     "x": 0.8,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "angry",
+     "expr": "angry",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "copies": 4
+    }
+   ],
+   "props": [],
+   "effects": [
+    {
+     "type": "fight",
+     "at": 0.5,
+     "until": 0.85,
+     "x": 0.64,
+     "ids": [
+      "suleik"
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "id": "impact-deep-hard",
+     "at": 0.88
+    }
+   ],
+   "changes": [
+    {
+     "id": "suleik",
+     "at": 0.1,
+     "expr": "sad",
+     "arms": "rest"
+    },
+    {
+     "id": "suleik",
+     "at": 0.88,
+     "expr": "hurt",
+     "pose": "lie",
+     "x": 0.6
+    },
+    {
+     "id": "",
+     "at": 0.88,
+     "camera": "wide"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  }
+ ],
+ "direction": {
+  "version": 1,
+  "summary": "السليك بن السلكة مطلوب بالثأر من قبائل كثيرة، فيُكره عمه بالتهديد على تزويجه ابنته التي أحبها، ثم يرتحل بها. يعترضهما في الطريق أكثر من عشرين طالب ثأر، فيخاف عليها منهم، وتطلب منه هي أن يقدّمها قبلهم، فيفعل باكيًا.",
+  "roles": {
+   "suleik": "السليك بن السلكة، صعلوك مطلوب بالثأر من قبائل كثيرة، يبكي زوجته وينشد أبياته ثم يعود إلى القتال",
+   "cousin": "بنت عم السليك وزوجته، ترقد على الرمل بعد أن طلبت ألا تقع في أيدي أعدائه",
+   "uncle": "عم السليك الذي رفض تزويجه ثم رضخ للتهديد، ولا يظهر في هذا المقطع",
+   "enemies": "جماعة تزيد على عشرين رجلًا من قبائل مختلفة، يطلبون السليك بثأر، يقفون حوله في صمت ثم يواجهونه"
+  },
+  "beats": [
+   {
+    "i": 0,
+    "offscreen": false,
+    "action": "رجل نحيل مسلّح يقف وحده على تلة صحراوية عند الفجر ويتلفت حوله بحذر، وهو السليك بن السلكة.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "في رجل اسمه السليك بن السلكة."
+   },
+   {
+    "i": 1,
+    "offscreen": false,
+    "action": "تظهر خيام قبائل مختلفة متفرقة، وفي كل واحدة رجال غاضبون يشيرون نحو اتجاه السليك ويشدّون أحزمة سيوفهم، دلالة على كثرة ثاراتهم معه.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "كان له ثارات مع كثير من القبائل."
+   },
+   {
+    "i": 2,
+    "offscreen": false,
+    "action": "السليك يقف عند أطراف حي عمه، ويرى بنت عمه تسقي الماء أمام البيت، فيطيل النظر إليها ويلين وجهه. وتخفض هي بصرها بحياء.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "أحب بنت عمه."
+   },
+   {
+    "i": 3,
+    "offscreen": false,
+    "action": "يقف السليك أمام العم في فناء البيت، فيهز العم رأسه رافضًا ويدير له ظهره، بينما تراقب البنت من خلف ستار الباب.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "لكن عمه رافض إنه يزوّج السليك."
+   },
+   {
+    "i": 4,
+    "offscreen": false,
+    "action": "يشير العم إلى سيف السليك وثيابه الرثة المغبرة، ثم إلى الصحراء الواسعة خلفه، حيث يلوح طلاب الثأر من بعيد. يخفض السليك رأسه لأن حياته في الصعلكة ظاهرة على هيئته.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "لأن حياته بره صعلكة وكذا، والدنيا كلها تطلبه بثأر."
+   },
+   {
+    "i": 5,
+    "offscreen": false,
+    "action": "يقترب السليك من العم بنظرة صارمة وقد وضع يده على مقبض سيفه، فيتراجع العم متوترًا ثم يومئ برأسه موافقًا على مضض.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "زوّجه عمه بعد تهديد."
+   },
+   {
+    "i": 6,
+    "offscreen": false,
+    "action": "قريبًا من وجه العم، يقول السليك كلمته بحزم والعم يتجمد في مكانه.",
+    "turns": [
+     {
+      "who": "suleik",
+      "quote": "والله أذبحك"
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "قال: والله أذبحك."
+   },
+   {
+    "i": 7,
+    "offscreen": false,
+    "action": "يضع العم يد ابنته في يد السليك وهو متجهم لا يرفع عينيه عنهما، وتقف البنت بجوار السليك وقد تم الزواج تحت التهديد.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "فتحت التهديد زوّجه."
+   },
+   {
+    "i": 8,
+    "offscreen": false,
+    "action": "يغادر السليك وزوجته بيت العم عند الغروب، ويمشيان معًا في طريق صحراوي طويل، ويبقى العم عند باب بيته يراقبهما وهما يبتعدان.",
+    "turns": [],
+    "motion": [
+     {
+      "id": "suleik",
+      "verb": "walk"
+     },
+     {
+      "id": "cousin",
+      "verb": "walk"
+     }
+    ],
+    "world": "real",
+    "text": "ثم قرر أن يرتحل من بيت عمه ومكانه إلى مكان آخر."
+   },
+   {
+    "i": 9,
+    "offscreen": false,
+    "action": "في منعطف الطريق يظهر رجال مسلحون من خلف الصخور والكثبان واحدًا بعد آخر، حتى يزيد عددهم على عشرين، فيتوقف الزوجان.",
+    "turns": [],
+    "motion": [
+     {
+      "id": "enemies",
+      "verb": "enter"
+     }
+    ],
+    "world": "real",
+    "text": "في الطريق صادف أكثر من عشرين شخص،"
+   },
+   {
+    "i": 10,
+    "offscreen": false,
+    "action": "يتقدم الرجال بنظرات حاقدة ويرفع بعضهم الرماح في وجه السليك، فيتبين أن كل واحد منهم جاء يطلب ثأره.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "كلهم يطلبونه بثأر."
+   },
+   {
+    "i": 11,
+    "offscreen": false,
+    "action": "تخيّل السليك وحده بلا زوجة، يقف ثابتًا وسيفه في يده وسط الرجال المحيطين به.",
+    "turns": [],
+    "motion": [],
+    "world": "imagined",
+    "text": "السليك بن السلكة لو كان لحاله،"
+   },
+   {
+    "i": 12,
+    "offscreen": false,
+    "action": "في التخيل نفسه يتراجع الرجال خطوة خطوة أمام ثبات السليك، ويبدو واضحًا أنه كان قادرًا على مواجهتهم وحده.",
+    "turns": [],
+    "motion": [],
+    "world": "imagined",
+    "text": "أنا أجزم أنه يقدر لهم."
+   },
+   {
+    "i": 13,
+    "offscreen": false,
+    "action": "نعود إلى الواقع، فنرى الزوجة ملتصقة بجانب السليك، ويدها تمسك بطرف ثوبه وهي تنظر إلى الرجال المحيطين بهما. يتردد السليك وقد ثقل عليه وجودها.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "لكن هنا معه بنت عمه."
+   },
+   {
+    "i": 14,
+    "offscreen": false,
+    "action": "يلتفت السليك إلى زوجته ويطيل النظر في وجهها، وتبدو على ملامحه كلمات يعجز عن النطق بها، وهي تنتظر في صمت.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "نظر إليها وكان يريد أن يقول لها:"
+   },
+   {
+    "i": 15,
+    "offscreen": false,
+    "action": "يقترب من زوجته ويخاطبها بصوت خافت، بينما يظهر الرجال خلفه على مسافة.",
+    "turns": [
+     {
+      "who": "suleik",
+      "quote": "إني أضن بك على هؤلاء"
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "إني أضن بك على هؤلاء،"
+   },
+   {
+    "i": 16,
+    "offscreen": false,
+    "action": "ينظر السليك إلى الرجال ثم يعود إليها، وقد اشتد حزنه وهو يتخيل مصيرها بين أيديهم.",
+    "turns": [
+     {
+      "who": "suleik",
+      "quote": "ولا أحب أن تبقي لهم"
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "ولا أحب أن تبقي لهم،"
+   },
+   {
+    "i": 17,
+    "offscreen": false,
+    "action": "يضع السليك يده على مقبض سيفه وهو يتحدث، وعيناه تلمعان بالدمع المكبوت.",
+    "turns": [
+     {
+      "who": "suleik",
+      "quote": "وأحب أن أقدمك أمامي."
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "وأحب أن أقدمك أمامي."
+   },
+   {
+    "i": 18,
+    "offscreen": false,
+    "action": "ترفع الزوجة رأسها بثبات وتنظر في عينيه دون خوف، وتجيبه بهدوء.",
+    "turns": [
+     {
+      "who": "cousin",
+      "quote": "افعل ذلك"
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "قالت: افعل ذلك،"
+   },
+   {
+    "i": 19,
+    "offscreen": false,
+    "action": "تمسك بيده الموضوعة على السيف وتنظر إليه بعزم، فيرتجف وجه السليك.",
+    "turns": [
+     {
+      "who": "cousin",
+      "quote": "ولو لم تفعله أنت"
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "ولو لم تفعله أنت"
+   },
+   {
+    "i": 20,
+    "offscreen": false,
+    "action": "تنظر الزوجة إلى عينيه وتقولها بثبات وقد حسمت قرارها، بينما يقترب الرجال ببطء من خلفهما. يقف السليك صامتًا وقد أدرك أنها لن تتراجع.",
+    "turns": [
+     {
+      "who": "cousin",
+      "quote": "لفعلته أنا بعدك."
+     }
+    ],
+    "motion": [
+     {
+      "id": "enemies",
+      "verb": "walk"
+     }
+    ],
+    "world": "real",
+    "text": "لفعلته أنا بعدك."
+   },
+   {
+    "i": 21,
+    "offscreen": false,
+    "action": "يسحب السليك سيفه بيد مرتجفة ويقترب منها وهي واقفة بثبات، ثم تنقطع اللقطة إلى ظلهما على الرمل وطرف ثوبها يرتخي، دون عرض أي دم أو جرح، ويتجمد الرجال في أماكنهم من هول المشهد.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "فأخذ سيفه وغرزه في صدرها،"
+   },
+   {
+    "i": 22,
+    "offscreen": false,
+    "action": "يجثو السليك على ركبتيه بجانبها وهو يبكي، ودموعه تتساقط على الرمل ويداه ترتجفان، فيقف الرجال حوله في صمت.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "وهو يبكي عليها،"
+   },
+   {
+    "i": 23,
+    "offscreen": false,
+    "action": "يرفع السليك وجهه المبلل بالدموع نحو الأفق ويتحدث بشعر حزين، وتتحرك شفتاه بينما يظل الرجال واقفين حوله ينصتون.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "وينشد الأبيات اللي ذكرناها لديك الجن:"
+   },
+   {
+    "i": 24,
+    "offscreen": false,
+    "action": "يضع السليك سيفه على الرمل بجانب زوجته الراقدة، قرب وشاحها، ويحدّق فيه بعينين دامعتين. يقف الرجال حولهما صامتين. لا دم في المشهد، بل سكون وحزن فقط.",
+    "turns": [
+     {
+      "who": "suleik",
+      "quote": "قد بات سيفي في مجال وشاحها"
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "قد بات سيفي في مجال وشاحها"
+   },
+   {
+    "i": 25,
+    "offscreen": false,
+    "action": "ينحني السليك فوق وجه زوجته المغطى بطرف وشاحها، وتسقط دموعه على الوشاح عند موضع خدّيها. تمتد يده المرتجفة نحوها ثم تتوقف قبل أن تلمسها.",
+    "turns": [
+     {
+      "who": "suleik",
+      "quote": "ومدامعي تجري على خديها،"
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "ومدامعي تجري على خديها،"
+   },
+   {
+    "i": 26,
+    "offscreen": false,
+    "action": "يرفع السليك نعلَي زوجته من جانبها بيدين مرتجفتين ويرفعهما أمام وجهه كأنه يقسم بهما. وينظر الرجال إليه بصمت.",
+    "turns": [
+     {
+      "who": "suleik",
+      "quote": "فوحق نعليها وما وطئ الثرى"
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "فوحق نعليها وما وطئ الثرى"
+   },
+   {
+    "i": 27,
+    "offscreen": false,
+    "action": "يضم السليك النعلين إلى صدره ويطرق رأسه، ثم يمسح بإبهامه الغبار عنهما برفق. تتساقط دموعه عليهما، ويتنحى أحد الرجال بنظره بعيدًا.",
+    "turns": [
+     {
+      "who": "suleik",
+      "quote": "شيء أعز عليّ من نعليها،"
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "شيء أعز عليّ من نعليها،"
+   },
+   {
+    "i": 28,
+    "offscreen": false,
+    "action": "يضع السليك النعلين بجانبها ويسوّي طرف ثوبها بحنان، ثم يطرد بيده ذبابة صغيرة حطّت قرب كمّها. ويهز رأسه ببطء وهو يبكي.",
+    "turns": [
+     {
+      "who": "suleik",
+      "quote": "ما كان قتليها لأني لم أكن أبكي إذا سقط الذباب عليها،"
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "ما كان قتليها لأني لم أكن أبكي إذا سقط الذباب عليها،"
+   },
+   {
+    "i": 29,
+    "offscreen": false,
+    "action": "يرفع السليك عينيه نحو الرجال المحيطين به، فيخفض بعضهم أبصارهم. ثم يسحب غطاءها ويسدله على وجهها وجسدها كله، فيحجبها عن كل العيون. تبقى كتفاه مرتجفتين وهو ينظر إلى الغطاء.",
+    "turns": [
+     {
+      "who": "suleik",
+      "quote": "لكن ضننت على العيون بحسنها وأنفت من نظر الحسود إليها."
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "لكن ضننت على العيون بحسنها وأنفت من نظر الحسود إليها."
+   },
+   {
+    "i": 30,
+    "offscreen": false,
+    "action": "يقف السليك ببطء، ويلتقط سيفه عن الرمل، ويمسح دموعه بكمّه، ثم يندفع نحو الرجال الذين يطلبونه. يشتبك معهم في قتال شديد بلا دم ظاهر، ثم يسقط على الرمل في النهاية. وتبقى زوجته مغطاة في مكانها خلفه.",
+    "turns": [],
+    "motion": [
+     {
+      "id": "suleik",
+      "verb": "run"
+     }
+    ],
+    "world": "real",
+    "text": "فقتلها ورجع يقاتل حتى قُتل."
+   }
+  ]
+ }
+}
