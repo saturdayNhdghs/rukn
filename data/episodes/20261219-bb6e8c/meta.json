@@ -1,13 +1,13 @@
 {
  "id": "20261219-bb6e8c",
- "status": "rendered",
+ "status": "published",
  "created": "2026-12-19T22:13:46.646Z",
  "title": "السليك بن السلكة وبنت عمه",
  "source_name": "",
  "source_url": "",
  "style": "toon3d",
  "mascot_outro": true,
- "updated": "2026-12-20T11:31:32Z",
+ "updated": "2026-12-20T13:30:02Z",
  "duration": 74.64,
  "flagged": 0,
  "description": "صعلوك تطارده القبائل، وحب يقف في طريقه رجال كثيرون. فماذا فعل حين ضاق به الطريق؟",
@@ -31,5 +31,8 @@
   "free": 0,
   "cost": 0.43179
  },
- "day": "2026-12-20"
+ "day": "2026-12-20",
+ "youtube_id": "g0os6ihwOJE",
+ "privacy": "public",
+ "published_at": "2026-12-20T13:30:02Z"
 }
