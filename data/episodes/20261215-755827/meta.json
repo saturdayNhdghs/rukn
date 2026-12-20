@@ -31,9 +31,10 @@
  "style_used": "toon3d",
  "video_duration": 44.7,
  "rendered_at": "2026-12-17T12:41:36Z",
- "approved": false,
+ "approved": true,
  "render_minutes": 14.9,
  "error": "أوقفتها أنت",
  "failed_action": "replan",
- "engine_used": "toon3d"
+ "engine_used": "toon3d",
+ "ai_disclosure": false
 }
