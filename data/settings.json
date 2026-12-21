@@ -6,7 +6,7 @@
  "review_text": false,
  "alert_threshold": 2,
  "llm_provider": "claude",
- "claude_model": "claude-sonnet-5-5",
+ "claude_model": "claude-haiku-5-5",
  "auto_topic_theme": "",
  "tts_voice": "ar-SA-HamedNeural",
  "brand": "ركن هادئ",
