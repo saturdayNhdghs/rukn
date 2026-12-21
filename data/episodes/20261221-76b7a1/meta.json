@@ -1,11 +1,35 @@
 {
  "id": "20261221-76b7a1",
- "status": "new",
+ "status": "rendered",
  "created": "2026-12-21T21:58:40.296Z",
- "title": "",
+ "title": "ابتلاء يطهّر القلب",
  "source_name": "",
  "source_url": "",
  "style": "toon3d",
  "mascot_outro": true,
- "q3d": "high"
+ "q3d": "high",
+ "updated": "2026-12-21T23:05:49Z",
+ "duration": 36.44,
+ "flagged": 0,
+ "description": "قصة رجل امتحنه الله بالمرض والضيق، فكيف كان صبره ورضاه؟ وماذا كان مصيره في النهاية؟",
+ "lesson": "الصبر على البلاء طريق الطهر والقرب من الله.",
+ "tags": [
+  "قصص_إسلامية",
+  "الصبر",
+  "الرضا",
+  "الابتلاء",
+  "الطهارة"
+ ],
+ "style_used": "toon3d",
+ "engine_used": "toon3d",
+ "video_duration": 41.8,
+ "rendered_at": "2026-12-21T23:05:49Z",
+ "approved": false,
+ "render_minutes": 14.3,
+ "usage": {
+  "in": 15693,
+  "out": 12415,
+  "free": 0,
+  "cost": 0.007777
+ }
 }

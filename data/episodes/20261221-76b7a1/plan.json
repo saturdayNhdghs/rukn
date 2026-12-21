@@ -1,0 +1,341 @@
+{
+ "title": "ابتلاء يطهّر القلب",
+ "description": "قصة رجل امتحنه الله بالمرض والضيق، فكيف كان صبره ورضاه؟ وماذا كان مصيره في النهاية؟",
+ "era": "modern",
+ "tags": [
+  "قصص_إسلامية",
+  "الصبر",
+  "الرضا",
+  "الابتلاء",
+  "الطهارة"
+ ],
+ "lesson": "الصبر على البلاء طريق الطهر والقرب من الله.",
+ "characters": {
+  "abd": {
+   "name": "عبد الرحمن",
+   "type": "man",
+   "skin": "tan",
+   "top": "#2E5E8C",
+   "bottom": "#3B3B3B",
+   "pattern": "plain",
+   "head": "ghutra",
+   "head_color": "#F2F2F2",
+   "extras": [
+    "beard"
+   ]
+  },
+  "ahl": {
+   "name": "أم خالد",
+   "type": "woman",
+   "skin": "brown",
+   "top": "#B5477A",
+   "bottom": "#2f2f3a",
+   "pattern": "plain",
+   "head": "scarf",
+   "head_color": "#E0A030",
+   "extras": []
+  }
+ },
+ "speakers": [
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator"
+ ],
+ "scenes": [
+  {
+   "from": 0,
+   "bg": "room",
+   "night": false,
+   "dream": false,
+   "camera": "close",
+   "actors": [
+    {
+     "id": "abd",
+     "x": 0.5,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "chair"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "abd",
+     "at": 0.5,
+     "expr": "normal",
+     "arms": "rest",
+     "pose": "stand"
+    }
+   ],
+   "dialogue": [],
+   "cut": true,
+   "earth_only": true,
+   "focus": "abd"
+  },
+  {
+   "from": 1,
+   "bg": "house",
+   "night": false,
+   "dream": false,
+   "camera": "close",
+   "actors": [
+    {
+     "id": "abd",
+     "x": 0.4,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "table",
+     "x": 0.75,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "abd",
+     "at": 0.5,
+     "expr": "normal",
+     "arms": "rest"
+    }
+   ],
+   "dialogue": [],
+   "cut": true,
+   "earth_only": true,
+   "focus": "abd"
+  },
+  {
+   "from": 2,
+   "bg": "street",
+   "night": false,
+   "dream": true,
+   "camera": "pan",
+   "actors": [
+    {
+     "id": "abd",
+     "x": [
+      0.1,
+      0.5
+     ],
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "left",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.0,
+      0.8
+     ],
+     "copies": 3
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "at": 0.5,
+     "camera": "wide"
+    },
+    {
+     "id": "abd",
+     "at": 0.8,
+     "expr": "happy"
+    }
+   ],
+   "focus": "abd",
+   "dialogue": [],
+   "cut": true
+  },
+  {
+   "from": 3,
+   "bg": "room",
+   "night": false,
+   "dream": true,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "abd",
+     "x": 0.35,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "sack",
+     "x": 0.6,
+     "at": 0.2
+    },
+    {
+     "type": "book",
+     "x": 0.8,
+     "at": 0.4,
+     "y": 0.6
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "abd",
+     "at": 0.3,
+     "extras": [
+      "sweat"
+     ]
+    },
+    {
+     "id": "abd",
+     "at": 0.45,
+     "expr": "normal",
+     "arms": "point"
+    },
+    {
+     "at": 0.5,
+     "camera": "close",
+     "focus": "abd"
+    },
+    {
+     "id": "abd",
+     "at": 0.6,
+     "expr": "normal",
+     "arms": "rest",
+     "extras": []
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 4,
+   "bg": "room",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "abd",
+     "x": 0.5,
+     "pose": "lie",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "hurt",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "ahl",
+     "x": 0.25,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "cheeks",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "cushion",
+     "copies": 2
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "abd",
+     "at": 0.7,
+     "expr": "sleepy"
+    }
+   ],
+   "dialogue": [],
+   "cut": true,
+   "earth_only": true
+  }
+ ],
+ "direction": {
+  "version": 1,
+  "summary": "يبدأ الحدث بابتلاء يصيب العبد الصالح، فيصبر ويرضى فيصطفيه الله ويجتبيه، ويستمر الابتلاء حتى يتطهر من ذنوبه، فتنتهي القصة بخروجه من الدنيا نقيا كيوم ولدته أمه.",
+  "roles": {
+   "abd": "العبد: المؤمن الذي يُبتلى ويصبر، وهو محور القصة",
+   "ahl": "أهله: يرافقونه في المرض ويعينونه، ويظهرون في المشهد الأخير"
+  },
+  "beats": [
+   {
+    "i": 0,
+    "offscreen": false,
+    "action": "في غرفة بسيطة يتلقى الرجل خبر المرض، فيجلس ببطء ويضع يده على صدره، ثم ينهض ويفرش سجادة الصلاة في الزاوية.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "الهم إذا زارك فاستشعر أن الله يحبك. إذا رضي الله عن عبد"
+   },
+   {
+    "i": 1,
+    "offscreen": false,
+    "action": "تتوالى المحن: تنقطع عنه أسباب رزقه، فيضع حقيبة أوراقه على الطاولة ويتنفس بعمق دون أن يتراجع عن صبره.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "ابتلاه. فإذا صبر اصطفاه. فإن رضي بالابتلاء سبحان الله اجتباه ثم"
+   },
+   {
+    "i": 2,
+    "offscreen": false,
+    "action": "يمشي الرجل في الشارع بخطوات ثابتة نحو المسجد، ثم يدخل ويأخذ مكانه في الصف الأول بين المصلين، وقد صار معروفا بالصبر والرضا.",
+    "turns": [],
+    "motion": [
+     {
+      "id": "abd",
+      "verb": "enter"
+     }
+    ],
+    "world": "imagined",
+    "text": "صار من المجتبين والمصطفين الأخيار. الملائكة ما يزال العبد"
+   },
+   {
+    "i": 3,
+    "offscreen": false,
+    "action": "تعود البلايا الصغيرة واحدة تلو الأخرى، فيحمل سلة ثقيلة ثم يضعها على الأرض ويمسح عرقه، وفي دفتر قديم يشطب بقلمه سطورا من الديون والهموم، كأنها تسقط عنه شيئا فشيئا.",
+    "turns": [],
+    "motion": [],
+    "world": "imagined",
+    "text": "تأتيه البلايا فتكفر عنه من سيئة إلى أن تبقى له ذنوب كالذر، شوية."
+   },
+   {
+    "i": 4,
+    "offscreen": false,
+    "action": "يشتد المرض في الغرفة الهادئة، فيستلقي على فراشه وأهله حوله يمسحون جبينه، ثم يغمض عينيه بسكينة، ويطوى الغطاء الأبيض بعناية على جسد صار خفيفا من الذنوب.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "فيه ذنوب لسه فاضلة، فيشدد الله عليه سكرات الموت، فيخرج من ذنوبه كيوم ولدته أمه."
+   }
+  ]
+ }
+}
