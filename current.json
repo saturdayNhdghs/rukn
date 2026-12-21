@@ -1,1 +1,1 @@
-{"format":"rukn-progress-1","run":"50909552180","attempt":1,"steps":[{"key":"audio","at":1797891629}],"updated":1797891629}
+{"format":"rukn-progress-1","run":"50909552180","attempt":1,"steps":[{"key":"audio","at":1797891629},{"key":"transcribe","at":1797891649},{"key":"correct","at":1797891651},{"key":"load","at":1797891655},{"key":"script","at":1797891655,"done":0,"total":26}],"updated":1797891655}
