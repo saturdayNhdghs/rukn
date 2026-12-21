@@ -7,7 +7,7 @@
  "source_url": "",
  "style": "toon3d",
  "mascot_outro": false,
- "updated": "2026-12-17T12:20:39Z",
+ "updated": "2026-12-21T11:31:57Z",
  "duration": 91.52,
  "flagged": 0,
  "usage": {
@@ -40,5 +40,6 @@
   "retries": 0,
   "other": 0.0103
  },
- "cine_why": ""
+ "cine_why": "",
+ "day": "2026-12-21"
 }
