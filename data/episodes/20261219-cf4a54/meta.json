@@ -12,5 +12,6 @@
  "error": "ملف الصوت مفقود. لو المقطع مرفوع منك، ارفعه مرة ثانية.",
  "failed_action": "replan",
  "retries": 0,
- "updated": "2026-12-20T13:42:13Z"
+ "updated": "2026-12-20T13:42:13Z",
+ "deleted": true
 }
