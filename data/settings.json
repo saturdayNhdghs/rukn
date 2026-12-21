@@ -25,5 +25,6 @@
   "profile": "full"
  },
  "quality_3d": "max",
- "creative_scenes": true
+ "creative_scenes": true,
+ "narrator": "eleven"
 }
