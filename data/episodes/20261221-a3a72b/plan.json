@@ -1,0 +1,2115 @@
+{
+ "title": "أبو العتاهية وقصر الزهراء",
+ "description": "بنى هارون الرشيد قصرًا لم يُرَ مثله، ودعا إليه الشعراء. فماذا قال الشاعر الصامت في يوم الافتتاح؟",
+ "era": "old",
+ "tags": [
+  "هارون الرشيد",
+  "أبو العتاهية",
+  "قصص وعبر",
+  "الزهد",
+  "قصر الزهراء"
+ ],
+ "lesson": "لا تغرنك زينة الدنيا، فالموت يأتي على الجميع.",
+ "characters": {
+  "harun": {
+   "name": "هارون الرشيد",
+   "type": "light",
+   "skin": "tan",
+   "top": "#6a1b9a",
+   "bottom": "#4a148c",
+   "pattern": "plain",
+   "head": "turban",
+   "head_color": "#f5f5f5",
+   "extras": [
+    "beard",
+    "crown"
+   ]
+  },
+  "abu_atahiya": {
+   "name": "أبو العتاهية",
+   "type": "old_man",
+   "skin": "brown",
+   "top": "#455a64",
+   "bottom": "#37474f",
+   "pattern": "plain",
+   "head": "scarf",
+   "head_color": "#8d6e63",
+   "extras": [
+    "beard"
+   ]
+  },
+  "poets": {
+   "name": "الشعراء",
+   "type": "man",
+   "skin": "dark",
+   "top": "#2e7d32",
+   "bottom": "#1b5e20",
+   "pattern": "stripes",
+   "head": "beanie",
+   "head_color": "#c62828",
+   "extras": [
+    "mustache"
+   ]
+  },
+  "courtiers": {
+   "name": "الحاضرون",
+   "type": "man",
+   "skin": "light",
+   "top": "#f9a825",
+   "bottom": "#e65100",
+   "pattern": "plain",
+   "head": "ghutra",
+   "head_color": "#eeeeee",
+   "extras": [
+    "beard"
+   ]
+  }
+ },
+ "speakers": [
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "courtiers",
+  "abu_atahiya",
+  "abu_atahiya",
+  "harun",
+  "abu_atahiya",
+  "abu_atahiya",
+  "narrator",
+  "narrator",
+  "courtiers",
+  "courtiers",
+  "harun",
+  "harun"
+ ],
+ "scenes": [
+  {
+   "from": 0,
+   "bg": "garden",
+   "night": false,
+   "dream": false,
+   "camera": "close",
+   "focus": "courtiers",
+   "actors": [
+    {
+     "id": "courtiers",
+     "x": 0.5,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "raise",
+     "expr": "sparkle",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "palm",
+     "x": 0.2,
+     "at": 0.0
+    },
+    {
+     "type": "chest",
+     "x": 0.8,
+     "at": 0.0
+    },
+    {
+     "type": "star",
+     "x": 0.3,
+     "at": 0.0,
+     "y": 0.3,
+     "until": 0.6
+    },
+    {
+     "type": "coins",
+     "x": 0.7,
+     "at": 0.0,
+     "until": 0.7
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "shimmer-medium-sparkle",
+     "at": 0.05
+    }
+   ],
+   "changes": [
+    {
+     "id": "courtiers",
+     "at": 0.6,
+     "expr": "normal",
+     "arms": "rest"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 1,
+   "bg": "market",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "courtiers",
+     "x": 0.6,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "sparkle",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "lamp",
+     "x": 0.25,
+     "at": 0.0
+    },
+    {
+     "type": "star",
+     "x": 0.4,
+     "at": 0.0,
+     "y": 0.3,
+     "until": 0.5
+    },
+    {
+     "type": "question",
+     "on": "courtiers",
+     "at": 0.55
+    }
+   ],
+   "effects": [
+    {
+     "type": "shake",
+     "at": 0.5,
+     "until": 0.8
+    }
+   ],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "courtiers",
+     "at": 0.5,
+     "expr": "surprised",
+     "arms": "raise"
+    }
+   ],
+   "dialogue": [],
+   "cut": true
+  },
+  {
+   "from": 2,
+   "bg": "palace",
+   "night": false,
+   "dream": true,
+   "camera": "close",
+   "focus": "harun",
+   "actors": [
+    {
+     "id": "harun",
+     "x": 0.5,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "think",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "scroll",
+     "x": 0.75,
+     "at": 0.0
+    },
+    {
+     "type": "throne",
+     "x": 0.2,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "whoosh-slow-medium",
+     "at": 0.05
+    }
+   ],
+   "changes": [
+    {
+     "id": "harun",
+     "at": 0.6,
+     "expr": "sparkle",
+     "arms": "point"
+    }
+   ],
+   "dialogue": [],
+   "cut": true
+  },
+  {
+   "from": 3,
+   "bg": "street",
+   "night": false,
+   "dream": true,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "courtiers",
+     "x": [
+      0.25,
+      0.4
+     ],
+     "pose": "stand",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "normal",
+     "enter": "left",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.0,
+      0.6
+     ],
+     "copies": 3
+    },
+    {
+     "id": "harun",
+     "x": 0.8,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "cross",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "table",
+     "x": 0.55,
+     "at": 0.0
+    },
+    {
+     "type": "sack",
+     "x": 0.6,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "foley-wood-touch",
+     "at": 0.3
+    }
+   ],
+   "changes": [],
+   "dialogue": [],
+   "cut": true
+  },
+  {
+   "from": 4,
+   "bg": "garden",
+   "night": false,
+   "dream": true,
+   "camera": "two",
+   "actors": [
+    {
+     "id": "courtiers",
+     "x": 0.35,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "raise",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "copies": 3
+    },
+    {
+     "id": "harun",
+     "x": 0.8,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "cross",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "palm",
+     "x": 0.12,
+     "at": 0.0
+    },
+    {
+     "type": "exclaim",
+     "on": "courtiers",
+     "at": 0.3
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "cinematic-drum-big",
+     "at": 0.05
+    }
+   ],
+   "changes": [],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 5,
+   "bg": "street",
+   "night": false,
+   "dream": true,
+   "camera": "two",
+   "actors": [
+    {
+     "id": "courtiers",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "think",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "copies": 2
+    },
+    {
+     "id": "poets",
+     "x": 0.7,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "cheeks",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "thought",
+     "on": "courtiers",
+     "at": 0.2,
+     "icon": "house",
+     "until": 0.8
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "poets",
+     "at": 0.6,
+     "expr": "sparkle",
+     "arms": "raise"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 6,
+   "bg": "palace",
+   "night": false,
+   "dream": true,
+   "camera": "pan",
+   "actors": [],
+   "props": [
+    {
+     "type": "lamp",
+     "x": 0.2,
+     "at": 0.0
+    },
+    {
+     "type": "table",
+     "x": 0.5,
+     "at": 0.0
+    },
+    {
+     "type": "palm",
+     "x": 0.8,
+     "at": 0.0
+    },
+    {
+     "type": "door",
+     "x": 0.95,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "swish-medium",
+     "at": 0.1
+    }
+   ],
+   "changes": [],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 7,
+   "bg": "street",
+   "night": false,
+   "dream": true,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "harun",
+     "x": 0.4,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "cross",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "door",
+     "x": 0.7,
+     "at": 0.0,
+     "scale": 1.3
+    },
+    {
+     "type": "palm",
+     "x": 0.15,
+     "at": 0.0
+    },
+    {
+     "type": "star",
+     "x": 0.8,
+     "at": 0.0,
+     "y": 0.3
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "harun",
+     "at": 0.5,
+     "expr": "sparkle",
+     "arms": "point"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 8,
+   "bg": "street",
+   "night": false,
+   "dream": true,
+   "camera": "close",
+   "actors": [
+    {
+     "id": "harun",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "door",
+     "x": 0.7,
+     "at": 0.0,
+     "scale": 1.4
+    },
+    {
+     "type": "star",
+     "x": 0.75,
+     "at": 0.6,
+     "y": 0.3,
+     "until": 1.0
+    }
+   ],
+   "effects": [
+    {
+     "type": "door_open",
+     "at": 0.2,
+     "until": 0.8
+    }
+   ],
+   "sfx": [
+    {
+     "id": "mechanical-lock-heavy",
+     "at": 0.15
+    },
+    {
+     "id": "shimmer-medium-sparkle",
+     "at": 0.6
+    }
+   ],
+   "changes": [
+    {
+     "id": "",
+     "at": 0.5,
+     "camera": "wide",
+     "focus": "harun"
+    },
+    {
+     "id": "harun",
+     "at": 0.6,
+     "expr": "sparkle"
+    }
+   ],
+   "focus": "harun",
+   "dialogue": [],
+   "cut": true
+  },
+  {
+   "from": 9,
+   "bg": "palace",
+   "night": false,
+   "dream": true,
+   "camera": "pan",
+   "actors": [
+    {
+     "id": "poets",
+     "x": [
+      0.44000000000000006,
+      0.585
+     ],
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "happy",
+     "enter": "left",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.0,
+      0.7
+     ]
+    },
+    {
+     "id": "courtiers",
+     "x": [
+      0.12000000000000002,
+      0.265
+     ],
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "happy",
+     "enter": "left",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.1,
+      0.8
+     ],
+     "copies": 3
+    }
+   ],
+   "props": [
+    {
+     "type": "lamp",
+     "x": 0.8,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "foley-fabric-slide",
+     "at": 0.2
+    }
+   ],
+   "changes": [],
+   "focus": "poets",
+   "dialogue": [],
+   "cut": true
+  },
+  {
+   "from": 10,
+   "bg": "palace",
+   "night": false,
+   "dream": true,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "courtiers",
+     "x": [
+      0.3,
+      0.6
+     ],
+     "pose": "stand",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.0,
+      0.7
+     ],
+     "copies": 2
+    }
+   ],
+   "props": [
+    {
+     "type": "lamp",
+     "x": 0.2,
+     "at": 0.0,
+     "y": 0.3
+    },
+    {
+     "type": "lamp",
+     "x": 0.8,
+     "at": 0.0,
+     "y": 0.3
+    },
+    {
+     "type": "table",
+     "x": 0.7,
+     "at": 0.0
+    },
+    {
+     "type": "food",
+     "x": 0.7,
+     "at": 0.0,
+     "y": 0.55
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "celebration-popper",
+     "at": 0.5
+    }
+   ],
+   "changes": [],
+   "dialogue": [],
+   "cut": true
+  },
+  {
+   "from": 11,
+   "bg": "palace",
+   "night": false,
+   "dream": true,
+   "camera": "two",
+   "actors": [
+    {
+     "id": "harun",
+     "x": 0.5,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "chair"
+    },
+    {
+     "id": "courtiers",
+     "x": 0.2,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "sparkle",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "copies": 3
+    }
+   ],
+   "props": [
+    {
+     "type": "throne",
+     "x": 0.55,
+     "at": 0.0
+    },
+    {
+     "type": "lamp",
+     "x": 0.85,
+     "at": 0.0,
+     "y": 0.3
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "cinematic-drum-big",
+     "at": 0.5
+    }
+   ],
+   "changes": [
+    {
+     "id": "courtiers",
+     "at": 0.5,
+     "expr": "surprised",
+     "arms": "raise"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 12,
+   "bg": "palace",
+   "night": false,
+   "dream": true,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "harun",
+     "x": 0.5,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "chair"
+    },
+    {
+     "id": "poets",
+     "x": 0.2,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "copies": 2
+    },
+    {
+     "id": "abu_atahiya",
+     "x": [
+      0.85,
+      0.75
+     ],
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "right",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.0,
+      0.5
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "throne",
+     "x": 0.55,
+     "at": 0.0
+    },
+    {
+     "type": "lamp",
+     "x": 0.85,
+     "at": 0.0,
+     "y": 0.3
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "abu_atahiya",
+     "at": 0.6,
+     "pose": "sit",
+     "seat": "stool"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 13,
+   "bg": "palace",
+   "night": false,
+   "dream": true,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "harun",
+     "x": 0.5,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "chair"
+    },
+    {
+     "id": "poets",
+     "x": [
+      0.2,
+      0.3
+     ],
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.0,
+      0.5
+     ],
+     "copies": 2
+    },
+    {
+     "id": "abu_atahiya",
+     "x": 0.8,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "lap",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "stool"
+    }
+   ],
+   "props": [
+    {
+     "type": "throne",
+     "x": 0.55,
+     "at": 0.0
+    },
+    {
+     "type": "lamp",
+     "x": 0.85,
+     "at": 0.0,
+     "y": 0.3
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "",
+     "at": 0.3,
+     "camera": "wide",
+     "focus": "harun"
+    },
+    {
+     "id": "harun",
+     "at": 0.3,
+     "arms": "rest"
+    },
+    {
+     "id": "",
+     "at": 0.6,
+     "camera": "close",
+     "focus": "abu_atahiya"
+    },
+    {
+     "id": "abu_atahiya",
+     "at": 0.75,
+     "expr": "sad"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 14,
+   "bg": "palace",
+   "night": false,
+   "dream": true,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "courtiers",
+     "x": 0.22,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "talk",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "copies": 2
+    },
+    {
+     "id": "harun",
+     "x": 0.5,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "chair"
+    },
+    {
+     "id": "abu_atahiya",
+     "x": 0.8,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "lap",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "stool"
+    }
+   ],
+   "props": [
+    {
+     "type": "throne",
+     "x": 0.55,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "abu_atahiya",
+     "at": 0.55,
+     "expr": "normal",
+     "arms": "rest",
+     "pose": "stand"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "courtiers",
+     "quote": "يا أبا العتاهية، قل",
+     "start": 42.2255,
+     "end": 44.4
+    }
+   ],
+   "cut": false
+  },
+  {
+   "from": 15,
+   "bg": "palace",
+   "night": false,
+   "dream": true,
+   "camera": "pan",
+   "focus": "abu_atahiya",
+   "actors": [
+    {
+     "id": "abu_atahiya",
+     "x": [
+      0.25,
+      0.35
+     ],
+     "pose": "stand",
+     "facing": "right",
+     "arms": "talk",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.0,
+      0.8
+     ]
+    },
+    {
+     "id": "harun",
+     "x": 0.65,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "chair"
+    }
+   ],
+   "props": [
+    {
+     "type": "throne",
+     "x": 0.7,
+     "at": 0.0
+    },
+    {
+     "type": "lamp",
+     "x": 0.9,
+     "at": 0.0,
+     "y": 0.3
+    },
+    {
+     "type": "lamp",
+     "x": 0.1,
+     "at": 0.0,
+     "y": 0.3
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "at": 0.5,
+     "camera": "wide"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "abu_atahiya",
+     "quote": "عش ما بدا لك سالمًا في ظل شاهقة القصور",
+     "start": 45.0838,
+     "end": 50.44
+    }
+   ],
+   "cut": false
+  },
+  {
+   "from": 16,
+   "bg": "palace",
+   "night": false,
+   "dream": true,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "abu_atahiya",
+     "x": 0.15,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "talk",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "courtiers",
+     "x": [
+      0.3,
+      0.42
+     ],
+     "pose": "stand",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "normal",
+     "enter": "left",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.0,
+      0.5
+     ],
+     "copies": 1
+    },
+    {
+     "id": "harun",
+     "x": 0.75,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "chair"
+    }
+   ],
+   "props": [
+    {
+     "type": "throne",
+     "x": 0.8,
+     "at": 0.0
+    },
+    {
+     "type": "table",
+     "x": 0.55,
+     "at": 0.0
+    },
+    {
+     "type": "food",
+     "x": 0.51,
+     "at": 0.1,
+     "y": 0.62
+    },
+    {
+     "type": "tea",
+     "x": 0.59,
+     "at": 0.4,
+     "y": 0.62
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "shimmer-medium-sparkle",
+     "at": 0.4
+    }
+   ],
+   "changes": [],
+   "dialogue": [
+    {
+     "who": "abu_atahiya",
+     "quote": "يُسعى عليك بما اشتهيت لدى الرواح وفي البكور",
+     "start": 50.44,
+     "end": 54.36
+    }
+   ],
+   "cut": false
+  },
+  {
+   "from": 17,
+   "bg": "palace",
+   "night": false,
+   "dream": true,
+   "camera": "close",
+   "focus": "harun",
+   "actors": [
+    {
+     "id": "harun",
+     "x": 0.55,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "raise",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "chair"
+    },
+    {
+     "id": "courtiers",
+     "x": 0.2,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "copies": 2
+    }
+   ],
+   "props": [
+    {
+     "type": "throne",
+     "x": 0.6,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "",
+     "at": 0.6,
+     "camera": "wide"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "harun",
+     "quote": "نعم نعم",
+     "start": 56.08,
+     "end": 56.74
+    }
+   ],
+   "cut": true
+  },
+  {
+   "from": 18,
+   "bg": "palace",
+   "night": false,
+   "dream": true,
+   "camera": "two",
+   "actors": [
+    {
+     "id": "abu_atahiya",
+     "x": 0.28,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "talk",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "harun",
+     "x": 0.65,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "chair"
+    }
+   ],
+   "props": [
+    {
+     "type": "throne",
+     "x": 0.7,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "bass-rumble-medium",
+     "at": 0.2
+    }
+   ],
+   "changes": [
+    {
+     "id": "harun",
+     "at": 0.5,
+     "expr": "surprised"
+    },
+    {
+     "at": 0.5,
+     "camera": "close",
+     "focus": "abu_atahiya"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "abu_atahiya",
+     "quote": "فإذا النفوس تقعقعت في ظل حشرجة الصدور",
+     "start": 57.96,
+     "end": 63.36
+    }
+   ],
+   "cut": true
+  },
+  {
+   "from": 19,
+   "bg": "palace",
+   "night": false,
+   "dream": true,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "courtiers",
+     "x": 0.15,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "copies": 1
+    },
+    {
+     "id": "abu_atahiya",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "talk",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "harun",
+     "x": 0.68,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "chair"
+    }
+   ],
+   "props": [
+    {
+     "type": "throne",
+     "x": 0.73,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "",
+     "at": 0.6,
+     "camera": "close",
+     "focus": "abu_atahiya"
+    },
+    {
+     "id": "harun",
+     "at": 0.65,
+     "expr": "sad",
+     "arms": "lap"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "abu_atahiya",
+     "quote": "فهناك تعلم جاهدًا ما كنت إلا في غرور",
+     "start": 63.36,
+     "end": 67.1
+    }
+   ],
+   "cut": false
+  },
+  {
+   "from": 20,
+   "bg": "palace",
+   "night": false,
+   "dream": true,
+   "camera": "close",
+   "focus": "harun",
+   "actors": [
+    {
+     "id": "harun",
+     "x": 0.5,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "lap",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "chair"
+    },
+    {
+     "id": "courtiers",
+     "x": 0.2,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "copies": 2
+    }
+   ],
+   "props": [
+    {
+     "type": "throne",
+     "x": 0.55,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "harun",
+     "at": 0.4,
+     "arms": "cheeks"
+    }
+   ],
+   "dialogue": [],
+   "cut": true
+  },
+  {
+   "from": 21,
+   "bg": "palace",
+   "night": false,
+   "dream": true,
+   "camera": "two",
+   "actors": [
+    {
+     "id": "courtiers",
+     "x": 0.25,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "point",
+     "expr": "angry",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "copies": 3
+    },
+    {
+     "id": "abu_atahiya",
+     "x": 0.72,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "exclaim",
+     "on": "courtiers",
+     "at": 0.1,
+     "until": 0.5
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [],
+   "dialogue": [],
+   "cut": true
+  },
+  {
+   "from": 22,
+   "bg": "palace",
+   "night": false,
+   "dream": true,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "courtiers",
+     "x": [
+      0.25,
+      0.42
+     ],
+     "pose": "walk",
+     "facing": "right",
+     "arms": "angry",
+     "expr": "angry",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.0,
+      0.6
+     ],
+     "copies": 2
+    },
+    {
+     "id": "abu_atahiya",
+     "x": 0.72,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": [],
+   "dialogue": [
+    {
+     "who": "courtiers",
+     "quote": "دعاك أمير المؤمنين لتسرّه",
+     "start": 74.8306,
+     "end": 77.36
+    }
+   ],
+   "cut": false
+  },
+  {
+   "from": 23,
+   "bg": "palace",
+   "night": false,
+   "dream": true,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "courtiers",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "angry",
+     "expr": "angry",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "copies": 2
+    },
+    {
+     "id": "abu_atahiya",
+     "x": 0.58,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "harun",
+     "x": 0.85,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "cheeks",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "chair"
+    }
+   ],
+   "props": [
+    {
+     "type": "throne",
+     "x": 0.88,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "",
+     "at": 0.6,
+     "camera": "close",
+     "focus": "courtiers"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "courtiers",
+     "quote": "فغممته وأبكيته",
+     "start": 77.36,
+     "end": 79.12
+    }
+   ],
+   "cut": false
+  },
+  {
+   "from": 24,
+   "bg": "palace",
+   "night": false,
+   "dream": true,
+   "camera": "wide",
+   "focus": "harun",
+   "actors": [
+    {
+     "id": "courtiers",
+     "x": 0.25,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "angry",
+     "expr": "angry",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "copies": 2
+    },
+    {
+     "id": "abu_atahiya",
+     "x": 0.52,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "harun",
+     "x": 0.82,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "cheeks",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "chair"
+    }
+   ],
+   "props": [
+    {
+     "type": "throne",
+     "x": 0.88,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "harun",
+     "at": 0.1,
+     "expr": "sad",
+     "arms": "raise"
+    },
+    {
+     "id": "courtiers",
+     "at": 0.35,
+     "expr": "surprised",
+     "arms": "rest"
+    },
+    {
+     "id": "",
+     "at": 0.55,
+     "camera": "close",
+     "focus": "harun"
+    },
+    {
+     "id": "harun",
+     "at": 0.7,
+     "expr": "normal",
+     "arms": "rest"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "harun",
+     "quote": "دعوه",
+     "start": 81.28,
+     "end": 81.98
+    }
+   ],
+   "cut": false
+  },
+  {
+   "from": 25,
+   "bg": "palace",
+   "night": false,
+   "dream": true,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "courtiers",
+     "x": 0.25,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "lap",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "copies": 2
+    },
+    {
+     "id": "abu_atahiya",
+     "x": 0.52,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "harun",
+     "x": 0.82,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "talk",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "chair"
+    }
+   ],
+   "props": [
+    {
+     "type": "throne",
+     "x": 0.88,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "",
+     "at": 0.3,
+     "camera": "close",
+     "focus": "harun"
+    },
+    {
+     "id": "",
+     "at": 0.7,
+     "camera": "close",
+     "focus": "harun"
+    },
+    {
+     "id": "abu_atahiya",
+     "at": 0.7,
+     "expr": "happy"
+    },
+    {
+     "id": "harun",
+     "at": 0.7,
+     "arms": "rest"
+    },
+    {
+     "id": "",
+     "at": 0.88,
+     "camera": "wide"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "harun",
+     "quote": "فإنه رآنا في غفلة فأحب أن يذكرنا",
+     "start": 82.7,
+     "end": 85.58
+    }
+   ],
+   "cut": false
+  }
+ ],
+ "direction": {
+  "version": 1,
+  "summary": "يبدأ الراوي بتحذير من زينة الدنيا، ثم يحكي أن هارون الرشيد بنى قصر الزهراء ودعا الشعراء إلى افتتاحه. يصمت أبو العتاهية بين المادحين، ثم يُطلب منه الكلام فينشد أبياتًا تبدأ بالنعيم وتنتهي بذكر الموت. يفرح هارون بالبيتين الأولين، فإذا بلغ الإنشاد حشرجة الصدور بكى. يلوم الحاضرون الشاعر، فيدافع هارون عنه لأنه ذكّرهم في وقت غفلة.",
+  "roles": {
+   "harun": "هارون الرشيد، الخليفة صاحب القصر وصاحب الدعوة، يفرح بالمدح ثم يبكي من الموعظة ويحمي الشاعر من لوم الناس",
+   "abu_atahiya": "الشاعر أبو العتاهية، مدعو إلى الافتتاح، يصمت ثم ينشد موعظته أمام الخليفة",
+   "poets": "الشعراء المدعوون، يمدحون القصر قبل أبي العتاهية",
+   "courtiers": "الحاضرون من حاشية الخليفة والناس، يطلبون من أبي العتاهية القول ثم يلومونه"
+  },
+  "beats": [
+   {
+    "i": 0,
+    "offscreen": false,
+    "action": "مشهد دنيوي لامع: أقمشة مذهبة وبساتين وأبنية، ثم يخفت بريقه شيئًا فشيئًا ويظهر غبار على الزينة، تحذيرًا من الاغترار بها",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "كل ما ترى وتشوف، لا تغرنك الدنيا"
+   },
+   {
+    "i": 1,
+    "offscreen": false,
+    "action": "تتلألأ زخارف وأقمشة مبهرجة ثم تتكشف على حقيقتها: زينة خاوية تحركها الريح بلا ثبات",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "بهرج وهوى"
+   },
+   {
+    "i": 2,
+    "offscreen": false,
+    "action": "ينتقل المشهد إلى بغداد العباسية القديمة، ويظهر هارون الرشيد بعظمة الخلافة وهو يتأمل مخطط بناء ضخم",
+    "turns": [],
+    "motion": [],
+    "world": "memory",
+    "text": "هارون الرشيد"
+   },
+   {
+    "i": 3,
+    "offscreen": false,
+    "action": "يرتفع القصر حجرًا فوق حجر، والعمال والبنّاؤون يعملون، وهارون يراقب البناء من بعيد",
+    "turns": [],
+    "motion": [],
+    "world": "memory",
+    "text": "بنى قصرا"
+   },
+   {
+    "i": 4,
+    "offscreen": false,
+    "action": "يكتمل بناء الزهراء بأعمدته وأقواسه، ويقف الناس أمامه مشدوهين",
+    "turns": [],
+    "motion": [],
+    "world": "memory",
+    "text": "لما بنى الزهراء"
+   },
+   {
+    "i": 5,
+    "offscreen": false,
+    "action": "يتأمل الناس القصر ويقارنونه بما رأوه من قبل، ولا يجدون له مثيلًا، ويبدو أعظم من كل بناء عرفوه",
+    "turns": [],
+    "motion": [],
+    "world": "memory",
+    "text": "لم يُعرف قطُّ كان مثله"
+   },
+   {
+    "i": 6,
+    "offscreen": false,
+    "action": "تمر الكاميرا على القاعات والأروقة والنوافير بطولها واتساعها، فلا يشبهها بناء",
+    "turns": [],
+    "motion": [],
+    "world": "memory",
+    "text": "لم يُعرف قصر"
+   },
+   {
+    "i": 7,
+    "offscreen": false,
+    "action": "يظهر الزهراء كاملًا في ضوء النهار، ويقف هارون أمام بابه الكبير شامخًا فخورًا بما بناه",
+    "turns": [],
+    "motion": [],
+    "world": "memory",
+    "text": "كان مثل ذلك الذي بناه هارون الرشيد في الزهراء"
+   },
+   {
+    "i": 8,
+    "offscreen": false,
+    "action": "لقطة قريبة للباب الكبير وهو يُفتح لأول مرة، ويلمع الرخام داخله",
+    "turns": [],
+    "motion": [],
+    "world": "memory",
+    "text": "لما بناها"
+   },
+   {
+    "i": 9,
+    "offscreen": false,
+    "action": "يدخل الشعراء إلى القصر، ويتبعهم الناس بثياب الاحتفال إلى القاعة الكبرى",
+    "turns": [],
+    "motion": [
+     {
+      "id": "poets",
+      "verb": "enter"
+     },
+     {
+      "id": "courtiers",
+      "verb": "enter"
+     }
+    ],
+    "world": "memory",
+    "text": "وفي افتتاح القصر جيء بالشعراء وكذا، والناس"
+   },
+   {
+    "i": 10,
+    "offscreen": false,
+    "action": "تُزيَّن القاعة ليوم الافتتاح، وتُفرش البسط وتُرتَّب المجالس وتُعلَّق القناديل",
+    "turns": [],
+    "motion": [],
+    "world": "memory",
+    "text": "افتتاح"
+   },
+   {
+    "i": 11,
+    "offscreen": false,
+    "action": "يجلس هارون في صدر القاعة، ويحيط به الحشد ويرفعون أبصارهم إلى القصر الذي يليق بخليفة عظيم",
+    "turns": [],
+    "motion": [],
+    "world": "memory",
+    "text": "قصر عظيم لخليفة عظيم"
+   },
+   {
+    "i": 12,
+    "offscreen": false,
+    "action": "يدخل أبو العتاهية بين الشعراء بثياب بسيطة، فيجلس في طرف المجلس بهدوء",
+    "turns": [],
+    "motion": [
+     {
+      "id": "abu_atahiya",
+      "verb": "enter"
+     }
+    ],
+    "world": "memory",
+    "text": "فكان من جملة من حضر من الشعراء أبو العتاهية"
+   },
+   {
+    "i": 13,
+    "offscreen": false,
+    "action": "يقوم الشعراء واحدًا بعد آخر بالمدح، وهارون يبتسم ويصغي، وأبو العتاهية جالس صامت ينظر إلى القصر ثم إلى الأرض",
+    "turns": [],
+    "motion": [],
+    "world": "memory",
+    "text": "فتكلم كل المتكلمين وأبو العتاهية ساكت"
+   },
+   {
+    "i": 14,
+    "offscreen": false,
+    "action": "يلتفت الحاضرون إلى أبي العتاهية ويدعونه إلى الكلام، فيرفع رأسه ببطء وينهض",
+    "turns": [
+     {
+      "who": "courtiers",
+      "quote": "يا أبا العتاهية، قل"
+     }
+    ],
+    "motion": [],
+    "world": "memory",
+    "text": "فقيل له: يا أبا العتاهية، قل"
+   },
+   {
+    "i": 15,
+    "offscreen": false,
+    "action": "يقف أبو العتاهية أمام هارون وينشد، وتمر الكاميرا على ظلال الأعمدة العالية والقاعة الفسيحة التي يصفها بيته",
+    "turns": [
+     {
+      "who": "abu_atahiya",
+      "quote": "عش ما بدا لك سالمًا في ظل شاهقة القصور"
+     }
+    ],
+    "motion": [],
+    "world": "memory",
+    "text": "فقال: عش ما بدا لك سالمًا في ظل شاهقة القصور"
+   },
+   {
+    "i": 16,
+    "offscreen": false,
+    "action": "يدخل الخدم بالطعام والشراب إلى الموائد وأبو العتاهية ينشد، وهارون جالس على كرسيه ينصت راضيًا",
+    "turns": [
+     {
+      "who": "abu_atahiya",
+      "quote": "يُسعى عليك بما اشتهيت لدى الرواح وفي البكور"
+     }
+    ],
+    "motion": [
+     {
+      "id": "courtiers",
+      "verb": "enter"
+     }
+    ],
+    "world": "memory",
+    "text": "يُسعى عليك بما اشتهيت لدى الرواح وفي البكور"
+   },
+   {
+    "i": 17,
+    "offscreen": false,
+    "action": "يهز هارون رأسه فرحًا ويبتسم، والحاضرون يبتسمون معه",
+    "turns": [
+     {
+      "who": "harun",
+      "quote": "نعم نعم"
+     }
+    ],
+    "motion": [],
+    "world": "memory",
+    "text": "وهارون يفرح ويقول: نعم نعم"
+   },
+   {
+    "i": 18,
+    "offscreen": false,
+    "action": "يخفت صوت القاعة وتتغير ملامح أبي العتاهية إلى الجد، ويتجمد ابتسام هارون وهو يسمع ذكر الموت وحشرجة الصدور",
+    "turns": [
+     {
+      "who": "abu_atahiya",
+      "quote": "فإذا النفوس تقعقعت في ظل حشرجة الصدور"
+     }
+    ],
+    "motion": [],
+    "world": "memory",
+    "text": "فقال له: فإذا النفوس تقعقعت في ظل حشرجة الصدور"
+   },
+   {
+    "i": 19,
+    "offscreen": false,
+    "action": "أبو العتاهية يواصل الإنشاد أمام هارون، ثم تقترب الكاميرا من وجه هارون وهو يصغي فيذهب فرحه ويحزن، والحاضرون ساكنون",
+    "turns": [
+     {
+      "who": "abu_atahiya",
+      "quote": "فهناك تعلم جاهدًا ما كنت إلا في غرور"
+     }
+    ],
+    "motion": [],
+    "world": "memory",
+    "text": "فهناك تعلم جاهدًا ما كنت إلا في غرور"
+   },
+   {
+    "i": 20,
+    "offscreen": false,
+    "action": "تترقرق الدموع في عيني هارون ثم يبكي، ويضع يده على وجهه، ويصمت المجلس",
+    "turns": [],
+    "motion": [],
+    "world": "memory",
+    "text": "فبكى هارون"
+   },
+   {
+    "i": 21,
+    "offscreen": false,
+    "action": "يلتفت الحاضرون إلى أبي العتاهية بوجوه غاضبة ويشيرون إليه معاتبين، وهو واقف ساكن",
+    "turns": [],
+    "motion": [],
+    "world": "memory",
+    "text": "ووبّخ الناس أبا العتاهية"
+   },
+   {
+    "i": 22,
+    "offscreen": false,
+    "action": "يتقدم بعض الحاضرين نحو الشاعر ويلومونه لأن الخليفة دعاه ليسرّه",
+    "turns": [
+     {
+      "who": "courtiers",
+      "quote": "دعاك أمير المؤمنين لتسرّه"
+     }
+    ],
+    "motion": [
+     {
+      "id": "courtiers",
+      "verb": "walk"
+     }
+    ],
+    "world": "memory",
+    "text": "قالوا: دعاك أمير المؤمنين لتسرّه"
+   },
+   {
+    "i": 23,
+    "offscreen": false,
+    "action": "يشتد اللوم عليه، وهارون في الخلفية يمسح دمعه والشاعر يقف ثابتًا بلا جواب",
+    "turns": [
+     {
+      "who": "courtiers",
+      "quote": "فغممته وأبكيته"
+     }
+    ],
+    "motion": [],
+    "world": "memory",
+    "text": "فغممته وأبكيته"
+   },
+   {
+    "i": 24,
+    "offscreen": false,
+    "action": "يرفع هارون يده بهدوء ويوقف الحاضرين عن لوم الشاعر. تتوقف الألسن، وعيناه ما زالتا مبللتين بالدمع، ثم يلتفت إليهم بوقار.",
+    "turns": [
+     {
+      "who": "harun",
+      "quote": "دعوه"
+     }
+    ],
+    "motion": [],
+    "world": "memory",
+    "text": "فقال لهم هارون: دعوه"
+   },
+   {
+    "i": 25,
+    "offscreen": false,
+    "action": "ينظر هارون إلى قاعات القصر الفخمة ثم إلى أبي العتاهية بنظرة امتنان حزينة. يخفض الحاضرون رؤوسهم بصمت وقد زال عنهم اللوم، ويرفع الشاعر عينيه بسكينة.",
+    "turns": [
+     {
+      "who": "harun",
+      "quote": "فإنه رآنا في غفلة فأحب أن يذكرنا"
+     }
+    ],
+    "motion": [],
+    "world": "memory",
+    "text": "فإنه رآنا في غفلة فأحب أن يذكرنا"
+   }
+  ]
+ }
+}
