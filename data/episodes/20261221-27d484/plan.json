@@ -1,0 +1,1543 @@
+{
+ "title": "غرير تحت السرير",
+ "description": "كل خميس يخرج ضيف غريب من تحت السرير ليلعب معنا. فماذا يخفي هناك؟",
+ "era": "modern",
+ "tags": [
+  "قصة",
+  "غموض",
+  "غرير العسل",
+  "بوكر",
+  "فضول"
+ ],
+ "lesson": "الفضول قد يكشف ما لا نتوقعه.",
+ "characters": {
+  "rawi": {
+   "name": "الراوي",
+   "type": "man",
+   "skin": "tan",
+   "top": "#3a7bd5",
+   "bottom": "#4a4a4a",
+   "pattern": "plain",
+   "head": "hair",
+   "head_color": "#3b2a20",
+   "extras": []
+  },
+  "gharir": {
+   "name": "الغرير",
+   "type": "big_man",
+   "skin": "dark",
+   "top": "#2b2b2b",
+   "bottom": "#eeeeee",
+   "pattern": "stripes",
+   "head": "cap",
+   "head_color": "#f5f5f5",
+   "extras": [
+    "mustache"
+   ]
+  },
+  "family": {
+   "name": "أهل البيت",
+   "type": "woman",
+   "skin": "light",
+   "top": "#c0392b",
+   "bottom": "#6b3fa0",
+   "pattern": "plain",
+   "head": "scarf",
+   "head_color": "#e8a33d",
+   "extras": []
+  },
+  "gharair_hall": {
+   "name": "غرائر الغرفة السفلية",
+   "type": "boy",
+   "skin": "brown",
+   "top": "#555555",
+   "bottom": "#dddddd",
+   "pattern": "stripes",
+   "head": "beanie",
+   "head_color": "#2e8b57",
+   "extras": [
+    "mustache"
+   ]
+  }
+ },
+ "speakers": [
+  "narrator",
+  "narrator",
+  "narrator",
+  "gharir",
+  "narrator",
+  "narrator",
+  "gharir",
+  "gharir",
+  "gharir",
+  "gharir",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator"
+ ],
+ "scenes": [
+  {
+   "from": 0,
+   "bg": "room",
+   "night": true,
+   "dream": false,
+   "camera": "pan",
+   "focus": "family",
+   "actors": [
+    {
+     "id": "rawi",
+     "x": 0.5499999999999999,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "chair"
+    },
+    {
+     "id": "family",
+     "x": 0.87,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "lap",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "chair",
+     "copies": 1
+    }
+   ],
+   "props": [
+    {
+     "type": "table",
+     "x": 0.45,
+     "at": 0.0
+    },
+    {
+     "type": "tea",
+     "x": 0.45,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "rawi",
+     "at": 0.6,
+     "expr": "sleepy"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 1,
+   "bg": "room",
+   "night": true,
+   "dream": false,
+   "camera": "pan",
+   "focus": "gharir",
+   "actors": [
+    {
+     "id": "gharir",
+     "x": [
+      0.1,
+      0.26
+     ],
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "left",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.2,
+      0.7
+     ]
+    },
+    {
+     "id": "rawi",
+     "x": 0.62,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "chair"
+    },
+    {
+     "id": "family",
+     "x": 0.8,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "lap",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "chair",
+     "copies": 1
+    }
+   ],
+   "props": [
+    {
+     "type": "table",
+     "x": 0.45,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "foley-fabric-slide",
+     "at": 0.2
+    }
+   ],
+   "changes": [],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 2,
+   "bg": "room",
+   "night": true,
+   "dream": false,
+   "camera": "wide",
+   "focus": "gharir",
+   "actors": [
+    {
+     "id": "gharir",
+     "x": 0.26,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "chair"
+    },
+    {
+     "id": "rawi",
+     "x": 0.62,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "give",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "chair"
+    },
+    {
+     "id": "family",
+     "x": 0.8,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "lap",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "chair",
+     "copies": 1
+    }
+   ],
+   "props": [
+    {
+     "type": "table",
+     "x": 0.45,
+     "at": 0.0
+    },
+    {
+     "type": "tea",
+     "x": 0.45,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "gharir",
+     "at": 0.5,
+     "expr": "happy"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 3,
+   "bg": "room",
+   "night": true,
+   "dream": false,
+   "camera": "close",
+   "focus": "gharir",
+   "actors": [
+    {
+     "id": "gharir",
+     "x": 0.26,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "give",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "chair"
+    },
+    {
+     "id": "rawi",
+     "x": 0.62,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "chair"
+    },
+    {
+     "id": "family",
+     "x": 0.8,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "lap",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "chair",
+     "copies": 1
+    }
+   ],
+   "props": [
+    {
+     "type": "table",
+     "x": 0.45,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "props-page-turn",
+     "at": 0.3
+    }
+   ],
+   "changes": [
+    {
+     "id": "rawi",
+     "at": 0.6,
+     "expr": "happy"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "gharir",
+     "quote": "يلا، بوكر؟",
+     "start": 10.1389,
+     "end": 11.3773
+    }
+   ],
+   "cut": true
+  },
+  {
+   "from": 4,
+   "bg": "room",
+   "night": true,
+   "dream": false,
+   "camera": "close",
+   "focus": "gharir",
+   "actors": [
+    {
+     "id": "gharir",
+     "x": 0.4,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "chair"
+    },
+    {
+     "id": "rawi",
+     "x": 0.7,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "lap",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "chair"
+    }
+   ],
+   "props": [
+    {
+     "type": "table",
+     "x": 0.5,
+     "at": 0.0
+    }
+   ],
+   "effects": [
+    {
+     "type": "shake",
+     "at": 0.55,
+     "until": 0.8
+    }
+   ],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "gharir",
+     "at": 0.5,
+     "expr": "angry",
+     "extras": [
+      "sweat"
+     ]
+    },
+    {
+     "id": "",
+     "at": 0.7,
+     "camera": "two",
+     "focus": "gharir"
+    }
+   ],
+   "dialogue": [],
+   "cut": true
+  },
+  {
+   "from": 5,
+   "bg": "room",
+   "night": true,
+   "dream": false,
+   "camera": "two",
+   "focus": "family",
+   "actors": [
+    {
+     "id": "gharir",
+     "x": 0.26,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "chair"
+    },
+    {
+     "id": "family",
+     "x": 0.7,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "raise",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "chair",
+     "copies": 1
+    }
+   ],
+   "props": [
+    {
+     "type": "table",
+     "x": 0.45,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "impact-medium-firm",
+     "at": 0.2
+    }
+   ],
+   "changes": [
+    {
+     "id": "gharir",
+     "at": 0.6,
+     "expr": "sad",
+     "arms": "lap"
+    }
+   ],
+   "dialogue": [],
+   "cut": true
+  },
+  {
+   "from": 6,
+   "bg": "room",
+   "night": true,
+   "dream": false,
+   "camera": "close",
+   "focus": "gharir",
+   "actors": [
+    {
+     "id": "gharir",
+     "x": 0.26,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "give",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "chair"
+    },
+    {
+     "id": "family",
+     "x": 0.7,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "sparkle",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "chair",
+     "copies": 1
+    }
+   ],
+   "props": [
+    {
+     "type": "table",
+     "x": 0.45,
+     "at": 0.0
+    },
+    {
+     "type": "coins",
+     "x": 0.5,
+     "at": 0.3,
+     "y": 0.7
+    },
+    {
+     "type": "lamp",
+     "x": 0.45,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "money-coins-pour",
+     "at": 0.3
+    }
+   ],
+   "changes": [
+    {
+     "id": "",
+     "at": 0.6,
+     "camera": "two",
+     "focus": "gharir"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "gharir",
+     "quote": "حظ الشاطر",
+     "start": 23.3218,
+     "end": 24.1783
+    }
+   ],
+   "cut": true
+  },
+  {
+   "from": 7,
+   "bg": "room",
+   "night": true,
+   "dream": false,
+   "camera": "wide",
+   "focus": "gharir",
+   "actors": [
+    {
+     "id": "gharir",
+     "x": [
+      0.5,
+      0.3
+     ],
+     "pose": "stand",
+     "facing": "left",
+     "arms": "point",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.1,
+      0.6
+     ]
+    },
+    {
+     "id": "rawi",
+     "x": 0.65,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "chair"
+    },
+    {
+     "id": "family",
+     "x": 0.82,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "lap",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "chair",
+     "copies": 1
+    }
+   ],
+   "props": [
+    {
+     "type": "table",
+     "x": 0.5,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "time-clock",
+     "at": 0.1
+    }
+   ],
+   "changes": [
+    {
+     "id": "",
+     "at": 0.65,
+     "camera": "wide"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "gharir",
+     "quote": "إذا غادرت،",
+     "start": 28.5995,
+     "end": 29.4907
+    }
+   ],
+   "cut": true
+  },
+  {
+   "from": 8,
+   "bg": "room",
+   "night": true,
+   "dream": false,
+   "camera": "close",
+   "focus": "gharir",
+   "actors": [
+    {
+     "id": "gharir",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "point",
+     "expr": "angry",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "rawi",
+     "x": 0.65,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "chair"
+    },
+    {
+     "id": "family",
+     "x": 0.82,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "lap",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "chair",
+     "copies": 1
+    }
+   ],
+   "props": [
+    {
+     "type": "table",
+     "x": 0.5,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "bass-rumble-medium",
+     "at": 0.4
+    }
+   ],
+   "changes": [
+    {
+     "id": "gharir",
+     "at": 0.5,
+     "facing": "right"
+    },
+    {
+     "id": "",
+     "at": 0.5,
+     "camera": "wide",
+     "focus": "gharir"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "gharir",
+     "quote": "لا تنظروا تحت السرير.",
+     "start": 29.6759,
+     "end": 31.3542
+    }
+   ],
+   "cut": true
+  },
+  {
+   "from": 9,
+   "bg": "room",
+   "night": true,
+   "dream": false,
+   "camera": "close",
+   "focus": "gharir",
+   "actors": [
+    {
+     "id": "gharir",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "point",
+     "expr": "angry",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "rawi",
+     "x": 0.62,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "scared",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "chair"
+    },
+    {
+     "id": "family",
+     "x": 0.82,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "lap",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "chair",
+     "copies": 1
+    }
+   ],
+   "props": [
+    {
+     "type": "table",
+     "x": 0.5,
+     "at": 0.0
+    },
+    {
+     "type": "thought",
+     "on": "rawi",
+     "at": 0.65,
+     "icon": "question"
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "time-clock",
+     "at": 0.55
+    }
+   ],
+   "changes": [
+    {
+     "id": "family",
+     "at": 0.55,
+     "hide": true
+    },
+    {
+     "id": "rawi",
+     "at": 0.6,
+     "expr": "surprised",
+     "arms": "think"
+    },
+    {
+     "id": "",
+     "at": 0.7,
+     "camera": "close",
+     "focus": "rawi"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "gharir",
+     "quote": "أبدا",
+     "start": 32.1643,
+     "end": 32.7315
+    }
+   ],
+   "cut": true
+  },
+  {
+   "from": 10,
+   "bg": "room",
+   "night": true,
+   "dream": false,
+   "camera": "wide",
+   "focus": "rawi",
+   "actors": [
+    {
+     "id": "rawi",
+     "x": 0.55,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "cross",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "gharir",
+     "x": [
+      0.3,
+      0.12
+     ],
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "left",
+     "extras": [],
+     "move": [
+      0.3,
+      0.8
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "table",
+     "x": 0.7,
+     "at": 0.0
+    },
+    {
+     "type": "question",
+     "on": "rawi",
+     "at": 0.7
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "foley-fabric-slide",
+     "at": 0.4
+    }
+   ],
+   "changes": [
+    {
+     "id": "rawi",
+     "at": 0.7,
+     "expr": "surprised",
+     "arms": "think"
+    }
+   ],
+   "dialogue": [],
+   "cut": true
+  },
+  {
+   "from": 11,
+   "bg": "room",
+   "night": true,
+   "dream": false,
+   "camera": "wide",
+   "focus": "rawi",
+   "actors": [
+    {
+     "id": "rawi",
+     "x": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "sneak",
+     "expr": "scared",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "question",
+     "on": "rawi",
+     "at": 0.6
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "foley-fabric-slide",
+     "at": 0.15
+    },
+    {
+     "id": "riser-2s-soft",
+     "at": 0.65
+    }
+   ],
+   "changes": [
+    {
+     "id": "",
+     "at": 0.45,
+     "camera": "close",
+     "focus": "rawi"
+    },
+    {
+     "id": "rawi",
+     "at": 0.55,
+     "expr": "surprised",
+     "arms": "hold",
+     "extras": [
+      "sweat"
+     ]
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 12,
+   "bg": "palace",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "focus": "rawi",
+   "actors": [
+    {
+     "id": "rawi",
+     "x": 0.7,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "raise",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "scale": 0.8
+    }
+   ],
+   "props": [
+    {
+     "type": "lamp",
+     "x": 0.3,
+     "at": 0.0,
+     "y": 0.3,
+     "scale": 1.4
+    },
+    {
+     "type": "lamp",
+     "x": 0.55,
+     "at": 0.0,
+     "y": 0.3,
+     "scale": 1.4
+    },
+    {
+     "type": "exclaim",
+     "on": "rawi",
+     "at": 0.3
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "shimmer-medium-sparkle",
+     "at": 0.2
+    }
+   ],
+   "changes": [
+    {
+     "id": "",
+     "at": 0.5,
+     "camera": "close",
+     "focus": "rawi"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 13,
+   "bg": "palace",
+   "night": false,
+   "dream": false,
+   "camera": "pan",
+   "focus": "gharair_hall",
+   "actors": [
+    {
+     "id": "gharair_hall",
+     "x": 0.4,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "raise",
+     "expr": "angry",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "stool",
+     "copies": 4
+    }
+   ],
+   "props": [
+    {
+     "type": "table",
+     "x": 0.5,
+     "at": 0.0
+    },
+    {
+     "type": "coins",
+     "x": 0.58,
+     "at": 0.0,
+     "scale": 0.7
+    },
+    {
+     "type": "lamp",
+     "x": 0.5,
+     "at": 0.0,
+     "y": 0.3,
+     "scale": 1.5
+    }
+   ],
+   "effects": [
+    {
+     "type": "shake",
+     "at": 0.2,
+     "until": 0.8
+    }
+   ],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "gharair_hall",
+     "at": 0.5,
+     "expr": "happy",
+     "arms": "rest"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 14,
+   "bg": "palace",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "focus": "rawi",
+   "actors": [
+    {
+     "id": "rawi",
+     "x": 0.5,
+     "pose": "lie",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "lamp",
+     "x": 0.5,
+     "at": 0.0,
+     "y": 0.3,
+     "scale": 1.3
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "cinematic-drum-big",
+     "at": 0.4
+    }
+   ],
+   "changes": [
+    {
+     "id": "rawi",
+     "at": 0.6,
+     "expr": "scared",
+     "extras": [
+      "sweat"
+     ]
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 15,
+   "bg": "palace",
+   "night": false,
+   "dream": false,
+   "camera": "two",
+   "focus": "rawi",
+   "actors": [
+    {
+     "id": "gharair_hall",
+     "x": 0.25,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "raise",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "stool",
+     "copies": 2
+    },
+    {
+     "id": "rawi",
+     "x": 0.7,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "hold",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "scroll",
+     "x": 0.45,
+     "at": 0.0,
+     "y": 0.45,
+     "scale": 1.2
+    },
+    {
+     "type": "table",
+     "x": 0.2,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "props-page-turn",
+     "at": 0.1
+    }
+   ],
+   "changes": [
+    {
+     "id": "rawi",
+     "at": 0.4,
+     "expr": "scared",
+     "extras": [
+      "sweat"
+     ]
+    },
+    {
+     "at": 0.5,
+     "camera": "close",
+     "focus": "rawi"
+    },
+    {
+     "id": "rawi",
+     "at": 0.75,
+     "expr": "surprised"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 16,
+   "bg": "palace",
+   "night": false,
+   "dream": false,
+   "camera": "close",
+   "focus": "gharair_hall",
+   "actors": [
+    {
+     "id": "gharair_hall",
+     "x": 0.45,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "give",
+     "expr": "sparkle",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "stool",
+     "copies": 2
+    }
+   ],
+   "props": [
+    {
+     "type": "table",
+     "x": 0.6,
+     "at": 0.0
+    },
+    {
+     "type": "coins",
+     "x": 0.6,
+     "at": 0.0,
+     "y": 0.55,
+     "scale": 0.8
+    },
+    {
+     "type": "money_bag",
+     "x": 0.78,
+     "at": 0.5,
+     "scale": 0.7
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "money-coins-pour",
+     "at": 0.55
+    }
+   ],
+   "changes": [
+    {
+     "id": "gharair_hall",
+     "at": 0.5,
+     "expr": "happy",
+     "arms": "hold"
+    }
+   ],
+   "dialogue": [],
+   "cut": true
+  },
+  {
+   "from": 17,
+   "bg": "palace",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "focus": "rawi",
+   "actors": [
+    {
+     "id": "gharair_hall",
+     "x": 0.25,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "raise",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "stool",
+     "copies": 2
+    },
+    {
+     "id": "rawi",
+     "x": 0.7,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "lap",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "stool"
+    }
+   ],
+   "props": [
+    {
+     "type": "table",
+     "x": 0.2,
+     "at": 0.0
+    },
+    {
+     "type": "scroll",
+     "x": 0.5,
+     "at": 0.0,
+     "y": 0.45,
+     "scale": 1.1
+    },
+    {
+     "type": "exclaim",
+     "on": "rawi",
+     "at": 0.5
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "boom-hit-soft",
+     "at": 0.5
+    }
+   ],
+   "changes": [
+    {
+     "id": "rawi",
+     "at": 0.3,
+     "expr": "scared",
+     "extras": [
+      "sweat"
+     ]
+    },
+    {
+     "id": "rawi",
+     "at": 0.7,
+     "expr": "surprised",
+     "arms": "cheeks"
+    }
+   ],
+   "dialogue": [],
+   "cut": true
+  }
+ ],
+ "direction": {
+  "version": 1,
+  "summary": "كل خميس يخرج من تحت سرير البيت مخلوق يشبه غرير العسل، فيشرب القهوة ويلعب البوكر مع أهل البيت ويدفع ثلاثة دنانير ذهبية كلما خسر، ويشترط ألا ينظر أحد تحت السرير. يغلبُ الفضول الراوي ذات خميس فينظر بعد مغادرته، فيجد غرفة واسعة مضاءة بالثريات فيها عشرات الغرائر تلعب البوكر. وعلى جدارها صورة له، وتحتها لوحة تكشف أن الغرائر تخسر عمدا حتى لا يعرف أحد أنها هي التي تملك المنزل. ينقطع النص عند صدمة الراوي.",
+  "roles": {
+   "rawi": "الراوي، صاحب البيت، يلعب البوكر مع المخلوق كل خميس ثم يغلبه الفضول فينظر تحت السرير",
+   "gharir": "المخلوق الشبيه بغرير العسل، يخرج من تحت السرير كل خميس، يلعب بجدية ويدفع الدنانير عند الخسارة ويشترط ألا ينظر أحد تحت السرير",
+   "family": "أهل البيت، يجلسون مع الراوي حول طاولة اللعب ويلعبون ضد المخلوق",
+   "gharair_hall": "عشرات الغرائر في الغرفة السفلية، يلعبن البوكر ويصحن، وهم الملاك الحقيقيون للمنزل حسب اللوحة"
+  },
+  "beats": [
+   {
+    "i": 0,
+    "offscreen": false,
+    "action": "غرفة جلوس دافئة في بيت عائلي مساء خميس. طاولة صغيرة عليها أوراق لعب وفناجين فارغة، وأهل البيت يتجمعون كأنهم ينتظرون موعدا معتادا. تتجه الكاميرا ببطء نحو السرير القريب.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "في بيتنا، كل خميس،"
+   },
+   {
+    "i": 1,
+    "offscreen": false,
+    "action": "من الظلام تحت السرير يظهر أنف ثم رأس ثم جسد حيوان صغير قوي أسود وأبيض يشبه غرير العسل. ينفض يديه ويخرج بهدوء كأنه ضيف دائم، والعائلة تراه بلا دهشة.",
+    "turns": [],
+    "motion": [
+     {
+      "id": "gharir",
+      "verb": "enter"
+     }
+    ],
+    "world": "real",
+    "text": "يخرج من تحت السرير حيوان يشبه غرير العسل."
+   },
+   {
+    "i": 2,
+    "offscreen": false,
+    "action": "يجلس المخلوق على كرسي إلى الطاولة مع العائلة. يصب له أحدهم القهوة فيرفع الفنجان بكفيه ويرتشف منه بارتياح.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "يجلس معنا، ويشرب القهوة،"
+   },
+   {
+    "i": 3,
+    "offscreen": false,
+    "action": "يضع الفنجان ويفرك كفيه ثم يدفع الأوراق نحو الراوي، فتتبادل العائلة ابتسامة وتجلس لتبدأ اللعب.",
+    "turns": [
+     {
+      "who": "gharir",
+      "quote": "يلا، بوكر؟"
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "ثم يقول: «يلا، بوكر؟»."
+   },
+   {
+    "i": 4,
+    "offscreen": false,
+    "action": "لقطة قريبة على وجه المخلوق وهو يحدق في أوراقه بتركيز شديد. تأتيه ورقة سيئة فيرتجف شاربه وينقبض وجهه، والعائلة تراقبه بتسلية.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "كان يلعب بجدية، ويحرك شاربه كلما جاءته ورقة سيئة."
+   },
+   {
+    "i": 5,
+    "offscreen": false,
+    "action": "أحد أفراد العائلة يكشف أوراقه ويضعها على الطاولة منتصرا، ويسود صمت قصير حول الطاولة.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "وإذا فاز عليه أحدنا،"
+   },
+   {
+    "i": 6,
+    "offscreen": false,
+    "action": "يتنهد المخلوق ويمد يده إلى كيس صغير ويعد ثلاث قطع ذهبية ويضعها أمام الفائز. يغمغم بها وهو يهز رأسه، وتلمع الدنانير تحت ضوء المصباح.",
+    "turns": [
+     {
+      "who": "gharir",
+      "quote": "حظ الشاطر"
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "تنهد ودفع ثلاثة دنانير ذهبية وهو يتمتم: «حظ الشاطر»."
+   },
+   {
+    "i": 7,
+    "offscreen": false,
+    "action": "مشاهد متتابعة لخميسات متعددة: الطاولة نفسها والقهوة نفسها والأوراق نفسها، وتتغير الفصول خارج النافذة. في آخر الأمسية يقف المخلوق قرب السرير بوجه جاد ويرفع إصبعه محذرا، وهو يتجه إلى مدخله.",
+    "turns": [
+     {
+      "who": "gharir",
+      "quote": "إذا غادرت،"
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "استمر الأمر سنوات، وكان له شرط واحد: «إذا غادرت،"
+   },
+   {
+    "i": 8,
+    "offscreen": false,
+    "action": "يشير المخلوق بإصبعه نحو الظلام تحت السرير ثم يحدق في وجوه الجالسين واحدا واحدا. وجوههم ساكنة وجادة.",
+    "turns": [
+     {
+      "who": "gharir",
+      "quote": "لا تنظروا تحت السرير."
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "لا تنظروا تحت السرير."
+   },
+   {
+    "i": 9,
+    "offscreen": false,
+    "action": "يقف المخلوق قرب السرير ويكرر التحذير بحزم وإصبعه مرفوع نحو الجالسين. ثم تنتقل الكاميرا إلى خميس آخر فتقترب من الراوي وقد بدأ الفضول يشغله وهو ينظر إلى السرير. يبقى المخلوق في الغرفة ولا يخرج بعد، فمغادرته تأتي في المشهد التالي.",
+    "turns": [
+     {
+      "who": "gharir",
+      "quote": "أبدا"
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "أبدا». وفي خميس من الخميسات،"
+   },
+   {
+    "i": 10,
+    "offscreen": false,
+    "action": "يقف الراوي بجانب الطاولة ويتصنع الهدوء، فيما يلتفت المخلوق إليه ثم يغادر ويختفي تحت السرير. يبقى الراوي ساكنا يحدق في المكان الذي اختفى فيه وقد غلبه الفضول.",
+    "turns": [],
+    "motion": [
+     {
+      "id": "gharir",
+      "verb": "leave"
+     }
+    ],
+    "world": "real",
+    "text": "غلبني الفضول. انتظرت حتى غادر،"
+   },
+   {
+    "i": 11,
+    "offscreen": false,
+    "action": "ينحني الراوي ببطء إلى الأرض ويرفع طرف الغطاء وينظر تحت السرير. تقترب الكاميرا من وجهه فلا يجد غبارا ولا جوارب ضائعة، وتعلو وجهه حيرة.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "ثم انحنيت ونظرت. لم أجد غبارا ولا جوارب ضائعة."
+   },
+   {
+    "i": 12,
+    "offscreen": false,
+    "action": "يتسع الظلام تحت السرير فيكشف غرفة واسعة مضاءة بالثريات. أرضها لامعة وهي أكبر بكثير من الحيز الذي يتسع له السرير. يتسع بصر الراوي دهشة.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "وجدت غرفة واسعة مضاءة بالثريات،"
+   },
+   {
+    "i": 13,
+    "offscreen": false,
+    "action": "في وسط الغرفة طاولات كبيرة وحولها عشرات الغرائر تلعب البوكر. بعضها يصيح وبعضها يلوّح بالأوراق وبعضها يعد الدنانير، وضجيج الغرفة صاخب.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "وفي وسطها عشرات الغرائر يلعبون البوكر ويصيحون."
+   },
+   {
+    "i": 14,
+    "offscreen": false,
+    "action": "ينظر الراوي وهو مستلق على الأرض تحت السرير، فيرى على الجدار لوحة كبيرة بإطار ذهبي تحمل صورته، ويتجمد وجهه من المفاجأة والثريات تضيء الغرفة.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "وعلى الجدار صورة كبيرة لي،"
+   },
+   {
+    "i": 15,
+    "offscreen": false,
+    "action": "تحت الصورة لوحة مكتوب عليها بخط واضح. يقرؤها الراوي وعيناه تتحركان عبر السطور بتوتر، والغرائر ما زالت تلعب خلفه دون أن تنتبه.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "وتحتها مكتوب: «يظهر هذا الإنسان كل خميس من فوق السرير."
+   },
+   {
+    "i": 16,
+    "offscreen": false,
+    "action": "لقطة على طاولة الغرائر: غرير يكشف أوراقا رابحة ثم يضعها عمدا بجانب أوراق خاسرة، وآخر يعد ثلاث قطع ذهبية ويضعها في كيس صغير جاهز للخميس القادم. يتبين أن الخسارة مقصودة.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "نخسر أمامه عمدا، ونعطيه ثلاثة دنانير،"
+   },
+   {
+    "i": 17,
+    "offscreen": false,
+    "action": "يفهم الراوي أن الغرائر هي التي تملك المنزل وأنه كان مخدوعا، فتتسع عيناه ويضع يديه على خديه، بينما تواصل الغرائر اللعب خلفه دون أن تنتبه.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "حتى لا يكتشف أننا نحن من نملك المنزل.» سقطت الأو"
+   }
+  ]
+ }
+}
