@@ -1,11 +1,34 @@
 {
  "id": "20261221-8f905e",
- "status": "new",
+ "status": "rendered",
  "created": "2026-12-21T21:57:50.775Z",
- "title": "",
+ "title": "ذئاب بجوار الغنم",
  "source_name": "",
  "source_url": "",
  "style": "toon3d",
  "mascot_outro": true,
- "q3d": "max"
+ "updated": "2026-12-21T22:19:34Z",
+ "duration": 118.64,
+ "flagged": 0,
+ "description": "مسافر يرى ما لا يصدّقه عند قطيع غنم في الصحراء. فما سرّ هذا المشهد الغريب؟",
+ "lesson": "صلاح الحاكم سبب في أمان الناس وصلاح أحوالهم.",
+ "tags": [
+  "قصص",
+  "عمر بن عبد العزيز",
+  "الذئب",
+  "العدل",
+  "حكايات إسلامية"
+ ],
+ "style_used": "toon3d",
+ "engine_used": "toon3d",
+ "video_duration": 123.9,
+ "rendered_at": "2026-12-21T22:19:34Z",
+ "approved": false,
+ "render_minutes": 15.5,
+ "usage": {
+  "in": 79621,
+  "out": 37740,
+  "free": 0,
+  "cost": 0.536642
+ }
 }

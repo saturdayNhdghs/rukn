@@ -1,0 +1,2901 @@
+{
+ "title": "ذئاب بجوار الغنم",
+ "description": "مسافر يرى ما لا يصدّقه عند قطيع غنم في الصحراء. فما سرّ هذا المشهد الغريب؟",
+ "era": "old",
+ "tags": [
+  "قصص",
+  "عمر بن عبد العزيز",
+  "الذئب",
+  "العدل",
+  "حكايات إسلامية"
+ ],
+ "lesson": "صلاح الحاكم سبب في أمان الناس وصلاح أحوالهم.",
+ "characters": {
+  "traveler": {
+   "name": "المسافر الأعرابي",
+   "type": "man",
+   "skin": "brown",
+   "top": "#c9a46a",
+   "bottom": "#2f2f3a",
+   "pattern": "plain",
+   "head": "turban",
+   "head_color": "#8b5a2b",
+   "extras": [
+    "mustache"
+   ]
+  },
+  "shepherd": {
+   "name": "الراعي",
+   "type": "old_man",
+   "skin": "tan",
+   "top": "#6b4f3a",
+   "bottom": "#2f2f3a",
+   "pattern": "plain",
+   "head": "scarf",
+   "head_color": "#b5483a",
+   "extras": [
+    "beard"
+   ]
+  },
+  "asker": {
+   "name": "السائل",
+   "type": "man",
+   "skin": "light",
+   "top": "#3f7f5a",
+   "bottom": "#2f2f3a",
+   "pattern": "plain",
+   "head": "ghutra",
+   "head_color": "#f2efe6",
+   "extras": [
+    "beard"
+   ]
+  },
+  "answerer": {
+   "name": "المجيب",
+   "type": "big_man",
+   "skin": "dark",
+   "top": "#2f4f8f",
+   "bottom": "#2f2f3a",
+   "pattern": "stripes",
+   "head": "turban",
+   "head_color": "#e8e0cc",
+   "extras": [
+    "beard"
+   ]
+  },
+  "townsfolk": {
+   "name": "أهل المدينة",
+   "type": "woman",
+   "skin": "tan",
+   "top": "#7a3f8f",
+   "bottom": "#2f2f3a",
+   "pattern": "plain",
+   "head": "scarf",
+   "head_color": "#4a2a5e",
+   "extras": []
+  }
+ },
+ "speakers": [
+  "traveler",
+  "shepherd",
+  "traveler",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "traveler",
+  "traveler",
+  "asker",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "traveler",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "traveler",
+  "townsfolk",
+  "townsfolk",
+  "narrator",
+  "traveler",
+  "narrator",
+  "narrator",
+  "narrator"
+ ],
+ "scenes": [
+  {
+   "from": 0,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "pan",
+   "focus": "traveler",
+   "actors": [
+    {
+     "id": "traveler",
+     "x": [
+      0.15,
+      0.35
+     ],
+     "pose": "walk",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "left",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.0,
+      0.6
+     ]
+    },
+    {
+     "id": "shepherd",
+     "x": 0.8,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "flock",
+     "x": 0.62,
+     "at": 0.0
+    },
+    {
+     "type": "dog",
+     "x": 0.52,
+     "at": 0.0,
+     "scale": 0.9
+    },
+    {
+     "type": "dog",
+     "x": 0.7,
+     "at": 0.0,
+     "scale": 0.9
+    },
+    {
+     "type": "question",
+     "on": "traveler",
+     "at": 0.5
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "traveler",
+     "at": 0.6,
+     "expr": "surprised",
+     "arms": "point"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "traveler",
+     "quote": "يا راعي الغنم، ما أكثر كلابك!",
+     "start": 2.2617,
+     "end": 4.34
+    }
+   ],
+   "cut": false
+  },
+  {
+   "from": 1,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "close",
+   "focus": "shepherd",
+   "actors": [
+    {
+     "id": "traveler",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "shepherd",
+     "x": 0.7,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "hold",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "dog",
+     "x": 0.45,
+     "at": 0.0,
+     "scale": 0.9
+    },
+    {
+     "type": "dog",
+     "x": 0.58,
+     "at": 0.0,
+     "scale": 0.9
+    },
+    {
+     "type": "flock",
+     "x": 0.85,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "shepherd",
+     "at": 0.4,
+     "arms": "point"
+    },
+    {
+     "id": "",
+     "at": 0.7,
+     "camera": "two",
+     "focus": "traveler"
+    },
+    {
+     "id": "traveler",
+     "at": 0.75,
+     "expr": "scared",
+     "arms": "cheeks"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "shepherd",
+     "quote": "ما هي بكلاب، وإنما هي ذئاب.",
+     "start": 4.7853,
+     "end": 7.16
+    }
+   ],
+   "cut": true
+  },
+  {
+   "from": 2,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "traveler",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "raise",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "shepherd",
+     "x": 0.7,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "flock",
+     "x": 0.5,
+     "at": 0.0
+    },
+    {
+     "type": "dog",
+     "x": 0.42,
+     "at": 0.0,
+     "scale": 0.9
+    },
+    {
+     "type": "dog",
+     "x": 0.6,
+     "at": 0.0,
+     "scale": 0.9
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "traveler",
+     "at": 0.5,
+     "arms": "cheeks"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "traveler",
+     "quote": "سبحان الله! يمكث الذئب إلى جوار الغنم ولا يعدو عليها؟",
+     "start": 8.3005,
+     "end": 13.74
+    }
+   ],
+   "cut": true,
+   "earth_only": true
+  },
+  {
+   "from": 3,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "close",
+   "focus": "traveler",
+   "actors": [
+    {
+     "id": "traveler",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "think",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "shepherd",
+     "x": 0.78,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "flock",
+     "x": 0.62,
+     "at": 0.0
+    },
+    {
+     "type": "dog",
+     "x": 0.5,
+     "at": 0.0,
+     "scale": 1.1
+    },
+    {
+     "type": "question",
+     "on": "traveler",
+     "at": 0.1,
+     "until": 0.7
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "",
+     "at": 0.55,
+     "camera": "wide"
+    }
+   ],
+   "dialogue": [],
+   "cut": true
+  },
+  {
+   "from": 4,
+   "bg": "desert",
+   "night": false,
+   "dream": true,
+   "camera": "wide",
+   "actors": [],
+   "props": [
+    {
+     "type": "dog",
+     "x": 0.35,
+     "at": 0.0,
+     "scale": 1.5
+    },
+    {
+     "type": "sheep",
+     "x": 0.7,
+     "at": 0.0,
+     "until": 0.5
+    },
+    {
+     "type": "sheep",
+     "x": 0.82,
+     "at": 0.0,
+     "until": 0.5
+    },
+    {
+     "type": "sheep",
+     "x": 0.82,
+     "at": 0.5
+    },
+    {
+     "type": "sheep",
+     "x": 0.92,
+     "at": 0.5
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "bass-rumble-medium",
+     "at": 0.2
+    }
+   ],
+   "changes": [],
+   "dialogue": [],
+   "cut": true
+  },
+  {
+   "from": 5,
+   "bg": "garden",
+   "night": false,
+   "dream": true,
+   "camera": "wide",
+   "actors": [],
+   "props": [
+    {
+     "type": "cat",
+     "x": 0.3,
+     "at": 0.0,
+     "scale": 1.4
+    },
+    {
+     "type": "goat",
+     "x": 0.6,
+     "at": 0.0
+    },
+    {
+     "type": "goat",
+     "x": 0.74,
+     "at": 0.0
+    },
+    {
+     "type": "goat",
+     "x": 0.86,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 6,
+   "bg": "garden",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [],
+   "props": [
+    {
+     "type": "cat",
+     "x": 0.35,
+     "at": 0.0,
+     "scale": 1.4
+    },
+    {
+     "type": "goat",
+     "x": 0.5,
+     "at": 0.0,
+     "until": 0.5
+    },
+    {
+     "type": "goat",
+     "x": 0.72,
+     "at": 0.0
+    },
+    {
+     "type": "goat",
+     "x": 0.85,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [],
+   "dialogue": [],
+   "cut": true,
+   "earth_only": true
+  },
+  {
+   "from": 7,
+   "bg": "garden",
+   "night": false,
+   "dream": true,
+   "camera": "pan",
+   "actors": [],
+   "props": [
+    {
+     "type": "cat",
+     "x": 0.5,
+     "at": 0.0,
+     "scale": 1.4
+    },
+    {
+     "type": "goat",
+     "x": 0.3,
+     "at": 0.0
+    },
+    {
+     "type": "goat",
+     "x": 0.4,
+     "at": 0.0
+    },
+    {
+     "type": "goat",
+     "x": 0.65,
+     "at": 0.0
+    },
+    {
+     "type": "goat",
+     "x": 0.76,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 8,
+   "bg": "garden",
+   "night": false,
+   "dream": true,
+   "camera": "wide",
+   "actors": [],
+   "props": [
+    {
+     "type": "cat",
+     "x": 0.4,
+     "at": 0.0,
+     "scale": 1.4
+    },
+    {
+     "type": "goat",
+     "x": 0.22,
+     "at": 0.0
+    },
+    {
+     "type": "goat",
+     "x": 0.55,
+     "at": 0.0
+    },
+    {
+     "type": "dog",
+     "x": 0.86,
+     "at": 0.5,
+     "scale": 1.3
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "bass-rumble-medium",
+     "at": 0.5
+    }
+   ],
+   "changes": [
+    {
+     "at": 0.5,
+     "camera": "pan"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 9,
+   "bg": "desert",
+   "night": false,
+   "dream": true,
+   "camera": "wide",
+   "actors": [],
+   "props": [
+    {
+     "type": "flock",
+     "x": 0.65,
+     "at": 0.0
+    },
+    {
+     "type": "dog",
+     "x": 0.2,
+     "at": 0.0,
+     "scale": 1.3,
+     "until": 0.35
+    },
+    {
+     "type": "dog",
+     "x": 0.4,
+     "at": 0.35,
+     "scale": 1.3,
+     "until": 0.65
+    },
+    {
+     "type": "dog",
+     "x": 0.6,
+     "at": 0.65,
+     "scale": 1.3
+    }
+   ],
+   "effects": [
+    {
+     "type": "shake",
+     "at": 0.4,
+     "until": 0.9
+    }
+   ],
+   "sfx": [
+    {
+     "id": "swish-medium",
+     "at": 0.4
+    }
+   ],
+   "changes": [
+    {
+     "at": 0.5,
+     "camera": "pan"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 10,
+   "bg": "desert",
+   "night": false,
+   "dream": true,
+   "camera": "wide",
+   "actors": [],
+   "props": [
+    {
+     "type": "sheep",
+     "x": 0.2,
+     "at": 0.0
+    },
+    {
+     "type": "sheep",
+     "x": 0.38,
+     "at": 0.0
+    },
+    {
+     "type": "sheep",
+     "x": 0.62,
+     "at": 0.0
+    },
+    {
+     "type": "sheep",
+     "x": 0.82,
+     "at": 0.0
+    },
+    {
+     "type": "dog",
+     "x": 0.5,
+     "at": 0.0,
+     "scale": 1.3
+    }
+   ],
+   "effects": [
+    {
+     "type": "shake",
+     "at": 0.1,
+     "until": 0.5
+    }
+   ],
+   "sfx": [],
+   "changes": [
+    {
+     "at": 0.5,
+     "camera": "pan"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 11,
+   "bg": "desert",
+   "night": false,
+   "dream": true,
+   "camera": "wide",
+   "actors": [],
+   "props": [
+    {
+     "type": "sheep",
+     "x": 0.25,
+     "at": 0.0,
+     "until": 0.4
+    },
+    {
+     "type": "sheep",
+     "x": 0.45,
+     "at": 0.0,
+     "until": 0.6
+    },
+    {
+     "type": "sheep",
+     "x": 0.65,
+     "at": 0.0,
+     "until": 0.8
+    },
+    {
+     "type": "sheep",
+     "x": 0.82,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "time-clock",
+     "at": 0.1
+    }
+   ],
+   "changes": [],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 12,
+   "bg": "desert",
+   "night": false,
+   "dream": true,
+   "camera": "pan",
+   "actors": [],
+   "props": [
+    {
+     "type": "sheep",
+     "x": 0.2,
+     "at": 0.0
+    },
+    {
+     "type": "sheep",
+     "x": 0.38,
+     "at": 0.0
+    },
+    {
+     "type": "sheep",
+     "x": 0.55,
+     "at": 0.0
+    },
+    {
+     "type": "dog",
+     "x": 0.82,
+     "at": 0.0,
+     "scale": 1.1
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 13,
+   "bg": "garden",
+   "night": false,
+   "dream": true,
+   "camera": "pan",
+   "actors": [],
+   "props": [
+    {
+     "type": "cat",
+     "x": 0.85,
+     "at": 0.0,
+     "scale": 0.8,
+     "until": 0.45
+    },
+    {
+     "type": "sheep",
+     "x": 0.2,
+     "at": 0.45
+    },
+    {
+     "type": "sheep",
+     "x": 0.7,
+     "at": 0.45
+    },
+    {
+     "type": "dog",
+     "x": 0.45,
+     "at": 0.45,
+     "scale": 1.1
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 14,
+   "bg": "garden",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "asker",
+     "x": 0.785,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "give",
+     "expr": "sparkle",
+     "enter": "right",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "dog",
+     "x": 0.15,
+     "at": 0.0
+    },
+    {
+     "type": "dog",
+     "x": 0.3,
+     "at": 0.0
+    },
+    {
+     "type": "sheep",
+     "x": 0.22,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "asker",
+     "at": 0.7,
+     "expr": "dizzy",
+     "arms": "hold"
+    }
+   ],
+   "dialogue": [],
+   "cut": true,
+   "earth_only": true,
+   "offscreen": true
+  },
+  {
+   "from": 15,
+   "bg": "desert",
+   "night": false,
+   "dream": true,
+   "camera": "wide",
+   "actors": [],
+   "props": [
+    {
+     "type": "sheep",
+     "x": 0.15,
+     "at": 0.0
+    },
+    {
+     "type": "sheep",
+     "x": 0.3,
+     "at": 0.0
+    },
+    {
+     "type": "sheep",
+     "x": 0.72,
+     "at": 0.0
+    },
+    {
+     "type": "sheep",
+     "x": 0.87,
+     "at": 0.0
+    },
+    {
+     "type": "dog",
+     "x": 0.5,
+     "at": 0.0,
+     "scale": 1.2
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 16,
+   "bg": "garden",
+   "night": false,
+   "dream": true,
+   "camera": "wide",
+   "actors": [],
+   "props": [
+    {
+     "type": "sheep",
+     "x": 0.2,
+     "at": 0.0
+    },
+    {
+     "type": "sheep",
+     "x": 0.8,
+     "at": 0.0
+    },
+    {
+     "type": "dog",
+     "x": 0.5,
+     "at": 0.0,
+     "scale": 1.5
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 17,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "traveler",
+     "x": 0.2,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "left",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "sheep",
+     "x": 0.42,
+     "at": 0.0
+    },
+    {
+     "type": "sheep",
+     "x": 0.62,
+     "at": 0.0
+    },
+    {
+     "type": "sheep",
+     "x": 0.8,
+     "at": 0.0
+    },
+    {
+     "type": "dog",
+     "x": 0.52,
+     "at": 0.0
+    },
+    {
+     "type": "dog",
+     "x": 0.72,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "traveler",
+     "at": 0.6,
+     "expr": "surprised"
+    }
+   ],
+   "dialogue": [],
+   "cut": true
+  },
+  {
+   "from": 18,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "close",
+   "focus": "traveler",
+   "actors": [
+    {
+     "id": "traveler",
+     "x": 0.4,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "question",
+     "on": "traveler",
+     "at": 0.1,
+     "until": 0.8
+    },
+    {
+     "type": "sheep",
+     "x": 0.7,
+     "at": 0.0
+    },
+    {
+     "type": "dog",
+     "x": 0.82,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "traveler",
+     "at": 0.5,
+     "expr": "normal",
+     "arms": "think"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "traveler",
+     "quote": "ده إيه ده؟",
+     "start": 72.0,
+     "end": 72.5
+    }
+   ],
+   "cut": true
+  },
+  {
+   "from": 19,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "two",
+   "actors": [
+    {
+     "id": "traveler",
+     "x": 0.33,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "talk",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "shepherd",
+     "x": 0.67,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "sheep",
+     "x": 0.5,
+     "at": 0.0
+    },
+    {
+     "type": "dog",
+     "x": 0.85,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "at": 0.5,
+     "camera": "close",
+     "focus": "traveler"
+    },
+    {
+     "id": "shepherd",
+     "at": 0.6,
+     "expr": "normal",
+     "arms": "think"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "traveler",
+     "quote": "لعل على المسلمين رجلًا صالحًا.",
+     "start": 74.5453,
+     "end": 77.98
+    }
+   ],
+   "cut": true
+  },
+  {
+   "from": 20,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "asker",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "talk",
+     "expr": "surprised",
+     "enter": "left",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "answerer",
+     "x": 0.7,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "right",
+     "exit": "none",
+     "extras": [],
+     "copies": 1
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "",
+     "at": 0.45,
+     "camera": "wide",
+     "focus": "answerer"
+    },
+    {
+     "id": "answerer",
+     "at": 0.45,
+     "expr": "happy",
+     "arms": "talk"
+    },
+    {
+     "id": "asker",
+     "at": 0.45,
+     "expr": "normal",
+     "arms": "rest"
+    },
+    {
+     "id": "asker",
+     "at": 0.8,
+     "expr": "happy"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "asker",
+     "quote": "من الذي تولّى على المؤمنين؟",
+     "start": 78.2721,
+     "end": 80.0829
+    },
+    {
+     "who": "answerer",
+     "quote": "عمر بن عبد العزيز.",
+     "start": 80.3749,
+     "end": 81.66
+    }
+   ],
+   "cut": false
+  },
+  {
+   "from": 21,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "traveler",
+     "x": 0.165,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "lap",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "none"
+    },
+    {
+     "id": "shepherd",
+     "x": 0.485,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "sleepy",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "none"
+    }
+   ],
+   "props": [
+    {
+     "type": "sheep",
+     "x": 0.58,
+     "at": 0.0
+    },
+    {
+     "type": "sheep",
+     "x": 0.75,
+     "at": 0.0
+    },
+    {
+     "type": "dog",
+     "x": 0.67,
+     "at": 0.0
+    },
+    {
+     "type": "dog",
+     "x": 0.85,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "time-clock",
+     "at": 0.1
+    }
+   ],
+   "changes": [],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 22,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "close",
+   "actors": [
+    {
+     "id": "traveler",
+     "x": 0.12000000000000002,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "lap",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "none"
+    },
+    {
+     "id": "shepherd",
+     "x": 0.44000000000000006,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "none"
+    }
+   ],
+   "props": [
+    {
+     "type": "sheep",
+     "x": 0.55,
+     "at": 0.0
+    },
+    {
+     "type": "sheep",
+     "x": 0.78,
+     "at": 0.0
+    },
+    {
+     "type": "dog",
+     "x": 0.66,
+     "at": 0.0,
+     "until": 0.3
+    },
+    {
+     "type": "exclaim",
+     "on": "traveler",
+     "at": 0.35,
+     "until": 0.85
+    }
+   ],
+   "effects": [
+    {
+     "type": "fight",
+     "at": 0.3,
+     "until": 1.0,
+     "x": 0.68,
+     "ids": []
+    },
+    {
+     "type": "shake",
+     "at": 0.3,
+     "until": 0.6
+    }
+   ],
+   "sfx": [
+    {
+     "id": "cinematic-drum-big",
+     "at": 0.3
+    }
+   ],
+   "changes": [
+    {
+     "id": "traveler",
+     "at": 0.3,
+     "expr": "scared",
+     "arms": "raise",
+     "pose": "stand"
+    },
+    {
+     "id": "shepherd",
+     "at": 0.3,
+     "expr": "scared",
+     "arms": "cheeks",
+     "pose": "stand"
+    }
+   ],
+   "focus": "traveler",
+   "dialogue": [],
+   "cut": true
+  },
+  {
+   "from": 23,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "traveler",
+     "x": 0.12000000000000002,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "cheeks",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "shepherd",
+     "x": 0.44000000000000006,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "raise",
+     "expr": "scared",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "sheep",
+     "x": 0.45,
+     "at": 0.0
+    },
+    {
+     "type": "sheep",
+     "x": 0.6,
+     "at": 0.0,
+     "y": 0.75
+    },
+    {
+     "type": "sheep",
+     "x": 0.78,
+     "at": 0.0
+    },
+    {
+     "type": "sheep",
+     "x": 0.88,
+     "at": 0.0
+    },
+    {
+     "type": "dog",
+     "x": 0.65,
+     "at": 0.0,
+     "scale": 1.1
+    }
+   ],
+   "effects": [
+    {
+     "type": "shake",
+     "at": 0.0,
+     "until": 0.4
+    }
+   ],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "traveler",
+     "at": 0.6,
+     "expr": "sad",
+     "arms": "lap"
+    }
+   ],
+   "dialogue": [],
+   "cut": true
+  },
+  {
+   "from": 24,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "two",
+   "actors": [
+    {
+     "id": "traveler",
+     "x": 0.12000000000000002,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "cheeks",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "shepherd",
+     "x": 0.44000000000000006,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "raise",
+     "expr": "scared",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "sheep",
+     "x": 0.5,
+     "at": 0.0
+    },
+    {
+     "type": "sheep",
+     "x": 0.62,
+     "at": 0.0,
+     "y": 0.75
+    },
+    {
+     "type": "sheep",
+     "x": 0.78,
+     "at": 0.0
+    },
+    {
+     "type": "sheep",
+     "x": 0.88,
+     "at": 0.0,
+     "y": 0.75
+    },
+    {
+     "type": "dog",
+     "x": 0.68,
+     "at": 0.0,
+     "scale": 1.1
+    },
+    {
+     "type": "question",
+     "on": "traveler",
+     "at": 0.5
+    }
+   ],
+   "effects": [
+    {
+     "type": "shake",
+     "at": 0.0,
+     "until": 0.3
+    }
+   ],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "traveler",
+     "at": 0.5,
+     "expr": "normal",
+     "arms": "think"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 25,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "close",
+   "focus": "traveler",
+   "actors": [
+    {
+     "id": "traveler",
+     "x": 0.24000000000000002,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "talk",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "shepherd",
+     "x": 0.56,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "lap",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "sheep",
+     "x": 0.75,
+     "at": 0.0
+    },
+    {
+     "type": "dog",
+     "x": 0.88,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "",
+     "at": 0.7,
+     "camera": "two"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "traveler",
+     "quote": "لعله مات الرجل الصالح.",
+     "start": 92.86,
+     "end": 94.58
+    }
+   ],
+   "cut": true
+  },
+  {
+   "from": 26,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "close",
+   "actors": [
+    {
+     "id": "traveler",
+     "x": 0.24000000000000002,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "shepherd",
+     "x": 0.56,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "hold",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "scroll",
+     "x": 0.42,
+     "at": 0.1,
+     "y": 0.55
+    },
+    {
+     "type": "sheep",
+     "x": 0.8,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "props-page-turn",
+     "at": 0.1
+    }
+   ],
+   "changes": [],
+   "focus": "traveler",
+   "dialogue": [],
+   "cut": true
+  },
+  {
+   "from": 27,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "traveler",
+     "x": 0.265,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "none"
+    },
+    {
+     "id": "shepherd",
+     "x": 0.585,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "lap",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "none"
+    }
+   ],
+   "props": [
+    {
+     "type": "scroll",
+     "x": 0.42,
+     "at": 0.0,
+     "y": 0.6
+    },
+    {
+     "type": "sheep",
+     "x": 0.7,
+     "at": 0.0
+    },
+    {
+     "type": "sheep",
+     "x": 0.82,
+     "at": 0.0,
+     "y": 0.75
+    },
+    {
+     "type": "palm",
+     "x": 0.9,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [],
+   "dialogue": [],
+   "cut": true
+  },
+  {
+   "from": 28,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "two",
+   "actors": [
+    {
+     "id": "traveler",
+     "x": 0.265,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "think",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "none"
+    },
+    {
+     "id": "shepherd",
+     "x": 0.585,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "lap",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "none"
+    }
+   ],
+   "props": [
+    {
+     "type": "scroll",
+     "x": 0.42,
+     "at": 0.0,
+     "y": 0.6
+    },
+    {
+     "type": "dog",
+     "x": 0.8,
+     "at": 0.0
+    },
+    {
+     "type": "sheep",
+     "x": 0.9,
+     "at": 0.0,
+     "y": 0.75
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "",
+     "at": 0.6,
+     "camera": "close",
+     "focus": "traveler"
+    },
+    {
+     "id": "traveler",
+     "at": 0.6,
+     "expr": "sparkle",
+     "arms": "hold"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 29,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "pan",
+   "focus": "traveler",
+   "actors": [
+    {
+     "id": "traveler",
+     "x": [
+      0.44000000000000006,
+      0.88
+     ],
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "right",
+     "extras": [],
+     "move": [
+      0.2,
+      1.0
+     ]
+    },
+    {
+     "id": "shepherd",
+     "x": [
+      0.12000000000000002,
+      0.5599999999999999
+     ],
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "right",
+     "extras": [],
+     "move": [
+      0.3,
+      1.0
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "sheep",
+     "x": 0.15,
+     "at": 0.0
+    },
+    {
+     "type": "sheep",
+     "x": 0.3,
+     "at": 0.0,
+     "y": 0.75
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "foley-fabric-slide",
+     "at": 0.1
+    }
+   ],
+   "changes": [],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 30,
+   "bg": "market",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "traveler",
+     "x": [
+      0.32,
+      0.42
+     ],
+     "pose": "walk",
+     "facing": "right",
+     "arms": "talk",
+     "expr": "normal",
+     "enter": "left",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.0,
+      0.4
+     ]
+    },
+    {
+     "id": "shepherd",
+     "x": [
+      0.15,
+      0.25
+     ],
+     "pose": "walk",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "left",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.0,
+      0.4
+     ]
+    },
+    {
+     "id": "townsfolk",
+     "x": 0.72,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "copies": 3
+    }
+   ],
+   "props": [
+    {
+     "type": "table",
+     "x": 0.9,
+     "at": 0.0
+    },
+    {
+     "type": "question",
+     "on": "traveler",
+     "at": 0.6
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "",
+     "at": 0.5,
+     "camera": "wide"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "traveler",
+     "quote": "ماذا صنع الخليفة؟",
+     "start": 102.74,
+     "end": 104.02
+    }
+   ],
+   "cut": false
+  },
+  {
+   "from": 31,
+   "bg": "market",
+   "night": false,
+   "dream": false,
+   "camera": "close",
+   "focus": "townsfolk",
+   "actors": [
+    {
+     "id": "townsfolk",
+     "x": 0.7,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "lap",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "copies": 3
+    },
+    {
+     "id": "traveler",
+     "x": 0.38,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "scroll",
+     "x": 0.4,
+     "at": 0.0,
+     "y": 0.55,
+     "until": 0.55
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "boom-hit-soft",
+     "at": 0.5
+    }
+   ],
+   "changes": [
+    {
+     "id": "",
+     "at": 0.55,
+     "camera": "close",
+     "focus": "townsfolk"
+    },
+    {
+     "id": "traveler",
+     "at": 0.55,
+     "expr": "surprised",
+     "arms": "cheeks"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "townsfolk",
+     "quote": "مات.",
+     "start": 104.44,
+     "end": 104.78
+    }
+   ],
+   "cut": true
+  },
+  {
+   "from": 32,
+   "bg": "market",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "townsfolk",
+     "x": 0.7,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "talk",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "copies": 3
+    },
+    {
+     "id": "traveler",
+     "x": 0.4,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "shepherd",
+     "x": 0.24,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "lap",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "traveler",
+     "at": 0.6,
+     "expr": "sad",
+     "arms": "lap"
+    },
+    {
+     "id": "shepherd",
+     "at": 0.6,
+     "expr": "sad"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "townsfolk",
+     "quote": "وتولى من بعده هشام.",
+     "start": 106.5,
+     "end": 108.14
+    }
+   ],
+   "cut": true
+  },
+  {
+   "from": 33,
+   "bg": "market",
+   "night": false,
+   "dream": false,
+   "camera": "close",
+   "actors": [
+    {
+     "id": "traveler",
+     "x": 0.4,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "hold",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "shepherd",
+     "x": 0.24,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "lap",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "townsfolk",
+     "x": 0.72,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "copies": 3
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "traveler",
+     "at": 0.5,
+     "expr": "normal",
+     "arms": "think",
+     "facing": "right"
+    }
+   ],
+   "focus": "traveler",
+   "dialogue": [],
+   "cut": true
+  },
+  {
+   "from": 34,
+   "bg": "market",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "traveler",
+     "x": [
+      0.4,
+      0.5
+     ],
+     "pose": "stand",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "scared",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.0,
+      0.6
+     ]
+    },
+    {
+     "id": "townsfolk",
+     "x": 0.72,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "copies": 3
+    }
+   ],
+   "props": [
+    {
+     "type": "scroll",
+     "x": 0.45,
+     "at": 0.0,
+     "y": 0.55
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [],
+   "dialogue": [
+    {
+     "who": "traveler",
+     "quote": "متى مات؟",
+     "start": 110.34,
+     "end": 111.34
+    }
+   ],
+   "cut": true
+  },
+  {
+   "from": 35,
+   "bg": "market",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "townsfolk",
+     "x": 0.72,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "think",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "copies": 3
+    },
+    {
+     "id": "traveler",
+     "x": 0.48,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "shepherd",
+     "x": 0.28,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "scroll",
+     "x": 0.5,
+     "at": 0.0,
+     "y": 0.55
+    },
+    {
+     "type": "thought",
+     "on": "townsfolk",
+     "at": 0.1,
+     "icon": "question",
+     "until": 0.35
+    }
+   ],
+   "effects": [
+    {
+     "type": "shake",
+     "at": 0.7,
+     "until": 0.85
+    }
+   ],
+   "sfx": [
+    {
+     "id": "props-page-turn",
+     "at": 0.3
+    },
+    {
+     "id": "boom-hit-soft",
+     "at": 0.7
+    }
+   ],
+   "changes": [
+    {
+     "id": "",
+     "at": 0.35,
+     "camera": "close",
+     "focus": "traveler"
+    },
+    {
+     "id": "traveler",
+     "at": 0.7,
+     "expr": "surprised",
+     "arms": "cheeks"
+    },
+    {
+     "id": "shepherd",
+     "at": 0.7,
+     "expr": "surprised",
+     "arms": "raise"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 36,
+   "bg": "market",
+   "night": false,
+   "dream": false,
+   "camera": "close",
+   "focus": "traveler",
+   "actors": [
+    {
+     "id": "traveler",
+     "x": 0.35,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "shepherd",
+     "x": 0.67,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "cheeks",
+     "expr": "scared",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "scroll",
+     "x": 0.5,
+     "at": 0.0,
+     "y": 0.55
+    },
+    {
+     "type": "exclaim",
+     "on": "shepherd",
+     "at": 0.3,
+     "until": 0.8
+    }
+   ],
+   "effects": [
+    {
+     "type": "shake",
+     "at": 0.3,
+     "until": 0.45
+    }
+   ],
+   "sfx": [
+    {
+     "id": "boom-hit-soft",
+     "at": 0.3
+    }
+   ],
+   "changes": [
+    {
+     "id": "traveler",
+     "at": 0.5,
+     "expr": "sad",
+     "arms": "think"
+    },
+    {
+     "id": "shepherd",
+     "at": 0.5,
+     "expr": "sad",
+     "arms": "lap"
+    }
+   ],
+   "dialogue": [],
+   "cut": true
+  },
+  {
+   "from": 37,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "shepherd",
+     "x": 0.5,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "cheeks",
+     "expr": "scared",
+     "enter": "none",
+     "exit": "none",
+     "extras": [
+      "sweat"
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "flock",
+     "x": 0.25,
+     "at": 0.0
+    },
+    {
+     "type": "flock",
+     "x": 0.78,
+     "at": 0.0
+    },
+    {
+     "type": "dog",
+     "x": 0.35,
+     "at": 0.0
+    },
+    {
+     "type": "dog",
+     "x": 0.68,
+     "at": 0.2
+    },
+    {
+     "type": "dizzy",
+     "on": "shepherd",
+     "at": 0.6
+    }
+   ],
+   "effects": [
+    {
+     "type": "shake",
+     "at": 0.1,
+     "until": 0.4
+    }
+   ],
+   "sfx": [
+    {
+     "id": "bass-rumble-medium",
+     "at": 0.1
+    }
+   ],
+   "changes": [
+    {
+     "id": "shepherd",
+     "at": 0.6,
+     "expr": "sad",
+     "arms": "lap"
+    }
+   ],
+   "dialogue": [],
+   "cut": true
+  }
+ ],
+ "direction": {
+  "version": 1,
+  "summary": "رجل مسافر يمرّ بقطيع غنم ويرى ذئابًا تجاور الغنم دون أن تؤذيها، فيستغرب. يشرح الراوي طبع الذئب المفسد بالمقارنة مع الأسد، ثم يذكر المثل النبوي. يقول الأعرابي إن على المسلمين رجلًا صالحًا، ويُعرف أنه عمر بن عبد العزيز. وحين تهجم الذئاب فجأة على الغنم يقول الأعرابي إن الرجل الصالح لعله مات.",
+  "roles": {
+   "traveler": "رجل أعرابي مسافر يمرّ بالقطيع ويستغرب، وهو صاحب الاستنتاج عن الرجل الصالح",
+   "shepherd": "راعي الغنم، يقف مع المسافر ويشهد وثبة الذئب ويدوّن معه الوقت",
+   "asker": "رجل من الحاضرين يسأل عمّن تولّى أمر المؤمنين",
+   "answerer": "رجل من الحاضرين يجيب السائل باسم الخليفة",
+   "townsfolk": "أهل المدينة الذين يجيبون المسافر عن الخليفة ومن تولّى بعده"
+  },
+  "beats": [
+   {
+    "i": 0,
+    "offscreen": false,
+    "action": "يمشي المسافر على طريق ترابي قرب مرعى، فيرى حول قطيع الغنم حيوانات رمادية رابضة هادئة. يتوقف ويشير مستغربًا إلى كثرتها ويكلّم الراعي.",
+    "turns": [
+     {
+      "who": "traveler",
+      "quote": "يا راعي الغنم، ما أكثر كلابك!"
+     }
+    ],
+    "motion": [
+     {
+      "id": "traveler",
+      "verb": "walk"
+     }
+    ],
+    "world": "real",
+    "text": "فالرجل لما مر ولقى الذيابة قال: يا راعي الغنم، ما أكثر كلابك!"
+   },
+   {
+    "i": 1,
+    "offscreen": false,
+    "action": "يهزّ الراعي رأسه بهدوء وهو يتكئ على عصاه، ويشير إلى الحيوانات الرابضة قرب الغنم لتظهر ملامح الذئاب بوضوح.",
+    "turns": [
+     {
+      "who": "shepherd",
+      "quote": "ما هي بكلاب، وإنما هي ذئاب."
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "فقال: ما هي بكلاب، وإنما هي ذئاب."
+   },
+   {
+    "i": 2,
+    "offscreen": false,
+    "action": "يتسع بصر المسافر دهشةً وهو ينظر إلى الذئاب الرابضة بين الغنم الآمنة، ثم يلتفت إلى الراعي متعجبًا. الغنم ترعى والذئاب لا تتحرك.",
+    "turns": [
+     {
+      "who": "traveler",
+      "quote": "سبحان الله! يمكث الذئب إلى جوار الغنم ولا يعدو عليها؟"
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "فقال الرجل: سبحان الله! يمكث الذئب إلى جوار الغنم ولا يعدو عليها؟"
+   },
+   {
+    "i": 3,
+    "offscreen": false,
+    "action": "يقف المسافر مفكرًا ينظر إلى الذئاب الساكنة بين الغنم، ثم تقترب الكاميرا من ذئب هادئ بينما يعلّق الراوي على طبع الذئب.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "والديب مش بتاع كده."
+   },
+   {
+    "i": 4,
+    "offscreen": false,
+    "action": "يقترب المشهد من ذئب ذي نظرة باردة، وتتراجع الغنم مبتعدة عنه بحذر.",
+    "turns": [],
+    "motion": [],
+    "world": "imagined",
+    "text": "الديب قاسي."
+   },
+   {
+    "i": 5,
+    "offscreen": false,
+    "action": "يظهر أسد وقور في أرض عشبية مفتوحة، ويقف في مواجهة قطيع صغير من الماعز.",
+    "turns": [],
+    "motion": [],
+    "world": "imagined",
+    "text": "تعرفوا يا إخواننا، الأسد؟"
+   },
+   {
+    "i": 6,
+    "offscreen": false,
+    "action": "لقطة هادئة للمكان دون شخصيات أو رموز.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "الأسد إذا أكل غنمة، يعني حيشبع من معزة مثلا، أعزكم الله، ياكلها ويعدّ."
+   },
+   {
+    "i": 7,
+    "offscreen": false,
+    "action": "تلعب الماعز حول الأسد وهو مستلقٍ ساكن، ولا يمدّ إليها يدًا. يمرّ الوقت هادئًا.",
+    "turns": [],
+    "motion": [],
+    "world": "imagined",
+    "text": "تفضل المعيز تلعب حواليه كده ولا ياكل منهم حاجة."
+   },
+   {
+    "i": 8,
+    "offscreen": false,
+    "action": "يبقى الأسد مستريحًا والماعز حوله. ثم يتبدل المشهد فيبرز ظل ذئب عند طرف القطيع، تعبيرًا عن أن الذئب ليس كذلك.",
+    "turns": [],
+    "motion": [],
+    "world": "imagined",
+    "text": "وهذا مما يُذكر من شمائل الأسد، المدائح يعني. إنما الذئب لأ."
+   },
+   {
+    "i": 9,
+    "offscreen": false,
+    "action": "يتسلل الذئب نحو القطيع، ثم يندفع بين الغنم كلها فتتفرق مذعورة.",
+    "turns": [],
+    "motion": [],
+    "world": "imagined",
+    "text": "الذئب يدخل على القطيع، يبقى هيكفيه نص غنماية، يعوّر القطيع"
+   },
+   {
+    "i": 10,
+    "offscreen": false,
+    "action": "تتبعثر الغنم، وتظهر بعضها مرتبكة تعرج وتتعثر، دون عنف ظاهر. الذئب يفسد القطيع كله.",
+    "turns": [],
+    "motion": [],
+    "world": "imagined",
+    "text": "كله. إما أن يميته وإما أن يفسده. يجرحه جرح، يخليه يشفى منه على"
+   },
+   {
+    "i": 11,
+    "offscreen": false,
+    "action": "تنهار بعض الغنم المصابة تدريجيًا على مدى أيام، ويُظهر المشهد مرور يومين أو ثلاثة بتبدل الضوء بين الفجر والغروب. تضعف الغنم وتتهاوى بهدوء.",
+    "turns": [],
+    "motion": [],
+    "world": "imagined",
+    "text": "الموت. يعني حيموت، حيموت بس كمان يومين تلاتة ولا حاجة. وبعدين"
+   },
+   {
+    "i": 12,
+    "offscreen": false,
+    "action": "يجلس الذئب عند حافة القطيع المبعثر وكأنه يتسلى بمراقبته. ثم يتحول المشهد إلى مرعى يلفّه ضوء الفجر ليمهّد لذكر المثل النبوي.",
+    "turns": [],
+    "motion": [],
+    "world": "imagined",
+    "text": "يقعد بقى يتسلى عليهم. عشان كده النبي صلى الله عليه وسلم لما"
+   },
+   {
+    "i": 13,
+    "offscreen": false,
+    "action": "تمرّ الكاميرا على الأسد المهيب في البعيد، ثم تعود إلى ذئب واحد بين الغنم المتفرقة، ليظهر أن المثل ضُرب بالذئب لا بالأسد.",
+    "turns": [],
+    "motion": [],
+    "world": "imagined",
+    "text": "ضرب المثل بالفساد ما ضربوش بالأسد، مع أنه أشرس، ضربه بالذئب."
+   },
+   {
+    "i": 14,
+    "offscreen": true,
+    "action": "تبقى الكاميرا على ردّ فعل الحاضرين في المكان.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "قال: «ما ذئبان جائعان أُرسلا في غنم بأفسد لها من حب الرجل الشرف والمال لدينه»."
+   },
+   {
+    "i": 15,
+    "offscreen": false,
+    "action": "يبقى الذئب في وسط القطيع المبعثر، وتخلو المساحة حوله من الطمأنينة، دلالة على أنه رمز للمفسد.",
+    "turns": [],
+    "motion": [],
+    "world": "imagined",
+    "text": "فضرب المثل بالذئب لأنه مفسد."
+   },
+   {
+    "i": 16,
+    "offscreen": false,
+    "action": "لقطة قريبة لوجه الذئب بين الغنم، مع صمت قصير ليستقر المعنى.",
+    "turns": [],
+    "motion": [],
+    "world": "imagined",
+    "text": "الذئب مفسد."
+   },
+   {
+    "i": 17,
+    "offscreen": false,
+    "action": "نعود إلى المرعى الأول، فنرى الذئاب رابضة بجوار الغنم دون أن تقترب منها، والغنم ترعى مطمئنة والمسافر يراقب.",
+    "turns": [],
+    "motion": [
+     {
+      "id": "traveler",
+      "verb": "enter"
+     }
+    ],
+    "world": "real",
+    "text": "فالذئب قاعد جنب الغنم ما بيقربش منها ولا حتى بس."
+   },
+   {
+    "i": 18,
+    "offscreen": false,
+    "action": "يحدّق المسافر في الذئاب والغنم متحيرًا، ويرفع حاجبيه ثم يميل برأسه متأملًا.",
+    "turns": [
+     {
+      "who": "traveler",
+      "quote": "ده إيه ده؟"
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "ده إيه ده؟"
+   },
+   {
+    "i": 19,
+    "offscreen": false,
+    "action": "يتحدث الأعرابي المسافر بهدوء وهو يتأمل القطيع الآمن، ويخرج باستنتاج عن سبب هذا السلام.",
+    "turns": [
+     {
+      "who": "traveler",
+      "quote": "لعل على المسلمين رجلًا صالحًا."
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "فقال الأعرابي: لعل على المسلمين رجلًا صالحًا."
+   },
+   {
+    "i": 20,
+    "offscreen": false,
+    "action": "يجتمع الرجال الحاضرون. يسأل أحدهم عن الحاكم، ويجيبه رجل آخر باسم الخليفة، ويظهر الإصغاء على وجوههم.",
+    "turns": [
+     {
+      "who": "asker",
+      "quote": "من الذي تولّى على المؤمنين؟"
+     },
+     {
+      "who": "answerer",
+      "quote": "عمر بن عبد العزيز."
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "قيل: من الذي تولّى على المؤمنين؟ قيل: عمر بن عبد العزيز."
+   },
+   {
+    "i": 21,
+    "offscreen": false,
+    "action": "بعد وقت قصير يجلس الرجلان قرب القطيع في الموقف نفسه، والغنم ترعى والذئاب رابضة على حالها، والظل أقصر قليلًا.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "الراجل قاعد مع الراجل في نفس الموقف بعد شوية كده."
+   },
+   {
+    "i": 22,
+    "offscreen": false,
+    "action": "فجأة ينهض الذئب ويقفز على الغنم، فتتفرق مذعورة في كل اتجاه ويفزع الرجلان وينظران إلى ذلك.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "بص! لقى الديب نط على غنمايا كلها."
+   },
+   {
+    "i": 23,
+    "offscreen": false,
+    "action": "تتشتت الغنم وتتدافع في الغبار، بينما يقف الرجلان مذهولين. الذئب الذي كان ساكنًا بجوارها صار الآن في وسطها.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "بعد ما كان جنبها ساكت."
+   },
+   {
+    "i": 24,
+    "offscreen": false,
+    "action": "وسط الغبار والغنم المتفرقة، يلتفت الأعرابي إلى الراعي وقد تغيّر وجهه، كأنه يربط ما رآه الآن بما رآه قبل قليل ويهمّ بالكلام.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "فقال الرجل الأعرابي:"
+   },
+   {
+    "i": 25,
+    "offscreen": false,
+    "action": "ينظر الأعرابي إلى الذئب وهو بين الغنم ثم يقول جملته بهدوء وثقة حزينة، بينما يصغي الراعي صامتًا وتبقى عيناه على القطيع المذعور.",
+    "turns": [
+     {
+      "who": "traveler",
+      "quote": "لعله مات الرجل الصالح."
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "لعله مات الرجل الصالح."
+   },
+   {
+    "i": 26,
+    "offscreen": false,
+    "action": "يخرج الرجلان قطعة جلد أو ورقة ويبدآن بتدوين ما حدث، ويد الراعي تمسك الورقة بينما يكتب الأعرابي.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "فكتبوا هذا."
+   },
+   {
+    "i": 27,
+    "offscreen": false,
+    "action": "تظهر الشمس عالية في كبد السماء فوق المرعى، والرجلان جالسان قرب الغنم، ويسجّلان أن الواقعة جرت وقت الظهيرة.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "إحنا النهاردة كنا قاعدين الساعة 12 الظهر،"
+   },
+   {
+    "i": 28,
+    "offscreen": false,
+    "action": "يعدّ الأعرابي الأيام على أصابعه ثم يكتب التاريخ بجانب ساعة الظهيرة، والذئب يتحرك بين الغنم المبعثرة في الخلفية.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "لأن الديب كان على الغنمايا يوم كذا كذا."
+   },
+   {
+    "i": 29,
+    "offscreen": false,
+    "action": "يطوي الرجلان الورقة بعناية ويحفظانها في ثياب الأعرابي، ثم يبتعدان عن المرعى ومعهما ما دوّناه.",
+    "turns": [],
+    "motion": [
+     {
+      "id": "traveler",
+      "verb": "leave"
+     },
+     {
+      "id": "shepherd",
+      "verb": "leave"
+     }
+    ],
+    "world": "real",
+    "text": "وراحوا كتبوه عندهم."
+   },
+   {
+    "i": 30,
+    "offscreen": false,
+    "action": "يصل الرجلان إلى المدينة ويقفان بين الناس في السوق، ويسأل الأعرابي أهلها وهو يقبض على الورقة المطوية.",
+    "turns": [
+     {
+      "who": "traveler",
+      "quote": "ماذا صنع الخليفة؟"
+     }
+    ],
+    "motion": [
+     {
+      "id": "traveler",
+      "verb": "walk"
+     },
+     {
+      "id": "shepherd",
+      "verb": "walk"
+     }
+    ],
+    "world": "real",
+    "text": "نزلوا إلى المدينة فسألوا: ماذا صنع الخليفة؟"
+   },
+   {
+    "i": 31,
+    "offscreen": false,
+    "action": "يتبادل أهل المدينة النظرات، ثم يخفض أحدهم رأسه ويجيب بحزن، فيتجمد الأعرابي في مكانه وتشتد قبضته على الورقة.",
+    "turns": [
+     {
+      "who": "townsfolk",
+      "quote": "مات."
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "قالوا: مات."
+   },
+   {
+    "i": 32,
+    "offscreen": false,
+    "action": "يضيف أهل المدينة أن خليفة جديدًا تولّى بعده، والأعرابي والراعي يسمعان صامتين وقد تبدّل وجه كل منهما.",
+    "turns": [
+     {
+      "who": "townsfolk",
+      "quote": "وتولى من بعده هشام."
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "وتولى من بعده هشام."
+   },
+   {
+    "i": 33,
+    "offscreen": false,
+    "action": "يرفع الأعرابي رأسه ويتبادل نظرة مع الراعي، ثم يلتفت إلى أهل المدينة ليسأل سؤالًا حاسمًا.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "قالوا:"
+   },
+   {
+    "i": 34,
+    "offscreen": false,
+    "action": "يتقدم الأعرابي خطوة نحو أهل المدينة وهو يسأل بصوت متهدج، والورقة المطوية في يده.",
+    "turns": [
+     {
+      "who": "traveler",
+      "quote": "متى مات؟"
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "متى مات؟"
+   },
+   {
+    "i": 35,
+    "offscreen": false,
+    "action": "يحسب أهل المدينة اليوم والساعة، ويفتح الأعرابي الورقة ويقارن ما كتبه بما سمعه، فيتطابق اليوم والساعة ويدهش الرجلان.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "فوجدوه قد مات في اليوم والساعة"
+   },
+   {
+    "i": 36,
+    "offscreen": false,
+    "action": "لقطة قريبة للورقة التي دوّنها الأعرابي، وبجانبها أصابع الراعي المرتجفة تؤكد أن وقت موت الخليفة هو وقت وثبة الذئب نفسه.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "التي أرّخها الرجل."
+   },
+   {
+    "i": 37,
+    "offscreen": false,
+    "action": "نعود إلى المرعى فنرى الغنم مبعثرة والذئاب تتحرك بين القطيع بلا رادع، ويقف الراعي وحيدًا وسط الفوضى، فقد عاد الفساد بعد رحيل الرجل الصالح.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "فور ما مات عمر بن عبد العزيز رجع الفساد مرة أخرى."
+   }
+  ]
+ }
+}
