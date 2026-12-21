@@ -178,6 +178,25 @@ def _even_bounds(text, mp3):
     return out
 
 
+LAST_NARRATOR, LAST_ELEVEN_ERR = '', ''
+
+
+def eleven_voice_auto():
+    """No voice chosen in the settings: pick one from the account (an Arabic one first, else a deep male narrator)."""
+    r = requests.get('https://api.elevenlabs.io/v1/voices', headers={'xi-api-key': _key('ELEVEN_API_KEY')}, timeout=60)
+    if r.status_code == 401: raise RuntimeError('مفتاح ElevenLabs غلط')
+    r.raise_for_status(); vs = r.json().get('voices') or []
+    if not vs: raise RuntimeError('ما فيه أصوات في حساب ElevenLabs')
+    txt = lambda v: (json.dumps(v.get('labels') or {}) + ' ' + (v.get('name') or '') + ' ' + (v.get('description') or '')).lower()
+    for v in vs:
+        if 'arab' in txt(v) or '"ar"' in txt(v): return v['voice_id']
+    for name in ('Adam', 'Brian', 'Daniel', 'George', 'Bill', 'Callum'):
+        for v in vs:
+            if (v.get('name') or '').split()[0] == name: return v['voice_id']
+    male = [v for v in vs if 'male' in txt(v) and 'female' not in txt(v)]
+    return (male or vs)[0]['voice_id']
+
+
 def tts_eleven(text, out_mp3, voice_id, speed=1.0, model='eleven_multilingual_v2'):
     """ElevenLabs voice (optional, needs ELEVEN_API_KEY). Returns word boundaries from its character timings."""
     r = requests.post(f'https://api.elevenlabs.io/v1/text-to-speech/{voice_id}/with-timestamps?output_format=mp3_44100_128', timeout=300,
@@ -201,19 +220,21 @@ def tts_eleven(text, out_mp3, voice_id, speed=1.0, model='eleven_multilingual_v2
 
 
 def tts(text, out_mp3, voice='ar-SA-HamedNeural', rate='-5%', eleven=None):
-    """Speak text (Microsoft voice, retried; Google voice as backup). Returns transcript dict with word timings."""
+    """Speak text (ElevenLabs if asked, else Microsoft voice, retried; Google voice as last backup). Returns transcript dict with word timings."""
     import time
-    bounds, err = None, None
-    if eleven and eleven.get('voice'):
+    global LAST_NARRATOR, LAST_ELEVEN_ERR
+    bounds, err = None, None; LAST_NARRATOR, LAST_ELEVEN_ERR = '', ''
+    if eleven is not None:
         try:
-            bounds = tts_eleven(text, out_mp3, eleven['voice'], eleven.get('speed', 1.0))
-            print('narrator: ElevenLabs')
+            vid = (eleven.get('voice') or '').strip() or eleven_voice_auto()
+            bounds = tts_eleven(text, out_mp3, vid, eleven.get('speed', 1.0))
+            print('narrator: ElevenLabs', vid); LAST_NARRATOR = 'eleven'
         except Exception as e:
-            print('ElevenLabs failed, using the free voice:', e); bounds = None
+            print('ElevenLabs failed, using the free voice:', e); bounds = None; LAST_ELEVEN_ERR = str(e)[:200]
     for k in range(0 if bounds else 3):
         try:
             bounds = _edge(text, out_mp3, voice, rate)
-            if os.path.getsize(out_mp3) > 2000: break
+            if os.path.getsize(out_mp3) > 2000: LAST_NARRATOR = 'edge'; break
             bounds = None
         except Exception as e:
             err = e; print('edge-tts try', k + 1, 'failed:', e)
@@ -222,7 +243,7 @@ def tts(text, out_mp3, voice='ar-SA-HamedNeural', rate='-5%', eleven=None):
         try:
             from gtts import gTTS
             gTTS(text, lang='ar', slow=rate.startswith('-1')).save(out_mp3)
-            print('used Google voice backup')
+            print('used Google voice backup'); LAST_NARRATOR = 'google'
         except Exception as e:
             raise RuntimeError(f'ما قدرت أطلّع صوت الراوي ({err or e})')
         bounds = []

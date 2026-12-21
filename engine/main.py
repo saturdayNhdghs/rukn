@@ -103,9 +103,15 @@ def voice(eid, story):
         except Exception as e: print('diacritics skipped:', e)
     rate = {'slow': '-15%', 'normal': '-5%', 'fast': '+8%'}.get(m.get('pace') or s.get('tts_pace', 'normal'), '-5%')
     pace = m.get('pace') or s.get('tts_pace', 'normal')
+    # ElevenLabs whenever its key is there, unless the owner picked the free Microsoft voice
     eleven = {'voice': s.get('eleven_voice', '').strip(), 'speed': {'slow': 0.9, 'normal': 1.0, 'fast': 1.1}.get(pace, 1.0)} \
-        if s.get('narrator') == 'eleven' and os.environ.get('ELEVEN_API_KEY') else None
+        if s.get('narrator') != 'edge' and os.environ.get('ELEVEN_API_KEY') else None
     tr = ai.tts(spoken, mp3, s.get('tts_voice', 'ar-SA-HamedNeural'), rate=rate, eleven=eleven)
+    m = store.meta(eid); m['narrator_used'] = ai.LAST_NARRATOR; m['narrator_error'] = ai.LAST_ELEVEN_ERR; store.save_meta(eid, m)
+    if eleven is not None and ai.LAST_NARRATOR != 'eleven':
+        notify('صوت ElevenLabs ما اشتغل', f'استخدمت الصوت المجاني بداله: {ai.LAST_ELEVEN_ERR}', link(eid), tags='warning')
+    elif ai.LAST_NARRATOR == 'google':
+        notify('صوت مايكروسوفت ما اشتغل', 'استخدمت صوت جوجل الاحتياطي. اضغط «أعد صوت الراوي» بعدين.', link(eid), tags='warning')
     if not s.get('caption_tashkeel', False):   # captions stay clean unless the owner wants the marks shown
         import re as _re
         strip = lambda x: _re.sub(r'[\u064B-\u0652\u0670]', '', x)
@@ -116,6 +122,19 @@ def voice(eid, story):
     try: store.media_commit()   # keep the voice even if a long drawing job is stopped later
     except Exception as e: print('early media save skipped:', e)
     return tr
+
+
+def revoice(eid):
+    """Record the same story again (the narrator setting may have changed) and draw it with the scenes it already has."""
+    m = store.meta(eid)
+    if not m.get('story'): raise RuntimeError('هذي الحلقة من مقطع صوتي مرفوع، ما فيها قصة مكتوبة أعيد تسجيلها')
+    d = os.path.join(store.MEDIA, eid)
+    store.media_open()
+    if os.path.isdir(d):
+        for f in os.listdir(d):
+            if f.startswith('audio') or f.startswith('video'): os.remove(os.path.join(d, f))
+    voice(eid, m['story'])
+    render_ep(eid)
 
 
 def _audio(eid):
@@ -626,7 +645,7 @@ def save_usage(eid):
         print('usage not saved:', e)
 
 
-AR = {'remix': 'تعديل الصوت', 'process': 'التفريغ', 'topic': 'كتابة القصة', 'prepare': 'تجهيز حلقة اليوم', 'render': 'الرسم', 'replan': 'إعادة الرسم',
+AR = {'revoice': 'إعادة صوت الراوي', 'remix': 'تعديل الصوت', 'process': 'التفريغ', 'topic': 'كتابة القصة', 'prepare': 'تجهيز حلقة اليوم', 'render': 'الرسم', 'replan': 'إعادة الرسم',
       'edit': 'التعديل', 'publish': 'النشر', 'style': 'الستايل', 'style_test': 'صورة التجربة', 'cine_demo': 'صور الستايلات', 'remind': 'التذكير', 'alert': 'التنبيه'}
 
 
@@ -705,6 +724,7 @@ def _run():
         elif action == 'render': render_ep(eid); notify('المعاينة جاهزة', store.meta(eid).get('title', ''), link(eid))
         elif action == 'replan': render_ep(eid, replan=True, hint=arg); notify('رسمت الحلقة من جديد', store.meta(eid).get('title', ''), link(eid))
         elif action == 'edit': edit(eid, arg)
+        elif action == 'revoice': revoice(eid); notify('سجّلت الصوت من جديد', store.meta(eid).get('title', ''), link(eid))
         elif action == 'remix': remix(eid); notify('الصوت جاهز', 'عدّلت صوت الحلقة بدون ما أعيد الرسم', link(eid))
         elif action == 'publish': publish(eid, arg if str(arg)[:2] == '20' else '')
         elif action == 'style': style(eid)
