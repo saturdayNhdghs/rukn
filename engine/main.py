@@ -110,6 +110,8 @@ def voice(eid, story):
     m = store.meta(eid); m['narrator_used'] = ai.LAST_NARRATOR; m['narrator_error'] = ai.LAST_ELEVEN_ERR; store.save_meta(eid, m)
     if eleven is not None and ai.LAST_NARRATOR != 'eleven':
         notify('صوت ElevenLabs ما اشتغل', f'استخدمت الصوت المجاني بداله: {ai.LAST_ELEVEN_ERR}', link(eid), tags='warning')
+    elif ai.LAST_ELEVEN_ERR:
+        notify('غيّرت صوت ElevenLabs', ai.LAST_ELEVEN_ERR, link(eid), tags='warning')
     elif ai.LAST_NARRATOR == 'google':
         notify('صوت مايكروسوفت ما اشتغل', 'استخدمت صوت جوجل الاحتياطي. اضغط «أعد صوت الراوي» بعدين.', link(eid), tags='warning')
     if not s.get('caption_tashkeel', False):   # captions stay clean unless the owner wants the marks shown

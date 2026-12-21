@@ -202,9 +202,19 @@ def tts_eleven(text, out_mp3, voice_id, speed=1.0, model='eleven_multilingual_v2
     r = requests.post(f'https://api.elevenlabs.io/v1/text-to-speech/{voice_id}/with-timestamps?output_format=mp3_44100_128', timeout=300,
                       headers={'xi-api-key': _key('ELEVEN_API_KEY'), 'content-type': 'application/json'},
                       json={'text': text, 'model_id': model, 'voice_settings': {'stability': 0.45, 'similarity_boost': 0.8, 'style': 0.25, 'speed': speed}})
-    if r.status_code == 401: raise RuntimeError('مفتاح ElevenLabs غلط')
-    if r.status_code in (402, 429) or 'quota' in r.text.lower(): raise RuntimeError('رصيد ElevenLabs خلص هذا الشهر')
-    r.raise_for_status(); js = r.json()
+    if r.status_code >= 400:   # say why, in words the owner can act on
+        try: d = r.json().get('detail') or {}
+        except Exception: d = {}
+        st = (d.get('status') or d.get('code') or '') if isinstance(d, dict) else ''
+        msg = (d.get('message') or '') if isinstance(d, dict) else str(d)
+        why = {'invalid_api_key': 'مفتاح ElevenLabs غلط', 'quota_exceeded': 'رصيد ElevenLabs خلص هذا الشهر',
+               'voice_not_found': 'رقم الصوت مو موجود في حسابك', 'max_character_limit_exceeded': 'القصة أطول من المسموح في باقتك',
+               'paid_plan_required': 'هذا الصوت يحتاج اشتراك مدفوع', 'payment_required': 'هذا الصوت يحتاج اشتراك مدفوع',
+               'only_for_creator+': 'هذا الصوت يحتاج باقة Creator', 'detected_unusual_activity': 'ElevenLabs أوقف الحساب المجاني مؤقتًا (نشاط غير معتاد)'}.get(st)
+        if not why and 'free' in msg.lower(): why = 'هذا الصوت مو متاح للحساب المجاني'
+        e = RuntimeError(f"{why or 'ElevenLabs رفض الطلب'} ({r.status_code} {st} {msg[:120]})".strip()); e.status = st; e.code = r.status_code
+        raise e
+    js = r.json()
     open(out_mp3, 'wb').write(base64.b64decode(js['audio_base64']))
     al = js.get('alignment') or js.get('normalized_alignment') or {}
     ch, st, en = al.get('characters', []), al.get('character_start_times_seconds', []), al.get('character_end_times_seconds', [])
@@ -227,7 +237,15 @@ def tts(text, out_mp3, voice='ar-SA-HamedNeural', rate='-5%', eleven=None):
     if eleven is not None:
         try:
             vid = (eleven.get('voice') or '').strip() or eleven_voice_auto()
-            bounds = tts_eleven(text, out_mp3, vid, eleven.get('speed', 1.0))
+            try:
+                bounds = tts_eleven(text, out_mp3, vid, eleven.get('speed', 1.0))
+            except RuntimeError as e1:
+                # the chosen voice is not usable on this account (library voice on the free plan, wrong id…): try one of the account's own voices
+                if getattr(e1, 'status', '') in ('invalid_api_key', 'quota_exceeded', 'detected_unusual_activity') or not (eleven.get('voice') or '').strip(): raise
+                alt = eleven_voice_auto()
+                print('ElevenLabs: chosen voice refused,', e1, '-> trying', alt)
+                bounds = tts_eleven(text, out_mp3, alt, eleven.get('speed', 1.0))
+                LAST_ELEVEN_ERR = f'الصوت اللي اخترته ما اشتغل ({e1})، استخدمت صوت ثاني من حسابك'
             print('narrator: ElevenLabs', vid); LAST_NARRATOR = 'eleven'
         except Exception as e:
             print('ElevenLabs failed, using the free voice:', e); bounds = None; LAST_ELEVEN_ERR = str(e)[:200]
