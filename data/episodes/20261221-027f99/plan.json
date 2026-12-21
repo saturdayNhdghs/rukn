@@ -1,0 +1,1162 @@
+{
+ "title": "ضيف الخميس تحت السرير",
+ "description": "كل خميس بعد العصر يخرج ضيف غريب وجاد من تحت السرير، وللعائلة معه موعد ثابت وتحدٍّ لا ينتهي.",
+ "era": "modern",
+ "tags": [
+  "قصة",
+  "كرتون",
+  "عائلة",
+  "بوكر",
+  "غرير العسل",
+  "خميس"
+ ],
+ "lesson": "الصبر مفتاح الفوز.",
+ "characters": {
+  "child": {
+   "name": "الراوي",
+   "type": "boy",
+   "skin": "tan",
+   "top": "#3a8fd9",
+   "bottom": "#2d3a5c",
+   "pattern": "stripes",
+   "head": "hair",
+   "head_color": "#2b1a10",
+   "extras": []
+  },
+  "badger": {
+   "name": "الغرير",
+   "type": "big_man",
+   "skin": "light",
+   "top": "#1c1c24",
+   "bottom": "#1c1c24",
+   "pattern": "plain",
+   "head": "cap",
+   "head_color": "#e8e4d8",
+   "extras": [
+    "mustache"
+   ]
+  },
+  "mother": {
+   "name": "أم خالد",
+   "type": "woman",
+   "skin": "brown",
+   "top": "#8e2f6b",
+   "bottom": "#2f2f3a",
+   "pattern": "plain",
+   "head": "scarf",
+   "head_color": "#d9a441",
+   "extras": []
+  },
+  "brother": {
+   "name": "خالد",
+   "type": "boy",
+   "skin": "dark",
+   "top": "#e0482f",
+   "bottom": "#3b6b3a",
+   "pattern": "plain",
+   "head": "beanie",
+   "head_color": "#f2c230",
+   "extras": []
+  },
+  "grandpa": {
+   "name": "الجد",
+   "type": "old_man",
+   "skin": "tan",
+   "top": "#f4f1e8",
+   "bottom": "#2f2f3a",
+   "pattern": "plain",
+   "head": "ghutra",
+   "head_color": "#ffffff",
+   "extras": [
+    "beard"
+   ]
+  },
+  "father": {
+   "name": "الأب",
+   "type": "man",
+   "skin": "brown",
+   "top": "#2f7d6b",
+   "bottom": "#5a4632",
+   "pattern": "plain",
+   "head": "hair",
+   "head_color": "#1a1a1a",
+   "extras": [
+    "mustache",
+    "glasses"
+   ]
+  }
+ },
+ "speakers": [
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "badger",
+  "badger",
+  "narrator",
+  "badger",
+  "badger",
+  "narrator",
+  "grandpa",
+  "narrator",
+  "narrator"
+ ],
+ "scenes": [
+  {
+   "from": 0,
+   "bg": "room",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "grandpa",
+     "x": 0.2,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "chair"
+    },
+    {
+     "id": "mother",
+     "x": 0.4,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "cross",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "child",
+     "x": 0.6,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "lap",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "cushion"
+    },
+    {
+     "id": "father",
+     "x": 0.8,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "cross",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "stool"
+    }
+   ],
+   "props": [
+    {
+     "type": "table",
+     "x": 0.5,
+     "at": 0.0
+    },
+    {
+     "type": "tea",
+     "x": 0.5,
+     "at": 0.0,
+     "y": 0.6
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "time-clock",
+     "at": 0.3
+    }
+   ],
+   "changes": [
+    {
+     "id": "",
+     "at": 0.6,
+     "camera": "close",
+     "focus": "child"
+    },
+    {
+     "id": "child",
+     "at": 0.6,
+     "expr": "sleepy"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 1,
+   "bg": "room",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "brother",
+     "x": 0.3,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "cheeks",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "stool"
+    },
+    {
+     "id": "child",
+     "x": 0.55,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "cushion"
+    },
+    {
+     "id": "grandpa",
+     "x": 0.8,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "chair"
+    }
+   ],
+   "props": [
+    {
+     "type": "question",
+     "on": "brother",
+     "at": 0.4,
+     "until": 0.9
+    }
+   ],
+   "effects": [
+    {
+     "type": "shake",
+     "at": 0.5,
+     "until": 0.8
+    }
+   ],
+   "sfx": [
+    {
+     "id": "foley-fabric-slide",
+     "at": 0.3
+    }
+   ],
+   "changes": [
+    {
+     "id": "child",
+     "at": 0.5,
+     "expr": "scared"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 2,
+   "bg": "room",
+   "night": false,
+   "dream": false,
+   "camera": "pan",
+   "focus": "badger",
+   "actors": [
+    {
+     "id": "badger",
+     "x": [
+      0.2,
+      0.5
+     ],
+     "pose": "walk",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "left",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.1,
+      0.9
+     ]
+    },
+    {
+     "id": "father",
+     "x": 0.8,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "cross",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "stool"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "appear-poof",
+     "at": 0.1
+    }
+   ],
+   "changes": [],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 3,
+   "bg": "room",
+   "night": false,
+   "dream": false,
+   "camera": "close",
+   "focus": "badger",
+   "actors": [
+    {
+     "id": "badger",
+     "x": 0.5,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "cross",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "mother",
+     "x": 0.8,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "cheeks",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "sweat",
+     "on": "mother",
+     "at": 0.5,
+     "until": 0.9
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "badger",
+     "at": 0.5,
+     "expr": "angry"
+    }
+   ],
+   "dialogue": [],
+   "cut": true
+  },
+  {
+   "from": 4,
+   "bg": "room",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "focus": "badger",
+   "actors": [
+    {
+     "id": "badger",
+     "x": 0.3,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "talk",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "cushion"
+    },
+    {
+     "id": "mother",
+     "x": 0.7,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "child",
+     "x": 0.15,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "lap",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "cushion"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "mother",
+     "at": 0.6,
+     "expr": "surprised"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "badger",
+     "quote": "قهوة يا أم خالد،",
+     "start": 14.5949,
+     "end": 16.088
+    }
+   ],
+   "cut": true
+  },
+  {
+   "from": 5,
+   "bg": "room",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "focus": "mother",
+   "actors": [
+    {
+     "id": "brother",
+     "x": 0.15,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "cheeks",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "stool"
+    },
+    {
+     "id": "badger",
+     "x": 0.4,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "talk",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "cushion"
+    },
+    {
+     "id": "mother",
+     "x": 0.7,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "give",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "tea",
+     "x": 0.55,
+     "at": 0.4,
+     "y": 0.75
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "props-splash",
+     "at": 0.5
+    }
+   ],
+   "changes": [
+    {
+     "id": "badger",
+     "at": 0.7,
+     "arms": "hold"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "badger",
+     "quote": "بدون سكر",
+     "start": 16.2963,
+     "end": 17.2454
+    }
+   ],
+   "cut": false
+  },
+  {
+   "from": 6,
+   "bg": "room",
+   "night": false,
+   "dream": false,
+   "camera": "close",
+   "focus": "badger",
+   "actors": [
+    {
+     "id": "badger",
+     "x": 0.5,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "cushion"
+    },
+    {
+     "id": "grandpa",
+     "x": 0.8,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "chair"
+    }
+   ],
+   "props": [
+    {
+     "type": "tea",
+     "x": 0.62,
+     "at": 0.0,
+     "y": 0.65
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "badger",
+     "at": 0.5,
+     "expr": "sleepy"
+    },
+    {
+     "id": "grandpa",
+     "at": 0.8,
+     "expr": "happy"
+    }
+   ],
+   "dialogue": [],
+   "cut": true
+  },
+  {
+   "from": 7,
+   "bg": "room",
+   "night": false,
+   "dream": false,
+   "camera": "two",
+   "focus": "badger",
+   "actors": [
+    {
+     "id": "badger",
+     "x": 0.35,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "point",
+     "expr": "angry",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "cushion"
+    },
+    {
+     "id": "father",
+     "x": 0.7,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "cross",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "stool"
+    }
+   ],
+   "props": [
+    {
+     "type": "book",
+     "x": 0.5,
+     "at": 0.3,
+     "y": 0.75
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "swish-medium",
+     "at": 0.3
+    }
+   ],
+   "changes": [
+    {
+     "id": "father",
+     "at": 0.7,
+     "expr": "surprised"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "badger",
+     "quote": "من يغلبني في البوكر أعطيه",
+     "start": 25.3357,
+     "end": 27.1412
+    }
+   ],
+   "cut": true
+  },
+  {
+   "from": 8,
+   "bg": "room",
+   "night": false,
+   "dream": false,
+   "camera": "close",
+   "focus": "badger",
+   "actors": [
+    {
+     "id": "badger",
+     "x": 0.5,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "give",
+     "expr": "angry",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "cushion"
+    }
+   ],
+   "props": [
+    {
+     "type": "coins",
+     "x": 0.6,
+     "at": 0.2
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "money-coins-pour",
+     "at": 0.2
+    }
+   ],
+   "changes": [
+    {
+     "id": "badger",
+     "at": 0.6,
+     "arms": "hold"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "badger",
+     "quote": "ثلاثة دنانير. هذا شرطي",
+     "start": 27.1528,
+     "end": 30.1273
+    }
+   ],
+   "cut": true
+  },
+  {
+   "from": 9,
+   "bg": "room",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "focus": "brother",
+   "actors": [
+    {
+     "id": "brother",
+     "x": 0.35,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "stool"
+    },
+    {
+     "id": "badger",
+     "x": 0.7,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "hold",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "cushion"
+    },
+    {
+     "id": "child",
+     "x": 0.15,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "lap",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "cushion"
+    }
+   ],
+   "props": [
+    {
+     "type": "book",
+     "x": 0.52,
+     "at": 0.0
+    },
+    {
+     "type": "coins",
+     "x": 0.52,
+     "at": 0.0,
+     "y": 0.7
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "notification-failure-fall",
+     "at": 0.3
+    }
+   ],
+   "changes": [
+    {
+     "id": "brother",
+     "at": 0.25,
+     "expr": "sad",
+     "arms": "lap"
+    },
+    {
+     "id": "brother",
+     "at": 0.5,
+     "hide": true
+    },
+    {
+     "id": "child",
+     "at": 0.5,
+     "expr": "normal",
+     "arms": "hold",
+     "seat": "stool",
+     "x": 0.35
+    },
+    {
+     "id": "",
+     "at": 0.5,
+     "camera": "close",
+     "focus": "child"
+    },
+    {
+     "id": "child",
+     "at": 0.8,
+     "expr": "sad",
+     "arms": "lap"
+    }
+   ],
+   "dialogue": [],
+   "cut": true
+  },
+  {
+   "from": 10,
+   "bg": "room",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "focus": "grandpa",
+   "actors": [
+    {
+     "id": "grandpa",
+     "x": 0.3,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "talk",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "chair"
+    },
+    {
+     "id": "brother",
+     "x": 0.65,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "lap",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "stool"
+    },
+    {
+     "id": "child",
+     "x": 0.85,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "lap",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "cushion"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "brother",
+     "at": 0.6,
+     "expr": "normal"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "grandpa",
+     "quote": "اصبروا عليه",
+     "start": 36.6204,
+     "end": 37.6389
+    }
+   ],
+   "cut": false
+  },
+  {
+   "from": 11,
+   "bg": "room",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "focus": "father",
+   "actors": [
+    {
+     "id": "father",
+     "x": 0.3,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "raise",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "stool"
+    },
+    {
+     "id": "badger",
+     "x": 0.7,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "hold",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "cushion"
+    },
+    {
+     "id": "mother",
+     "x": 0.5,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "raise",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "coins",
+     "x": 0.5,
+     "at": 0.0
+    },
+    {
+     "type": "hearts",
+     "on": "mother",
+     "at": 0.6
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "celebration-popper",
+     "at": 0.4
+    }
+   ],
+   "changes": [
+    {
+     "id": "badger",
+     "at": 0.3,
+     "expr": "surprised"
+    },
+    {
+     "id": "",
+     "at": 0.6,
+     "camera": "close",
+     "focus": "badger"
+    },
+    {
+     "id": "badger",
+     "at": 0.8,
+     "expr": "dizzy"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 12,
+   "bg": "room",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "father",
+     "x": 0.3,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "raise",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "stool"
+    },
+    {
+     "id": "badger",
+     "x": 0.7,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "hold",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "cushion"
+    },
+    {
+     "id": "mother",
+     "x": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "raise",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "coins",
+     "x": 0.55,
+     "at": 0.0
+    },
+    {
+     "type": "exclaim",
+     "on": "mother",
+     "at": 0.2,
+     "until": 0.9
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [],
+   "dialogue": [],
+   "cut": true
+  }
+ ],
+ "direction": {
+  "version": 1,
+  "summary": "كل خميس بعد العصر يخرج من تحت السرير حيوان جاد يشبه غرير العسل، فيجلس مع العائلة ويشرب قهوته ويتحدى الجميع في البوكر مقابل ثلاثة دنانير. يخسر الأخ والراوي ويطلب الجد الصبر، وفي الخميس الخامس يفوز الأب أخيرا.",
+  "roles": {
+   "child": "الراوي، طفل في العائلة يجلس بين أهله ويشاهد ما يحدث، ولا يتكلم على الشاشة",
+   "badger": "حيوان يشبه غرير العسل، جاد كأنه مدير بنك، يخرج من تحت السرير كل خميس ويتحدى العائلة في البوكر",
+   "mother": "أم خالد، أم الراوي، تصب القهوة للحيوان",
+   "brother": "أخو الراوي، يلعب ويخسر",
+   "grandpa": "جد الراوي، يضحك ويطلب الصبر على الحيوان",
+   "father": "أب الراوي، يخسر في الأسابيع الأولى ثم يفوز في الخميس الخامس"
+  },
+  "beats": [
+   {
+    "i": 0,
+    "offscreen": false,
+    "action": "غرفة جلوس عائلية في عصر يوم خميس بضوء الظهيرة المائل. العائلة مجتمعة بهدوء، وعلى وجوهها ترقب معتاد كأنها تنتظر موعدا ثابتا.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "كل يوم خميس، بعد العصر،"
+   },
+   {
+    "i": 1,
+    "offscreen": false,
+    "action": "الجميع في غرفة الجلوس يلتفتون نحو السرير بعد سماع خشخشة خفيفة تحته، ويرفع الأخ حاجبيه بينما يحدق الطفل بقلق.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "نسمع خشخشة تحت السرير."
+   },
+   {
+    "i": 2,
+    "offscreen": false,
+    "action": "يخرج من تحت السرير حيوان يشبه غرير العسل، بظهر فاتح وجسم أسود، ويمشي على الأرض بثقة نحو وسط الغرفة.",
+    "turns": [],
+    "motion": [
+     {
+      "id": "badger",
+      "verb": "walk"
+     }
+    ],
+    "world": "real",
+    "text": "يخرج منها حيوان يشبه غرير العسل،"
+   },
+   {
+    "i": 3,
+    "offscreen": false,
+    "action": "لقطة قريبة لوجه الحيوان بنظرة صارمة وهو يعدل جلسته، كأنه مدير بنك يستعد لاجتماع مهم، والعائلة تحاول ألا تضحك.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "شكله جاد جدا كأنه مدير بنك."
+   },
+   {
+    "i": 4,
+    "offscreen": false,
+    "action": "يجلس الحيوان بين أفراد العائلة على الأرض أو الأريكة، وينظر إلى الأم ويطلب قهوته بصوت خشن.",
+    "turns": [
+     {
+      "who": "badger",
+      "quote": "قهوة يا أم خالد،"
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "يجلس بيننا ويقول بصوت خشن: «قهوة يا أم خالد،"
+   },
+   {
+    "i": 5,
+    "offscreen": false,
+    "action": "يطلب الحيوان قهوته بدون سكر بوجه جاد، فتتقدم الأم وتصب له القهوة في فنجان وتقدمه له، والأخ يراقب من الجانب.",
+    "turns": [
+     {
+      "who": "badger",
+      "quote": "بدون سكر"
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "بدون سكر». تصب له أمي الفنجان،"
+   },
+   {
+    "i": 6,
+    "offscreen": false,
+    "action": "يمسك الحيوان الفنجان بكفيه ويرتشف ببطء ووقار مثل الشيوخ، ثم يضعه على الصحن بهدوء، وتبقى لحظة صمت تظهر فيها دهشة الأسرة.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "فيشربه ببطء مثل الشيوخ."
+   },
+   {
+    "i": 7,
+    "offscreen": false,
+    "action": "يخرج الحيوان من تحت ذراعه رزمة ورق لعب ويفرقها على الأرض أمام الجميع، وهو يتحدى الحاضرين بنظرته.",
+    "turns": [
+     {
+      "who": "badger",
+      "quote": "من يغلبني في البوكر أعطيه"
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "ثم يخرج ورق اللعب ويقول: «من يغلبني في البوكر أعطيه"
+   },
+   {
+    "i": 8,
+    "offscreen": false,
+    "action": "يضع الحيوان ثلاثة دنانير على الأرض بجانب الورق، ويضع كفه عليها بحزم ليؤكد أن الشرط ثابت.",
+    "turns": [
+     {
+      "who": "badger",
+      "quote": "ثلاثة دنانير. هذا شرطي"
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "ثلاثة دنانير. هذا شرطي»."
+   },
+   {
+    "i": 9,
+    "offscreen": false,
+    "action": "يجلس الأخ أمام الحيوان ويلعب ويكشف أوراقه فيخسر ويطأطئ رأسه. ثم يجلس الطفل مكانه ويلعب ويخسر أيضا، بينما يسحب الحيوان الدنانير بجدية.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "لعب أخي وخسر. لعبت أنا وخسرت."
+   },
+   {
+    "i": 10,
+    "offscreen": false,
+    "action": "يضحك الجد من مقعده وهو ينظر إلى أحفاده الخاسرين ويربت على كتف أحدهم مشجعا.",
+    "turns": [
+     {
+      "who": "grandpa",
+      "quote": "اصبروا عليه"
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "وجدي يضحك: «اصبروا عليه»."
+   },
+   {
+    "i": 11,
+    "offscreen": false,
+    "action": "بعد خمسة أسابيع، في الخميس الخامس، يجلس الأب أمام الحيوان ويكشف أوراقه فتكون الغلبة له. تتسع عينا الحيوان بصمت وترتفع وجوه العائلة فرحا.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "في الخميس الخامس فاز أبي أخيرا."
+   },
+   {
+    "i": 12,
+    "offscreen": false,
+    "action": "يرفع الأب الأوراق عاليا منتصرا والعائلة تلتفت إليه، بينما يبقى الحيوان ساكنا أمام الدنانير، ثم ينقطع المشهد فجأة.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "تن"
+   }
+  ]
+ }
+}
