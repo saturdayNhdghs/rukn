@@ -5497,23 +5497,6 @@
    "built": "2026-12-22T16:20:47Z"
   },
   {
-   "id": "lib-pl-hospital",
-   "kind": "place",
-   "name": "عيادة",
-   "q": "clinic waiting room",
-   "desc": "غرفة انتظار عيادة",
-   "tags": [
-    "مستشفى"
-   ],
-   "colors": [],
-   "files": [],
-   "created": "2026-12-22T16:20:50Z",
-   "updated": "2026-12-22T16:20:50Z",
-   "library": "starter",
-   "status": "queued",
-   "source_wanted": "web"
-  },
-  {
    "id": "lib-s-keys",
    "kind": "story",
    "name": "ليلة المفاتيح",
@@ -6844,6 +6827,24 @@
    "status": "fix",
    "source_wanted": "web",
    "error": "ما لقيت صورة مجانية لهذا الشي في النت. ارفع صورة بنفسك"
+  },
+  {
+   "id": "lib-pl-hospital",
+   "kind": "place",
+   "name": "عيادة",
+   "q": "clinic waiting room",
+   "desc": "غرفة انتظار عيادة",
+   "tags": [
+    "مستشفى"
+   ],
+   "colors": [],
+   "files": [],
+   "created": "2026-12-22T16:20:50Z",
+   "updated": "2026-12-22T16:28:29Z",
+   "library": "starter",
+   "status": "building",
+   "source_wanted": "web",
+   "error": ""
   }
  ],
  "names": {
