@@ -1,581 +1,6 @@
 {
  "items": [
   {
-   "id": "lib-move-facepalm",
-   "kind": "motion",
-   "name": "يده على وجهه",
-   "move": "facepalm",
-   "expr": "sad",
-   "desc": "حركة: يده على وجهه",
-   "tags": [
-    "حركة"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "sheet.jpg",
-     "path": "studio/motion/lib-move-facepalm/sheet.jpg",
-     "size": 69141,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/motion/lib-move-facepalm/thumb.jpg",
-     "size": 31725,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:17:48Z",
-   "updated": "2026-12-22T16:17:48Z",
-   "library": "starter",
-   "status": "ready",
-   "thumb": "studio/motion/lib-move-facepalm/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:17:52Z"
-  },
-  {
-   "id": "lib-move-angry",
-   "kind": "motion",
-   "name": "معصب",
-   "move": "angry",
-   "expr": "angry",
-   "desc": "حركة: معصب",
-   "tags": [
-    "حركة"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "sheet.jpg",
-     "path": "studio/motion/lib-move-angry/sheet.jpg",
-     "size": 70279,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/motion/lib-move-angry/thumb.jpg",
-     "size": 31496,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:17:52Z",
-   "updated": "2026-12-22T16:17:52Z",
-   "library": "starter",
-   "status": "ready",
-   "thumb": "studio/motion/lib-move-angry/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:17:55Z"
-  },
-  {
-   "id": "lib-move-yawn",
-   "kind": "motion",
-   "name": "يتمطط",
-   "move": "yawn",
-   "expr": "sleepy",
-   "desc": "حركة: يتمطط",
-   "tags": [
-    "حركة"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "sheet.jpg",
-     "path": "studio/motion/lib-move-yawn/sheet.jpg",
-     "size": 64095,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/motion/lib-move-yawn/thumb.jpg",
-     "size": 28609,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:17:55Z",
-   "updated": "2026-12-22T16:17:55Z",
-   "library": "starter",
-   "status": "ready",
-   "thumb": "studio/motion/lib-move-yawn/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:17:59Z"
-  },
-  {
-   "id": "lib-move-kick",
-   "kind": "motion",
-   "name": "يركل",
-   "move": "kick",
-   "expr": "happy",
-   "desc": "حركة: يركل",
-   "tags": [
-    "حركة"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "sheet.jpg",
-     "path": "studio/motion/lib-move-kick/sheet.jpg",
-     "size": 69501,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/motion/lib-move-kick/thumb.jpg",
-     "size": 30277,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:17:59Z",
-   "updated": "2026-12-22T16:17:59Z",
-   "library": "starter",
-   "status": "ready",
-   "thumb": "studio/motion/lib-move-kick/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:18:03Z"
-  },
-  {
-   "id": "lib-move-phone",
-   "kind": "motion",
-   "name": "يكلم بالجوال",
-   "move": "phone",
-   "expr": "happy",
-   "desc": "حركة: يكلم بالجوال",
-   "tags": [
-    "حركة"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "sheet.jpg",
-     "path": "studio/motion/lib-move-phone/sheet.jpg",
-     "size": 67389,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/motion/lib-move-phone/thumb.jpg",
-     "size": 30027,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:18:03Z",
-   "updated": "2026-12-22T16:18:03Z",
-   "library": "starter",
-   "status": "ready",
-   "thumb": "studio/motion/lib-move-phone/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:18:06Z"
-  },
-  {
-   "id": "lib-move-look",
-   "kind": "motion",
-   "name": "يتلفت",
-   "move": "look",
-   "expr": "skeptical",
-   "desc": "حركة: يتلفت",
-   "tags": [
-    "حركة"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "sheet.jpg",
-     "path": "studio/motion/lib-move-look/sheet.jpg",
-     "size": 69869,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/motion/lib-move-look/thumb.jpg",
-     "size": 31068,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:18:06Z",
-   "updated": "2026-12-22T16:18:06Z",
-   "library": "starter",
-   "status": "ready",
-   "thumb": "studio/motion/lib-move-look/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:18:10Z"
-  },
-  {
-   "id": "lib-move-victory",
-   "kind": "motion",
-   "name": "يفرح",
-   "move": "victory",
-   "expr": "happy",
-   "desc": "حركة: يفرح",
-   "tags": [
-    "حركة"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "sheet.jpg",
-     "path": "studio/motion/lib-move-victory/sheet.jpg",
-     "size": 67605,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/motion/lib-move-victory/thumb.jpg",
-     "size": 30333,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:18:10Z",
-   "updated": "2026-12-22T16:18:10Z",
-   "library": "starter",
-   "status": "ready",
-   "thumb": "studio/motion/lib-move-victory/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:18:14Z"
-  },
-  {
-   "id": "lib-move-hands",
-   "kind": "motion",
-   "name": "يدينه قدامه",
-   "move": "hands",
-   "expr": "happy",
-   "desc": "حركة: يدينه قدامه",
-   "tags": [
-    "حركة"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "sheet.jpg",
-     "path": "studio/motion/lib-move-hands/sheet.jpg",
-     "size": 66080,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/motion/lib-move-hands/thumb.jpg",
-     "size": 29891,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:18:14Z",
-   "updated": "2026-12-22T16:18:14Z",
-   "library": "starter",
-   "status": "ready",
-   "thumb": "studio/motion/lib-move-hands/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:18:17Z"
-  },
-  {
-   "id": "lib-o-thobe-white",
-   "kind": "outfit",
-   "name": "ثوب وغترة بيضاء",
-   "desc": "ثوب أبيض مع غترة بيضاء وعقال ونعال",
-   "tags": [
-    "رسمي",
-    "رجالي"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/outfit/lib-o-thobe-white/model.glb",
-     "size": 661604,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/outfit/lib-o-thobe-white/sheet.jpg",
-     "size": 193866,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/outfit/lib-o-thobe-white/thumb.jpg",
-     "size": 30040,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/outfit/lib-o-thobe-white/spec.json",
-     "size": 612,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:18:17Z",
-   "updated": "2026-12-22T16:18:17Z",
-   "library": "starter",
-   "spec_path": "studio/outfit/lib-o-thobe-white/spec.json",
-   "status": "ready",
-   "thumb": "studio/outfit/lib-o-thobe-white/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:18:22Z"
-  },
-  {
-   "id": "lib-o-thobe-shemagh",
-   "kind": "outfit",
-   "name": "ثوب وشماغ أحمر",
-   "desc": "ثوب سكري مع شماغ أحمر",
-   "tags": [
-    "رجالي",
-    "شتوي"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/outfit/lib-o-thobe-shemagh/model.glb",
-     "size": 666284,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/outfit/lib-o-thobe-shemagh/sheet.jpg",
-     "size": 211708,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/outfit/lib-o-thobe-shemagh/thumb.jpg",
-     "size": 31235,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/outfit/lib-o-thobe-shemagh/spec.json",
-     "size": 612,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:18:22Z",
-   "updated": "2026-12-22T16:18:22Z",
-   "library": "starter",
-   "spec_path": "studio/outfit/lib-o-thobe-shemagh/spec.json",
-   "status": "ready",
-   "thumb": "studio/outfit/lib-o-thobe-shemagh/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:18:26Z"
-  },
-  {
-   "id": "lib-o-thobe-winter",
-   "kind": "outfit",
-   "name": "ثوب شتوي",
-   "desc": "ثوب بني غامق شتوي مع شماغ",
-   "tags": [
-    "شتوي"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/outfit/lib-o-thobe-winter/model.glb",
-     "size": 1141680,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/outfit/lib-o-thobe-winter/sheet.jpg",
-     "size": 206067,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/outfit/lib-o-thobe-winter/thumb.jpg",
-     "size": 30501,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/outfit/lib-o-thobe-winter/spec.json",
-     "size": 610,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:18:26Z",
-   "updated": "2026-12-22T16:18:26Z",
-   "library": "starter",
-   "spec_path": "studio/outfit/lib-o-thobe-winter/spec.json",
-   "status": "ready",
-   "thumb": "studio/outfit/lib-o-thobe-winter/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:18:31Z"
-  },
-  {
-   "id": "lib-o-abaya",
-   "kind": "outfit",
-   "name": "عباية سودا",
-   "desc": "عباية وحجاب أسود",
-   "tags": [
-    "نسائي"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/outfit/lib-o-abaya/model.glb",
-     "size": 628000,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/outfit/lib-o-abaya/sheet.jpg",
-     "size": 170140,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/outfit/lib-o-abaya/thumb.jpg",
-     "size": 26551,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/outfit/lib-o-abaya/spec.json",
-     "size": 611,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:18:33Z",
-   "updated": "2026-12-22T16:18:33Z",
-   "library": "starter",
-   "spec_path": "studio/outfit/lib-o-abaya/spec.json",
-   "status": "ready",
-   "thumb": "studio/outfit/lib-o-abaya/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:18:38Z"
-  },
-  {
-   "id": "lib-o-abaya-color",
-   "kind": "outfit",
-   "name": "عباية ملونة",
-   "desc": "عباية كحلية مع حجاب عنابي",
-   "tags": [
-    "نسائي",
-    "كشخة"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/outfit/lib-o-abaya-color/model.glb",
-     "size": 1102784,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/outfit/lib-o-abaya-color/sheet.jpg",
-     "size": 183779,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/outfit/lib-o-abaya-color/thumb.jpg",
-     "size": 28496,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/outfit/lib-o-abaya-color/spec.json",
-     "size": 612,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:18:38Z",
-   "updated": "2026-12-22T16:18:38Z",
-   "library": "starter",
-   "spec_path": "studio/outfit/lib-o-abaya-color/spec.json",
-   "status": "ready",
-   "thumb": "studio/outfit/lib-o-abaya-color/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:18:43Z"
-  },
-  {
-   "id": "lib-o-school-boy",
-   "kind": "outfit",
-   "name": "زي مدرسة أولاد",
-   "desc": "قميص أبيض وبنطلون كحلي وشنطة",
-   "tags": [
-    "مدرسة"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/outfit/lib-o-school-boy/model.glb",
-     "size": 3536888,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/outfit/lib-o-school-boy/sheet.jpg",
-     "size": 187357,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/outfit/lib-o-school-boy/thumb.jpg",
-     "size": 32341,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/outfit/lib-o-school-boy/spec.json",
-     "size": 611,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:18:43Z",
-   "updated": "2026-12-22T16:18:43Z",
-   "library": "starter",
-   "spec_path": "studio/outfit/lib-o-school-boy/spec.json",
-   "status": "ready",
-   "thumb": "studio/outfit/lib-o-school-boy/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:18:47Z"
-  },
-  {
-   "id": "lib-o-school-girl",
-   "kind": "outfit",
-   "name": "زي مدرسة بنات",
-   "desc": "مريول كحلي وقميص أبيض",
-   "tags": [
-    "مدرسة"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/outfit/lib-o-school-girl/model.glb",
-     "size": 3455308,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/outfit/lib-o-school-girl/sheet.jpg",
-     "size": 185380,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/outfit/lib-o-school-girl/thumb.jpg",
-     "size": 31874,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/outfit/lib-o-school-girl/spec.json",
-     "size": 610,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:18:47Z",
-   "updated": "2026-12-22T16:18:47Z",
-   "library": "starter",
-   "spec_path": "studio/outfit/lib-o-school-girl/spec.json",
-   "status": "ready",
-   "thumb": "studio/outfit/lib-o-school-girl/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:18:52Z"
-  },
-  {
    "id": "lib-o-football",
    "kind": "outfit",
    "name": "طقم كورة",
@@ -9273,6 +8698,581 @@
    "thumb": "studio/motion/lib-move-salute/thumb.jpg",
    "engine": "library",
    "built": "2026-12-22T16:17:48Z"
+  },
+  {
+   "id": "lib-move-facepalm",
+   "kind": "motion",
+   "name": "يده على وجهه",
+   "move": "facepalm",
+   "expr": "sad",
+   "desc": "حركة: يده على وجهه",
+   "tags": [
+    "حركة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "sheet.jpg",
+     "path": "studio/motion/lib-move-facepalm/sheet.jpg",
+     "size": 69141,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/motion/lib-move-facepalm/thumb.jpg",
+     "size": 31725,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:17:48Z",
+   "updated": "2026-12-22T20:58:57Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/motion/lib-move-facepalm/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:17:52Z"
+  },
+  {
+   "id": "lib-move-angry",
+   "kind": "motion",
+   "name": "معصب",
+   "move": "angry",
+   "expr": "angry",
+   "desc": "حركة: معصب",
+   "tags": [
+    "حركة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "sheet.jpg",
+     "path": "studio/motion/lib-move-angry/sheet.jpg",
+     "size": 70279,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/motion/lib-move-angry/thumb.jpg",
+     "size": 31496,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:17:52Z",
+   "updated": "2026-12-22T20:59:02Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/motion/lib-move-angry/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:17:55Z"
+  },
+  {
+   "id": "lib-move-yawn",
+   "kind": "motion",
+   "name": "يتمطط",
+   "move": "yawn",
+   "expr": "sleepy",
+   "desc": "حركة: يتمطط",
+   "tags": [
+    "حركة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "sheet.jpg",
+     "path": "studio/motion/lib-move-yawn/sheet.jpg",
+     "size": 64095,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/motion/lib-move-yawn/thumb.jpg",
+     "size": 28609,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:17:55Z",
+   "updated": "2026-12-22T20:59:08Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/motion/lib-move-yawn/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:17:59Z"
+  },
+  {
+   "id": "lib-move-kick",
+   "kind": "motion",
+   "name": "يركل",
+   "move": "kick",
+   "expr": "happy",
+   "desc": "حركة: يركل",
+   "tags": [
+    "حركة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "sheet.jpg",
+     "path": "studio/motion/lib-move-kick/sheet.jpg",
+     "size": 69501,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/motion/lib-move-kick/thumb.jpg",
+     "size": 30277,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:17:59Z",
+   "updated": "2026-12-22T20:59:13Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/motion/lib-move-kick/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:18:03Z"
+  },
+  {
+   "id": "lib-move-phone",
+   "kind": "motion",
+   "name": "يكلم بالجوال",
+   "move": "phone",
+   "expr": "happy",
+   "desc": "حركة: يكلم بالجوال",
+   "tags": [
+    "حركة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "sheet.jpg",
+     "path": "studio/motion/lib-move-phone/sheet.jpg",
+     "size": 67389,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/motion/lib-move-phone/thumb.jpg",
+     "size": 30027,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:18:03Z",
+   "updated": "2026-12-22T20:59:19Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/motion/lib-move-phone/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:18:06Z"
+  },
+  {
+   "id": "lib-move-look",
+   "kind": "motion",
+   "name": "يتلفت",
+   "move": "look",
+   "expr": "skeptical",
+   "desc": "حركة: يتلفت",
+   "tags": [
+    "حركة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "sheet.jpg",
+     "path": "studio/motion/lib-move-look/sheet.jpg",
+     "size": 69869,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/motion/lib-move-look/thumb.jpg",
+     "size": 31068,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:18:06Z",
+   "updated": "2026-12-22T20:59:24Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/motion/lib-move-look/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:18:10Z"
+  },
+  {
+   "id": "lib-move-victory",
+   "kind": "motion",
+   "name": "يفرح",
+   "move": "victory",
+   "expr": "happy",
+   "desc": "حركة: يفرح",
+   "tags": [
+    "حركة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "sheet.jpg",
+     "path": "studio/motion/lib-move-victory/sheet.jpg",
+     "size": 67605,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/motion/lib-move-victory/thumb.jpg",
+     "size": 30333,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:18:10Z",
+   "updated": "2026-12-22T20:59:29Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/motion/lib-move-victory/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:18:14Z"
+  },
+  {
+   "id": "lib-move-hands",
+   "kind": "motion",
+   "name": "يدينه قدامه",
+   "move": "hands",
+   "expr": "happy",
+   "desc": "حركة: يدينه قدامه",
+   "tags": [
+    "حركة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "sheet.jpg",
+     "path": "studio/motion/lib-move-hands/sheet.jpg",
+     "size": 66080,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/motion/lib-move-hands/thumb.jpg",
+     "size": 29891,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:18:14Z",
+   "updated": "2026-12-22T20:59:35Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/motion/lib-move-hands/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:18:17Z"
+  },
+  {
+   "id": "lib-o-thobe-white",
+   "kind": "outfit",
+   "name": "ثوب وغترة بيضاء",
+   "desc": "ثوب أبيض مع غترة بيضاء وعقال ونعال",
+   "tags": [
+    "رسمي",
+    "رجالي"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/outfit/lib-o-thobe-white/model.glb",
+     "size": 661604,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/outfit/lib-o-thobe-white/sheet.jpg",
+     "size": 193866,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/outfit/lib-o-thobe-white/thumb.jpg",
+     "size": 30040,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/outfit/lib-o-thobe-white/spec.json",
+     "size": 612,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:18:17Z",
+   "updated": "2026-12-22T20:59:43Z",
+   "library": "starter",
+   "spec_path": "studio/outfit/lib-o-thobe-white/spec.json",
+   "status": "ready",
+   "thumb": "studio/outfit/lib-o-thobe-white/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:18:22Z"
+  },
+  {
+   "id": "lib-o-thobe-shemagh",
+   "kind": "outfit",
+   "name": "ثوب وشماغ أحمر",
+   "desc": "ثوب سكري مع شماغ أحمر",
+   "tags": [
+    "رجالي",
+    "شتوي"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/outfit/lib-o-thobe-shemagh/model.glb",
+     "size": 666284,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/outfit/lib-o-thobe-shemagh/sheet.jpg",
+     "size": 211708,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/outfit/lib-o-thobe-shemagh/thumb.jpg",
+     "size": 31235,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/outfit/lib-o-thobe-shemagh/spec.json",
+     "size": 612,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:18:22Z",
+   "updated": "2026-12-22T20:59:50Z",
+   "library": "starter",
+   "spec_path": "studio/outfit/lib-o-thobe-shemagh/spec.json",
+   "status": "ready",
+   "thumb": "studio/outfit/lib-o-thobe-shemagh/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:18:26Z"
+  },
+  {
+   "id": "lib-o-thobe-winter",
+   "kind": "outfit",
+   "name": "ثوب شتوي",
+   "desc": "ثوب بني غامق شتوي مع شماغ",
+   "tags": [
+    "شتوي"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/outfit/lib-o-thobe-winter/model.glb",
+     "size": 1141680,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/outfit/lib-o-thobe-winter/sheet.jpg",
+     "size": 206067,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/outfit/lib-o-thobe-winter/thumb.jpg",
+     "size": 30501,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/outfit/lib-o-thobe-winter/spec.json",
+     "size": 610,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:18:26Z",
+   "updated": "2026-12-22T20:59:58Z",
+   "library": "starter",
+   "spec_path": "studio/outfit/lib-o-thobe-winter/spec.json",
+   "status": "ready",
+   "thumb": "studio/outfit/lib-o-thobe-winter/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:18:31Z"
+  },
+  {
+   "id": "lib-o-abaya",
+   "kind": "outfit",
+   "name": "عباية سودا",
+   "desc": "عباية وحجاب أسود",
+   "tags": [
+    "نسائي"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/outfit/lib-o-abaya/model.glb",
+     "size": 628000,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/outfit/lib-o-abaya/sheet.jpg",
+     "size": 170140,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/outfit/lib-o-abaya/thumb.jpg",
+     "size": 26551,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/outfit/lib-o-abaya/spec.json",
+     "size": 611,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:18:33Z",
+   "updated": "2026-12-22T21:00:06Z",
+   "library": "starter",
+   "spec_path": "studio/outfit/lib-o-abaya/spec.json",
+   "status": "ready",
+   "thumb": "studio/outfit/lib-o-abaya/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:18:38Z"
+  },
+  {
+   "id": "lib-o-abaya-color",
+   "kind": "outfit",
+   "name": "عباية ملونة",
+   "desc": "عباية كحلية مع حجاب عنابي",
+   "tags": [
+    "نسائي",
+    "كشخة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/outfit/lib-o-abaya-color/model.glb",
+     "size": 1102784,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/outfit/lib-o-abaya-color/sheet.jpg",
+     "size": 183779,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/outfit/lib-o-abaya-color/thumb.jpg",
+     "size": 28496,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/outfit/lib-o-abaya-color/spec.json",
+     "size": 612,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:18:38Z",
+   "updated": "2026-12-22T21:00:14Z",
+   "library": "starter",
+   "spec_path": "studio/outfit/lib-o-abaya-color/spec.json",
+   "status": "ready",
+   "thumb": "studio/outfit/lib-o-abaya-color/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:18:43Z"
+  },
+  {
+   "id": "lib-o-school-boy",
+   "kind": "outfit",
+   "name": "زي مدرسة أولاد",
+   "desc": "قميص أبيض وبنطلون كحلي وشنطة",
+   "tags": [
+    "مدرسة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/outfit/lib-o-school-boy/model.glb",
+     "size": 3536888,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/outfit/lib-o-school-boy/sheet.jpg",
+     "size": 187357,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/outfit/lib-o-school-boy/thumb.jpg",
+     "size": 32341,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/outfit/lib-o-school-boy/spec.json",
+     "size": 611,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:18:43Z",
+   "updated": "2026-12-22T21:00:21Z",
+   "library": "starter",
+   "spec_path": "studio/outfit/lib-o-school-boy/spec.json",
+   "status": "ready",
+   "thumb": "studio/outfit/lib-o-school-boy/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:18:47Z"
+  },
+  {
+   "id": "lib-o-school-girl",
+   "kind": "outfit",
+   "name": "زي مدرسة بنات",
+   "desc": "مريول كحلي وقميص أبيض",
+   "tags": [
+    "مدرسة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/outfit/lib-o-school-girl/model.glb",
+     "size": 3455308,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/outfit/lib-o-school-girl/sheet.jpg",
+     "size": 185380,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/outfit/lib-o-school-girl/thumb.jpg",
+     "size": 31874,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/outfit/lib-o-school-girl/spec.json",
+     "size": 610,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:18:47Z",
+   "updated": "2026-12-22T21:00:28Z",
+   "library": "starter",
+   "spec_path": "studio/outfit/lib-o-school-girl/spec.json",
+   "status": "ready",
+   "thumb": "studio/outfit/lib-o-school-girl/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:18:52Z"
   }
  ],
  "names": {
