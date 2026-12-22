@@ -6503,18 +6503,83 @@
    "tags": [
     "حديقة"
    ],
-   "colors": [],
+   "colors": [
+    {
+     "c": "#8fcdf0",
+     "n": "السماء"
+    },
+    {
+     "c": "#2f8f6b",
+     "n": "ألعاب الأطفال الخضراء"
+    },
+    {
+     "c": "#4a4d55",
+     "n": "أرضية الأسفلت"
+    },
+    {
+     "c": "#6b3a4a",
+     "n": "أوراق الشجرة الأرجوانية"
+    },
+    {
+     "c": "#5f7a2e",
+     "n": "أوراق الأشجار الخضراء"
+    },
+    {
+     "c": "#3b3b3f",
+     "n": "المقاعد"
+    },
+    {
+     "c": "#e6c229",
+     "n": "تفاصيل صفراء في الألعاب"
+    }
+   ],
    "files": [
     {
      "name": "ref.jpg",
      "path": "studio/place/lib-pl-park/ref.jpg",
      "size": 1125720
+    },
+    {
+     "name": "model.glb",
+     "path": "studio/place/lib-pl-park/model.glb",
+     "size": 4382884,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/place/lib-pl-park/thumb.jpg",
+     "size": 46339,
+     "auto": true
+    },
+    {
+     "name": "preview_tall.jpg",
+     "path": "studio/place/lib-pl-park/preview_tall.jpg",
+     "size": 173426,
+     "auto": true
+    },
+    {
+     "name": "preview_wide.jpg",
+     "path": "studio/place/lib-pl-park/preview_wide.jpg",
+     "size": 164176,
+     "auto": true
+    },
+    {
+     "name": "backdrop.jpg",
+     "path": "studio/place/lib-pl-park/backdrop.jpg",
+     "size": 508380,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/place/lib-pl-park/spec.json",
+     "size": 5544,
+     "auto": true
     }
    ],
    "created": "2026-12-22T16:20:50Z",
-   "updated": "2026-12-22T16:25:49Z",
+   "updated": "2026-12-22T16:26:11Z",
    "library": "starter",
-   "status": "building",
+   "status": "ready",
    "source_wanted": "web",
    "error": "",
    "source": {
@@ -6523,7 +6588,13 @@
     "license": "CC BY-SA 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Farm_Playground_td_(2018-10-30)_22.jpg",
     "from": "Wikimedia Commons"
-   }
+   },
+   "spec_path": "studio/place/lib-pl-park/spec.json",
+   "thumb": "studio/place/lib-pl-park/thumb.jpg",
+   "built": "2026-12-22T16:26:11Z",
+   "engine": "studio3d",
+   "mode": "quick",
+   "pro_notes": []
   }
  ],
  "names": {
