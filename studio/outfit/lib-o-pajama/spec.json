@@ -1,0 +1,39 @@
+{
+ "top": {
+  "type": "shirt",
+  "color": "#9ec3ea",
+  "color2": "#ffffff",
+  "print": "stripes",
+  "sleeves": "long"
+ },
+ "bottom": {
+  "type": "joggers",
+  "color": "#9ec3ea",
+  "cuffs": true
+ },
+ "socks": {
+  "color": "#F3F0EA",
+  "stripe": ""
+ },
+ "shoes": {
+  "type": "sandals",
+  "color": "#ffffff",
+  "trim": "#9ec3ea",
+  "sole": "#E8DCC8"
+ },
+ "headwear": {
+  "type": "none",
+  "color": "#ffffff",
+  "color2": "#1a1418"
+ },
+ "extras": {
+  "chain": false,
+  "mustache": false,
+  "watch": false,
+  "backpack": false,
+  "earring": false,
+  "glasses": "none",
+  "glassesColor": "#C9CCD1",
+  "beard": "none"
+ }
+}

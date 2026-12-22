@@ -1,0 +1,39 @@
+{
+ "top": {
+  "type": "thobe",
+  "color": "#d8c2a0",
+  "color2": "#2a1d16",
+  "print": "none",
+  "sleeves": "short"
+ },
+ "bottom": {
+  "type": "none",
+  "color": "#2C2825",
+  "cuffs": true
+ },
+ "socks": {
+  "color": "#F3F0EA",
+  "stripe": ""
+ },
+ "shoes": {
+  "type": "sandals",
+  "color": "#6b4428",
+  "trim": "#3a2418",
+  "sole": "#E8DCC8"
+ },
+ "headwear": {
+  "type": "ghutra",
+  "color": "#d63c3c",
+  "color2": "#1a1418"
+ },
+ "extras": {
+  "chain": false,
+  "mustache": false,
+  "watch": false,
+  "backpack": false,
+  "earring": false,
+  "glasses": "none",
+  "glassesColor": "#C9CCD1",
+  "beard": "short"
+ }
+}

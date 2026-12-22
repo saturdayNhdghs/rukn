@@ -1,0 +1,39 @@
+{
+ "top": {
+  "type": "tee",
+  "color": "#1f8a4c",
+  "color2": "#ffffff",
+  "print": "number",
+  "sleeves": "short"
+ },
+ "bottom": {
+  "type": "shorts",
+  "color": "#ffffff",
+  "cuffs": true
+ },
+ "socks": {
+  "color": "#1f8a4c",
+  "stripe": "#ffffff"
+ },
+ "shoes": {
+  "type": "sneakers",
+  "color": "#1b1b1d",
+  "trim": "#1f8a4c",
+  "sole": "#ffffff"
+ },
+ "headwear": {
+  "type": "none",
+  "color": "#ffffff",
+  "color2": "#1a1418"
+ },
+ "extras": {
+  "chain": false,
+  "mustache": false,
+  "watch": false,
+  "backpack": false,
+  "earring": false,
+  "glasses": "none",
+  "glassesColor": "#C9CCD1",
+  "beard": "none"
+ }
+}

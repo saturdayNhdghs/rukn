@@ -1,0 +1,39 @@
+{
+ "top": {
+  "type": "shirt",
+  "color": "#e67e22",
+  "color2": "#2a1d16",
+  "print": "none",
+  "sleeves": "long"
+ },
+ "bottom": {
+  "type": "jeans",
+  "color": "#2c3e66",
+  "cuffs": true
+ },
+ "socks": {
+  "color": "#F3F0EA",
+  "stripe": ""
+ },
+ "shoes": {
+  "type": "boots",
+  "color": "#6b4428",
+  "trim": "#3a2418",
+  "sole": "#1b1b1d"
+ },
+ "headwear": {
+  "type": "cap",
+  "color": "#f3c22c",
+  "color2": "#e67e22"
+ },
+ "extras": {
+  "chain": false,
+  "mustache": false,
+  "watch": false,
+  "backpack": false,
+  "earring": false,
+  "glasses": "none",
+  "glassesColor": "#C9CCD1",
+  "beard": "none"
+ }
+}
