@@ -9532,19 +9532,60 @@
     "قدر",
     "تلقائي"
    ],
-   "colors": [],
+   "colors": [
+    {
+     "c": "#4a2a18",
+     "n": "بني: جسم القدر"
+    },
+    {
+     "c": "#2e1810",
+     "n": "بني داكن: الغطاء"
+    },
+    {
+     "c": "#5a3320",
+     "n": "بني فاتح: المقابض والحافة"
+    },
+    {
+     "c": "#d9843a",
+     "n": "برتقالي: النقش الزهري"
+    }
+   ],
    "files": [
     {
      "name": "ref.jpg",
      "path": "studio/prop/lib-auto-cooking-pot/ref.jpg",
      "size": 139746
+    },
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-auto-cooking-pot/model.glb",
+     "size": 497020,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-auto-cooking-pot/sheet.jpg",
+     "size": 53073,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-auto-cooking-pot/thumb.jpg",
+     "size": 23545,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-auto-cooking-pot/spec.json",
+     "size": 3960,
+     "auto": true
     }
    ],
-   "status": "building",
+   "status": "ready",
    "source_wanted": "web",
    "q": "Cooking pot",
    "created": "2026-12-22T23:23:35Z",
-   "updated": "2026-12-22T23:23:50Z",
+   "updated": "2026-12-22T23:24:14Z",
    "library": "auto",
    "error": "",
    "source": {
@@ -9553,7 +9594,13 @@
     "license": "BY 2.0",
     "page": "https://www.flickr.com/photos/34128007@N04/11445768115",
     "from": "Openverse"
-   }
+   },
+   "spec_path": "studio/prop/lib-auto-cooking-pot/spec.json",
+   "thumb": "studio/prop/lib-auto-cooking-pot/thumb.jpg",
+   "built": "2026-12-22T23:24:14Z",
+   "engine": "studio3d",
+   "mode": "quick",
+   "pro_notes": []
   }
  ],
  "names": {
