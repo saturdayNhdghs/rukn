@@ -90,72 +90,6 @@
    "pro_notes": []
   },
   {
-   "id": "lib-raed",
-   "kind": "char",
-   "name": "الأستاذ رائد",
-   "desc": "معلم بقميص ونظارة وشنب وكتاب",
-   "tags": [
-    "معلم",
-    "واقعي"
-   ],
-   "bio": {
-    "age": "٤٥ سنة",
-    "type": "واقعي",
-    "personality": "صارم بالمدرسة، طيب بره، يحب النكت السخيفة",
-    "story": "الأستاذ رائد يدرّس عربي من ٢٠ سنة، ويحفظ أعذار الطلاب كلها. نكته ما أحد يضحك عليها إلا هو.",
-    "catchphrase": "افتح الكتاب صفحة…",
-    "likes": "الشعر، النظام",
-    "fears": "إن الطلاب يكشفون إنه يحبهم",
-    "hooks": [
-     "يكتشف إن طالب كتب قصيدة عنه",
-     "يتبادل الأدوار مع الطلاب يوم كامل"
-    ]
-   },
-   "voice": {
-    "gender": "m",
-    "age": "middle",
-    "tone": "clear authoritative teacher",
-    "pitch": 0,
-    "speed": 0.97,
-    "line": "أنا الأستاذ رائد. افتح الكتاب صفحة…"
-   },
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/char/lib-raed/model.glb",
-     "size": 3595392,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/char/lib-raed/sheet.jpg",
-     "size": 196020,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/char/lib-raed/thumb.jpg",
-     "size": 33145,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/char/lib-raed/spec.json",
-     "size": 1424,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:14:38Z",
-   "updated": "2026-12-22T16:14:38Z",
-   "library": "starter",
-   "spec_path": "studio/char/lib-raed/spec.json",
-   "status": "ready",
-   "thumb": "studio/char/lib-raed/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:14:43Z"
-  },
-  {
    "id": "lib-dr-noura",
    "kind": "char",
    "name": "الدكتورة نورة",
@@ -9201,6 +9135,80 @@
    "thumb": "studio/char/lib-saeed/thumb.jpg",
    "engine": "library",
    "built": "2026-12-22T16:14:38Z"
+  },
+  {
+   "id": "lib-raed",
+   "kind": "char",
+   "name": "الأستاذ رائد",
+   "desc": "معلم بقميص ونظارة وشنب وكتاب",
+   "tags": [
+    "معلم",
+    "واقعي"
+   ],
+   "bio": {
+    "age": "٤٥ سنة",
+    "type": "واقعي",
+    "personality": "صارم بالمدرسة، طيب بره، يحب النكت السخيفة",
+    "story": "الأستاذ رائد يدرّس عربي من ٢٠ سنة، ويحفظ أعذار الطلاب كلها. نكته ما أحد يضحك عليها إلا هو.",
+    "catchphrase": "افتح الكتاب صفحة…",
+    "likes": "الشعر، النظام",
+    "fears": "إن الطلاب يكشفون إنه يحبهم",
+    "hooks": [
+     "يكتشف إن طالب كتب قصيدة عنه",
+     "يتبادل الأدوار مع الطلاب يوم كامل"
+    ]
+   },
+   "voice": {
+    "gender": "m",
+    "age": "middle",
+    "tone": "clear authoritative teacher",
+    "pitch": 0,
+    "speed": 0.97,
+    "line": "أنا الأستاذ رائد. افتح الكتاب صفحة…",
+    "voice_id": "nPczCjzI2devNBz1zQrb",
+    "voice_name": "Brian - Deep, Resonant and Comforting"
+   },
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/char/lib-raed/model.glb",
+     "size": 3595392,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/char/lib-raed/sheet.jpg",
+     "size": 196020,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/char/lib-raed/thumb.jpg",
+     "size": 33145,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/char/lib-raed/spec.json",
+     "size": 1424,
+     "auto": true
+    },
+    {
+     "name": "voice.mp3",
+     "path": "studio/char/lib-raed/voice.mp3",
+     "size": 59393,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:14:38Z",
+   "updated": "2026-12-22T20:52:14Z",
+   "library": "starter",
+   "spec_path": "studio/char/lib-raed/spec.json",
+   "status": "ready",
+   "thumb": "studio/char/lib-raed/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:14:43Z"
   }
  ],
  "names": {
