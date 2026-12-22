@@ -147,10 +147,34 @@ def media_commit(keep_episodes=20):
     dirs = sorted([d for d in os.listdir(MEDIA) if not d.startswith('.')])
     for d in dirs[:-keep_episodes]:
         shutil.rmtree(os.path.join(MEDIA, d), ignore_errors=True)
+    _shrink_big(MEDIA)
     _git('checkout', '--orphan', 'media-new', cwd=MEDIA, check=False)
     _git('add', '-A', '.', cwd=MEDIA)
     _git('-c', 'user.name=rukn-bot', '-c', 'user.email=bot@users.noreply.github.com', 'commit', '-q', '-m', 'media', '--allow-empty', cwd=MEDIA)
-    _git('push', '-f', 'origin', 'HEAD:refs/heads/media', cwd=MEDIA)
+    for attempt in range(2):
+        r = _git('push', '-f', 'origin', 'HEAD:refs/heads/media', cwd=MEDIA, check=False)
+        if r.returncode == 0: return
+        print('media push failed:', (r.stderr or r.stdout)[-600:], flush=True)
+    raise RuntimeError('ما قدرت أحفظ الفيديو في GitHub: ' + (r.stderr or r.stdout or '')[-200:])
+
+
+def _shrink_big(root, limit=95_000_000):
+    """GitHub refuses any file over 100 MB: a video that big is encoded again to fit (same picture size, lower bitrate)"""
+    for dp, _, files in os.walk(root):
+        if '.git' in dp: continue
+        for f in files:
+            p = os.path.join(dp, f)
+            if not f.endswith('.mp4') or os.path.getsize(p) <= limit: continue
+            try:
+                dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p], capture_output=True, text=True).stdout.strip() or 0)
+                if dur <= 0: continue
+                kbps = int(limit * 0.85 * 8 / dur / 1000) - 192
+                tmp = p + '.small.mp4'
+                subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', p, '-c:v', 'libx264', '-preset', 'veryfast', '-b:v', f'{kbps}k', '-maxrate', f'{kbps}k',
+                                '-bufsize', f'{kbps * 2}k', '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-movflags', '+faststart', tmp], check=True)
+                print(f'video too big for GitHub, encoded again: {f} {os.path.getsize(p) // 1_000_000} MB -> {os.path.getsize(tmp) // 1_000_000} MB', flush=True)
+                os.replace(tmp, p)
+            except Exception as e: print('could not shrink', p, e)
 
 
 def inbox_take(eid, kind='audio'):

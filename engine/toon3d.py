@@ -431,7 +431,7 @@ def render(plan, transcript, main_audio, out_path, style=None, mascot=None, less
     n = int(rr.total * FPS); tmp_out = out_path + '.part.mp4'
     checkpoints.phase('encode', 0, n)
     pr = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{R2.W}x{R2.H}', '-r', str(FPS), '-i', '-',
-                           '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-pix_fmt', 'yuv420p',
+                           '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-maxrate', '7M', '-bufsize', '14M', '-pix_fmt', 'yuv420p',
                            '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', tmp_out], stdin=subprocess.PIPE)
     for f in range(n):
         pr.stdin.write(np.ascontiguousarray(rr.frame(f / FPS)).tobytes())
