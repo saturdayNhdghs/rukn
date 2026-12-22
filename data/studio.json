@@ -90,99 +90,6 @@
    "pro_notes": []
   },
   {
-   "id": "file-000000002d808-slhk9nue",
-   "kind": "char",
-   "name": "اديمي القطو",
-   "desc": "قط برتقالي صغير بشعر شائك ونظارة شمسية سوداء، يرتدي قميصًا وشورتًا أسودين بأسلوب متمرد.",
-   "tags": [
-    "قط",
-    "شعر شائك",
-    "نظارة شمسية",
-    "روك",
-    "أسود"
-   ],
-   "colors": [
-    {
-     "c": "#C98A4B",
-     "n": "فرو الجسم البرتقالي"
-    },
-    {
-     "c": "#B5651D",
-     "n": "الشعر الشائك البني المحمر"
-    },
-    {
-     "c": "#141414",
-     "n": "القميص الأسود"
-    },
-    {
-     "c": "#161616",
-     "n": "الشورت الأسود"
-    },
-    {
-     "c": "#A9A9A9",
-     "n": "إطار النظارة الفضي"
-    },
-    {
-     "c": "#0A0A0A",
-     "n": "عدسات النظارة"
-    },
-    {
-     "c": "#D98A80",
-     "n": "الأنف الوردي"
-    },
-    {
-     "c": "#F28C1E",
-     "n": "لمسة برتقالية للقميص"
-    }
-   ],
-   "files": [
-    {
-     "name": "in1.jpg",
-     "path": "studio/char/file-000000002d808-slhk9nue/in1.jpg",
-     "size": 352509
-    },
-    {
-     "name": "model.glb",
-     "path": "studio/char/file-000000002d808-slhk9nue/model.glb",
-     "size": 1002162,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/char/file-000000002d808-slhk9nue/sheet.jpg",
-     "size": 282957,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/char/file-000000002d808-slhk9nue/thumb.jpg",
-     "size": 42891,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/char/file-000000002d808-slhk9nue/spec.json",
-     "size": 4584,
-     "auto": true
-    }
-   ],
-   "status": "ready",
-   "updated": "2026-12-22T15:26:01.336Z",
-   "created": "2026-12-22T14:22:05.482Z",
-   "error": "",
-   "spec_path": "studio/char/file-000000002d808-slhk9nue/spec.json",
-   "thumb": "studio/char/file-000000002d808-slhk9nue/thumb.jpg",
-   "built": "2026-12-22T15:17:57Z",
-   "engine": "editor",
-   "pro": true,
-   "mode": "pro",
-   "pro_notes": [
-    "كبّرت البنية، وأضفت ذيلاً سميكاً منحنياً، وأضفت أشواكاً طويلة حادة على الرأس، وزدت وبر الخدين",
-    "ضخّمت الرأس قليلاً، وجعلت الذيل أسمك وينحني للأعلى، وأطلت الشورت إلى قرب الركبة، وكبّرت الطبعة اللهبية.",
-    "عدّلت الذيل ليتدلى للأسفل بدل أن يمتد أفقياً، وصغّرت وسادتي الخدين، وأطلت الشورت، وزدت طول الساقين والذراعين قليلاً"
-   ]
-  },
-  {
    "id": "ssh1z1q32",
    "kind": "char",
    "tags": [],
@@ -9025,6 +8932,115 @@
    "thumb": "studio/prop/lib-prop-tea-tray/thumb.jpg",
    "engine": "library",
    "built": "2026-12-22T20:50:29Z"
+  },
+  {
+   "id": "file-000000002d808-slhk9nue",
+   "kind": "char",
+   "name": "اديمي القطو",
+   "desc": "قط برتقالي صغير بشعر شائك ونظارة شمسية سوداء، يرتدي قميصًا وشورتًا أسودين بأسلوب متمرد.",
+   "tags": [
+    "قط",
+    "شعر شائك",
+    "نظارة شمسية",
+    "روك",
+    "أسود"
+   ],
+   "colors": [
+    {
+     "c": "#C98A4B",
+     "n": "فرو الجسم البرتقالي"
+    },
+    {
+     "c": "#B5651D",
+     "n": "الشعر الشائك البني المحمر"
+    },
+    {
+     "c": "#141414",
+     "n": "القميص الأسود"
+    },
+    {
+     "c": "#161616",
+     "n": "الشورت الأسود"
+    },
+    {
+     "c": "#A9A9A9",
+     "n": "إطار النظارة الفضي"
+    },
+    {
+     "c": "#0A0A0A",
+     "n": "عدسات النظارة"
+    },
+    {
+     "c": "#D98A80",
+     "n": "الأنف الوردي"
+    },
+    {
+     "c": "#F28C1E",
+     "n": "لمسة برتقالية للقميص"
+    }
+   ],
+   "files": [
+    {
+     "name": "in1.jpg",
+     "path": "studio/char/file-000000002d808-slhk9nue/in1.jpg",
+     "size": 352509
+    },
+    {
+     "name": "model.glb",
+     "path": "studio/char/file-000000002d808-slhk9nue/model.glb",
+     "size": 1002162,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/char/file-000000002d808-slhk9nue/sheet.jpg",
+     "size": 282957,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/char/file-000000002d808-slhk9nue/thumb.jpg",
+     "size": 42891,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/char/file-000000002d808-slhk9nue/spec.json",
+     "size": 4584,
+     "auto": true
+    },
+    {
+     "name": "voice.mp3",
+     "path": "studio/char/file-000000002d808-slhk9nue/voice.mp3",
+     "size": 25120,
+     "auto": true
+    }
+   ],
+   "status": "ready",
+   "updated": "2026-12-22T20:50:36Z",
+   "created": "2026-12-22T14:22:05.482Z",
+   "error": "",
+   "spec_path": "studio/char/file-000000002d808-slhk9nue/spec.json",
+   "thumb": "studio/char/file-000000002d808-slhk9nue/thumb.jpg",
+   "built": "2026-12-22T15:17:57Z",
+   "engine": "editor",
+   "pro": true,
+   "mode": "pro",
+   "pro_notes": [
+    "كبّرت البنية، وأضفت ذيلاً سميكاً منحنياً، وأضفت أشواكاً طويلة حادة على الرأس، وزدت وبر الخدين",
+    "ضخّمت الرأس قليلاً، وجعلت الذيل أسمك وينحني للأعلى، وأطلت الشورت إلى قرب الركبة، وكبّرت الطبعة اللهبية.",
+    "عدّلت الذيل ليتدلى للأسفل بدل أن يمتد أفقياً، وصغّرت وسادتي الخدين، وأطلت الشورت، وزدت طول الساقين والذراعين قليلاً"
+   ],
+   "voice": {
+    "gender": "m",
+    "age": "child",
+    "tone": "",
+    "pitch": 4,
+    "speed": 1.0,
+    "line": "أنا اديمي القطو.",
+    "voice_id": "IKne3meq5aSn9XLyUdCD",
+    "voice_name": "Charlie - Deep, Confident, Energetic"
+   }
   }
  ],
  "names": {
