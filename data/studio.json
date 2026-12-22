@@ -5497,23 +5497,6 @@
    "built": "2026-12-22T16:20:47Z"
   },
   {
-   "id": "lib-pl-stadium",
-   "kind": "place",
-   "name": "ملعب",
-   "q": "football stadium pitch",
-   "desc": "ملعب كورة",
-   "tags": [
-    "رياضة"
-   ],
-   "colors": [],
-   "files": [],
-   "created": "2026-12-22T16:20:50Z",
-   "updated": "2026-12-22T16:20:50Z",
-   "library": "starter",
-   "status": "queued",
-   "source_wanted": "web"
-  },
-  {
    "id": "lib-pl-farm",
    "kind": "place",
    "name": "مزرعة",
@@ -6595,6 +6578,24 @@
    "engine": "studio3d",
    "mode": "quick",
    "pro_notes": []
+  },
+  {
+   "id": "lib-pl-stadium",
+   "kind": "place",
+   "name": "ملعب",
+   "q": "football stadium pitch",
+   "desc": "ملعب كورة",
+   "tags": [
+    "رياضة"
+   ],
+   "colors": [],
+   "files": [],
+   "created": "2026-12-22T16:20:50Z",
+   "updated": "2026-12-22T16:26:14Z",
+   "library": "starter",
+   "status": "building",
+   "source_wanted": "web",
+   "error": ""
   }
  ],
  "names": {
