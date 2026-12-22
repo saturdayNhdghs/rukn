@@ -1,17 +1,22 @@
 {
- "time": "2026-12-22T18:10:40Z",
+ "time": "2026-12-22T18:27:04Z",
  "ok": false,
  "steps": [
   {
    "name": "المفتاح",
    "ok": true,
-   "detail": "موجود في أسرار GitHub ويوصل للمحرك"
+   "detail": "موجود في أسرار GitHub ويوصل للمحرك · يبدأ بـ d9d… وطوله 64 حرف"
   },
   {
    "name": "الحساب",
    "ok": false,
-   "detail": "ما قدرت أوصل ElevenLabs: 400 Client Error: Bad Request for url: https://api.elevenlabs.io/v1/user/subscription"
+   "detail": "رد ElevenLabs: 400 api_key_id_used_as_api_key API key ID used as API key - only valid API keys can be used. API keys start with 'sk_' and are shown when the key is created or rotated. (نكمل باقي الاختبار)"
+  },
+  {
+   "name": "الأصوات",
+   "ok": false,
+   "detail": "رد ElevenLabs: 400 api_key_id_used_as_api_key API key ID used as API key - only valid API keys can be used. API keys start with 'sk_' and are shown when the key is created or rotated."
   }
  ],
- "summary": "ما قدرت أوصل ElevenLabs"
+ "summary": "رد ElevenLabs: 400 api_key_id_used_as_api_key API key ID used as API key - only valid API keys can be used. API keys start with 'sk_' and are shown wh"
 }
