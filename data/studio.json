@@ -90,73 +90,6 @@
    "pro_notes": []
   },
   {
-   "id": "lib-tariq",
-   "kind": "char",
-   "name": "طارق النكدي",
-   "desc": "رجل متشائم بلبس رمادي ووجه حزين",
-   "tags": [
-    "رجل",
-    "سوداوي",
-    "كوميدي"
-   ],
-   "bio": {
-    "age": "٣٠ سنة",
-    "type": "سوداوي",
-    "personality": "متشائم بشكل مضحك، يتوقع الأسوأ دايم، وغالبًا يصير العكس",
-    "story": "طارق يطلع من البيت بمظلة حتى في الصيف. يتوقع إن كل خطة بتفشل، ويوم تنجح يزعل لأنه كان غلطان.",
-    "catchphrase": "قلت لكم بتخرب",
-    "likes": "الغيم، الأخبار السيئة",
-    "fears": "الفرح المفاجئ",
-    "hooks": [
-     "يفوز بجايزة وما يدري كيف يتصرف",
-     "يحاول يكون متفائل يوم كامل"
-    ]
-   },
-   "voice": {
-    "gender": "m",
-    "age": "young",
-    "tone": "gloomy flat tired",
-    "pitch": -1,
-    "speed": 0.9,
-    "line": "أنا طارق النكدي. قلت لكم بتخرب"
-   },
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/char/lib-tariq/model.glb",
-     "size": 3522760,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/char/lib-tariq/sheet.jpg",
-     "size": 176835,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/char/lib-tariq/thumb.jpg",
-     "size": 30330,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/char/lib-tariq/spec.json",
-     "size": 1048,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:15:12Z",
-   "updated": "2026-12-22T16:15:12Z",
-   "library": "starter",
-   "spec_path": "studio/char/lib-tariq/spec.json",
-   "status": "ready",
-   "thumb": "studio/char/lib-tariq/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:15:17Z"
-  },
-  {
    "id": "lib-face-neutral",
    "kind": "face",
    "name": "عادي",
@@ -9249,6 +9182,81 @@
    "thumb": "studio/char/lib-dana/thumb.jpg",
    "engine": "library",
    "built": "2026-12-22T16:15:12Z"
+  },
+  {
+   "id": "lib-tariq",
+   "kind": "char",
+   "name": "طارق النكدي",
+   "desc": "رجل متشائم بلبس رمادي ووجه حزين",
+   "tags": [
+    "رجل",
+    "سوداوي",
+    "كوميدي"
+   ],
+   "bio": {
+    "age": "٣٠ سنة",
+    "type": "سوداوي",
+    "personality": "متشائم بشكل مضحك، يتوقع الأسوأ دايم، وغالبًا يصير العكس",
+    "story": "طارق يطلع من البيت بمظلة حتى في الصيف. يتوقع إن كل خطة بتفشل، ويوم تنجح يزعل لأنه كان غلطان.",
+    "catchphrase": "قلت لكم بتخرب",
+    "likes": "الغيم، الأخبار السيئة",
+    "fears": "الفرح المفاجئ",
+    "hooks": [
+     "يفوز بجايزة وما يدري كيف يتصرف",
+     "يحاول يكون متفائل يوم كامل"
+    ]
+   },
+   "voice": {
+    "gender": "m",
+    "age": "young",
+    "tone": "gloomy flat tired",
+    "pitch": -1,
+    "speed": 0.9,
+    "line": "أنا طارق النكدي. قلت لكم بتخرب",
+    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+    "voice_name": "Liam - Energetic, Social Media Creator"
+   },
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/char/lib-tariq/model.glb",
+     "size": 3522760,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/char/lib-tariq/sheet.jpg",
+     "size": 176835,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/char/lib-tariq/thumb.jpg",
+     "size": 30330,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/char/lib-tariq/spec.json",
+     "size": 1048,
+     "auto": true
+    },
+    {
+     "name": "voice.mp3",
+     "path": "studio/char/lib-tariq/voice.mp3",
+     "size": 68588,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:15:12Z",
+   "updated": "2026-12-22T20:52:43Z",
+   "library": "starter",
+   "spec_path": "studio/char/lib-tariq/spec.json",
+   "status": "ready",
+   "thumb": "studio/char/lib-tariq/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:15:17Z"
   }
  ],
  "names": {
