@@ -90,74 +90,6 @@
    "pro_notes": []
   },
   {
-   "id": "lib-thiban",
-   "kind": "char",
-   "name": "ذيبان",
-   "desc": "ذيب رمادي بأذان صفرا وجاكيت",
-   "tags": [
-    "ذيب",
-    "فينيل",
-    "حيوان",
-    "رمادي"
-   ],
-   "bio": {
-    "age": "شاب",
-    "type": "غامض",
-    "personality": "قليل الكلام، وفي، يحمي أصحابه",
-    "story": "ذيبان ذيب البر اللي ترك القطيع. ما يتكلم كثير، بس إذا صار شي تلقاه أول واحد.",
-    "catchphrase": "...تمام",
-    "likes": "الليل، القمر",
-    "fears": "إنه يخذل أحد",
-    "hooks": [
-     "يرجع القطيع يطلب مساعدته",
-     "يصير حارس الحارة بالليل"
-    ]
-   },
-   "voice": {
-    "gender": "m",
-    "age": "young",
-    "tone": "deep calm quiet mysterious",
-    "pitch": -1,
-    "speed": 0.92,
-    "line": "أنا ذيبان. ...تمام"
-   },
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/char/lib-thiban/model.glb",
-     "size": 461168,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/char/lib-thiban/sheet.jpg",
-     "size": 142554,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/char/lib-thiban/thumb.jpg",
-     "size": 28682,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/char/lib-thiban/spec.json",
-     "size": 2017,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:13:52Z",
-   "updated": "2026-12-22T16:13:52Z",
-   "library": "starter",
-   "spec_path": "studio/char/lib-thiban/spec.json",
-   "status": "ready",
-   "thumb": "studio/char/lib-thiban/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:13:56Z"
-  },
-  {
    "id": "lib-nammour",
    "kind": "char",
    "name": "نمّور",
@@ -9121,6 +9053,82 @@
    "thumb": "studio/char/lib-piku/thumb.jpg",
    "engine": "library",
    "built": "2026-12-22T16:13:52Z"
+  },
+  {
+   "id": "lib-thiban",
+   "kind": "char",
+   "name": "ذيبان",
+   "desc": "ذيب رمادي بأذان صفرا وجاكيت",
+   "tags": [
+    "ذيب",
+    "فينيل",
+    "حيوان",
+    "رمادي"
+   ],
+   "bio": {
+    "age": "شاب",
+    "type": "غامض",
+    "personality": "قليل الكلام، وفي، يحمي أصحابه",
+    "story": "ذيبان ذيب البر اللي ترك القطيع. ما يتكلم كثير، بس إذا صار شي تلقاه أول واحد.",
+    "catchphrase": "...تمام",
+    "likes": "الليل، القمر",
+    "fears": "إنه يخذل أحد",
+    "hooks": [
+     "يرجع القطيع يطلب مساعدته",
+     "يصير حارس الحارة بالليل"
+    ]
+   },
+   "voice": {
+    "gender": "m",
+    "age": "young",
+    "tone": "deep calm quiet mysterious",
+    "pitch": -1,
+    "speed": 0.92,
+    "line": "أنا ذيبان. ...تمام",
+    "voice_id": "yXEnnEln9armDCyhkXcA",
+    "voice_name": "Jeddawi Echo Arabic Saudi — الصوت الإذاعي من جدة"
+   },
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/char/lib-thiban/model.glb",
+     "size": 461168,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/char/lib-thiban/sheet.jpg",
+     "size": 142554,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/char/lib-thiban/thumb.jpg",
+     "size": 28682,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/char/lib-thiban/spec.json",
+     "size": 2017,
+     "auto": true
+    },
+    {
+     "name": "voice.mp3",
+     "path": "studio/char/lib-thiban/voice.mp3",
+     "size": 56885,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:13:52Z",
+   "updated": "2026-12-22T20:51:24Z",
+   "library": "starter",
+   "spec_path": "studio/char/lib-thiban/spec.json",
+   "status": "ready",
+   "thumb": "studio/char/lib-thiban/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:13:56Z"
   }
  ],
  "names": {
