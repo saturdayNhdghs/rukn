@@ -6590,13 +6590,26 @@
     "مزرعة"
    ],
    "colors": [],
-   "files": [],
+   "files": [
+    {
+     "name": "ref.jpg",
+     "path": "studio/place/lib-pl-farm/ref.jpg",
+     "size": 849253
+    }
+   ],
    "created": "2026-12-22T16:20:50Z",
    "updated": "2026-12-22T16:26:27Z",
    "library": "starter",
    "status": "building",
    "source_wanted": "web",
-   "error": ""
+   "error": "",
+   "source": {
+    "title": "Barn at Philip Foster Farm.jpg",
+    "creator": "Rick Obst",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Barn_at_Philip_Foster_Farm.jpg",
+    "from": "Wikimedia Commons"
+   }
   }
  ],
  "names": {
