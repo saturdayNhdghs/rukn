@@ -1,0 +1,46 @@
+{
+ "kind": "place",
+ "name": "شاطئ",
+ "set": "outdoor",
+ "palette": {
+  "wall": "#EFE3CF",
+  "floor": "#F2DDAE",
+  "trim": "#FFFFFF",
+  "accent": "#E0703A",
+  "accent2": "#2F6F7A"
+ },
+ "ground": {
+  "mat": "sand",
+  "color": "#F2DDAE"
+ },
+ "features": [],
+ "horizon": [
+  {
+   "type": "sea",
+   "color": "#29A3D9",
+   "dist": 6.0
+  }
+ ],
+ "sky": {
+  "clouds": 9
+ },
+ "dressing": [
+  {
+   "prop": "umbrella",
+   "x": -2.4,
+   "z": -2.4,
+   "c": "#E8505B"
+  },
+  {
+   "prop": "boat",
+   "x": 3.2,
+   "z": -4.6,
+   "rot": -12
+  },
+  {
+   "prop": "palm",
+   "x": -4.2,
+   "z": -3.6
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "kind": "place",
+ "name": "ملعب",
+ "set": "outdoor",
+ "palette": {
+  "wall": "#EFE3CF",
+  "floor": "#4FA34A",
+  "trim": "#FFFFFF",
+  "accent": "#E0703A",
+  "accent2": "#2F6F7A"
+ },
+ "ground": {
+  "mat": "grass",
+  "color": "#4FA34A",
+  "size": 6,
+  "stripes": true
+ },
+ "features": [],
+ "horizon": [],
+ "field": true,
+ "stands": {
+  "dist": 15.0,
+  "color": "#39404e"
+ },
+ "dressing": [
+  {
+   "prop": "goal",
+   "x": 0.0,
+   "z": -9.5
+  }
+ ]
+}

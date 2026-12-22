@@ -5677,224 +5677,6 @@
    "status": "ready"
   },
   {
-   "id": "lib-pl-citynight",
-   "kind": "place",
-   "name": "مدينة بالليل",
-   "q": "riyadh city street night lights",
-   "desc": "شارع مدينة بأضواء الليل",
-   "tags": [
-    "مدينة"
-   ],
-   "colors": [
-    {
-     "c": "#0a0b12",
-     "n": "السماء السوداء"
-    },
-    {
-     "c": "#ffd98a",
-     "n": "أضواء النجوم الذهبية"
-    },
-    {
-     "c": "#d8cdb5",
-     "n": "واجهات المباني"
-    },
-    {
-     "c": "#2a4fa0",
-     "n": "اللوحات الزرقاء"
-    },
-    {
-     "c": "#c0392b",
-     "n": "الحافلة الحمراء"
-    },
-    {
-     "c": "#3b3b42",
-     "n": "أرضية الشارع"
-    }
-   ],
-   "files": [
-    {
-     "name": "ref.jpg",
-     "path": "studio/place/lib-pl-citynight/ref.jpg",
-     "size": 90667
-    },
-    {
-     "name": "model.glb",
-     "path": "studio/place/lib-pl-citynight/model.glb",
-     "size": 4365996,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/place/lib-pl-citynight/thumb.jpg",
-     "size": 53613,
-     "auto": true
-    },
-    {
-     "name": "preview_tall.jpg",
-     "path": "studio/place/lib-pl-citynight/preview_tall.jpg",
-     "size": 242581,
-     "auto": true
-    },
-    {
-     "name": "preview_wide.jpg",
-     "path": "studio/place/lib-pl-citynight/preview_wide.jpg",
-     "size": 217010,
-     "auto": true
-    },
-    {
-     "name": "backdrop.jpg",
-     "path": "studio/place/lib-pl-citynight/backdrop.jpg",
-     "size": 523678,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/place/lib-pl-citynight/spec.json",
-     "size": 5705,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:20:50Z",
-   "updated": "2026-12-22T16:24:09Z",
-   "library": "starter",
-   "status": "ready",
-   "source_wanted": "web",
-   "error": "",
-   "source": {
-    "title": "Christmas Lights, Oxford Street - geograph.org.uk - 3251890.jpg",
-    "creator": "Oast House Archive ",
-    "license": "CC BY-SA 2.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Christmas_Lights,_Oxford_Street_-_geograph.org.uk_-_3251890.jpg",
-    "from": "Wikimedia Commons"
-   },
-   "spec_path": "studio/place/lib-pl-citynight/spec.json",
-   "thumb": "studio/place/lib-pl-citynight/thumb.jpg",
-   "built": "2026-12-22T16:24:09Z",
-   "engine": "studio3d",
-   "mode": "quick",
-   "pro_notes": []
-  },
-  {
-   "id": "lib-pl-park",
-   "kind": "place",
-   "name": "حديقة",
-   "q": "public park playground trees",
-   "desc": "حديقة فيها ألعاب",
-   "tags": [
-    "حديقة"
-   ],
-   "colors": [
-    {
-     "c": "#8fcdf0",
-     "n": "السماء"
-    },
-    {
-     "c": "#2f8f6b",
-     "n": "ألعاب الأطفال الخضراء"
-    },
-    {
-     "c": "#4a4d55",
-     "n": "أرضية الأسفلت"
-    },
-    {
-     "c": "#6b3a4a",
-     "n": "أوراق الشجرة الأرجوانية"
-    },
-    {
-     "c": "#5f7a2e",
-     "n": "أوراق الأشجار الخضراء"
-    },
-    {
-     "c": "#3b3b3f",
-     "n": "المقاعد"
-    },
-    {
-     "c": "#e6c229",
-     "n": "تفاصيل صفراء في الألعاب"
-    }
-   ],
-   "files": [
-    {
-     "name": "ref.jpg",
-     "path": "studio/place/lib-pl-park/ref.jpg",
-     "size": 1125720
-    },
-    {
-     "name": "model.glb",
-     "path": "studio/place/lib-pl-park/model.glb",
-     "size": 4382884,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/place/lib-pl-park/thumb.jpg",
-     "size": 46339,
-     "auto": true
-    },
-    {
-     "name": "preview_tall.jpg",
-     "path": "studio/place/lib-pl-park/preview_tall.jpg",
-     "size": 173426,
-     "auto": true
-    },
-    {
-     "name": "preview_wide.jpg",
-     "path": "studio/place/lib-pl-park/preview_wide.jpg",
-     "size": 164176,
-     "auto": true
-    },
-    {
-     "name": "backdrop.jpg",
-     "path": "studio/place/lib-pl-park/backdrop.jpg",
-     "size": 508380,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/place/lib-pl-park/spec.json",
-     "size": 5544,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:20:50Z",
-   "updated": "2026-12-22T16:26:11Z",
-   "library": "starter",
-   "status": "ready",
-   "source_wanted": "web",
-   "error": "",
-   "source": {
-    "title": "Farm Playground td (2018-10-30) 22.jpg",
-    "creator": "Tdorante10",
-    "license": "CC BY-SA 4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Farm_Playground_td_(2018-10-30)_22.jpg",
-    "from": "Wikimedia Commons"
-   },
-   "spec_path": "studio/place/lib-pl-park/spec.json",
-   "thumb": "studio/place/lib-pl-park/thumb.jpg",
-   "built": "2026-12-22T16:26:11Z",
-   "engine": "studio3d",
-   "mode": "quick",
-   "pro_notes": []
-  },
-  {
-   "id": "lib-pl-stadium",
-   "kind": "place",
-   "name": "ملعب",
-   "q": "football stadium pitch",
-   "desc": "ملعب كورة",
-   "tags": [
-    "رياضة"
-   ],
-   "colors": [],
-   "files": [],
-   "created": "2026-12-22T16:20:50Z",
-   "updated": "2026-12-22T16:26:25Z",
-   "library": "starter",
-   "status": "fix",
-   "source_wanted": "web",
-   "error": "الصور اللي لقيتها ما تطابق الوصف، اكتب وصف أوضح أو ارفع صورة"
-  },
-  {
    "id": "lib-pl-farm",
    "kind": "place",
    "name": "مزرعة",
@@ -5992,100 +5774,6 @@
    "spec_path": "studio/place/lib-pl-farm/spec.json",
    "thumb": "studio/place/lib-pl-farm/thumb.jpg",
    "built": "2026-12-22T16:26:58Z",
-   "engine": "studio3d",
-   "mode": "quick",
-   "pro_notes": []
-  },
-  {
-   "id": "lib-pl-mountain",
-   "kind": "place",
-   "name": "قرية جبلية",
-   "q": "abha mountain village",
-   "desc": "جبال وبيوت ملونة",
-   "tags": [
-    "جبال"
-   ],
-   "colors": [
-    {
-     "c": "#c9a577",
-     "n": "الصخور والبيوت الطينية"
-    },
-    {
-     "c": "#4a7a35",
-     "n": "أشجار النخيل في الواحة"
-    },
-    {
-     "c": "#4d5058",
-     "n": "الجبال البعيدة"
-    },
-    {
-     "c": "#d8d8da",
-     "n": "السماء الغائمة"
-    },
-    {
-     "c": "#8a8f4a",
-     "n": "الأرض الخضراء"
-    }
-   ],
-   "files": [
-    {
-     "name": "ref.jpg",
-     "path": "studio/place/lib-pl-mountain/ref.jpg",
-     "size": 515251
-    },
-    {
-     "name": "model.glb",
-     "path": "studio/place/lib-pl-mountain/model.glb",
-     "size": 7501276,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/place/lib-pl-mountain/thumb.jpg",
-     "size": 81274,
-     "auto": true
-    },
-    {
-     "name": "preview_tall.jpg",
-     "path": "studio/place/lib-pl-mountain/preview_tall.jpg",
-     "size": 313274,
-     "auto": true
-    },
-    {
-     "name": "preview_wide.jpg",
-     "path": "studio/place/lib-pl-mountain/preview_wide.jpg",
-     "size": 343581,
-     "auto": true
-    },
-    {
-     "name": "backdrop.jpg",
-     "path": "studio/place/lib-pl-mountain/backdrop.jpg",
-     "size": 993150,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/place/lib-pl-mountain/spec.json",
-     "size": 5541,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:20:50Z",
-   "updated": "2026-12-22T16:27:33Z",
-   "library": "starter",
-   "status": "ready",
-   "source_wanted": "web",
-   "error": "",
-   "source": {
-    "title": "Aurès Ghoufi.jpg",
-    "creator": "PhR61",
-    "license": "CC BY 2.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Aur%C3%A8s_Ghoufi.jpg",
-    "from": "Wikimedia Commons"
-   },
-   "spec_path": "studio/place/lib-pl-mountain/spec.json",
-   "thumb": "studio/place/lib-pl-mountain/thumb.jpg",
-   "built": "2026-12-22T16:27:33Z",
    "engine": "studio3d",
    "mode": "quick",
    "pro_notes": []
@@ -7149,6 +6837,928 @@
    "thumb": "studio/place/lib-pl-corniche/thumb.jpg",
    "engine": "library",
    "built": "2026-12-22T20:47:20Z"
+  },
+  {
+   "id": "lib-pl-beach",
+   "kind": "place",
+   "name": "شاطئ",
+   "desc": "شاطئ رملي بشمسية وقارب",
+   "tags": [
+    "شاطئ",
+    "بحر",
+    "رمل",
+    "صيف",
+    "خارجي"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "thumb.jpg",
+     "path": "studio/place/lib-pl-beach/thumb.jpg",
+     "size": 22283,
+     "auto": true
+    },
+    {
+     "name": "preview_tall.jpg",
+     "path": "studio/place/lib-pl-beach/preview_tall.jpg",
+     "size": 149392,
+     "auto": true
+    },
+    {
+     "name": "preview_wide.jpg",
+     "path": "studio/place/lib-pl-beach/preview_wide.jpg",
+     "size": 124058,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/place/lib-pl-beach/spec.json",
+     "size": 590,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:47:23Z",
+   "updated": "2026-12-22T20:47:23Z",
+   "library": "places3d",
+   "spec_path": "studio/place/lib-pl-beach/spec.json",
+   "status": "ready",
+   "thumb": "studio/place/lib-pl-beach/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:47:30Z"
+  },
+  {
+   "id": "lib-pl-citynight",
+   "kind": "place",
+   "name": "مدينة بالليل",
+   "desc": "شارع مدينة بالليل فيه أنوار المحلات والأعمدة",
+   "tags": [
+    "مدينة",
+    "شارع",
+    "ليل",
+    "سيارة",
+    "خارجي"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "thumb.jpg",
+     "path": "studio/place/lib-pl-citynight/thumb.jpg",
+     "size": 39882,
+     "auto": true
+    },
+    {
+     "name": "preview_tall.jpg",
+     "path": "studio/place/lib-pl-citynight/preview_tall.jpg",
+     "size": 221825,
+     "auto": true
+    },
+    {
+     "name": "preview_wide.jpg",
+     "path": "studio/place/lib-pl-citynight/preview_wide.jpg",
+     "size": 198211,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/place/lib-pl-citynight/spec.json",
+     "size": 1334,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:47:30Z",
+   "updated": "2026-12-22T20:47:30Z",
+   "library": "places3d",
+   "spec_path": "studio/place/lib-pl-citynight/spec.json",
+   "status": "ready",
+   "thumb": "studio/place/lib-pl-citynight/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:47:39Z"
+  },
+  {
+   "id": "lib-pl-street",
+   "kind": "place",
+   "name": "حارة",
+   "desc": "حارة نهار بمحلات ملونة وشجر",
+   "tags": [
+    "حارة",
+    "شارع",
+    "حي",
+    "محلات",
+    "خارجي",
+    "نهار"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "thumb.jpg",
+     "path": "studio/place/lib-pl-street/thumb.jpg",
+     "size": 35138,
+     "auto": true
+    },
+    {
+     "name": "preview_tall.jpg",
+     "path": "studio/place/lib-pl-street/preview_tall.jpg",
+     "size": 202594,
+     "auto": true
+    },
+    {
+     "name": "preview_wide.jpg",
+     "path": "studio/place/lib-pl-street/preview_wide.jpg",
+     "size": 165680,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/place/lib-pl-street/spec.json",
+     "size": 1250,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:47:39Z",
+   "updated": "2026-12-22T20:47:39Z",
+   "library": "places3d",
+   "spec_path": "studio/place/lib-pl-street/spec.json",
+   "status": "ready",
+   "thumb": "studio/place/lib-pl-street/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:47:47Z"
+  },
+  {
+   "id": "lib-pl-park",
+   "kind": "place",
+   "name": "حديقة",
+   "desc": "حديقة خضراء فيها شجر وكرسي وممر",
+   "tags": [
+    "حديقة",
+    "منتزه",
+    "شجر",
+    "عشب",
+    "خارجي"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "thumb.jpg",
+     "path": "studio/place/lib-pl-park/thumb.jpg",
+     "size": 29297,
+     "auto": true
+    },
+    {
+     "name": "preview_tall.jpg",
+     "path": "studio/place/lib-pl-park/preview_tall.jpg",
+     "size": 164415,
+     "auto": true
+    },
+    {
+     "name": "preview_wide.jpg",
+     "path": "studio/place/lib-pl-park/preview_wide.jpg",
+     "size": 144551,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/place/lib-pl-park/spec.json",
+     "size": 938,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:47:47Z",
+   "updated": "2026-12-22T20:47:47Z",
+   "library": "places3d",
+   "spec_path": "studio/place/lib-pl-park/spec.json",
+   "status": "ready",
+   "thumb": "studio/place/lib-pl-park/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:47:55Z"
+  },
+  {
+   "id": "lib-pl-stadium",
+   "kind": "place",
+   "name": "ملعب",
+   "desc": "ملعب كورة بمدرجات وجمهور وأضواء",
+   "tags": [
+    "ملعب",
+    "كورة",
+    "مباراة",
+    "رياضة",
+    "خارجي"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "thumb.jpg",
+     "path": "studio/place/lib-pl-stadium/thumb.jpg",
+     "size": 42304,
+     "auto": true
+    },
+    {
+     "name": "preview_tall.jpg",
+     "path": "studio/place/lib-pl-stadium/preview_tall.jpg",
+     "size": 299433,
+     "auto": true
+    },
+    {
+     "name": "preview_wide.jpg",
+     "path": "studio/place/lib-pl-stadium/preview_wide.jpg",
+     "size": 227200,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/place/lib-pl-stadium/spec.json",
+     "size": 451,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:47:55Z",
+   "updated": "2026-12-22T20:47:55Z",
+   "library": "places3d",
+   "spec_path": "studio/place/lib-pl-stadium/spec.json",
+   "status": "ready",
+   "thumb": "studio/place/lib-pl-stadium/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:48:02Z"
+  },
+  {
+   "id": "lib-pl-mountain",
+   "kind": "place",
+   "name": "قرية جبلية",
+   "desc": "قرية جبلية ببيوت حجر وشبابيك ملونة وجبال",
+   "tags": [
+    "جبل",
+    "قرية",
+    "حجر",
+    "ريف",
+    "أبها",
+    "خارجي",
+    "تراث"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "thumb.jpg",
+     "path": "studio/place/lib-pl-mountain/thumb.jpg",
+     "size": 41192,
+     "auto": true
+    },
+    {
+     "name": "preview_tall.jpg",
+     "path": "studio/place/lib-pl-mountain/preview_tall.jpg",
+     "size": 238075,
+     "auto": true
+    },
+    {
+     "name": "preview_wide.jpg",
+     "path": "studio/place/lib-pl-mountain/preview_wide.jpg",
+     "size": 193267,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/place/lib-pl-mountain/spec.json",
+     "size": 1247,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:48:02Z",
+   "updated": "2026-12-22T20:48:02Z",
+   "library": "places3d",
+   "spec_path": "studio/place/lib-pl-mountain/spec.json",
+   "status": "ready",
+   "thumb": "studio/place/lib-pl-mountain/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:48:10Z"
+  },
+  {
+   "id": "lib-prop-table",
+   "kind": "prop",
+   "name": "طاولة",
+   "desc": "غرض جاهز بستايل الصلصال، تحطه في أي مكان",
+   "tags": [
+    "أثاث",
+    "بيت"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-prop-table/model.glb",
+     "size": 111472,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-prop-table/sheet.jpg",
+     "size": 41269,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-prop-table/thumb.jpg",
+     "size": 18728,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-prop-table/spec.json",
+     "size": 81,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:48:10Z",
+   "updated": "2026-12-22T20:48:10Z",
+   "library": "places3d",
+   "spec_path": "studio/prop/lib-prop-table/spec.json",
+   "status": "ready",
+   "thumb": "studio/prop/lib-prop-table/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:48:13Z"
+  },
+  {
+   "id": "lib-prop-round-table",
+   "kind": "prop",
+   "name": "طاولة دائرية",
+   "desc": "غرض جاهز بستايل الصلصال، تحطه في أي مكان",
+   "tags": [
+    "أثاث",
+    "كوفي"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-prop-round-table/model.glb",
+     "size": 47088,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-prop-round-table/sheet.jpg",
+     "size": 35960,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-prop-round-table/thumb.jpg",
+     "size": 15833,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-prop-round-table/spec.json",
+     "size": 100,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:48:13Z",
+   "updated": "2026-12-22T20:48:13Z",
+   "library": "places3d",
+   "spec_path": "studio/prop/lib-prop-round-table/spec.json",
+   "status": "ready",
+   "thumb": "studio/prop/lib-prop-round-table/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:48:16Z"
+  },
+  {
+   "id": "lib-prop-chair",
+   "kind": "prop",
+   "name": "كرسي",
+   "desc": "غرض جاهز بستايل الصلصال، تحطه في أي مكان",
+   "tags": [
+    "أثاث"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-prop-chair/model.glb",
+     "size": 283340,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-prop-chair/sheet.jpg",
+     "size": 58264,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-prop-chair/thumb.jpg",
+     "size": 24649,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-prop-chair/spec.json",
+     "size": 79,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:48:16Z",
+   "updated": "2026-12-22T20:48:16Z",
+   "library": "places3d",
+   "spec_path": "studio/prop/lib-prop-chair/spec.json",
+   "status": "ready",
+   "thumb": "studio/prop/lib-prop-chair/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:48:19Z"
+  },
+  {
+   "id": "lib-prop-stool",
+   "kind": "prop",
+   "name": "كرسي بار",
+   "desc": "غرض جاهز بستايل الصلصال، تحطه في أي مكان",
+   "tags": [
+    "أثاث",
+    "كوفي",
+    "مطبخ"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-prop-stool/model.glb",
+     "size": 84280,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-prop-stool/sheet.jpg",
+     "size": 76174,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-prop-stool/thumb.jpg",
+     "size": 28908,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-prop-stool/spec.json",
+     "size": 86,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:48:19Z",
+   "updated": "2026-12-22T20:48:19Z",
+   "library": "places3d",
+   "spec_path": "studio/prop/lib-prop-stool/spec.json",
+   "status": "ready",
+   "thumb": "studio/prop/lib-prop-stool/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:48:22Z"
+  },
+  {
+   "id": "lib-prop-sofa",
+   "kind": "prop",
+   "name": "كنبة",
+   "desc": "غرض جاهز بستايل الصلصال، تحطه في أي مكان",
+   "tags": [
+    "أثاث",
+    "صالة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-prop-sofa/model.glb",
+     "size": 455732,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-prop-sofa/sheet.jpg",
+     "size": 42958,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-prop-sofa/thumb.jpg",
+     "size": 18941,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-prop-sofa/spec.json",
+     "size": 78,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:48:22Z",
+   "updated": "2026-12-22T20:48:22Z",
+   "library": "places3d",
+   "spec_path": "studio/prop/lib-prop-sofa/spec.json",
+   "status": "ready",
+   "thumb": "studio/prop/lib-prop-sofa/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:48:25Z"
+  },
+  {
+   "id": "lib-prop-armchair",
+   "kind": "prop",
+   "name": "كرسي كنب",
+   "desc": "غرض جاهز بستايل الصلصال، تحطه في أي مكان",
+   "tags": [
+    "أثاث",
+    "صالة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-prop-armchair/model.glb",
+     "size": 340824,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-prop-armchair/sheet.jpg",
+     "size": 50519,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-prop-armchair/thumb.jpg",
+     "size": 23887,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-prop-armchair/spec.json",
+     "size": 89,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:48:25Z",
+   "updated": "2026-12-22T20:48:25Z",
+   "library": "places3d",
+   "spec_path": "studio/prop/lib-prop-armchair/spec.json",
+   "status": "ready",
+   "thumb": "studio/prop/lib-prop-armchair/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:48:29Z"
+  },
+  {
+   "id": "lib-prop-bed",
+   "kind": "prop",
+   "name": "سرير",
+   "desc": "غرض جاهز بستايل الصلصال، تحطه في أي مكان",
+   "tags": [
+    "أثاث",
+    "نوم"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-prop-bed/model.glb",
+     "size": 426888,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-prop-bed/sheet.jpg",
+     "size": 41248,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-prop-bed/thumb.jpg",
+     "size": 16824,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-prop-bed/spec.json",
+     "size": 77,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:48:29Z",
+   "updated": "2026-12-22T20:48:29Z",
+   "library": "places3d",
+   "spec_path": "studio/prop/lib-prop-bed/spec.json",
+   "status": "ready",
+   "thumb": "studio/prop/lib-prop-bed/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:48:32Z"
+  },
+  {
+   "id": "lib-prop-nightstand",
+   "kind": "prop",
+   "name": "كوميدينة وأباجورة",
+   "desc": "غرض جاهز بستايل الصلصال، تحطه في أي مكان",
+   "tags": [
+    "أثاث",
+    "نوم",
+    "إضاءة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-prop-nightstand/model.glb",
+     "size": 191620,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-prop-nightstand/sheet.jpg",
+     "size": 51916,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-prop-nightstand/thumb.jpg",
+     "size": 21131,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-prop-nightstand/spec.json",
+     "size": 109,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:48:32Z",
+   "updated": "2026-12-22T20:48:32Z",
+   "library": "places3d",
+   "spec_path": "studio/prop/lib-prop-nightstand/spec.json",
+   "status": "ready",
+   "thumb": "studio/prop/lib-prop-nightstand/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:48:35Z"
+  },
+  {
+   "id": "lib-prop-desk",
+   "kind": "prop",
+   "name": "مكتب",
+   "desc": "غرض جاهز بستايل الصلصال، تحطه في أي مكان",
+   "tags": [
+    "أثاث",
+    "مكتب",
+    "كمبيوتر"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-prop-desk/model.glb",
+     "size": 449412,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-prop-desk/sheet.jpg",
+     "size": 52514,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-prop-desk/thumb.jpg",
+     "size": 24604,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-prop-desk/spec.json",
+     "size": 78,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:48:35Z",
+   "updated": "2026-12-22T20:48:35Z",
+   "library": "places3d",
+   "spec_path": "studio/prop/lib-prop-desk/spec.json",
+   "status": "ready",
+   "thumb": "studio/prop/lib-prop-desk/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:48:38Z"
+  },
+  {
+   "id": "lib-prop-bookshelf",
+   "kind": "prop",
+   "name": "رف كتب",
+   "desc": "غرض جاهز بستايل الصلصال، تحطه في أي مكان",
+   "tags": [
+    "أثاث",
+    "كتب",
+    "مكتبة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-prop-bookshelf/model.glb",
+     "size": 2835336,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-prop-bookshelf/sheet.jpg",
+     "size": 44378,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-prop-bookshelf/thumb.jpg",
+     "size": 20567,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-prop-bookshelf/spec.json",
+     "size": 86,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:48:38Z",
+   "updated": "2026-12-22T20:48:38Z",
+   "library": "places3d",
+   "spec_path": "studio/prop/lib-prop-bookshelf/spec.json",
+   "status": "ready",
+   "thumb": "studio/prop/lib-prop-bookshelf/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:48:42Z"
+  },
+  {
+   "id": "lib-prop-counter",
+   "kind": "prop",
+   "name": "كاونتر مطبخ",
+   "desc": "غرض جاهز بستايل الصلصال، تحطه في أي مكان",
+   "tags": [
+    "مطبخ"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-prop-counter/model.glb",
+     "size": 772372,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-prop-counter/sheet.jpg",
+     "size": 43343,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-prop-counter/thumb.jpg",
+     "size": 19899,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-prop-counter/spec.json",
+     "size": 94,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:48:42Z",
+   "updated": "2026-12-22T20:48:42Z",
+   "library": "places3d",
+   "spec_path": "studio/prop/lib-prop-counter/spec.json",
+   "status": "ready",
+   "thumb": "studio/prop/lib-prop-counter/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:48:45Z"
+  },
+  {
+   "id": "lib-prop-fridge",
+   "kind": "prop",
+   "name": "ثلاجة",
+   "desc": "غرض جاهز بستايل الصلصال، تحطه في أي مكان",
+   "tags": [
+    "مطبخ"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-prop-fridge/model.glb",
+     "size": 370020,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-prop-fridge/sheet.jpg",
+     "size": 48011,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-prop-fridge/thumb.jpg",
+     "size": 21573,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-prop-fridge/spec.json",
+     "size": 82,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:48:45Z",
+   "updated": "2026-12-22T20:48:45Z",
+   "library": "places3d",
+   "spec_path": "studio/prop/lib-prop-fridge/spec.json",
+   "status": "ready",
+   "thumb": "studio/prop/lib-prop-fridge/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:48:48Z"
+  },
+  {
+   "id": "lib-prop-plant",
+   "kind": "prop",
+   "name": "نبتة",
+   "desc": "غرض جاهز بستايل الصلصال، تحطه في أي مكان",
+   "tags": [
+    "نبات",
+    "زينة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-prop-plant/model.glb",
+     "size": 322600,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-prop-plant/sheet.jpg",
+     "size": 51930,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-prop-plant/thumb.jpg",
+     "size": 22094,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-prop-plant/spec.json",
+     "size": 79,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:48:48Z",
+   "updated": "2026-12-22T20:48:48Z",
+   "library": "places3d",
+   "spec_path": "studio/prop/lib-prop-plant/spec.json",
+   "status": "ready",
+   "thumb": "studio/prop/lib-prop-plant/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:48:51Z"
+  },
+  {
+   "id": "lib-prop-cactus",
+   "kind": "prop",
+   "name": "صبارة",
+   "desc": "غرض جاهز بستايل الصلصال، تحطه في أي مكان",
+   "tags": [
+    "نبات",
+    "صحراء"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-prop-cactus/model.glb",
+     "size": 184108,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-prop-cactus/sheet.jpg",
+     "size": 49608,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-prop-cactus/thumb.jpg",
+     "size": 19553,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-prop-cactus/spec.json",
+     "size": 82,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:48:51Z",
+   "updated": "2026-12-22T20:48:51Z",
+   "library": "places3d",
+   "spec_path": "studio/prop/lib-prop-cactus/spec.json",
+   "status": "ready",
+   "thumb": "studio/prop/lib-prop-cactus/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:48:54Z"
   }
  ],
  "names": {

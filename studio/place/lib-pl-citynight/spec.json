@@ -1,464 +1,96 @@
 {
  "kind": "place",
  "name": "مدينة بالليل",
+ "set": "outdoor",
  "time": "night",
- "ground": {
-  "color": "#3b3b42",
-  "texture": "asphalt"
+ "palette": {
+  "wall": "#EFE3CF",
+  "floor": "#555b66",
+  "trim": "#FFFFFF",
+  "accent": "#E0703A",
+  "accent2": "#2F6F7A"
  },
- "backdropY": 0.45,
- "objects": [
+ "ground": {
+  "mat": "concrete",
+  "color": "#4b5059",
+  "size": 4.0,
+  "lines": false
+ },
+ "near": {
+  "mat": "tiles",
+  "color": "#8a8f98",
+  "grout": "#6a6f78",
+  "n": 4.0,
+  "size": 1.6,
+  "w": 40.0,
+  "d": 4.2,
+  "z": -1.8
+ },
+ "features": [],
+ "horizon": [
   {
-   "name": "عمود إنارة",
-   "pos": [
-    -3.1,
-    0.0,
-    -1.0
-   ],
-   "rot": 0.0,
-   "height": 3.4,
-   "parts": [
-    {
-     "shape": "cylinder",
-     "color": "#222228",
-     "texture": "metal",
-     "size": [
-      0.1,
-      0.12,
-      0.2
-     ],
-     "pos": [
-      0.0,
-      0.1,
-      0.0
-     ],
-     "rot": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "shape": "cylinder",
-     "color": "#2a2a30",
-     "texture": "metal",
-     "size": [
-      0.05,
-      0.07,
-      3.2
-     ],
-     "pos": [
-      0.0,
-      1.7,
-      0.0
-     ],
-     "rot": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "shape": "sphere",
-     "color": "#ffe7a0",
-     "size": [
-      0.22
-     ],
-     "pos": [
-      0.0,
-      3.4,
-      0.0
-     ],
-     "rot": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "shape": "cone",
-     "color": "#222228",
-     "size": [
-      0.26,
-      0.18
-     ],
-     "pos": [
-      0.0,
-      3.68,
-      0.0
-     ],
-     "rot": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    }
-   ]
-  },
-  {
-   "name": "نجمة أضواء الزينة",
-   "pos": [
-    2.6,
-    0.0,
-    -2.2
-   ],
-   "rot": -15.0,
-   "height": 4.0,
-   "parts": [
-    {
-     "shape": "cylinder",
-     "color": "#2a2a30",
-     "texture": "metal",
-     "size": [
-      0.06,
-      0.08,
-      2.4
-     ],
-     "pos": [
-      0.0,
-      1.2,
-      0.0
-     ],
-     "rot": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "shape": "sphere",
-     "color": "#ffe9a8",
-     "size": [
-      0.28
-     ],
-     "pos": [
-      0.0,
-      3.0,
-      0.0
-     ],
-     "rot": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "shape": "cone",
-     "color": "#fff1c4",
-     "size": [
-      0.13,
-      0.9
-     ],
-     "pos": [
-      0.0,
-      3.55,
-      0.0
-     ],
-     "rot": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "shape": "cone",
-     "color": "#fff1c4",
-     "size": [
-      0.13,
-      0.9
-     ],
-     "pos": [
-      0.0,
-      2.45,
-      0.0
-     ],
-     "rot": [
-      0.0,
-      0.0,
-      180.0
-     ]
-    },
-    {
-     "shape": "cone",
-     "color": "#fff1c4",
-     "size": [
-      0.13,
-      0.9
-     ],
-     "pos": [
-      -0.55,
-      3.0,
-      0.0
-     ],
-     "rot": [
-      0.0,
-      0.0,
-      90.0
-     ]
-    },
-    {
-     "shape": "cone",
-     "color": "#fff1c4",
-     "size": [
-      0.13,
-      0.9
-     ],
-     "pos": [
-      0.55,
-      3.0,
-      0.0
-     ],
-     "rot": [
-      0.0,
-      0.0,
-      -90.0
-     ]
-    },
-    {
-     "shape": "cone",
-     "color": "#ffd98a",
-     "size": [
-      0.11,
-      0.7
-     ],
-     "pos": [
-      0.4,
-      3.4,
-      0.0
-     ],
-     "rot": [
-      0.0,
-      0.0,
-      -45.0
-     ]
-    },
-    {
-     "shape": "cone",
-     "color": "#ffd98a",
-     "size": [
-      0.11,
-      0.7
-     ],
-     "pos": [
-      -0.4,
-      3.4,
-      0.0
-     ],
-     "rot": [
-      0.0,
-      0.0,
-      45.0
-     ]
-    },
-    {
-     "shape": "cone",
-     "color": "#ffd98a",
-     "size": [
-      0.11,
-      0.7
-     ],
-     "pos": [
-      0.4,
-      2.6,
-      0.0
-     ],
-     "rot": [
-      0.0,
-      0.0,
-      -135.0
-     ]
-    },
-    {
-     "shape": "cone",
-     "color": "#ffd98a",
-     "size": [
-      0.11,
-      0.7
-     ],
-     "pos": [
-      -0.4,
-      2.6,
-      0.0
-     ],
-     "rot": [
-      0.0,
-      0.0,
-      135.0
-     ]
-    }
-   ]
-  },
-  {
-   "name": "لوحة زرقاء",
-   "pos": [
-    3.2,
-    0.0,
-    -0.6
-   ],
-   "rot": -30.0,
-   "height": 2.2,
-   "parts": [
-    {
-     "shape": "cylinder",
-     "color": "#2a2a30",
-     "texture": "metal",
-     "size": [
-      0.04,
-      0.04,
-      2.0
-     ],
-     "pos": [
-      0.0,
-      1.0,
-      0.0
-     ],
-     "rot": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "shape": "rbox",
-     "color": "#2a4fa0",
-     "size": [
-      0.7,
-      0.45,
-      0.08
-     ],
-     "pos": [
-      0.0,
-      2.0,
-      0.0
-     ],
-     "rot": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "round": 0.2
-    },
-    {
-     "shape": "box",
-     "color": "#f2f2f2",
-     "size": [
-      0.5,
-      0.06,
-      0.09
-     ],
-     "pos": [
-      0.0,
-      2.0,
-      0.0
-     ],
-     "rot": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    }
-   ]
-  },
-  {
-   "name": "سلة مهملات",
-   "pos": [
-    -2.4,
-    0.0,
-    0.6
-   ],
-   "rot": 0.0,
-   "height": 0.9,
-   "parts": [
-    {
-     "shape": "cylinder",
-     "color": "#1f3a2c",
-     "texture": "metal",
-     "size": [
-      0.28,
-      0.24,
-      0.85
-     ],
-     "pos": [
-      0.0,
-      0.43,
-      0.0
-     ],
-     "rot": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "shape": "cylinder",
-     "color": "#15261d",
-     "size": [
-      0.3,
-      0.3,
-      0.06
-     ],
-     "pos": [
-      0.0,
-      0.88,
-      0.0
-     ],
-     "rot": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    }
-   ]
-  },
-  {
-   "name": "عمود إنارة بعيد",
-   "pos": [
-    3.4,
-    0.0,
-    -2.5
-   ],
-   "rot": 0.0,
-   "height": 3.0,
-   "parts": [
-    {
-     "shape": "cylinder",
-     "color": "#2a2a30",
-     "texture": "metal",
-     "size": [
-      0.05,
-      0.07,
-      2.8
-     ],
-     "pos": [
-      0.0,
-      1.4,
-      0.0
-     ],
-     "rot": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "shape": "sphere",
-     "color": "#ffd98a",
-     "size": [
-      0.2
-     ],
-     "pos": [
-      0.0,
-      3.0,
-      0.0
-     ],
-     "rot": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    }
-   ]
+   "type": "city",
+   "color": "#2b3260",
+   "dist": 34.0
   }
  ],
- "backdrop": "studio/place/lib-pl-citynight/backdrop.jpg"
+ "buildings": [
+  {
+   "x": -3.4,
+   "z": -4.4,
+   "w": 3.2,
+   "h": 6.5,
+   "mat": "plaster",
+   "color": "#C98F7A",
+   "awning": "#2F4A6E",
+   "sign": "#ff6fa0",
+   "ac": true
+  },
+  {
+   "x": 0.0,
+   "z": -4.6,
+   "w": 3.2,
+   "h": 8.0,
+   "mat": "brick",
+   "color": "#9A5A48",
+   "sign": "#3DE8FF",
+   "ac": true
+  },
+  {
+   "x": 3.4,
+   "z": -4.4,
+   "w": 3.2,
+   "h": 6.0,
+   "mat": "plaster",
+   "color": "#7F9AB0",
+   "awning": "#B23A3A",
+   "sign": "#F7D046"
+  }
+ ],
+ "light": {
+  "exposure": 1.3,
+  "charRim": [
+   "#ffb36a",
+   0.45
+  ]
+ },
+ "dressing": [
+  {
+   "prop": "street_lamp",
+   "x": -1.8,
+   "z": -2.6
+  },
+  {
+   "prop": "street_lamp",
+   "x": 2.2,
+   "z": -2.6
+  },
+  {
+   "prop": "car",
+   "x": 2.8,
+   "z": 1.6,
+   "rot": 12,
+   "c": "#3D7AA8"
+  }
+ ]
 }

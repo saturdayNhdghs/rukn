@@ -1,444 +1,90 @@
 {
  "kind": "place",
  "name": "قرية جبلية",
- "time": "day",
- "ground": {
-  "color": "#8a8f4a",
-  "texture": "grass"
+ "set": "outdoor",
+ "palette": {
+  "wall": "#EFE3CF",
+  "floor": "#8FA864",
+  "trim": "#FFFFFF",
+  "accent": "#E0703A",
+  "accent2": "#2F6F7A"
  },
- "backdropY": 0.6,
- "objects": [
+ "ground": {
+  "mat": "grass",
+  "color": "#8FA864"
+ },
+ "near": {
+  "mat": "stone",
+  "color": "#B9AE9C",
+  "w": 10.0,
+  "d": 5.0,
+  "z": -1.0
+ },
+ "features": [],
+ "horizon": [
   {
-   "name": "نخلة",
-   "pos": [
-    -3.0,
-    0.0,
-    -1.0
-   ],
-   "rot": 0.0,
-   "height": 3.2,
-   "parts": [
-    {
-     "shape": "tube",
-     "color": "#7a5a3a",
-     "texture": "wood",
-     "size": [
-      0.12
-     ],
-     "pos": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "rot": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "path": [
-      [
-       0.0,
-       0.0,
-       0.0
-      ],
-      [
-       0.1,
-       1.2,
-       0.0
-      ],
-      [
-       0.0,
-       2.4,
-       0.05
-      ]
-     ]
-    },
-    {
-     "shape": "ellipsoid",
-     "color": "#3f7a30",
-     "texture": "leaves",
-     "size": [
-      0.8,
-      0.15,
-      0.3
-     ],
-     "pos": [
-      0.4,
-      2.5,
-      0.0
-     ],
-     "rot": [
-      0.0,
-      0.0,
-      -20.0
-     ]
-    },
-    {
-     "shape": "ellipsoid",
-     "color": "#3f7a30",
-     "texture": "leaves",
-     "size": [
-      0.8,
-      0.15,
-      0.3
-     ],
-     "pos": [
-      -0.4,
-      2.5,
-      0.0
-     ],
-     "rot": [
-      0.0,
-      0.0,
-      20.0
-     ]
-    },
-    {
-     "shape": "ellipsoid",
-     "color": "#4a8a35",
-     "texture": "leaves",
-     "size": [
-      0.3,
-      0.15,
-      0.8
-     ],
-     "pos": [
-      0.0,
-      2.5,
-      0.4
-     ],
-     "rot": [
-      20.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "shape": "ellipsoid",
-     "color": "#4a8a35",
-     "texture": "leaves",
-     "size": [
-      0.3,
-      0.15,
-      0.8
-     ],
-     "pos": [
-      0.0,
-      2.5,
-      -0.4
-     ],
-     "rot": [
-      -20.0,
-      0.0,
-      0.0
-     ]
-    }
-   ]
+   "type": "mountains",
+   "color": "#6F8A7A",
+   "dist": 45.0,
+   "height": 12.0
   },
   {
-   "name": "نخلة",
-   "pos": [
-    3.0,
-    0.0,
-    -0.6
-   ],
-   "rot": 0.0,
-   "height": 2.8,
-   "parts": [
-    {
-     "shape": "tube",
-     "color": "#7a5a3a",
-     "texture": "wood",
-     "size": [
-      0.11
-     ],
-     "pos": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "rot": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "path": [
-      [
-       0.0,
-       0.0,
-       0.0
-      ],
-      [
-       -0.1,
-       1.0,
-       0.0
-      ],
-      [
-       0.0,
-       2.1,
-       0.05
-      ]
-     ]
-    },
-    {
-     "shape": "ellipsoid",
-     "color": "#3f7a30",
-     "texture": "leaves",
-     "size": [
-      0.75,
-      0.15,
-      0.3
-     ],
-     "pos": [
-      0.4,
-      2.2,
-      0.0
-     ],
-     "rot": [
-      0.0,
-      0.0,
-      -20.0
-     ]
-    },
-    {
-     "shape": "ellipsoid",
-     "color": "#3f7a30",
-     "texture": "leaves",
-     "size": [
-      0.75,
-      0.15,
-      0.3
-     ],
-     "pos": [
-      -0.4,
-      2.2,
-      0.0
-     ],
-     "rot": [
-      0.0,
-      0.0,
-      20.0
-     ]
-    },
-    {
-     "shape": "ellipsoid",
-     "color": "#4a8a35",
-     "texture": "leaves",
-     "size": [
-      0.3,
-      0.15,
-      0.75
-     ],
-     "pos": [
-      0.0,
-      2.2,
-      0.4
-     ],
-     "rot": [
-      20.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "shape": "ellipsoid",
-     "color": "#4a8a35",
-     "texture": "leaves",
-     "size": [
-      0.3,
-      0.15,
-      0.75
-     ],
-     "pos": [
-      0.0,
-      2.2,
-      -0.4
-     ],
-     "rot": [
-      -20.0,
-      0.0,
-      0.0
-     ]
-    }
-   ]
-  },
-  {
-   "name": "بيت طيني قديم",
-   "pos": [
-    2.4,
-    0.0,
-    -2.0
-   ],
-   "rot": -15.0,
-   "height": 1.4,
-   "parts": [
-    {
-     "shape": "rbox",
-     "color": "#c9a577",
-     "texture": "stone",
-     "size": [
-      1.4,
-      1.0,
-      1.1
-     ],
-     "pos": [
-      0.0,
-      0.5,
-      0.0
-     ],
-     "rot": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "round": 0.05
-    },
-    {
-     "shape": "box",
-     "color": "#4a3828",
-     "size": [
-      0.35,
-      0.55,
-      0.1
-     ],
-     "pos": [
-      0.2,
-      0.28,
-      0.56
-     ],
-     "rot": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "shape": "rbox",
-     "color": "#bf9a6c",
-     "texture": "stone",
-     "size": [
-      0.8,
-      0.5,
-      0.8
-     ],
-     "pos": [
-      -0.2,
-      1.2,
-      0.0
-     ],
-     "rot": [
-      0.0,
-      0.0,
-      0.0
-     ],
-     "round": 0.05
-    }
-   ]
-  },
-  {
-   "name": "صخرة كبيرة",
-   "pos": [
-    -2.4,
-    0.0,
-    -2.2
-   ],
-   "rot": 10.0,
-   "height": 1.2,
-   "parts": [
-    {
-     "shape": "ellipsoid",
-     "color": "#b8956a",
-     "texture": "stone",
-     "size": [
-      1.0,
-      0.6,
-      0.8
-     ],
-     "pos": [
-      0.0,
-      0.5,
-      0.0
-     ],
-     "rot": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "shape": "ellipsoid",
-     "color": "#a98760",
-     "texture": "stone",
-     "size": [
-      0.5,
-      0.35,
-      0.45
-     ],
-     "pos": [
-      0.8,
-      0.25,
-      0.3
-     ],
-     "rot": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    }
-   ]
-  },
-  {
-   "name": "شجيرة صبار",
-   "pos": [
-    -1.6,
-    0.0,
-    -0.4
-   ],
-   "rot": 0.0,
-   "height": 0.8,
-   "parts": [
-    {
-     "shape": "ellipsoid",
-     "color": "#5f8f3a",
-     "texture": "leaves",
-     "size": [
-      0.4,
-      0.3,
-      0.4
-     ],
-     "pos": [
-      0.0,
-      0.3,
-      0.0
-     ],
-     "rot": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "shape": "ellipsoid",
-     "color": "#6a9a40",
-     "texture": "leaves",
-     "size": [
-      0.3,
-      0.25,
-      0.3
-     ],
-     "pos": [
-      0.3,
-      0.5,
-      0.0
-     ],
-     "rot": [
-      0.0,
-      0.0,
-      0.0
-     ]
-    }
-   ]
+   "type": "hills",
+   "color": "#7FA36A",
+   "dist": 22.0,
+   "height": 4.0
   }
  ],
- "backdrop": "studio/place/lib-pl-mountain/backdrop.jpg"
+ "buildings": [
+  {
+   "x": -3.0,
+   "z": -4.8,
+   "w": 3.0,
+   "h": 5.4,
+   "mat": "stone",
+   "color": "#A89C88",
+   "frame": "#3D9BE9",
+   "door": "#E8505B"
+  },
+  {
+   "x": 0.8,
+   "z": -5.4,
+   "w": 3.2,
+   "h": 6.6,
+   "mat": "stone",
+   "color": "#9E927E",
+   "frame": "#F2C14E",
+   "door": "#2F6F7A"
+  },
+  {
+   "x": 4.2,
+   "z": -4.6,
+   "w": 2.6,
+   "h": 4.6,
+   "rot": -12.0,
+   "mat": "stone",
+   "color": "#B0A48F",
+   "frame": "#E8505B",
+   "door": "#3D9BE9"
+  }
+ ],
+ "dressing": [
+  {
+   "prop": "tree",
+   "x": -4.6,
+   "z": -3.0,
+   "s": 0.9
+  },
+  {
+   "prop": "bush",
+   "x": 2.4,
+   "z": -2.6
+  },
+  {
+   "prop": "rock",
+   "x": -1.6,
+   "z": -2.8,
+   "s": 0.8
+  }
+ ]
 }

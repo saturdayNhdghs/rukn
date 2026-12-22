@@ -1,0 +1,89 @@
+{
+ "kind": "place",
+ "name": "حارة",
+ "set": "outdoor",
+ "palette": {
+  "wall": "#EFE3CF",
+  "floor": "#9a9ea6",
+  "trim": "#FFFFFF",
+  "accent": "#E0703A",
+  "accent2": "#2F6F7A"
+ },
+ "ground": {
+  "mat": "concrete",
+  "color": "#8d9199",
+  "size": 4.0,
+  "lines": false
+ },
+ "near": {
+  "mat": "tiles",
+  "color": "#E2D8C8",
+  "grout": "#c8bead",
+  "n": 4.0,
+  "size": 1.6,
+  "w": 40.0,
+  "d": 4.4,
+  "z": -1.8
+ },
+ "features": [],
+ "horizon": [
+  {
+   "type": "city",
+   "color": "#a9bfd6",
+   "dist": 36.0
+  }
+ ],
+ "buildings": [
+  {
+   "x": -3.5,
+   "z": -4.4,
+   "w": 3.2,
+   "h": 5.6,
+   "mat": "plaster",
+   "color": "#F2C9A0",
+   "awning": "#E8505B",
+   "sign": "#2F6F7A",
+   "shutters": "#2F6F7A"
+  },
+  {
+   "x": -0.1,
+   "z": -4.6,
+   "w": 3.4,
+   "h": 6.4,
+   "mat": "plaster",
+   "color": "#BFD8C8",
+   "awning": "#F2C14E",
+   "sign": "#E8505B",
+   "ac": true
+  },
+  {
+   "x": 3.4,
+   "z": -4.4,
+   "w": 3.2,
+   "h": 5.2,
+   "mat": "plaster",
+   "color": "#F7E1A6",
+   "awning": "#3D7AA8",
+   "shutters": "#E8505B"
+  }
+ ],
+ "dressing": [
+  {
+   "prop": "tree",
+   "x": -1.8,
+   "z": -2.8,
+   "s": 0.85
+  },
+  {
+   "prop": "tree",
+   "x": 2.0,
+   "z": -2.8,
+   "s": 0.8
+  },
+  {
+   "prop": "bench",
+   "x": 0.2,
+   "z": -3.0
+  }
+ ]
+}
