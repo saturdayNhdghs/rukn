@@ -1,14 +1,17 @@
 {
  "kind": "char",
- "name": "بلاك محمود",
+ "name": "بلاك مود",
  "body": {
   "height": 1.25,
   "head": 1,
   "build": 1,
   "legs": 1,
   "arms": 1,
-  "belly": 0.86
+  "belly": 0.86,
+  "armsOut": 0,
+  "limbs": 1
  },
+ "style": "toon",
  "species": "human",
  "skin": "#7A4E32",
  "ears": 1.5,
