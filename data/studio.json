@@ -6338,18 +6338,79 @@
    "tags": [
     "مدينة"
    ],
-   "colors": [],
+   "colors": [
+    {
+     "c": "#0a0b12",
+     "n": "السماء السوداء"
+    },
+    {
+     "c": "#ffd98a",
+     "n": "أضواء النجوم الذهبية"
+    },
+    {
+     "c": "#d8cdb5",
+     "n": "واجهات المباني"
+    },
+    {
+     "c": "#2a4fa0",
+     "n": "اللوحات الزرقاء"
+    },
+    {
+     "c": "#c0392b",
+     "n": "الحافلة الحمراء"
+    },
+    {
+     "c": "#3b3b42",
+     "n": "أرضية الشارع"
+    }
+   ],
    "files": [
     {
      "name": "ref.jpg",
      "path": "studio/place/lib-pl-citynight/ref.jpg",
      "size": 90667
+    },
+    {
+     "name": "model.glb",
+     "path": "studio/place/lib-pl-citynight/model.glb",
+     "size": 4365996,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/place/lib-pl-citynight/thumb.jpg",
+     "size": 53613,
+     "auto": true
+    },
+    {
+     "name": "preview_tall.jpg",
+     "path": "studio/place/lib-pl-citynight/preview_tall.jpg",
+     "size": 242581,
+     "auto": true
+    },
+    {
+     "name": "preview_wide.jpg",
+     "path": "studio/place/lib-pl-citynight/preview_wide.jpg",
+     "size": 217010,
+     "auto": true
+    },
+    {
+     "name": "backdrop.jpg",
+     "path": "studio/place/lib-pl-citynight/backdrop.jpg",
+     "size": 523678,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/place/lib-pl-citynight/spec.json",
+     "size": 5705,
+     "auto": true
     }
    ],
    "created": "2026-12-22T16:20:50Z",
-   "updated": "2026-12-22T16:23:42Z",
+   "updated": "2026-12-22T16:24:09Z",
    "library": "starter",
-   "status": "building",
+   "status": "ready",
    "source_wanted": "web",
    "error": "",
    "source": {
@@ -6358,7 +6419,13 @@
     "license": "CC BY-SA 2.0",
     "page": "https://commons.wikimedia.org/wiki/File:Christmas_Lights,_Oxford_Street_-_geograph.org.uk_-_3251890.jpg",
     "from": "Wikimedia Commons"
-   }
+   },
+   "spec_path": "studio/place/lib-pl-citynight/spec.json",
+   "thumb": "studio/place/lib-pl-citynight/thumb.jpg",
+   "built": "2026-12-22T16:24:09Z",
+   "engine": "studio3d",
+   "mode": "quick",
+   "pro_notes": []
   }
  ],
  "names": {
