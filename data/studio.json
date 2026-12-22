@@ -1,501 +1,6 @@
 {
  "items": [
   {
-   "id": "lib-move-wave",
-   "kind": "motion",
-   "name": "يأشر",
-   "move": "wave",
-   "expr": "happy",
-   "desc": "حركة: يأشر",
-   "tags": [
-    "حركة"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "sheet.jpg",
-     "path": "studio/motion/lib-move-wave/sheet.jpg",
-     "size": 66402,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/motion/lib-move-wave/thumb.jpg",
-     "size": 30215,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:16:51Z",
-   "updated": "2026-12-22T16:16:51Z",
-   "library": "starter",
-   "status": "ready",
-   "thumb": "studio/motion/lib-move-wave/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:16:55Z"
-  },
-  {
-   "id": "lib-move-talk",
-   "kind": "motion",
-   "name": "يتكلم",
-   "move": "talk",
-   "expr": "happy",
-   "desc": "حركة: يتكلم",
-   "tags": [
-    "حركة"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "sheet.jpg",
-     "path": "studio/motion/lib-move-talk/sheet.jpg",
-     "size": 67616,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/motion/lib-move-talk/thumb.jpg",
-     "size": 29861,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:16:55Z",
-   "updated": "2026-12-22T16:16:55Z",
-   "library": "starter",
-   "status": "ready",
-   "thumb": "studio/motion/lib-move-talk/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:16:58Z"
-  },
-  {
-   "id": "lib-move-think",
-   "kind": "motion",
-   "name": "يفكر",
-   "move": "think",
-   "expr": "confused",
-   "desc": "حركة: يفكر",
-   "tags": [
-    "حركة"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "sheet.jpg",
-     "path": "studio/motion/lib-move-think/sheet.jpg",
-     "size": 69715,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/motion/lib-move-think/thumb.jpg",
-     "size": 31458,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:16:58Z",
-   "updated": "2026-12-22T16:16:58Z",
-   "library": "starter",
-   "status": "ready",
-   "thumb": "studio/motion/lib-move-think/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:17:02Z"
-  },
-  {
-   "id": "lib-move-laugh",
-   "kind": "motion",
-   "name": "يضحك",
-   "move": "laugh",
-   "expr": "joytears",
-   "desc": "حركة: يضحك",
-   "tags": [
-    "حركة"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "sheet.jpg",
-     "path": "studio/motion/lib-move-laugh/sheet.jpg",
-     "size": 68805,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/motion/lib-move-laugh/thumb.jpg",
-     "size": 30056,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:17:02Z",
-   "updated": "2026-12-22T16:17:02Z",
-   "library": "starter",
-   "status": "ready",
-   "thumb": "studio/motion/lib-move-laugh/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:17:06Z"
-  },
-  {
-   "id": "lib-move-cheer",
-   "kind": "motion",
-   "name": "يحتفل",
-   "move": "cheer",
-   "expr": "happy",
-   "desc": "حركة: يحتفل",
-   "tags": [
-    "حركة"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "sheet.jpg",
-     "path": "studio/motion/lib-move-cheer/sheet.jpg",
-     "size": 64881,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/motion/lib-move-cheer/thumb.jpg",
-     "size": 29224,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:17:06Z",
-   "updated": "2026-12-22T16:17:06Z",
-   "library": "starter",
-   "status": "ready",
-   "thumb": "studio/motion/lib-move-cheer/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:17:09Z"
-  },
-  {
-   "id": "lib-move-dance",
-   "kind": "motion",
-   "name": "يرقص",
-   "move": "dance",
-   "expr": "happy",
-   "desc": "حركة: يرقص",
-   "tags": [
-    "حركة"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "sheet.jpg",
-     "path": "studio/motion/lib-move-dance/sheet.jpg",
-     "size": 69410,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/motion/lib-move-dance/thumb.jpg",
-     "size": 30408,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:17:09Z",
-   "updated": "2026-12-22T16:17:09Z",
-   "library": "starter",
-   "status": "ready",
-   "thumb": "studio/motion/lib-move-dance/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:17:13Z"
-  },
-  {
-   "id": "lib-move-sit",
-   "kind": "motion",
-   "name": "جالس",
-   "move": "sit",
-   "expr": "happy",
-   "desc": "حركة: جالس",
-   "tags": [
-    "حركة"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "sheet.jpg",
-     "path": "studio/motion/lib-move-sit/sheet.jpg",
-     "size": 65336,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/motion/lib-move-sit/thumb.jpg",
-     "size": 29294,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:17:16Z",
-   "updated": "2026-12-22T16:17:16Z",
-   "library": "starter",
-   "status": "ready",
-   "thumb": "studio/motion/lib-move-sit/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:17:20Z"
-  },
-  {
-   "id": "lib-move-jump",
-   "kind": "motion",
-   "name": "ينط",
-   "move": "jump",
-   "expr": "happy",
-   "desc": "حركة: ينط",
-   "tags": [
-    "حركة"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "sheet.jpg",
-     "path": "studio/motion/lib-move-jump/sheet.jpg",
-     "size": 68322,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/motion/lib-move-jump/thumb.jpg",
-     "size": 30329,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:17:20Z",
-   "updated": "2026-12-22T16:17:20Z",
-   "library": "starter",
-   "status": "ready",
-   "thumb": "studio/motion/lib-move-jump/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:17:23Z"
-  },
-  {
-   "id": "lib-move-clap",
-   "kind": "motion",
-   "name": "يصفّق",
-   "move": "clap",
-   "expr": "happy",
-   "desc": "حركة: يصفّق",
-   "tags": [
-    "حركة"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "sheet.jpg",
-     "path": "studio/motion/lib-move-clap/sheet.jpg",
-     "size": 66970,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/motion/lib-move-clap/thumb.jpg",
-     "size": 29826,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:17:23Z",
-   "updated": "2026-12-22T16:17:23Z",
-   "library": "starter",
-   "status": "ready",
-   "thumb": "studio/motion/lib-move-clap/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:17:27Z"
-  },
-  {
-   "id": "lib-move-point",
-   "kind": "motion",
-   "name": "يأشر قدام",
-   "move": "point",
-   "expr": "happy",
-   "desc": "حركة: يأشر قدام",
-   "tags": [
-    "حركة"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "sheet.jpg",
-     "path": "studio/motion/lib-move-point/sheet.jpg",
-     "size": 65784,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/motion/lib-move-point/thumb.jpg",
-     "size": 29481,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:17:27Z",
-   "updated": "2026-12-22T16:17:27Z",
-   "library": "starter",
-   "status": "ready",
-   "thumb": "studio/motion/lib-move-point/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:17:30Z"
-  },
-  {
-   "id": "lib-move-shrug",
-   "kind": "motion",
-   "name": "ما أدري",
-   "move": "shrug",
-   "expr": "confused",
-   "desc": "حركة: ما أدري",
-   "tags": [
-    "حركة"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "sheet.jpg",
-     "path": "studio/motion/lib-move-shrug/sheet.jpg",
-     "size": 69361,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/motion/lib-move-shrug/thumb.jpg",
-     "size": 30959,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:17:30Z",
-   "updated": "2026-12-22T16:17:30Z",
-   "library": "starter",
-   "status": "ready",
-   "thumb": "studio/motion/lib-move-shrug/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:17:34Z"
-  },
-  {
-   "id": "lib-move-cry",
-   "kind": "motion",
-   "name": "يبكي",
-   "move": "cry",
-   "expr": "cry",
-   "desc": "حركة: يبكي",
-   "tags": [
-    "حركة"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "sheet.jpg",
-     "path": "studio/motion/lib-move-cry/sheet.jpg",
-     "size": 67870,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/motion/lib-move-cry/thumb.jpg",
-     "size": 31265,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:17:34Z",
-   "updated": "2026-12-22T16:17:34Z",
-   "library": "starter",
-   "status": "ready",
-   "thumb": "studio/motion/lib-move-cry/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:17:37Z"
-  },
-  {
-   "id": "lib-move-scared",
-   "kind": "motion",
-   "name": "يرجف",
-   "move": "scared",
-   "expr": "scared",
-   "desc": "حركة: يرجف",
-   "tags": [
-    "حركة"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "sheet.jpg",
-     "path": "studio/motion/lib-move-scared/sheet.jpg",
-     "size": 69865,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/motion/lib-move-scared/thumb.jpg",
-     "size": 31970,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:17:37Z",
-   "updated": "2026-12-22T16:17:37Z",
-   "library": "starter",
-   "status": "ready",
-   "thumb": "studio/motion/lib-move-scared/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:17:41Z"
-  },
-  {
-   "id": "lib-move-bow",
-   "kind": "motion",
-   "name": "ينحني",
-   "move": "bow",
-   "expr": "happy",
-   "desc": "حركة: ينحني",
-   "tags": [
-    "حركة"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "sheet.jpg",
-     "path": "studio/motion/lib-move-bow/sheet.jpg",
-     "size": 68836,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/motion/lib-move-bow/thumb.jpg",
-     "size": 31985,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:17:41Z",
-   "updated": "2026-12-22T16:17:41Z",
-   "library": "starter",
-   "status": "ready",
-   "thumb": "studio/motion/lib-move-bow/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:17:45Z"
-  },
-  {
-   "id": "lib-move-salute",
-   "kind": "motion",
-   "name": "تحية",
-   "move": "salute",
-   "expr": "happy",
-   "desc": "حركة: تحية",
-   "tags": [
-    "حركة"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "sheet.jpg",
-     "path": "studio/motion/lib-move-salute/sheet.jpg",
-     "size": 65930,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/motion/lib-move-salute/thumb.jpg",
-     "size": 29746,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:17:45Z",
-   "updated": "2026-12-22T16:17:45Z",
-   "library": "starter",
-   "status": "ready",
-   "thumb": "studio/motion/lib-move-salute/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:17:48Z"
-  },
-  {
    "id": "lib-move-facepalm",
    "kind": "motion",
    "name": "يده على وجهه",
@@ -9273,6 +8778,501 @@
    "thumb": "studio/motion/lib-move-sneak/thumb.jpg",
    "engine": "library",
    "built": "2026-12-22T16:16:51Z"
+  },
+  {
+   "id": "lib-move-wave",
+   "kind": "motion",
+   "name": "يأشر",
+   "move": "wave",
+   "expr": "happy",
+   "desc": "حركة: يأشر",
+   "tags": [
+    "حركة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "sheet.jpg",
+     "path": "studio/motion/lib-move-wave/sheet.jpg",
+     "size": 66402,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/motion/lib-move-wave/thumb.jpg",
+     "size": 30215,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:16:51Z",
+   "updated": "2026-12-22T20:57:30Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/motion/lib-move-wave/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:16:55Z"
+  },
+  {
+   "id": "lib-move-talk",
+   "kind": "motion",
+   "name": "يتكلم",
+   "move": "talk",
+   "expr": "happy",
+   "desc": "حركة: يتكلم",
+   "tags": [
+    "حركة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "sheet.jpg",
+     "path": "studio/motion/lib-move-talk/sheet.jpg",
+     "size": 67616,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/motion/lib-move-talk/thumb.jpg",
+     "size": 29861,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:16:55Z",
+   "updated": "2026-12-22T20:57:36Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/motion/lib-move-talk/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:16:58Z"
+  },
+  {
+   "id": "lib-move-think",
+   "kind": "motion",
+   "name": "يفكر",
+   "move": "think",
+   "expr": "confused",
+   "desc": "حركة: يفكر",
+   "tags": [
+    "حركة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "sheet.jpg",
+     "path": "studio/motion/lib-move-think/sheet.jpg",
+     "size": 69715,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/motion/lib-move-think/thumb.jpg",
+     "size": 31458,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:16:58Z",
+   "updated": "2026-12-22T20:57:41Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/motion/lib-move-think/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:17:02Z"
+  },
+  {
+   "id": "lib-move-laugh",
+   "kind": "motion",
+   "name": "يضحك",
+   "move": "laugh",
+   "expr": "joytears",
+   "desc": "حركة: يضحك",
+   "tags": [
+    "حركة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "sheet.jpg",
+     "path": "studio/motion/lib-move-laugh/sheet.jpg",
+     "size": 68805,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/motion/lib-move-laugh/thumb.jpg",
+     "size": 30056,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:17:02Z",
+   "updated": "2026-12-22T20:57:47Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/motion/lib-move-laugh/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:17:06Z"
+  },
+  {
+   "id": "lib-move-cheer",
+   "kind": "motion",
+   "name": "يحتفل",
+   "move": "cheer",
+   "expr": "happy",
+   "desc": "حركة: يحتفل",
+   "tags": [
+    "حركة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "sheet.jpg",
+     "path": "studio/motion/lib-move-cheer/sheet.jpg",
+     "size": 64881,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/motion/lib-move-cheer/thumb.jpg",
+     "size": 29224,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:17:06Z",
+   "updated": "2026-12-22T20:57:52Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/motion/lib-move-cheer/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:17:09Z"
+  },
+  {
+   "id": "lib-move-dance",
+   "kind": "motion",
+   "name": "يرقص",
+   "move": "dance",
+   "expr": "happy",
+   "desc": "حركة: يرقص",
+   "tags": [
+    "حركة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "sheet.jpg",
+     "path": "studio/motion/lib-move-dance/sheet.jpg",
+     "size": 69410,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/motion/lib-move-dance/thumb.jpg",
+     "size": 30408,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:17:09Z",
+   "updated": "2026-12-22T20:57:57Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/motion/lib-move-dance/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:17:13Z"
+  },
+  {
+   "id": "lib-move-sit",
+   "kind": "motion",
+   "name": "جالس",
+   "move": "sit",
+   "expr": "happy",
+   "desc": "حركة: جالس",
+   "tags": [
+    "حركة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "sheet.jpg",
+     "path": "studio/motion/lib-move-sit/sheet.jpg",
+     "size": 65336,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/motion/lib-move-sit/thumb.jpg",
+     "size": 29294,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:17:16Z",
+   "updated": "2026-12-22T20:58:03Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/motion/lib-move-sit/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:17:20Z"
+  },
+  {
+   "id": "lib-move-jump",
+   "kind": "motion",
+   "name": "ينط",
+   "move": "jump",
+   "expr": "happy",
+   "desc": "حركة: ينط",
+   "tags": [
+    "حركة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "sheet.jpg",
+     "path": "studio/motion/lib-move-jump/sheet.jpg",
+     "size": 68322,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/motion/lib-move-jump/thumb.jpg",
+     "size": 30329,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:17:20Z",
+   "updated": "2026-12-22T20:58:09Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/motion/lib-move-jump/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:17:23Z"
+  },
+  {
+   "id": "lib-move-clap",
+   "kind": "motion",
+   "name": "يصفّق",
+   "move": "clap",
+   "expr": "happy",
+   "desc": "حركة: يصفّق",
+   "tags": [
+    "حركة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "sheet.jpg",
+     "path": "studio/motion/lib-move-clap/sheet.jpg",
+     "size": 66970,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/motion/lib-move-clap/thumb.jpg",
+     "size": 29826,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:17:23Z",
+   "updated": "2026-12-22T20:58:14Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/motion/lib-move-clap/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:17:27Z"
+  },
+  {
+   "id": "lib-move-point",
+   "kind": "motion",
+   "name": "يأشر قدام",
+   "move": "point",
+   "expr": "happy",
+   "desc": "حركة: يأشر قدام",
+   "tags": [
+    "حركة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "sheet.jpg",
+     "path": "studio/motion/lib-move-point/sheet.jpg",
+     "size": 65784,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/motion/lib-move-point/thumb.jpg",
+     "size": 29481,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:17:27Z",
+   "updated": "2026-12-22T20:58:19Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/motion/lib-move-point/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:17:30Z"
+  },
+  {
+   "id": "lib-move-shrug",
+   "kind": "motion",
+   "name": "ما أدري",
+   "move": "shrug",
+   "expr": "confused",
+   "desc": "حركة: ما أدري",
+   "tags": [
+    "حركة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "sheet.jpg",
+     "path": "studio/motion/lib-move-shrug/sheet.jpg",
+     "size": 69361,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/motion/lib-move-shrug/thumb.jpg",
+     "size": 30959,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:17:30Z",
+   "updated": "2026-12-22T20:58:25Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/motion/lib-move-shrug/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:17:34Z"
+  },
+  {
+   "id": "lib-move-cry",
+   "kind": "motion",
+   "name": "يبكي",
+   "move": "cry",
+   "expr": "cry",
+   "desc": "حركة: يبكي",
+   "tags": [
+    "حركة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "sheet.jpg",
+     "path": "studio/motion/lib-move-cry/sheet.jpg",
+     "size": 67870,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/motion/lib-move-cry/thumb.jpg",
+     "size": 31265,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:17:34Z",
+   "updated": "2026-12-22T20:58:31Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/motion/lib-move-cry/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:17:37Z"
+  },
+  {
+   "id": "lib-move-scared",
+   "kind": "motion",
+   "name": "يرجف",
+   "move": "scared",
+   "expr": "scared",
+   "desc": "حركة: يرجف",
+   "tags": [
+    "حركة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "sheet.jpg",
+     "path": "studio/motion/lib-move-scared/sheet.jpg",
+     "size": 69865,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/motion/lib-move-scared/thumb.jpg",
+     "size": 31970,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:17:37Z",
+   "updated": "2026-12-22T20:58:37Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/motion/lib-move-scared/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:17:41Z"
+  },
+  {
+   "id": "lib-move-bow",
+   "kind": "motion",
+   "name": "ينحني",
+   "move": "bow",
+   "expr": "happy",
+   "desc": "حركة: ينحني",
+   "tags": [
+    "حركة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "sheet.jpg",
+     "path": "studio/motion/lib-move-bow/sheet.jpg",
+     "size": 68836,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/motion/lib-move-bow/thumb.jpg",
+     "size": 31985,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:17:41Z",
+   "updated": "2026-12-22T20:58:42Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/motion/lib-move-bow/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:17:45Z"
+  },
+  {
+   "id": "lib-move-salute",
+   "kind": "motion",
+   "name": "تحية",
+   "move": "salute",
+   "expr": "happy",
+   "desc": "حركة: تحية",
+   "tags": [
+    "حركة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "sheet.jpg",
+     "path": "studio/motion/lib-move-salute/sheet.jpg",
+     "size": 65930,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/motion/lib-move-salute/thumb.jpg",
+     "size": 29746,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:17:45Z",
+   "updated": "2026-12-22T20:58:48Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/motion/lib-move-salute/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:17:48Z"
   }
  ],
  "names": {
