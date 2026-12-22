@@ -6339,13 +6339,26 @@
     "مدينة"
    ],
    "colors": [],
-   "files": [],
+   "files": [
+    {
+     "name": "ref.jpg",
+     "path": "studio/place/lib-pl-citynight/ref.jpg",
+     "size": 90667
+    }
+   ],
    "created": "2026-12-22T16:20:50Z",
    "updated": "2026-12-22T16:23:33Z",
    "library": "starter",
    "status": "building",
    "source_wanted": "web",
-   "error": ""
+   "error": "",
+   "source": {
+    "title": "Christmas Lights, Oxford Street - geograph.org.uk - 3251890.jpg",
+    "creator": "Oast House Archive ",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Christmas_Lights,_Oxford_Street_-_geograph.org.uk_-_3251890.jpg",
+    "from": "Wikimedia Commons"
+   }
   }
  ],
  "names": {
