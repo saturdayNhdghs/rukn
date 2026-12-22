@@ -5495,6 +5495,375 @@
    "thumb": "studio/animal/lib-a-turtle/thumb.jpg",
    "engine": "library",
    "built": "2026-12-22T16:20:47Z"
+  },
+  {
+   "id": "lib-pl-souq",
+   "kind": "place",
+   "name": "سوق شعبي",
+   "q": "old traditional souq market alley middle east",
+   "desc": "ممر سوق قديم فيه دكاكين",
+   "tags": [
+    "سوق"
+   ],
+   "colors": [],
+   "files": [],
+   "created": "2026-12-22T16:20:50Z",
+   "updated": "2026-12-22T16:20:50Z",
+   "library": "starter",
+   "status": "queued",
+   "source_wanted": "web"
+  },
+  {
+   "id": "lib-pl-majlis",
+   "kind": "place",
+   "name": "مجلس عربي",
+   "q": "arabic majlis sitting room cushions carpet",
+   "desc": "مجلس بجلسات أرضية وسجاد",
+   "tags": [
+    "بيت",
+    "ضيافة"
+   ],
+   "colors": [],
+   "files": [],
+   "created": "2026-12-22T16:20:50Z",
+   "updated": "2026-12-22T16:20:50Z",
+   "library": "starter",
+   "status": "queued",
+   "source_wanted": "web"
+  },
+  {
+   "id": "lib-pl-dunes",
+   "kind": "place",
+   "name": "صحراء كثبان",
+   "q": "desert sand dunes sunset",
+   "desc": "كثبان رملية وقت الغروب",
+   "tags": [
+    "بادية"
+   ],
+   "colors": [],
+   "files": [],
+   "created": "2026-12-22T16:20:50Z",
+   "updated": "2026-12-22T16:20:50Z",
+   "library": "starter",
+   "status": "queued",
+   "source_wanted": "web"
+  },
+  {
+   "id": "lib-pl-oasis",
+   "kind": "place",
+   "name": "واحة نخيل",
+   "q": "date palm oasis",
+   "desc": "نخيل وماء في وسط الصحراء",
+   "tags": [
+    "بادية",
+    "مزرعة"
+   ],
+   "colors": [],
+   "files": [],
+   "created": "2026-12-22T16:20:50Z",
+   "updated": "2026-12-22T16:20:50Z",
+   "library": "starter",
+   "status": "queued",
+   "source_wanted": "web"
+  },
+  {
+   "id": "lib-pl-mudvillage",
+   "kind": "place",
+   "name": "قرية طين",
+   "q": "diriyah mud brick houses",
+   "desc": "بيوت طين قديمة",
+   "tags": [
+    "تراث"
+   ],
+   "colors": [],
+   "files": [],
+   "created": "2026-12-22T16:20:50Z",
+   "updated": "2026-12-22T16:20:50Z",
+   "library": "starter",
+   "status": "queued",
+   "source_wanted": "web"
+  },
+  {
+   "id": "lib-pl-corniche",
+   "kind": "place",
+   "name": "كورنيش البحر",
+   "q": "jeddah corniche seaside promenade",
+   "desc": "ممشى على البحر",
+   "tags": [
+    "بحر"
+   ],
+   "colors": [],
+   "files": [],
+   "created": "2026-12-22T16:20:50Z",
+   "updated": "2026-12-22T16:20:50Z",
+   "library": "starter",
+   "status": "queued",
+   "source_wanted": "web"
+  },
+  {
+   "id": "lib-pl-citynight",
+   "kind": "place",
+   "name": "مدينة بالليل",
+   "q": "riyadh city street night lights",
+   "desc": "شارع مدينة بأضواء الليل",
+   "tags": [
+    "مدينة"
+   ],
+   "colors": [],
+   "files": [],
+   "created": "2026-12-22T16:20:50Z",
+   "updated": "2026-12-22T16:20:50Z",
+   "library": "starter",
+   "status": "queued",
+   "source_wanted": "web"
+  },
+  {
+   "id": "lib-pl-classroom",
+   "kind": "place",
+   "name": "فصل دراسي",
+   "q": "school classroom desks",
+   "desc": "فصل بماصات وسبورة",
+   "tags": [
+    "مدرسة"
+   ],
+   "colors": [],
+   "files": [],
+   "created": "2026-12-22T16:20:50Z",
+   "updated": "2026-12-22T16:20:50Z",
+   "library": "starter",
+   "status": "queued",
+   "source_wanted": "web"
+  },
+  {
+   "id": "lib-pl-kitchen",
+   "kind": "place",
+   "name": "مطبخ",
+   "q": "home kitchen interior",
+   "desc": "مطبخ بيت",
+   "tags": [
+    "بيت"
+   ],
+   "colors": [],
+   "files": [],
+   "created": "2026-12-22T16:20:50Z",
+   "updated": "2026-12-22T16:20:50Z",
+   "library": "starter",
+   "status": "queued",
+   "source_wanted": "web"
+  },
+  {
+   "id": "lib-pl-bedroom",
+   "kind": "place",
+   "name": "غرفة نوم",
+   "q": "kids bedroom interior",
+   "desc": "غرفة ولد",
+   "tags": [
+    "بيت"
+   ],
+   "colors": [],
+   "files": [],
+   "created": "2026-12-22T16:20:50Z",
+   "updated": "2026-12-22T16:20:50Z",
+   "library": "starter",
+   "status": "queued",
+   "source_wanted": "web"
+  },
+  {
+   "id": "lib-pl-cafe",
+   "kind": "place",
+   "name": "كوفي",
+   "q": "coffee shop interior",
+   "desc": "كوفي شوب حديث",
+   "tags": [
+    "مدينة"
+   ],
+   "colors": [],
+   "files": [],
+   "created": "2026-12-22T16:20:50Z",
+   "updated": "2026-12-22T16:20:50Z",
+   "library": "starter",
+   "status": "queued",
+   "source_wanted": "web"
+  },
+  {
+   "id": "lib-pl-park",
+   "kind": "place",
+   "name": "حديقة",
+   "q": "public park playground trees",
+   "desc": "حديقة فيها ألعاب",
+   "tags": [
+    "حديقة"
+   ],
+   "colors": [],
+   "files": [],
+   "created": "2026-12-22T16:20:50Z",
+   "updated": "2026-12-22T16:20:50Z",
+   "library": "starter",
+   "status": "queued",
+   "source_wanted": "web"
+  },
+  {
+   "id": "lib-pl-stadium",
+   "kind": "place",
+   "name": "ملعب",
+   "q": "football stadium pitch",
+   "desc": "ملعب كورة",
+   "tags": [
+    "رياضة"
+   ],
+   "colors": [],
+   "files": [],
+   "created": "2026-12-22T16:20:50Z",
+   "updated": "2026-12-22T16:20:50Z",
+   "library": "starter",
+   "status": "queued",
+   "source_wanted": "web"
+  },
+  {
+   "id": "lib-pl-farm",
+   "kind": "place",
+   "name": "مزرعة",
+   "q": "farm barn field",
+   "desc": "مزرعة وحظيرة",
+   "tags": [
+    "مزرعة"
+   ],
+   "colors": [],
+   "files": [],
+   "created": "2026-12-22T16:20:50Z",
+   "updated": "2026-12-22T16:20:50Z",
+   "library": "starter",
+   "status": "queued",
+   "source_wanted": "web"
+  },
+  {
+   "id": "lib-pl-mountain",
+   "kind": "place",
+   "name": "قرية جبلية",
+   "q": "abha mountain village",
+   "desc": "جبال وبيوت ملونة",
+   "tags": [
+    "جبال"
+   ],
+   "colors": [],
+   "files": [],
+   "created": "2026-12-22T16:20:50Z",
+   "updated": "2026-12-22T16:20:50Z",
+   "library": "starter",
+   "status": "queued",
+   "source_wanted": "web"
+  },
+  {
+   "id": "lib-pl-grocery",
+   "kind": "place",
+   "name": "بقالة",
+   "q": "small grocery store shelves",
+   "desc": "بقالة حارة برفوف",
+   "tags": [
+    "حارة"
+   ],
+   "colors": [],
+   "files": [],
+   "created": "2026-12-22T16:20:50Z",
+   "updated": "2026-12-22T16:20:50Z",
+   "library": "starter",
+   "status": "queued",
+   "source_wanted": "web"
+  },
+  {
+   "id": "lib-pl-desertcamp",
+   "kind": "place",
+   "name": "مخيم بالليل",
+   "q": "desert camp night campfire",
+   "desc": "مخيم في البر بالليل",
+   "tags": [
+    "بادية",
+    "ليل"
+   ],
+   "colors": [],
+   "files": [],
+   "created": "2026-12-22T16:20:50Z",
+   "updated": "2026-12-22T16:20:50Z",
+   "library": "starter",
+   "status": "queued",
+   "source_wanted": "web"
+  },
+  {
+   "id": "lib-pl-hospital",
+   "kind": "place",
+   "name": "عيادة",
+   "q": "clinic waiting room",
+   "desc": "غرفة انتظار عيادة",
+   "tags": [
+    "مستشفى"
+   ],
+   "colors": [],
+   "files": [],
+   "created": "2026-12-22T16:20:50Z",
+   "updated": "2026-12-22T16:20:50Z",
+   "library": "starter",
+   "status": "queued",
+   "source_wanted": "web"
+  },
+  {
+   "id": "lib-s-keys",
+   "kind": "story",
+   "name": "ليلة المفاتيح",
+   "desc": "تختفي مفاتيح الحارة كلها في ليلة وحدة، والكل يشك في الجار سعيد.",
+   "genre": "تشويق",
+   "characters": [
+    "lib-saeed",
+    "lib-fahad",
+    "lib-nawaf",
+    "lib-majed"
+   ],
+   "beats": [
+    "الحارة تصحى وما أحد لقى مفاتيحه",
+    "فهد ونوّاف يلاحظون إن سعيد هو الوحيد اللي بيته مفتوح",
+    "يراقبونه بالليل ويشوفونه يسقي الزرع الساعة ٣",
+    "المفاجأة: المفاتيح عند زعفران القطو، وسعيد كان يدوّره",
+    "سعيد يبتسم: «قلت لكم أنا دايم هنا»… والكل لسه خايف منه"
+   ],
+   "tags": [
+    "حارة",
+    "تشويق"
+   ],
+   "colors": [],
+   "files": [],
+   "created": "2026-12-22T16:20:50Z",
+   "updated": "2026-12-22T16:20:50Z",
+   "library": "starter",
+   "status": "ready"
+  },
+  {
+   "id": "lib-s-cook",
+   "kind": "story",
+   "name": "مسابقة الكبسة",
+   "desc": "الشيف بدر يتحدى جدته أم سالم في الكبسة، والحكم أبو سالم اللي ما يحب يزعّل أحد.",
+   "genre": "كوميدي",
+   "characters": [
+    "lib-chef-badr",
+    "lib-um-salem",
+    "lib-abu-salem"
+   ],
+   "beats": [
+    "بدر يعلن إنه أحسن طباخ في العايلة",
+    "أم سالم تقبل التحدي بابتسامة",
+    "مطبخ بدر يتحول لساحة حرب",
+    "أبو سالم يذوق ويروي قصة ٢٠ دقيقة بدل ما يحكم",
+    "النتيجة: تعادل، والكل ياكل"
+   ],
+   "tags": [
+    "عايلة",
+    "أكل",
+    "كوميدي"
+   ],
+   "colors": [],
+   "files": [],
+   "created": "2026-12-22T16:20:50Z",
+   "updated": "2026-12-22T16:20:50Z",
+   "library": "starter",
+   "status": "ready"
   }
  ],
  "names": {
