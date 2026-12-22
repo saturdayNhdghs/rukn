@@ -9366,12 +9366,13 @@
    ],
    "colors": [],
    "files": [],
-   "status": "queued",
+   "status": "building",
    "source_wanted": "web",
    "q": "boiling pots",
    "created": "2026-12-22T22:49:56Z",
-   "updated": "2026-12-22T22:49:56Z",
-   "library": "auto"
+   "updated": "2026-12-22T22:49:58Z",
+   "library": "auto",
+   "error": ""
   }
  ],
  "names": {
