@@ -9,7 +9,7 @@ const toB64 = (buf) => new Promise((ok) => { const r = new FileReader(); r.onloa
     if (job.kind === 'char' || job.kind === 'outfit') {
       // an outfit is shown on a plain mannequin-like body so the clothes are what you see
       const spec = job.kind === 'outfit' ? { ...job.spec, body: { height: 1.6 }, skin: '#C9A27E', hair: { style: 'short', color: '#2A221C' }, face: { brows: 'thin' } } : job.spec;
-      const r = await S.characterPictures(spec);
+      const r = await S.characterPictures(spec, { exprs: job.exprs });
       out.sheet = r.sheet; out.thumb = r.thumb;
       if (job.preview) out.info = r.model.info(); else out.glb = await toB64(await S.toGLB(r.model.root));
     } else if (job.kind === 'prop' || job.kind === 'animal') {
@@ -20,6 +20,11 @@ const toB64 = (buf) => new Promise((ok) => { const r = new FileReader(); r.onloa
     } else if (job.kind === 'place') {
       const r = await S.placePictures(job.spec);
       out.tall = r.tall; out.wide = r.wide; out.thumb = r.thumb; out.glb = await toB64(await S.toGLB(r.model.root));
+    } else if (job.kind === 'motion') {
+      const r = await S.movePictures(job.spec || {}, job.move || 'idle', job.expr || 'neutral');
+      out.sheet = r.sheet; out.thumb = r.thumb;
+    } else if (job.kind === 'face') {
+      const r = await S.facePicture(job.spec || {}, job.expr || 'neutral'); out.thumb = r.thumb;
     } else throw new Error('unknown kind ' + job.kind);
     window.RESULT = out;
   } catch (e) { window.FAIL = String(e && e.stack || e); }
