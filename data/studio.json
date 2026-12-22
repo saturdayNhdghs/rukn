@@ -90,73 +90,6 @@
    "pro_notes": []
   },
   {
-   "id": "lib-um-salem",
-   "kind": "char",
-   "name": "أم سالم",
-   "desc": "جدة بعباية وحجاب ونظارة وعصا",
-   "tags": [
-    "جدة",
-    "واقعي",
-    "عباية"
-   ],
-   "bio": {
-    "age": "٧٠ سنة",
-    "type": "واقعي",
-    "personality": "حنونة بس حازمة، تعرف كل شي يصير في الحارة",
-    "story": "أم سالم عمود الحارة. عندها شبكة أخبار أسرع من النت، وما في عرس ولا خلاف إلا وهي داخلة فيه.",
-    "catchphrase": "يا وليدي، أنا شفت الدنيا قبلك",
-    "likes": "القهوة، السوالف",
-    "fears": "إن أحفادها ينسون العادات",
-    "hooks": [
-     "تكشف سر في الحارة قبل الكل",
-     "تتحدى بدر في الطبخ"
-    ]
-   },
-   "voice": {
-    "gender": "f",
-    "age": "old",
-    "tone": "warm wise raspy",
-    "pitch": 0,
-    "speed": 0.92,
-    "line": "أنا أم سالم. يا وليدي، أنا شفت الدنيا قبلك"
-   },
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/char/lib-um-salem/model.glb",
-     "size": 678600,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/char/lib-um-salem/sheet.jpg",
-     "size": 177966,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/char/lib-um-salem/thumb.jpg",
-     "size": 30622,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/char/lib-um-salem/spec.json",
-     "size": 1483,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:14:11Z",
-   "updated": "2026-12-22T16:14:11Z",
-   "library": "starter",
-   "spec_path": "studio/char/lib-um-salem/spec.json",
-   "status": "ready",
-   "thumb": "studio/char/lib-um-salem/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:14:16Z"
-  },
-  {
    "id": "lib-abu-salem",
    "kind": "char",
    "name": "أبو سالم",
@@ -9153,6 +9086,81 @@
    "thumb": "studio/char/lib-dabdoub/thumb.jpg",
    "engine": "library",
    "built": "2026-12-22T16:14:11Z"
+  },
+  {
+   "id": "lib-um-salem",
+   "kind": "char",
+   "name": "أم سالم",
+   "desc": "جدة بعباية وحجاب ونظارة وعصا",
+   "tags": [
+    "جدة",
+    "واقعي",
+    "عباية"
+   ],
+   "bio": {
+    "age": "٧٠ سنة",
+    "type": "واقعي",
+    "personality": "حنونة بس حازمة، تعرف كل شي يصير في الحارة",
+    "story": "أم سالم عمود الحارة. عندها شبكة أخبار أسرع من النت، وما في عرس ولا خلاف إلا وهي داخلة فيه.",
+    "catchphrase": "يا وليدي، أنا شفت الدنيا قبلك",
+    "likes": "القهوة، السوالف",
+    "fears": "إن أحفادها ينسون العادات",
+    "hooks": [
+     "تكشف سر في الحارة قبل الكل",
+     "تتحدى بدر في الطبخ"
+    ]
+   },
+   "voice": {
+    "gender": "f",
+    "age": "old",
+    "tone": "warm wise raspy",
+    "pitch": 0,
+    "speed": 0.92,
+    "line": "أنا أم سالم. يا وليدي، أنا شفت الدنيا قبلك",
+    "voice_id": "EXAVITQu4vr4xnSDxMaL",
+    "voice_name": "Sarah - Mature, Reassuring, Confident"
+   },
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/char/lib-um-salem/model.glb",
+     "size": 678600,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/char/lib-um-salem/sheet.jpg",
+     "size": 177966,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/char/lib-um-salem/thumb.jpg",
+     "size": 30622,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/char/lib-um-salem/spec.json",
+     "size": 1483,
+     "auto": true
+    },
+    {
+     "name": "voice.mp3",
+     "path": "studio/char/lib-um-salem/voice.mp3",
+     "size": 102443,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:14:11Z",
+   "updated": "2026-12-22T20:51:44Z",
+   "library": "starter",
+   "spec_path": "studio/char/lib-um-salem/spec.json",
+   "status": "ready",
+   "thumb": "studio/char/lib-um-salem/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:14:16Z"
   }
  ],
  "names": {
