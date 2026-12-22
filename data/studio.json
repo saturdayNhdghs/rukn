@@ -3011,6 +3011,701 @@
    "thumb": "studio/motion/lib-move-dance/thumb.jpg",
    "engine": "library",
    "built": "2026-12-22T16:17:13Z"
+  },
+  {
+   "id": "lib-move-sit",
+   "kind": "motion",
+   "name": "جالس",
+   "move": "sit",
+   "expr": "happy",
+   "desc": "حركة: جالس",
+   "tags": [
+    "حركة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "sheet.jpg",
+     "path": "studio/motion/lib-move-sit/sheet.jpg",
+     "size": 65336,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/motion/lib-move-sit/thumb.jpg",
+     "size": 29294,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:17:16Z",
+   "updated": "2026-12-22T16:17:16Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/motion/lib-move-sit/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:17:20Z"
+  },
+  {
+   "id": "lib-move-jump",
+   "kind": "motion",
+   "name": "ينط",
+   "move": "jump",
+   "expr": "happy",
+   "desc": "حركة: ينط",
+   "tags": [
+    "حركة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "sheet.jpg",
+     "path": "studio/motion/lib-move-jump/sheet.jpg",
+     "size": 68322,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/motion/lib-move-jump/thumb.jpg",
+     "size": 30329,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:17:20Z",
+   "updated": "2026-12-22T16:17:20Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/motion/lib-move-jump/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:17:23Z"
+  },
+  {
+   "id": "lib-move-clap",
+   "kind": "motion",
+   "name": "يصفّق",
+   "move": "clap",
+   "expr": "happy",
+   "desc": "حركة: يصفّق",
+   "tags": [
+    "حركة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "sheet.jpg",
+     "path": "studio/motion/lib-move-clap/sheet.jpg",
+     "size": 66970,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/motion/lib-move-clap/thumb.jpg",
+     "size": 29826,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:17:23Z",
+   "updated": "2026-12-22T16:17:23Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/motion/lib-move-clap/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:17:27Z"
+  },
+  {
+   "id": "lib-move-point",
+   "kind": "motion",
+   "name": "يأشر قدام",
+   "move": "point",
+   "expr": "happy",
+   "desc": "حركة: يأشر قدام",
+   "tags": [
+    "حركة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "sheet.jpg",
+     "path": "studio/motion/lib-move-point/sheet.jpg",
+     "size": 65784,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/motion/lib-move-point/thumb.jpg",
+     "size": 29481,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:17:27Z",
+   "updated": "2026-12-22T16:17:27Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/motion/lib-move-point/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:17:30Z"
+  },
+  {
+   "id": "lib-move-shrug",
+   "kind": "motion",
+   "name": "ما أدري",
+   "move": "shrug",
+   "expr": "confused",
+   "desc": "حركة: ما أدري",
+   "tags": [
+    "حركة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "sheet.jpg",
+     "path": "studio/motion/lib-move-shrug/sheet.jpg",
+     "size": 69361,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/motion/lib-move-shrug/thumb.jpg",
+     "size": 30959,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:17:30Z",
+   "updated": "2026-12-22T16:17:30Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/motion/lib-move-shrug/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:17:34Z"
+  },
+  {
+   "id": "lib-move-cry",
+   "kind": "motion",
+   "name": "يبكي",
+   "move": "cry",
+   "expr": "cry",
+   "desc": "حركة: يبكي",
+   "tags": [
+    "حركة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "sheet.jpg",
+     "path": "studio/motion/lib-move-cry/sheet.jpg",
+     "size": 67870,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/motion/lib-move-cry/thumb.jpg",
+     "size": 31265,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:17:34Z",
+   "updated": "2026-12-22T16:17:34Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/motion/lib-move-cry/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:17:37Z"
+  },
+  {
+   "id": "lib-move-scared",
+   "kind": "motion",
+   "name": "يرجف",
+   "move": "scared",
+   "expr": "scared",
+   "desc": "حركة: يرجف",
+   "tags": [
+    "حركة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "sheet.jpg",
+     "path": "studio/motion/lib-move-scared/sheet.jpg",
+     "size": 69865,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/motion/lib-move-scared/thumb.jpg",
+     "size": 31970,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:17:37Z",
+   "updated": "2026-12-22T16:17:37Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/motion/lib-move-scared/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:17:41Z"
+  },
+  {
+   "id": "lib-move-bow",
+   "kind": "motion",
+   "name": "ينحني",
+   "move": "bow",
+   "expr": "happy",
+   "desc": "حركة: ينحني",
+   "tags": [
+    "حركة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "sheet.jpg",
+     "path": "studio/motion/lib-move-bow/sheet.jpg",
+     "size": 68836,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/motion/lib-move-bow/thumb.jpg",
+     "size": 31985,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:17:41Z",
+   "updated": "2026-12-22T16:17:41Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/motion/lib-move-bow/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:17:45Z"
+  },
+  {
+   "id": "lib-move-salute",
+   "kind": "motion",
+   "name": "تحية",
+   "move": "salute",
+   "expr": "happy",
+   "desc": "حركة: تحية",
+   "tags": [
+    "حركة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "sheet.jpg",
+     "path": "studio/motion/lib-move-salute/sheet.jpg",
+     "size": 65930,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/motion/lib-move-salute/thumb.jpg",
+     "size": 29746,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:17:45Z",
+   "updated": "2026-12-22T16:17:45Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/motion/lib-move-salute/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:17:48Z"
+  },
+  {
+   "id": "lib-move-facepalm",
+   "kind": "motion",
+   "name": "يده على وجهه",
+   "move": "facepalm",
+   "expr": "sad",
+   "desc": "حركة: يده على وجهه",
+   "tags": [
+    "حركة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "sheet.jpg",
+     "path": "studio/motion/lib-move-facepalm/sheet.jpg",
+     "size": 69141,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/motion/lib-move-facepalm/thumb.jpg",
+     "size": 31725,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:17:48Z",
+   "updated": "2026-12-22T16:17:48Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/motion/lib-move-facepalm/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:17:52Z"
+  },
+  {
+   "id": "lib-move-angry",
+   "kind": "motion",
+   "name": "معصب",
+   "move": "angry",
+   "expr": "angry",
+   "desc": "حركة: معصب",
+   "tags": [
+    "حركة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "sheet.jpg",
+     "path": "studio/motion/lib-move-angry/sheet.jpg",
+     "size": 70279,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/motion/lib-move-angry/thumb.jpg",
+     "size": 31496,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:17:52Z",
+   "updated": "2026-12-22T16:17:52Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/motion/lib-move-angry/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:17:55Z"
+  },
+  {
+   "id": "lib-move-yawn",
+   "kind": "motion",
+   "name": "يتمطط",
+   "move": "yawn",
+   "expr": "sleepy",
+   "desc": "حركة: يتمطط",
+   "tags": [
+    "حركة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "sheet.jpg",
+     "path": "studio/motion/lib-move-yawn/sheet.jpg",
+     "size": 64095,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/motion/lib-move-yawn/thumb.jpg",
+     "size": 28609,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:17:55Z",
+   "updated": "2026-12-22T16:17:55Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/motion/lib-move-yawn/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:17:59Z"
+  },
+  {
+   "id": "lib-move-kick",
+   "kind": "motion",
+   "name": "يركل",
+   "move": "kick",
+   "expr": "happy",
+   "desc": "حركة: يركل",
+   "tags": [
+    "حركة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "sheet.jpg",
+     "path": "studio/motion/lib-move-kick/sheet.jpg",
+     "size": 69501,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/motion/lib-move-kick/thumb.jpg",
+     "size": 30277,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:17:59Z",
+   "updated": "2026-12-22T16:17:59Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/motion/lib-move-kick/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:18:03Z"
+  },
+  {
+   "id": "lib-move-phone",
+   "kind": "motion",
+   "name": "يكلم بالجوال",
+   "move": "phone",
+   "expr": "happy",
+   "desc": "حركة: يكلم بالجوال",
+   "tags": [
+    "حركة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "sheet.jpg",
+     "path": "studio/motion/lib-move-phone/sheet.jpg",
+     "size": 67389,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/motion/lib-move-phone/thumb.jpg",
+     "size": 30027,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:18:03Z",
+   "updated": "2026-12-22T16:18:03Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/motion/lib-move-phone/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:18:06Z"
+  },
+  {
+   "id": "lib-move-look",
+   "kind": "motion",
+   "name": "يتلفت",
+   "move": "look",
+   "expr": "skeptical",
+   "desc": "حركة: يتلفت",
+   "tags": [
+    "حركة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "sheet.jpg",
+     "path": "studio/motion/lib-move-look/sheet.jpg",
+     "size": 69869,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/motion/lib-move-look/thumb.jpg",
+     "size": 31068,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:18:06Z",
+   "updated": "2026-12-22T16:18:06Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/motion/lib-move-look/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:18:10Z"
+  },
+  {
+   "id": "lib-move-victory",
+   "kind": "motion",
+   "name": "يفرح",
+   "move": "victory",
+   "expr": "happy",
+   "desc": "حركة: يفرح",
+   "tags": [
+    "حركة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "sheet.jpg",
+     "path": "studio/motion/lib-move-victory/sheet.jpg",
+     "size": 67605,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/motion/lib-move-victory/thumb.jpg",
+     "size": 30333,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:18:10Z",
+   "updated": "2026-12-22T16:18:10Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/motion/lib-move-victory/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:18:14Z"
+  },
+  {
+   "id": "lib-move-hands",
+   "kind": "motion",
+   "name": "يدينه قدامه",
+   "move": "hands",
+   "expr": "happy",
+   "desc": "حركة: يدينه قدامه",
+   "tags": [
+    "حركة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "sheet.jpg",
+     "path": "studio/motion/lib-move-hands/sheet.jpg",
+     "size": 66080,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/motion/lib-move-hands/thumb.jpg",
+     "size": 29891,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:18:14Z",
+   "updated": "2026-12-22T16:18:14Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/motion/lib-move-hands/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:18:17Z"
+  },
+  {
+   "id": "lib-o-thobe-white",
+   "kind": "outfit",
+   "name": "ثوب وغترة بيضاء",
+   "desc": "ثوب أبيض مع غترة بيضاء وعقال ونعال",
+   "tags": [
+    "رسمي",
+    "رجالي"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/outfit/lib-o-thobe-white/model.glb",
+     "size": 661604,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/outfit/lib-o-thobe-white/sheet.jpg",
+     "size": 193866,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/outfit/lib-o-thobe-white/thumb.jpg",
+     "size": 30040,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/outfit/lib-o-thobe-white/spec.json",
+     "size": 612,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:18:17Z",
+   "updated": "2026-12-22T16:18:17Z",
+   "library": "starter",
+   "spec_path": "studio/outfit/lib-o-thobe-white/spec.json",
+   "status": "ready",
+   "thumb": "studio/outfit/lib-o-thobe-white/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:18:22Z"
+  },
+  {
+   "id": "lib-o-thobe-shemagh",
+   "kind": "outfit",
+   "name": "ثوب وشماغ أحمر",
+   "desc": "ثوب سكري مع شماغ أحمر",
+   "tags": [
+    "رجالي",
+    "شتوي"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/outfit/lib-o-thobe-shemagh/model.glb",
+     "size": 666284,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/outfit/lib-o-thobe-shemagh/sheet.jpg",
+     "size": 211708,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/outfit/lib-o-thobe-shemagh/thumb.jpg",
+     "size": 31235,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/outfit/lib-o-thobe-shemagh/spec.json",
+     "size": 612,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:18:22Z",
+   "updated": "2026-12-22T16:18:22Z",
+   "library": "starter",
+   "spec_path": "studio/outfit/lib-o-thobe-shemagh/spec.json",
+   "status": "ready",
+   "thumb": "studio/outfit/lib-o-thobe-shemagh/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:18:26Z"
+  },
+  {
+   "id": "lib-o-thobe-winter",
+   "kind": "outfit",
+   "name": "ثوب شتوي",
+   "desc": "ثوب بني غامق شتوي مع شماغ",
+   "tags": [
+    "شتوي"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/outfit/lib-o-thobe-winter/model.glb",
+     "size": 1141680,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/outfit/lib-o-thobe-winter/sheet.jpg",
+     "size": 206067,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/outfit/lib-o-thobe-winter/thumb.jpg",
+     "size": 30501,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/outfit/lib-o-thobe-winter/spec.json",
+     "size": 610,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:18:26Z",
+   "updated": "2026-12-22T16:18:26Z",
+   "library": "starter",
+   "spec_path": "studio/outfit/lib-o-thobe-winter/spec.json",
+   "status": "ready",
+   "thumb": "studio/outfit/lib-o-thobe-winter/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:18:31Z"
   }
  ],
  "names": {
