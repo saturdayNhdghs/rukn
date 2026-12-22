@@ -9533,14 +9533,27 @@
     "تلقائي"
    ],
    "colors": [],
-   "files": [],
+   "files": [
+    {
+     "name": "ref.jpg",
+     "path": "studio/prop/lib-auto-cooking-pot/ref.jpg",
+     "size": 139746
+    }
+   ],
    "status": "building",
    "source_wanted": "web",
    "q": "Cooking pot",
    "created": "2026-12-22T23:23:35Z",
    "updated": "2026-12-22T23:23:37Z",
    "library": "auto",
-   "error": ""
+   "error": "",
+   "source": {
+    "title": "Cooking Pots",
+    "creator": "Prayitno / Thank you for (12 millions +) view",
+    "license": "BY 2.0",
+    "page": "https://www.flickr.com/photos/34128007@N04/11445768115",
+    "from": "Openverse"
+   }
   }
  ],
  "names": {
