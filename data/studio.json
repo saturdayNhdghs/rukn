@@ -9366,13 +9366,13 @@
    ],
    "colors": [],
    "files": [],
-   "status": "fix",
+   "status": "building",
    "source_wanted": "web",
    "q": "boiling pots",
    "created": "2026-12-22T22:49:56Z",
-   "updated": "2026-12-22T22:50:08Z",
+   "updated": "2026-12-22T22:50:10Z",
    "library": "auto",
-   "error": "الصور اللي لقيتها ما تطابق الوصف، اكتب وصف أوضح أو ارفع صورة"
+   "error": ""
   }
  ],
  "names": {
