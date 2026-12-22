@@ -32,9 +32,10 @@ SHAPES = 'box, rbox (rounded box, "round" 0-0.5), cylinder (size [radiusTop, rad
 TEXTURES = 'wood, stone, brick, fabric, stripes, metal, fur, leaves'
 
 SPEC_DOC = f"""Character settings (JSON):
-{{"species": {OPT['species']} (animal characters standing like people: cat, dog… use human otherwise),
+{{"style": "toon" (cel shading with ink lines) | "vinyl" (soft matte 3D toy, like chibi vinyl figures and Pinterest toy sheets),
+ "species": {OPT['species']} (animal characters standing like people: cat, dog… use human otherwise),
  "animal": {{"muzzle": "#hex light fur round the mouth", "nose": "#hex nose and inner ears", "whiskers": bool, "stripes": bool (tabby stripes on the forehead), "stripe": "#hex"}} (only for animals),
- "body": {{"height": metres 0.9-1.95 (child 1.0-1.35, teen 1.4-1.65, adult 1.65-1.9), "head": 0.85-1.2, "build": 0.8-1.4, "legs": 0.85-1.2, "arms": 0.9-1.1, "belly": 0-1}},
+ "body": {{"height": metres 0.9-1.95 (child 1.0-1.35, teen 1.4-1.65, adult 1.65-1.9), "head": 0.85-1.7 (chibi toys 1.4-1.7), "limbs": 0.8-1.6 thickness, "build": 0.8-1.4, "legs": 0.85-1.2, "arms": 0.9-1.1, "belly": 0-1, "armsOut": 0-40 degrees (open the arms for wide bodies: arms must never sink into the body)}},
  "skin": "#hex (for animals: the fur colour)", "ears": 1.0-2.0,
  "face": {{"eyes": {OPT['eyes']}, "eye": "#hex iris", "brows": {OPT['brows']}, "nose": {OPT['nose']}, "lashes": bool, "blush": bool, "freckles": bool}},
  "hair": {{"style": {OPT['hair']}, "color": "#hex", "fade": bool (short faded sides)}} (animals: spiky fur on the head = spiky, a mane = afro, plain = bald),
@@ -56,7 +57,9 @@ species (an animal character stays that animal), skin or fur tone, hair or fur s
 (bare paws = barefoot), accessories and proportions (big head = child). A brand logo on clothes becomes the closest plain print
 (flames for flame lettering, otherwise none); never write the brand.
 {SPEC_DOC}
-Return {{"spec": {{...all keys above...}}, "name", "desc", "tags", "colors"}}.
+Return {{"spec": {{...all keys above...}}, "name", "desc", "tags", "colors",
+ "bio": {{"age": "Arabic", "type": one Arabic word (مرح، سوداوي، سيكوباتي، مدلل، كشخة، طيب، غامض، واقعي، مغامر…), "personality": "Arabic line",
+  "story": "two Arabic sentences", "catchphrase": "short Arabic line", "likes": "Arabic", "fears": "Arabic", "hooks": ["two Arabic story ideas"]}} (a fitting original character, never a real person)}}.
 {COMMON}"""
 
 OUTFIT_SYS = f"""You are the costume designer of a cartoon studio. Turn the outfit in the picture or description into these
@@ -76,6 +79,25 @@ feet, tail, in natural standing pose.
 Return {{"height": real height in metres, "parts": [...], "name", "desc", "tags", "colors"}}.
 {COMMON}"""
 
+PERSONA_FACES = [
+    (('سيكوباتي', 'مخيف', 'شرير'), ['neutral', 'evil', 'smirk', 'crazy', 'wink', 'determined']),
+    (('سوداوي', 'نكدي', 'حزين'), ['bored', 'sad', 'skeptical', 'cry', 'sleepy', 'neutral']),
+    (('مدلل',), ['smirk', 'angry', 'cry', 'love', 'proud', 'shy']),
+    (('كشخة', 'مغرور'), ['smirk', 'proud', 'wink', 'determined', 'happy', 'skeptical']),
+    (('مرح', 'مكّار', 'مكار'), ['happy', 'joytears', 'excited', 'wink', 'surprised', 'love']),
+    (('غامض',), ['neutral', 'skeptical', 'determined', 'smirk', 'sad', 'surprised']),
+    (('طيب', 'حنون'), ['happy', 'love', 'proud', 'shy', 'sad', 'surprised']),
+    (('رياضي', 'مغامر', 'عادل'), ['determined', 'excited', 'happy', 'angry', 'surprised', 'proud']),
+]
+def faces_for(bio):
+    t = ' '.join(str((bio or {}).get(k, '')) for k in ('type', 'personality'))
+    for keys, faces in PERSONA_FACES:
+        if any(k in t for k in keys): return faces
+    return ['neutral', 'happy', 'surprised', 'angry', 'sad', 'skeptical']
+
+
+MOODS = ['neutral', 'happy', 'excited', 'surprised', 'angry', 'sad', 'skeptical', 'shocked', 'smirk', 'bored', 'cry', 'scared', 'love', 'wink', 'sleepy', 'evil', 'crazy', 'disgust', 'shy', 'proud', 'confused', 'joytears', 'determined', 'sick', 'dizzy']
+MOVES_OK = ['idle', 'walk', 'run', 'sneak', 'wave', 'talk', 'think', 'laugh', 'cheer', 'dance', 'sit', 'jump', 'clap', 'point', 'shrug', 'cry', 'scared', 'bow', 'salute', 'facepalm', 'angry', 'yawn', 'kick', 'phone', 'look', 'victory', 'hands']
 NODES = ['root', 'hips', 'spine', 'neck', 'head', 'shoulderL', 'shoulderR', 'elbowL', 'elbowR', 'wristL', 'wristR', 'hipL', 'hipR', 'kneeL', 'kneeR', 'footL', 'footR']
 HIDEABLE = ['hair', 'ear', 'nose', 'whisker', 'tail', 'tailtip', 'print', 'beard', 'lens', 'cap', 'beanie', 'ghutra', 'hijab', 'crown', 'hood', 'backpack', 'chain', 'shoe', 'sock', 'paw', 'sleeve', 'skirt', 'waist']
 SHAPE_DOC = 'type circle {"c": [x, y], "r"} | ellipse {"c", "rx", "ry", "rot"} | line {"pts": [[x, y], ...], "w" 0.005-0.05} | poly {"pts"}; each with "color" and optional "fill": false'
@@ -262,9 +284,10 @@ def clean_char(spec):
     pick = lambda v, opts, d: v if v in opts else d
     out = {}
     b = s.get('body') or {}; num = lambda v, lo, hi, d: max(lo, min(hi, float(v))) if isinstance(v, (int, float)) else d
-    out['body'] = {'height': num(b.get('height'), 0.8, 2.0, 1.25), 'head': num(b.get('head'), 0.8, 1.25, 1.0), 'build': num(b.get('build'), 0.75, 1.45, 1.0),
-                   'legs': num(b.get('legs'), 0.8, 1.25, 1.0), 'arms': num(b.get('arms'), 0.85, 1.15, 1.0), 'belly': num(b.get('belly'), 0, 1, 0)}
+    out['body'] = {'height': num(b.get('height'), 0.8, 2.0, 1.25), 'head': num(b.get('head'), 0.8, 1.75, 1.0), 'build': num(b.get('build'), 0.75, 1.45, 1.0),
+                   'legs': num(b.get('legs'), 0.55, 1.25, 1.0), 'limbs': num(b.get('limbs'), 0.8, 1.6, 1.0), 'arms': num(b.get('arms'), 0.85, 1.15, 1.0), 'belly': num(b.get('belly'), 0, 1, 0), 'armsOut': num(b.get('armsOut'), 0, 45, 0)}
     out['species'] = pick(s.get('species'), OPT['species'], 'human')
+    out['style'] = 'vinyl' if s.get('style') == 'vinyl' else 'toon'
     an = s.get('animal') or {}
     if out['species'] != 'human':
         out['animal'] = {'muzzle': _hex(an.get('muzzle'), '#F3E3CF'), 'nose': _hex(an.get('nose'), '#E58C9A'), 'whiskers': an.get('whiskers') is not False,
@@ -303,6 +326,8 @@ def clean_char(spec):
         if shapes: out['top']['printShapes'] = shapes
         else: out['top']['print'] = 'none'
     if s.get('name'): out['name'] = str(s['name'])[:40]
+    if s.get('mood') in MOODS: out['mood'] = s['mood']
+    if s.get('pose') in MOVES_OK: out['pose'] = s['pose']
     return out
 
 
@@ -351,6 +376,8 @@ def clean_parts(parts, limit=60, keep=()):
 
 
 def _meta(item, r):
+    if isinstance(r.get('bio'), dict) and not item.get('bio'):
+        b = r['bio']; item['bio'] = {k: (str(b[k])[:300] if not isinstance(b[k], list) else [str(h)[:200] for h in b[k][:4]]) for k in ('age', 'type', 'personality', 'story', 'catchphrase', 'likes', 'fears', 'hooks') if b.get(k)}
     if re.fullmatch(r'[\s0-9a-fA-F_\-]{6,}|(?:img|image|photo|screenshot|pxl|dsc|wa)[\s0-9_\-]*', str(item.get('name') or ''), re.I): item['name'] = ''
     for k in ('name', 'desc'):
         if r.get(k) and not str(item.get(k) or '').strip(): item[k] = str(r[k])[:120]
@@ -445,6 +472,7 @@ def build(iid, quiet=False, pro=None):
         else:
             raise RuntimeError('نوع غير معروف: ' + kind)
         _meta(item, r)
+        if kind == 'char': job['exprs'] = faces_for(item.get('bio'))
         notes = []
         if pro and kind in ('char', 'prop', 'animal'):
             spec, notes = refine(kind, spec, pics, item, tmp)
@@ -534,7 +562,7 @@ def fetch(iid, quiet=False):
     tmp = tempfile.mkdtemp(prefix='web-')
     try:
         cands = []
-        for q in _translate(item):
+        for q in ([item['q']] if item.get('q') else []) + _translate(item):
             cands = web_images(q)
             if len(cands) >= 3: break
         if not cands: raise RuntimeError('ما لقيت صورة مجانية لهذا الشي في النت. ارفع صورة بنفسك')
@@ -573,3 +601,168 @@ def fetch(iid, quiet=False):
         raise
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
+
+
+# ---------------------------------------------------------------- the starter library (one JSON pack → many items)
+def save_items(items, paths, msg):
+    """merge many items at once and push them with their files"""
+    for attempt in range(4):
+        L = _latest_lib(); ids = {x['id'] for x in items}
+        L['items'] = [x for x in L['items'] if x.get('id') not in ids] + items
+        if getattr(save_items, 'names', None): L['names'] = save_items.names
+        store.save(LIB, L)
+        if os.environ.get('GITHUB_ACTIONS') != 'true': return
+        store._git('add', '-A', 'data/studio.json', *[p for p in paths if os.path.exists(os.path.join(store.ROOT, p))])
+        if store._git('diff', '--cached', '--quiet', check=False).returncode == 0: return
+        store._git('-c', 'user.name=rukn-bot', '-c', 'user.email=bot@users.noreply.github.com', 'commit', '-q', '-m', msg)
+        if store._git('pull', '-q', '--rebase', '--autostash', '-X', 'theirs', 'origin', 'main', check=False).returncode == 0 and \
+                store._git('push', '-q', 'origin', 'HEAD:main', check=False).returncode == 0:
+            return
+        store._git('rebase', '--abort', check=False); time.sleep(4 + 3 * attempt)
+    raise RuntimeError('ما قدرت أحفظ المكتبة (GitHub مشغول)، جرّب مرة ثانية')
+
+
+def import_pack(path='data/library/starter.json'):
+    """Build a whole library pack written ahead of time: characters, outfits, objects, animals, faces and moves are built
+    here for free (no AI); places are fetched from the internet afterwards (Claude picks the photo and designs the set)."""
+    full = os.path.join(store.ROOT, path)
+    pack = store.load(full, None)
+    if not pack: raise RuntimeError('ما لقيت ملف المكتبة: ' + path)
+    have = {x['id'] for x in _latest_lib()['items']}
+    if pack.get('names'): save_items.names = pack['names']
+    todo = [x for x in pack.get('items', []) if x.get('id') and (x['id'] not in have or pack.get('replace'))]
+    print(f'library: {len(todo)} new of {len(pack.get("items", []))}', flush=True)
+    batch, paths, done, places, bad = [], [], 0, [], []
+    for i, x in enumerate(todo):
+        kind = x.get('kind'); folder = f"studio/{kind}/{x['id']}"; absf = os.path.join(store.ROOT, folder)
+        it = {k: v for k, v in x.items() if k not in ('spec',)}
+        it.setdefault('tags', []); it.setdefault('colors', []); it['files'] = []; it['created'] = it['updated'] = store.now_iso(); it['library'] = pack.get('name', 'starter')
+        try:
+            if kind == 'place':
+                it['status'] = 'queued'; it['source_wanted'] = 'web'; places.append(x['id'])
+            elif kind == 'story':
+                it['status'] = 'ready'
+            else:
+                job = {'kind': kind, 'spec': x.get('spec') or {}}
+                if kind == 'char': job['spec'] = clean_char(job['spec']); job['exprs'] = faces_for(x.get('bio'))
+                elif kind == 'outfit': job['spec'] = {k: v for k, v in clean_char(job['spec']).items() if k in ('top', 'bottom', 'socks', 'shoes', 'headwear', 'extras')}
+                elif kind in ('prop', 'animal'): job['spec'] = {'kind': kind, 'name': x.get('name', ''), 'height': float((x.get('spec') or {}).get('height') or 1), 'parts': clean_parts((x.get('spec') or {}).get('parts'))}
+                elif kind == 'motion': job.update(move=x.get('move', 'idle'), expr=x.get('expr', 'neutral'), spec=clean_char(job['spec']) if job['spec'] else {})
+                elif kind == 'face': job.update(expr=x.get('expr', 'neutral'), spec=clean_char(job['spec']) if job['spec'] else {})
+                res = build_models(job); os.makedirs(absf, exist_ok=True)
+                for key, name in (('glb', 'model.glb'), ('sheet', 'sheet.jpg'), ('thumb', 'thumb.jpg')):
+                    if res.get(key):
+                        _write_data_url(res[key], os.path.join(absf, name)); it['files'].append({'name': name, 'path': f'{folder}/{name}', 'size': os.path.getsize(os.path.join(absf, name)), 'auto': True})
+                if kind in ('char', 'outfit', 'prop', 'animal'):
+                    with open(os.path.join(absf, 'spec.json'), 'w', encoding='utf-8') as f: json.dump(job['spec'], f, ensure_ascii=False, indent=1)
+                    it['files'].append({'name': 'spec.json', 'path': f'{folder}/spec.json', 'size': os.path.getsize(os.path.join(absf, 'spec.json')), 'auto': True}); it['spec_path'] = f'{folder}/spec.json'
+                it.update(status='ready', thumb=f'{folder}/thumb.jpg' if res.get('thumb') else '', engine='library', built=store.now_iso())
+                paths.append(folder); done += 1
+        except Exception as e:
+            print('library item failed:', x.get('id'), e); it.update(status='fix', error=str(e)[:200]); bad.append(x['id'])
+        batch.append(it)
+        if len(batch) >= 20 or i == len(todo) - 1:
+            print(f'library: saving {i + 1}/{len(todo)}', flush=True)
+            save_items(batch, paths, f"studio library: {i + 1}/{len(todo)}"); batch, paths = [], []
+    if os.environ.get('ELEVEN_API_KEY'):
+        try: voices_all()
+        except Exception as e: print('voices skipped:', e)
+    notify('المكتبة انضافت للاستوديو 📚', f'انبنى {done} عنصر' + (f'، و{len(places)} مكان يجيبها من النت الحين' if places else '') + (f' · يحتاج تعديل {len(bad)}' if bad else ''), None, tags='books')
+    ok = 0
+    for pid in places:   # places last: each needs a free photo from the internet and Claude to design the set
+        try: fetch(pid, quiet=True); ok += 1
+        except Exception as e: print('place failed:', pid, e)
+    if places: notify('الأماكن جاهزة في الاستوديو 🏙️', f'جاهز {ok} من {len(places)}', None, tags='art')
+
+
+# ---------------------------------------------------------------- character voices (ElevenLabs): matched to the personality, a sample you can play
+VOICE_NAMES = {   # premade voices that suit each kind of character (used only if the account has them)
+    ('m', 'child'): ['Charlie', 'Liam', 'Will', 'Chris', 'Eric'], ('f', 'child'): ['Lily', 'Jessica', 'Laura', 'Alice', 'Matilda'],
+    ('m', 'young'): ['Liam', 'Will', 'Chris', 'Eric', 'Charlie', 'Callum'], ('f', 'young'): ['Jessica', 'Laura', 'Matilda', 'Alice', 'Lily', 'Sarah'],
+    ('m', 'middle'): ['Brian', 'Daniel', 'Roger', 'Callum', 'Adam', 'George'], ('f', 'middle'): ['Sarah', 'Matilda', 'Alice', 'Charlotte'],
+    ('m', 'old'): ['Bill', 'George', 'Brian', 'Daniel'], ('f', 'old'): ['Charlotte', 'Matilda', 'Sarah', 'Alice'],
+}
+
+
+def _traits(item, spec):
+    v = dict(item.get('voice') or {})
+    if 'gender' not in v:
+        hw = ((spec or {}).get('headwear') or {}).get('type'); top = ((spec or {}).get('top') or {}).get('type')
+        v['gender'] = 'f' if hw == 'hijab' or top in ('abaya', 'dress') or ((spec or {}).get('face') or {}).get('lashes') else 'm'
+    if 'age' not in v:
+        h = (((spec or {}).get('body') or {}).get('height') or 1.25)
+        v['age'] = 'child' if h < 1.4 else 'young' if h < 1.7 else 'middle'
+    v.setdefault('tone', str((item.get('bio') or {}).get('type', '')))
+    v.setdefault('pitch', 4 if v['age'] == 'child' else 0); v.setdefault('speed', 1.0)
+    v.setdefault('line', f"أنا {item.get('name', '')}. {(item.get('bio') or {}).get('catchphrase', '')}".strip())
+    return v
+
+
+def _rank_voices(t, voices):
+    pref = VOICE_NAMES.get((t['gender'], t['age']), [])
+    words = set(str(t.get('tone', '')).lower().split())
+    def score(v):
+        lab = {k: str(x).lower() for k, x in (v.get('labels') or {}).items()}; name = (v.get('name') or '').split()[0]
+        s = 0
+        g = lab.get('gender', '')
+        if g: s += 4 if (g.startswith('f') == (t['gender'] == 'f')) else -6
+        age = lab.get('age', '')
+        if age: s += 2 if (t['age'] in ('child', 'young') and 'young' in age) or (t['age'] == 'middle' and 'middle' in age) or (t['age'] == 'old' and 'old' in age) else 0
+        desc = ' '.join([lab.get('description', ''), lab.get('descriptive', ''), lab.get('use_case', ''), (v.get('description') or '').lower()])
+        s += sum(1 for w in words if w and w in desc)
+        if name in pref: s += 3 - pref.index(name) * 0.3
+        if 'arab' in desc or 'arabic' in lab.get('accent', ''): s += 2
+        return s
+    return sorted(voices, key=score, reverse=True)
+
+
+def _pitch(src, dst, semis, speed=1.0):
+    """raise or lower the voice (kids and small animals sound higher) without changing its speed"""
+    k = 2 ** (semis / 12.0)
+    tempo = max(0.5, min(2.0, speed / k))
+    flt = f'asetrate=44100*{k:.4f},aresample=44100,atempo={tempo:.4f}' if semis else f'atempo={max(0.5, min(2.0, speed)):.4f}'
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-af', flt, '-b:a', '128k', dst], check=True)
+
+
+def make_voice(iid, alt=0, quiet=False):
+    if not os.environ.get('ELEVEN_API_KEY'): raise RuntimeError('أصوات الشخصيات تحتاج مفتاح ElevenLabs في أسرار GitHub')
+    item = get_item(iid)
+    spec = store.load(os.path.join(store.ROOT, item.get('spec_path', '')), {}) if item.get('spec_path') else {}
+    t = _traits(item, spec)
+    r = requests.get('https://api.elevenlabs.io/v1/voices', headers={'xi-api-key': os.environ['ELEVEN_API_KEY']}, timeout=60)
+    r.raise_for_status(); voices = r.json().get('voices') or []
+    if not voices: raise RuntimeError('ما فيه أصوات في حساب ElevenLabs')
+    ranked = _rank_voices(t, voices)
+    if alt == 'next':   # try the next voice in the ranking
+        cur = (item.get('voice') or {}).get('voice_id'); ids = [v['voice_id'] for v in ranked]
+        alt = (ids.index(cur) + 1) if cur in ids else 1
+    last = None
+    for v in ranked[int(alt) % len(ranked):] + ranked[:int(alt) % len(ranked)]:
+        tmp = tempfile.mkdtemp(prefix='voice-')
+        try:
+            raw = os.path.join(tmp, 'raw.mp3')
+            ai.tts_eleven(t['line'], raw, v['voice_id'], speed=1.0)
+            folder = f"studio/{item.get('kind', 'char')}/{iid}"; os.makedirs(os.path.join(store.ROOT, folder), exist_ok=True)
+            dst = os.path.join(store.ROOT, folder, 'voice.mp3'); _pitch(raw, dst, float(t.get('pitch') or 0), float(t.get('speed') or 1))
+            item = get_item(iid)
+            t.update(voice_id=v['voice_id'], voice_name=v.get('name', ''))
+            item['voice'] = t
+            item['files'] = [f for f in (item.get('files') or []) if f.get('name') != 'voice.mp3'] + [{'name': 'voice.mp3', 'path': f'{folder}/voice.mp3', 'size': os.path.getsize(dst), 'auto': True}]
+            item['updated'] = store.now_iso(); save_item(item, extra_paths=[folder])
+            if not quiet: notify('صوت الشخصية جاهز 🔊', f"{item.get('name', '')}: {v.get('name', '')}", None, tags='speaker')
+            return item
+        except Exception as e:
+            last = e; print('voice failed, trying the next one:', v.get('name'), e)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+    raise RuntimeError('ما قدرت أسوي الصوت: ' + str(last)[:200])
+
+
+def voices_all(only_missing=True):
+    L = _latest_lib(); done = 0
+    for x in L['items']:
+        if x.get('kind') != 'char' or x.get('status') != 'ready': continue
+        if only_missing and any(f.get('name') == 'voice.mp3' for f in x.get('files') or []): continue
+        try: make_voice(x['id'], quiet=True); done += 1
+        except Exception as e: print('voice failed:', x.get('id'), e)
+    if done: notify('أصوات الشخصيات جاهزة 🔊', f'سجّلت {done} صوت', None, tags='speaker')

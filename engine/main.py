@@ -648,7 +648,7 @@ def save_usage(eid):
 
 
 AR = {'revoice': 'إعادة صوت الراوي', 'remix': 'تعديل الصوت', 'process': 'التفريغ', 'topic': 'كتابة القصة', 'prepare': 'تجهيز حلقة اليوم', 'render': 'الرسم', 'replan': 'إعادة الرسم',
-      'edit': 'التعديل', 'publish': 'النشر', 'studio_build': 'بناء مجسم في الاستوديو', 'studio_fetch': 'جلب صورة من النت للاستوديو', 'style': 'الستايل', 'style_test': 'صورة التجربة', 'cine_demo': 'صور الستايلات', 'remind': 'التذكير', 'alert': 'التنبيه'}
+      'edit': 'التعديل', 'publish': 'النشر', 'studio_build': 'بناء مجسم في الاستوديو', 'studio_import': 'تركيب مكتبة الاستوديو', 'studio_voice': 'صوت شخصية', 'studio_fetch': 'جلب صورة من النت للاستوديو', 'style': 'الستايل', 'style_test': 'صورة التجربة', 'cine_demo': 'صور الستايلات', 'remind': 'التذكير', 'alert': 'التنبيه'}
 
 
 BUILTIN_STYLES = {
@@ -737,6 +737,12 @@ def _run():
         elif action == 'studio_build':
             from . import studio
             studio.build_queued() if (arg == 'queued' or not eid) else studio.build(eid, pro=True if arg == 'pro' else (False if arg == 'quick' else None))
+        elif action == 'studio_import':
+            from . import studio
+            studio.import_pack(arg or 'data/library/starter.json')
+        elif action == 'studio_voice':
+            from . import studio
+            studio.voices_all() if not eid else studio.make_voice(eid, arg or 0)
         elif action == 'studio_fetch':
             from . import studio
             studio.fetch(eid)
@@ -748,7 +754,7 @@ def _run():
             # Never retry an uncertain YouTube upload as a render.
             set_status(target, 'check_youtube', error='تعذّر تأكيد الرفع. راجع YouTube Studio قبل أي محاولة جديدة.')
             target = None
-        if target and not store.meta(target).get('youtube_id') and action not in ('style', 'alert', 'style_test', 'cine_demo', 'studio_build', 'studio_fetch'):
+        if target and not store.meta(target).get('youtube_id') and action not in ('style', 'alert', 'style_test', 'cine_demo', 'studio_build', 'studio_fetch', 'studio_import', 'studio_voice'):
             try:
                 m = store.meta(target); set_status(target, 'failed', error=str(e)[:300], failed_action='topic' if action == 'prepare' and m.get('generated') and not m.get('story') else ('render' if action == 'prepare' else action), retries=m.get('retries', 0) + (action == 'publish'))
             except Exception: pass
