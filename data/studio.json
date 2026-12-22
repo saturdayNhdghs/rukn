@@ -9521,6 +9521,25 @@
    "engine": "studio3d",
    "mode": "quick",
    "pro_notes": []
+  },
+  {
+   "id": "lib-auto-cooking-pot",
+   "kind": "prop",
+   "name": "قدر",
+   "desc": "Cooking pot. بس المطبخ… فاضي! القدور تغلي، والشيف بدر مختفي، وعلى الطاولة ورقة مكتوب فيها: لا تدورون عليه. أم سالم صرخت: خطفوا الولد! ولولوة بكت: أبي الكيكة الحين! وطارق الن",
+   "tags": [
+    "Cooking pot",
+    "قدر",
+    "تلقائي"
+   ],
+   "colors": [],
+   "files": [],
+   "status": "queued",
+   "source_wanted": "web",
+   "q": "Cooking pot",
+   "created": "2026-12-22T23:23:35Z",
+   "updated": "2026-12-22T23:23:35Z",
+   "library": "auto"
   }
  ],
  "names": {
