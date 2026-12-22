@@ -60,6 +60,24 @@
    "engine": "editor",
    "updated": "2026-12-22T14:18:42.857Z",
    "created": "2026-12-22T14:18:42.857Z"
+  },
+  {
+   "id": "file-000000002d808-slhk9nue",
+   "kind": "char",
+   "name": "file 000000002d808211b162ecf5a",
+   "desc": "",
+   "tags": [],
+   "colors": [],
+   "files": [
+    {
+     "name": "in1.jpg",
+     "path": "studio/char/file-000000002d808-slhk9nue/in1.jpg",
+     "size": 352509
+    }
+   ],
+   "status": "queued",
+   "updated": "2026-12-22T14:22:05.482Z",
+   "created": "2026-12-22T14:22:05.482Z"
   }
  ]
 }
