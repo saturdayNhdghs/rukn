@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><title>studio builder</title></head><body style="margin:0;background:#111">
+<script type="module">
+// Builds one studio item from window.JOB = { kind, spec } and leaves window.RESULT = { glb, sheet, thumb, tall?, wide? } (data URLs)
+import * as S from './studio3d.js';
+const toB64 = (buf) => new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(String(r.result)); r.readAsDataURL(new Blob([buf], { type: 'model/gltf-binary' })); });
+(async () => {
+  try {
+    const job = window.JOB || {}, out = {};
+    if (job.kind === 'char' || job.kind === 'outfit') {
+      // an outfit is shown on a plain mannequin-like body so the clothes are what you see
+      const spec = job.kind === 'outfit' ? { ...job.spec, body: { height: 1.6 }, skin: '#C9A27E', hair: { style: 'short', color: '#2A221C' }, face: { brows: 'thin' } } : job.spec;
+      const r = await S.characterPictures(spec);
+      out.sheet = r.sheet; out.thumb = r.thumb; out.glb = await toB64(await S.toGLB(r.model.root));
+    } else if (job.kind === 'prop' || job.kind === 'animal') {
+      const r = await S.objectPictures(job.spec);
+      out.sheet = r.sheet; out.thumb = r.thumb; out.glb = await toB64(await S.toGLB(r.model.root));
+    } else if (job.kind === 'place') {
+      const r = await S.placePictures(job.spec);
+      out.tall = r.tall; out.wide = r.wide; out.thumb = r.thumb; out.glb = await toB64(await S.toGLB(r.model.root));
+    } else throw new Error('unknown kind ' + job.kind);
+    window.RESULT = out;
+  } catch (e) { window.FAIL = String(e && e.stack || e); }
+})();
+</script></body></html>
