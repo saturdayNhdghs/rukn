@@ -6088,18 +6088,83 @@
    "tags": [
     "سوق"
    ],
-   "colors": [],
+   "colors": [
+    {
+     "c": "#8a7f70",
+     "n": "أرضية الممر الحجرية"
+    },
+    {
+     "c": "#a0553a",
+     "n": "قبة الطوب في الأعلى"
+    },
+    {
+     "c": "#7d7a76",
+     "n": "جدران وقناطر الحجر"
+    },
+    {
+     "c": "#f2b84a",
+     "n": "المصباح المعلق"
+    },
+    {
+     "c": "#c19a58",
+     "n": "سلة الخضار"
+    },
+    {
+     "c": "#b8d0f0",
+     "n": "شعاع الضوء"
+    },
+    {
+     "c": "#7a5a3a",
+     "n": "عربة اليد الخشبية"
+    }
+   ],
    "files": [
     {
      "name": "ref.jpg",
      "path": "studio/place/lib-pl-souq/ref.jpg",
      "size": 207620
+    },
+    {
+     "name": "model.glb",
+     "path": "studio/place/lib-pl-souq/model.glb",
+     "size": 10356140,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/place/lib-pl-souq/thumb.jpg",
+     "size": 27021,
+     "auto": true
+    },
+    {
+     "name": "preview_tall.jpg",
+     "path": "studio/place/lib-pl-souq/preview_tall.jpg",
+     "size": 107086,
+     "auto": true
+    },
+    {
+     "name": "preview_wide.jpg",
+     "path": "studio/place/lib-pl-souq/preview_wide.jpg",
+     "size": 163826,
+     "auto": true
+    },
+    {
+     "name": "backdrop.jpg",
+     "path": "studio/place/lib-pl-souq/backdrop.jpg",
+     "size": 1190847,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/place/lib-pl-souq/spec.json",
+     "size": 7147,
+     "auto": true
     }
    ],
    "created": "2026-12-22T16:20:50Z",
-   "updated": "2026-12-22T16:21:18Z",
+   "updated": "2026-12-22T16:21:39Z",
    "library": "starter",
-   "status": "building",
+   "status": "ready",
    "source_wanted": "web",
    "error": "",
    "source": {
@@ -6108,7 +6173,13 @@
     "license": "BY 2.0",
     "page": "https://www.flickr.com/photos/94852245@N00/1477997213",
     "from": "Openverse"
-   }
+   },
+   "spec_path": "studio/place/lib-pl-souq/spec.json",
+   "thumb": "studio/place/lib-pl-souq/thumb.jpg",
+   "built": "2026-12-22T16:21:39Z",
+   "engine": "studio3d",
+   "mode": "quick",
+   "pro_notes": []
   }
  ],
  "names": {
