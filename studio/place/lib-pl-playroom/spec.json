@@ -1,0 +1,53 @@
+{
+ "kind": "place",
+ "name": "غرفة البلاط الأزرق",
+ "set": "room",
+ "palette": {
+  "wall": "#86C3EA",
+  "floor": "#7DB8E2",
+  "trim": "#FFFFFF",
+  "accent": "#F2C14E",
+  "accent2": "#F06A8B"
+ },
+ "wall": {
+  "mat": "tiles",
+  "color": "#86C3EA",
+  "grout": "#d2ebfa",
+  "n": 10.0,
+  "size": 1.2
+ },
+ "floor": {
+  "mat": "tiles",
+  "color": "#76B2DD",
+  "grout": "#c4e2f5",
+  "n": 10.0,
+  "size": 1.2,
+  "gloss": 0.5
+ },
+ "features": [
+  {
+   "type": "window",
+   "x": 1.7,
+   "y": 1.5,
+   "w": 1.3,
+   "h": 1.9,
+   "view": "sky",
+   "frame": "#FFFFFF"
+  },
+  {
+   "type": "pool",
+   "x": -0.4,
+   "y": 2.0,
+   "color": "#ffffff",
+   "power": 0.8,
+   "angle": 12
+  }
+ ],
+ "sunDir": [
+  -0.45,
+  -0.55,
+  1.0
+ ],
+ "shaft": 0.22,
+ "dressing": []
+}

@@ -1,0 +1,83 @@
+{
+ "kind": "place",
+ "name": "مكتب",
+ "set": "room",
+ "palette": {
+  "wall": "#2E4057",
+  "floor": "#B98B5E",
+  "trim": "#E9E1D3",
+  "accent": "#E8B04A",
+  "accent2": "#E9E1D3"
+ },
+ "wall": {
+  "mat": "plaster",
+  "color": "#2E4057"
+ },
+ "floor": {
+  "mat": "wood",
+  "color": "#9C7048",
+  "n": 10.0
+ },
+ "band": {
+  "mat": "wood",
+  "color": "#B98B5E",
+  "rail": "#E9E1D3",
+  "n": 8.0,
+  "size": 1.5,
+  "h": 1.0
+ },
+ "features": [
+  {
+   "type": "window",
+   "x": 0.2,
+   "y": 1.1,
+   "w": 1.8,
+   "h": 1.6,
+   "view": "city",
+   "frame": "#E9E1D3"
+  },
+  {
+   "type": "frame",
+   "x": -2.0,
+   "y": 2.0,
+   "w": 0.6,
+   "h": 0.8,
+   "color": "#E8B04A"
+  },
+  {
+   "type": "pool",
+   "x": 0.2,
+   "y": 1.9,
+   "color": "#ffe2b8",
+   "power": 1.1
+  }
+ ],
+ "dressing": [
+  {
+   "prop": "desk",
+   "x": 0.3,
+   "z": -1.8,
+   "c": "#F1ECE3",
+   "c2": "#B98B5E"
+  },
+  {
+   "prop": "chair",
+   "x": 0.3,
+   "z": -2.35,
+   "rot": 12,
+   "c": "#2b2b2e"
+  },
+  {
+   "prop": "bookshelf",
+   "x": -2.6,
+   "z": -2.65,
+   "c": "#E9E1D3"
+  },
+  {
+   "prop": "plant",
+   "x": 2.6,
+   "z": -2.3,
+   "s": 1.5
+  }
+ ]
+}

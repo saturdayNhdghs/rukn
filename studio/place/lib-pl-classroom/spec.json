@@ -1,0 +1,119 @@
+{
+ "kind": "place",
+ "name": "فصل دراسي",
+ "set": "room",
+ "palette": {
+  "wall": "#F5E9C9",
+  "floor": "#C79A6A",
+  "trim": "#FFFFFF",
+  "accent": "#3D7AA8",
+  "accent2": "#E8B04A"
+ },
+ "wall": {
+  "mat": "plaster",
+  "color": "#F5E9C9"
+ },
+ "floor": {
+  "mat": "tiles",
+  "color": "#D8CBB2",
+  "grout": "#BFB29A",
+  "n": 6.0,
+  "size": 2.0
+ },
+ "band": {
+  "mat": "plaster",
+  "color": "#8FC1A9",
+  "rail": "#FFFFFF",
+  "h": 1.0
+ },
+ "features": [
+  {
+   "type": "board",
+   "x": 0.0,
+   "y": 1.75,
+   "w": 2.8,
+   "h": 1.15
+  },
+  {
+   "type": "clock",
+   "x": 2.3,
+   "y": 2.75
+  },
+  {
+   "type": "window",
+   "wall": "left",
+   "z": -1.4,
+   "y": 1.1,
+   "w": 1.2,
+   "h": 1.6,
+   "view": "garden"
+  },
+  {
+   "type": "window",
+   "wall": "left",
+   "z": 0.6,
+   "y": 1.1,
+   "w": 1.2,
+   "h": 1.6,
+   "view": "garden"
+  },
+  {
+   "type": "frame",
+   "x": -2.4,
+   "y": 2.1,
+   "w": 0.6,
+   "h": 0.8
+  },
+  {
+   "type": "shelf",
+   "x": 2.4,
+   "y": 1.6,
+   "w": 1.0
+  }
+ ],
+ "sunDir": [
+  1.0,
+  -0.6,
+  0.35
+ ],
+ "dressing": [
+  {
+   "prop": "school_desk",
+   "x": -1.9,
+   "z": -1.0,
+   "rot": 12
+  },
+  {
+   "prop": "school_desk",
+   "x": 1.9,
+   "z": -1.0,
+   "rot": 12
+  },
+  {
+   "prop": "school_desk",
+   "x": -2.6,
+   "z": 0.5,
+   "rot": 12
+  },
+  {
+   "prop": "school_desk",
+   "x": 2.6,
+   "z": 0.5,
+   "rot": 12
+  },
+  {
+   "prop": "desk",
+   "x": 2.6,
+   "z": -2.3,
+   "rot": -12,
+   "c": "#F1ECE3",
+   "c2": "#C8956A"
+  },
+  {
+   "prop": "plant",
+   "x": -3.6,
+   "z": -2.4,
+   "s": 1.3
+  }
+ ]
+}

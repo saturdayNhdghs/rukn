@@ -1,0 +1,25 @@
+{
+ "kind": "place",
+ "name": "استوديو موستردي",
+ "set": "sweep",
+ "palette": {
+  "wall": "#F2B33D",
+  "floor": "#F5BE4C",
+  "trim": "#FFFFFF",
+  "accent": "#E0703A",
+  "accent2": "#2F6F7A"
+ },
+ "topColor": "#E99A1C",
+ "floorColor": "#F7C65A",
+ "features": [
+  {
+   "type": "pool",
+   "x": 0.0,
+   "y": 2.0,
+   "color": "#fff1cf",
+   "power": 1.6,
+   "angle": 12
+  }
+ ],
+ "dressing": []
+}

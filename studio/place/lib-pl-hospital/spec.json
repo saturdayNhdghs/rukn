@@ -1,0 +1,88 @@
+{
+ "kind": "place",
+ "name": "عيادة",
+ "set": "room",
+ "palette": {
+  "wall": "#CDEBE3",
+  "floor": "#E9EEF0",
+  "trim": "#FFFFFF",
+  "accent": "#3D9BE9",
+  "accent2": "#7FC8B4"
+ },
+ "wall": {
+  "mat": "plaster",
+  "color": "#CDEBE3"
+ },
+ "floor": {
+  "mat": "tiles",
+  "color": "#E9EEF0",
+  "grout": "#d4dbdf",
+  "n": 5.0,
+  "size": 2.2,
+  "gloss": 0.4
+ },
+ "band": {
+  "mat": "tiles",
+  "color": "#F4FAF8",
+  "grout": "#d8e6e2",
+  "n": 8.0,
+  "size": 1.2,
+  "h": 1.1
+ },
+ "features": [
+  {
+   "type": "window",
+   "x": 1.8,
+   "y": 1.2,
+   "w": 1.2,
+   "h": 1.4,
+   "view": "city"
+  },
+  {
+   "type": "poster",
+   "x": -0.6,
+   "y": 1.9,
+   "w": 0.6,
+   "h": 0.85,
+   "color": "#3D9BE9"
+  },
+  {
+   "type": "cabinets",
+   "x": -2.3,
+   "y": 1.85,
+   "w": 1.6,
+   "color": "#FFFFFF"
+  },
+  {
+   "type": "clock",
+   "x": 0.4,
+   "y": 2.8
+  },
+  {
+   "type": "pool",
+   "x": 0.0,
+   "y": 1.9,
+   "color": "#f2fbff",
+   "power": 0.8
+  }
+ ],
+ "dressing": [
+  {
+   "prop": "clinic_bed",
+   "x": -2.0,
+   "z": -1.7,
+   "rot": 12
+  },
+  {
+   "prop": "desk",
+   "x": 2.4,
+   "z": -2.2,
+   "rot": -10.0
+  },
+  {
+   "prop": "plant",
+   "x": 3.6,
+   "z": -2.4
+  }
+ ]
+}

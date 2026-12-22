@@ -1,0 +1,86 @@
+{
+ "kind": "place",
+ "name": "قرية طين",
+ "set": "outdoor",
+ "palette": {
+  "wall": "#EFE3CF",
+  "floor": "#D6B07C",
+  "trim": "#FFFFFF",
+  "accent": "#E0703A",
+  "accent2": "#2F6F7A"
+ },
+ "ground": {
+  "mat": "sand",
+  "color": "#D6B07C"
+ },
+ "features": [],
+ "horizon": [
+  {
+   "type": "palms",
+   "color": "#5d8a4a",
+   "dist": 28.0
+  },
+  {
+   "type": "dunes",
+   "color": "#D9A866",
+   "dist": 45.0,
+   "height": 4.0
+  }
+ ],
+ "buildings": [
+  {
+   "x": -3.0,
+   "z": -5.0,
+   "w": 3.6,
+   "h": 4.0,
+   "mat": "mud",
+   "color": "#C99B66",
+   "door": "#7a4a2a",
+   "style": "najdi"
+  },
+  {
+   "x": 1.2,
+   "z": -5.6,
+   "w": 4.2,
+   "h": 5.2,
+   "mat": "mud",
+   "color": "#D2A66F",
+   "door": "#6a3f22",
+   "style": "najdi"
+  },
+  {
+   "x": 4.6,
+   "z": -4.4,
+   "w": 2.6,
+   "h": 3.4,
+   "rot": -15.0,
+   "mat": "mud",
+   "color": "#C4955E",
+   "style": "najdi"
+  }
+ ],
+ "dressing": [
+  {
+   "prop": "palm",
+   "x": -4.6,
+   "z": -3.2
+  },
+  {
+   "prop": "palm",
+   "x": 3.4,
+   "z": -2.8,
+   "s": 0.9
+  },
+  {
+   "prop": "jar",
+   "x": -1.2,
+   "z": -3.4
+  },
+  {
+   "prop": "jar",
+   "x": -0.8,
+   "z": -3.6,
+   "s": 0.75
+  }
+ ]
+}

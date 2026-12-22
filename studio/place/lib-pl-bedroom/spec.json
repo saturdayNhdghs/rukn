@@ -1,0 +1,101 @@
+{
+ "kind": "place",
+ "name": "غرفة نوم",
+ "set": "room",
+ "palette": {
+  "wall": "#F3C6CF",
+  "floor": "#D9B48A",
+  "trim": "#FFFFFF",
+  "accent": "#7FB8A4",
+  "accent2": "#F2A65A"
+ },
+ "wall": {
+  "mat": "stripes",
+  "color": "#F3C6CF",
+  "color2": "#F7D3DA",
+  "n": 10.0,
+  "size": 1.4
+ },
+ "floor": {
+  "mat": "wood",
+  "color": "#D9B48A",
+  "n": 10.0
+ },
+ "band": {
+  "mat": "plaster",
+  "color": "#FFFFFF",
+  "rail": "#FFFFFF",
+  "h": 0.95
+ },
+ "features": [
+  {
+   "type": "window",
+   "x": 1.5,
+   "y": 1.05,
+   "w": 1.2,
+   "h": 1.5,
+   "view": "sky",
+   "curtains": "#7FB8A4"
+  },
+  {
+   "type": "frame",
+   "x": -1.0,
+   "y": 2.05,
+   "w": 0.55,
+   "h": 0.7
+  },
+  {
+   "type": "frame",
+   "x": -0.25,
+   "y": 2.15,
+   "w": 0.45,
+   "h": 0.45,
+   "color": "#E9D9B8"
+  },
+  {
+   "type": "shelf",
+   "x": -2.4,
+   "y": 1.9,
+   "w": 1.1
+  },
+  {
+   "type": "rug",
+   "x": 0.2,
+   "z": -0.2,
+   "w": 2.6,
+   "d": 2.6,
+   "pattern": "round",
+   "round": true,
+   "color": "#7FB8A4",
+   "color2": "#F7E7D2"
+  },
+  {
+   "type": "pool",
+   "x": -0.5,
+   "y": 2.0,
+   "color": "#ffe9d6",
+   "power": 0.8
+  }
+ ],
+ "dressing": [
+  {
+   "prop": "bed",
+   "x": -2.4,
+   "z": -1.75,
+   "rot": 12,
+   "c": "#F7E7D2",
+   "c2": "#E9C9A0"
+  },
+  {
+   "prop": "nightstand",
+   "x": -2.4,
+   "z": -2.6
+  },
+  {
+   "prop": "plant",
+   "x": 3.0,
+   "z": -2.2,
+   "s": 1.4
+  }
+ ]
+}

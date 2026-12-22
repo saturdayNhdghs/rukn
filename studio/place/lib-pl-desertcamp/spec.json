@@ -1,0 +1,63 @@
+{
+ "kind": "place",
+ "name": "مخيم بالليل",
+ "set": "outdoor",
+ "time": "night",
+ "palette": {
+  "wall": "#EFE3CF",
+  "floor": "#C99A62",
+  "trim": "#FFFFFF",
+  "accent": "#E0703A",
+  "accent2": "#2F6F7A"
+ },
+ "ground": {
+  "mat": "sand",
+  "color": "#C99A62"
+ },
+ "features": [],
+ "horizon": [
+  {
+   "type": "dunes",
+   "color": "#8a6a4a",
+   "dist": 40.0,
+   "height": 5.0
+  },
+  {
+   "type": "dunes",
+   "color": "#9a7650",
+   "dist": 18.0,
+   "height": 2.2
+  }
+ ],
+ "light": {
+  "hemi": 0.4,
+  "exposure": 1.25,
+  "charRim": [
+   "#ff9a4a",
+   0.5
+  ]
+ },
+ "dressing": [
+  {
+   "prop": "tent",
+   "x": -0.6,
+   "z": -3.6
+  },
+  {
+   "prop": "campfire",
+   "x": 1.6,
+   "z": -1.2
+  },
+  {
+   "prop": "lantern",
+   "x": -2.4,
+   "z": -2.2
+  },
+  {
+   "prop": "coffee_set",
+   "x": 2.6,
+   "z": -1.8,
+   "s": 0.9
+  }
+ ]
+}

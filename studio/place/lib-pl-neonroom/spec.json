@@ -1,0 +1,104 @@
+{
+ "kind": "place",
+ "name": "غرفة النيون",
+ "set": "room",
+ "time": "night",
+ "palette": {
+  "wall": "#6E3FA3",
+  "floor": "#1D5E57",
+  "trim": "#2a1d3d",
+  "accent": "#3DE8FF",
+  "accent2": "#FF4FA3"
+ },
+ "wall": {
+  "mat": "plaster",
+  "color": "#6E3FA3"
+ },
+ "floor": {
+  "mat": "gridmat",
+  "color": "#1D5E57",
+  "color2": "#3f9a8d",
+  "size": 2.2
+ },
+ "features": [
+  {
+   "type": "neon",
+   "x": -1.1,
+   "y": 2.3,
+   "shape": "bolt",
+   "size": 0.42,
+   "color": "#3DE8FF"
+  },
+  {
+   "type": "neon",
+   "x": 0.9,
+   "y": 2.5,
+   "shape": "circle",
+   "size": 0.48,
+   "color": "#FF4FA3"
+  },
+  {
+   "type": "neon",
+   "x": 2.4,
+   "y": 2.1,
+   "shape": "star",
+   "size": 0.3,
+   "color": "#F7E35A"
+  },
+  {
+   "type": "poster",
+   "x": -2.5,
+   "y": 2.0,
+   "w": 0.8,
+   "h": 1.1,
+   "color": "#FF4FA3"
+  },
+  {
+   "type": "shelf",
+   "x": 2.3,
+   "y": 1.5,
+   "w": 1.0,
+   "color": "#2a1d3d"
+  },
+  {
+   "type": "pool",
+   "x": 0.0,
+   "y": 1.8,
+   "color": "#c9a2ff",
+   "power": 0.7
+  }
+ ],
+ "light": {
+  "hemi": 0.55,
+  "hemiSky": "#8d6ad8",
+  "key": 0.9,
+  "keyColor": "#ffd0f0",
+  "exposure": 1.2,
+  "charRim": [
+   "#3DE8FF",
+   0.55
+  ]
+ },
+ "dressing": [
+  {
+   "prop": "desk",
+   "x": -1.9,
+   "z": -2.2,
+   "c": "#2a1d3d",
+   "c2": "#3a2a55"
+  },
+  {
+   "prop": "chair",
+   "x": -1.9,
+   "z": -1.6,
+   "rot": 12,
+   "c": "#FF4FA3"
+  },
+  {
+   "prop": "floor_lamp",
+   "x": 3.2,
+   "z": -2.4,
+   "c": "#3DE8FF"
+  }
+ ]
+}

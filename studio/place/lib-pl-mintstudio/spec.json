@@ -1,0 +1,25 @@
+{
+ "kind": "place",
+ "name": "استوديو نعناعي",
+ "set": "sweep",
+ "palette": {
+  "wall": "#7FD1B9",
+  "floor": "#A6E3CF",
+  "trim": "#FFFFFF",
+  "accent": "#E0703A",
+  "accent2": "#2F6F7A"
+ },
+ "topColor": "#4FB39A",
+ "floorColor": "#B8EBDA",
+ "features": [
+  {
+   "type": "pool",
+   "x": 0.0,
+   "y": 2.0,
+   "color": "#f2fff8",
+   "power": 1.4,
+   "angle": 12
+  }
+ ],
+ "dressing": []
+}

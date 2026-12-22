@@ -1,0 +1,95 @@
+{
+ "kind": "place",
+ "name": "مجلس عربي",
+ "set": "room",
+ "palette": {
+  "wall": "#EAD9BC",
+  "floor": "#C9A47A",
+  "trim": "#F7EEDC",
+  "accent": "#B23A3A",
+  "accent2": "#2C6E63"
+ },
+ "wall": {
+  "mat": "plaster",
+  "color": "#EAD9BC"
+ },
+ "floor": {
+  "mat": "stone",
+  "color": "#D9C2A0",
+  "size": 3.0
+ },
+ "features": [
+  {
+   "type": "arches",
+   "x": 0.0,
+   "y": 0.0,
+   "n": 3.0,
+   "w": 1.3,
+   "h": 2.6,
+   "gap": 2.2,
+   "color": "#DCC7A4",
+   "trim": "#F7EEDC"
+  },
+  {
+   "type": "window",
+   "x": 0.0,
+   "y": 1.2,
+   "w": 0.8,
+   "h": 1.4,
+   "style": "arch",
+   "view": "desert",
+   "frame": "#8a5a35"
+  },
+  {
+   "type": "rug",
+   "x": 0.0,
+   "z": -1.0,
+   "w": 4.6,
+   "d": 2.4,
+   "pattern": "sadu",
+   "color": "#B23A3A"
+  },
+  {
+   "type": "pool",
+   "x": 0.0,
+   "y": 1.9,
+   "color": "#ffd9a0",
+   "power": 1.2
+  },
+  {
+   "type": "shelf",
+   "x": -2.2,
+   "y": 1.9,
+   "w": 0.9,
+   "color": "#8a5a35"
+  }
+ ],
+ "dressing": [
+  {
+   "prop": "jalsa",
+   "x": 0.0,
+   "z": -2.35,
+   "c": "#B23A3A"
+  },
+  {
+   "prop": "coffee_set",
+   "x": 0.2,
+   "z": -1.2
+  },
+  {
+   "prop": "lantern",
+   "x": -2.6,
+   "z": -2.3
+  },
+  {
+   "prop": "lantern",
+   "x": 2.6,
+   "z": -2.3
+  },
+  {
+   "prop": "jar",
+   "x": 3.4,
+   "z": -2.2
+  }
+ ]
+}

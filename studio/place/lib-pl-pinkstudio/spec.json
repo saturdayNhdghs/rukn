@@ -1,0 +1,25 @@
+{
+ "kind": "place",
+ "name": "استوديو وردي",
+ "set": "sweep",
+ "palette": {
+  "wall": "#F7A8C4",
+  "floor": "#FBC5D6",
+  "trim": "#FFFFFF",
+  "accent": "#E0703A",
+  "accent2": "#2F6F7A"
+ },
+ "topColor": "#EE7FA6",
+ "floorColor": "#FDD3E0",
+ "features": [
+  {
+   "type": "pool",
+   "x": 0.0,
+   "y": 2.0,
+   "color": "#fff0f5",
+   "power": 1.5,
+   "angle": 12
+  }
+ ],
+ "dressing": []
+}
