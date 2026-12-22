@@ -90,72 +90,6 @@
    "pro_notes": []
   },
   {
-   "id": "lib-majed",
-   "kind": "char",
-   "name": "الشرطي ماجد",
-   "desc": "شرطي بلبس كحلي وكاب ونظارة وشارة",
-   "tags": [
-    "شرطي",
-    "واقعي"
-   ],
-   "bio": {
-    "age": "٣٥ سنة",
-    "type": "واقعي",
-    "personality": "جدي بالدوام، يحب الأطفال، يخاف من القطاوي",
-    "story": "الشرطي ماجد يحمي الحارة من كل شي، إلا من زعفران القطو. يسوي نفسه شديد، والأطفال كاشفينه.",
-    "catchphrase": "كل شي تحت السيطرة",
-    "likes": "النظام، الشاي",
-    "fears": "القطاوي",
-    "hooks": [
-     "يحقق في اختفاء المفاتيح",
-     "يطارد قطو هارب في السوق"
-    ]
-   },
-   "voice": {
-    "gender": "m",
-    "age": "middle",
-    "tone": "deep strong authoritative",
-    "pitch": -2,
-    "speed": 0.95,
-    "line": "أنا الشرطي ماجد. كل شي تحت السيطرة"
-   },
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/char/lib-majed/model.glb",
-     "size": 3827056,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/char/lib-majed/sheet.jpg",
-     "size": 161349,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/char/lib-majed/thumb.jpg",
-     "size": 28575,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/char/lib-majed/spec.json",
-     "size": 1254,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:14:53Z",
-   "updated": "2026-12-22T16:14:53Z",
-   "library": "starter",
-   "spec_path": "studio/char/lib-majed/spec.json",
-   "status": "ready",
-   "thumb": "studio/char/lib-majed/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:14:58Z"
-  },
-  {
    "id": "lib-abu-mohammed",
    "kind": "char",
    "name": "عم صالح",
@@ -9217,6 +9151,80 @@
    "thumb": "studio/char/lib-dr-noura/thumb.jpg",
    "engine": "library",
    "built": "2026-12-22T16:14:47Z"
+  },
+  {
+   "id": "lib-majed",
+   "kind": "char",
+   "name": "الشرطي ماجد",
+   "desc": "شرطي بلبس كحلي وكاب ونظارة وشارة",
+   "tags": [
+    "شرطي",
+    "واقعي"
+   ],
+   "bio": {
+    "age": "٣٥ سنة",
+    "type": "واقعي",
+    "personality": "جدي بالدوام، يحب الأطفال، يخاف من القطاوي",
+    "story": "الشرطي ماجد يحمي الحارة من كل شي، إلا من زعفران القطو. يسوي نفسه شديد، والأطفال كاشفينه.",
+    "catchphrase": "كل شي تحت السيطرة",
+    "likes": "النظام، الشاي",
+    "fears": "القطاوي",
+    "hooks": [
+     "يحقق في اختفاء المفاتيح",
+     "يطارد قطو هارب في السوق"
+    ]
+   },
+   "voice": {
+    "gender": "m",
+    "age": "middle",
+    "tone": "deep strong authoritative",
+    "pitch": -2,
+    "speed": 0.95,
+    "line": "أنا الشرطي ماجد. كل شي تحت السيطرة",
+    "voice_id": "onwK4e9ZLuTAKqWW03F9",
+    "voice_name": "Daniel - Steady Broadcaster"
+   },
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/char/lib-majed/model.glb",
+     "size": 3827056,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/char/lib-majed/sheet.jpg",
+     "size": 161349,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/char/lib-majed/thumb.jpg",
+     "size": 28575,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/char/lib-majed/spec.json",
+     "size": 1254,
+     "auto": true
+    },
+    {
+     "name": "voice.mp3",
+     "path": "studio/char/lib-majed/voice.mp3",
+     "size": 65244,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:14:53Z",
+   "updated": "2026-12-22T20:52:25Z",
+   "library": "starter",
+   "spec_path": "studio/char/lib-majed/spec.json",
+   "status": "ready",
+   "thumb": "studio/char/lib-majed/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:14:58Z"
   }
  ],
  "names": {
