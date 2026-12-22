@@ -1,0 +1,478 @@
+{
+ "kind": "prop",
+ "name": "مرآة",
+ "height": 3.2,
+ "parts": [
+  {
+   "shape": "cylinder",
+   "color": "#f2b705",
+   "name": "mirror_center",
+   "size": [
+    0.5,
+    0.5,
+    0.06
+   ],
+   "pos": [
+    0.0,
+    1.7,
+    0.0
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "shape": "cylinder",
+   "color": "#f2b705",
+   "name": "mirror_right",
+   "size": [
+    0.5,
+    0.5,
+    0.06
+   ],
+   "pos": [
+    1.04,
+    1.7,
+    0.0
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "shape": "cylinder",
+   "color": "#f2b705",
+   "name": "mirror_left",
+   "size": [
+    0.5,
+    0.5,
+    0.06
+   ],
+   "pos": [
+    -1.04,
+    1.7,
+    0.0
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "shape": "cylinder",
+   "color": "#f2b705",
+   "name": "mirror_top_right",
+   "size": [
+    0.5,
+    0.5,
+    0.06
+   ],
+   "pos": [
+    0.52,
+    2.6,
+    0.0
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "shape": "cylinder",
+   "color": "#f2b705",
+   "name": "mirror_top_left",
+   "size": [
+    0.5,
+    0.5,
+    0.06
+   ],
+   "pos": [
+    -0.52,
+    2.6,
+    0.0
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "shape": "cylinder",
+   "color": "#f2b705",
+   "name": "mirror_bottom_right",
+   "size": [
+    0.5,
+    0.5,
+    0.06
+   ],
+   "pos": [
+    0.52,
+    0.8,
+    0.0
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "shape": "cylinder",
+   "color": "#f2b705",
+   "name": "mirror_bottom_left",
+   "size": [
+    0.5,
+    0.5,
+    0.06
+   ],
+   "pos": [
+    -0.52,
+    0.8,
+    0.0
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "shape": "cylinder",
+   "color": "#ffd84d",
+   "name": "shine_center",
+   "size": [
+    0.35,
+    0.35,
+    0.02
+   ],
+   "pos": [
+    0.0,
+    1.7,
+    0.04
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "shape": "cylinder",
+   "color": "#ffd84d",
+   "name": "shine_right",
+   "size": [
+    0.35,
+    0.35,
+    0.02
+   ],
+   "pos": [
+    1.04,
+    1.7,
+    0.04
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "shape": "cylinder",
+   "color": "#ffd84d",
+   "name": "shine_left",
+   "size": [
+    0.35,
+    0.35,
+    0.02
+   ],
+   "pos": [
+    -1.04,
+    1.7,
+    0.04
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "shape": "cylinder",
+   "color": "#ffd84d",
+   "name": "shine_top_right",
+   "size": [
+    0.35,
+    0.35,
+    0.02
+   ],
+   "pos": [
+    0.52,
+    2.6,
+    0.04
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "shape": "cylinder",
+   "color": "#ffd84d",
+   "name": "shine_top_left",
+   "size": [
+    0.35,
+    0.35,
+    0.02
+   ],
+   "pos": [
+    -0.52,
+    2.6,
+    0.04
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "shape": "cylinder",
+   "color": "#ffd84d",
+   "name": "shine_bottom_right",
+   "size": [
+    0.35,
+    0.35,
+    0.02
+   ],
+   "pos": [
+    0.52,
+    0.8,
+    0.04
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "shape": "cylinder",
+   "color": "#ffd84d",
+   "name": "shine_bottom_left",
+   "size": [
+    0.35,
+    0.35,
+    0.02
+   ],
+   "pos": [
+    -0.52,
+    0.8,
+    0.04
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "shape": "box",
+   "color": "#222428",
+   "name": "beam_horizontal",
+   "size": [
+    2.7,
+    0.1,
+    0.1
+   ],
+   "pos": [
+    0.0,
+    1.7,
+    -0.15
+   ]
+  },
+  {
+   "shape": "box",
+   "color": "#222428",
+   "name": "beam_vertical",
+   "size": [
+    0.1,
+    2.0,
+    0.1
+   ],
+   "pos": [
+    0.0,
+    1.7,
+    -0.15
+   ]
+  },
+  {
+   "shape": "box",
+   "color": "#2d3036",
+   "name": "beam_diag_a",
+   "size": [
+    0.08,
+    2.0,
+    0.08
+   ],
+   "pos": [
+    0.0,
+    1.7,
+    -0.2
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    60.0
+   ]
+  },
+  {
+   "shape": "box",
+   "color": "#2d3036",
+   "name": "beam_diag_b",
+   "size": [
+    0.08,
+    2.0,
+    0.08
+   ],
+   "pos": [
+    0.0,
+    1.7,
+    -0.2
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    -60.0
+   ]
+  },
+  {
+   "shape": "box",
+   "color": "#222428",
+   "name": "beam_low",
+   "size": [
+    1.6,
+    0.1,
+    0.1
+   ],
+   "pos": [
+    0.0,
+    0.8,
+    -0.15
+   ]
+  },
+  {
+   "shape": "box",
+   "color": "#222428",
+   "name": "beam_high",
+   "size": [
+    1.6,
+    0.1,
+    0.1
+   ],
+   "pos": [
+    0.0,
+    2.6,
+    -0.15
+   ]
+  },
+  {
+   "shape": "box",
+   "color": "#1a1c20",
+   "name": "post",
+   "size": [
+    0.2,
+    0.7,
+    0.2
+   ],
+   "pos": [
+    0.0,
+    0.4,
+    -0.15
+   ]
+  },
+  {
+   "shape": "rbox",
+   "color": "#1a1c20",
+   "name": "base",
+   "size": [
+    1.8,
+    0.12,
+    1.0
+   ],
+   "pos": [
+    0.0,
+    0.06,
+    -0.15
+   ],
+   "round": 0.2
+  },
+  {
+   "shape": "cylinder",
+   "color": "#555a63",
+   "name": "foot_left",
+   "size": [
+    0.1,
+    0.1,
+    0.06
+   ],
+   "pos": [
+    -0.75,
+    0.03,
+    0.25
+   ]
+  },
+  {
+   "shape": "cylinder",
+   "color": "#555a63",
+   "name": "foot_right",
+   "size": [
+    0.1,
+    0.1,
+    0.06
+   ],
+   "pos": [
+    0.75,
+    0.03,
+    0.25
+   ]
+  },
+  {
+   "shape": "cylinder",
+   "color": "#555a63",
+   "name": "foot_back_left",
+   "size": [
+    0.1,
+    0.1,
+    0.06
+   ],
+   "pos": [
+    -0.75,
+    0.03,
+    -0.55
+   ]
+  },
+  {
+   "shape": "cylinder",
+   "color": "#555a63",
+   "name": "foot_back_right",
+   "size": [
+    0.1,
+    0.1,
+    0.06
+   ],
+   "pos": [
+    0.75,
+    0.03,
+    -0.55
+   ]
+  }
+ ]
+}

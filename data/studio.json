@@ -9448,19 +9448,64 @@
     "مرآة",
     "تلقائي"
    ],
-   "colors": [],
+   "colors": [
+    {
+     "c": "#f2b705",
+     "n": "قطع المرآة الذهبية"
+    },
+    {
+     "c": "#ffd84d",
+     "n": "اللمعة في وسط كل قطعة"
+    },
+    {
+     "c": "#222428",
+     "n": "الهيكل الأسود الخلفي"
+    },
+    {
+     "c": "#1a1c20",
+     "n": "القاعدة والعمود"
+    },
+    {
+     "c": "#555a63",
+     "n": "الأرجل"
+    }
+   ],
    "files": [
     {
      "name": "ref.jpg",
      "path": "studio/prop/lib-auto-mirror/ref.jpg",
      "size": 118286
+    },
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-auto-mirror/model.glb",
+     "size": 203168,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-auto-mirror/sheet.jpg",
+     "size": 79368,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-auto-mirror/thumb.jpg",
+     "size": 32181,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-auto-mirror/spec.json",
+     "size": 5321,
+     "auto": true
     }
    ],
-   "status": "building",
+   "status": "ready",
    "source_wanted": "web",
    "q": "Mirror",
    "created": "2026-12-22T23:22:47Z",
-   "updated": "2026-12-22T23:23:02Z",
+   "updated": "2026-12-22T23:23:33Z",
    "library": "auto",
    "error": "",
    "source": {
@@ -9469,7 +9514,13 @@
     "license": "BY-NC 2.0",
     "page": "https://www.flickr.com/photos/28634332@N05/5856612624",
     "from": "Openverse"
-   }
+   },
+   "spec_path": "studio/prop/lib-auto-mirror/spec.json",
+   "thumb": "studio/prop/lib-auto-mirror/thumb.jpg",
+   "built": "2026-12-22T23:23:33Z",
+   "engine": "studio3d",
+   "mode": "quick",
+   "pro_notes": []
   }
  ],
  "names": {
