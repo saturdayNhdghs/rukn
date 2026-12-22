@@ -9284,19 +9284,60 @@
     "مرايا",
     "تلقائي"
    ],
-   "colors": [],
+   "colors": [
+    {
+     "c": "#a0602c",
+     "n": "الخشب الأساسي للإطار والأعمدة"
+    },
+    {
+     "c": "#6e3a18",
+     "n": "النقوش الداكنة في التاج"
+    },
+    {
+     "c": "#dfe9ee",
+     "n": "زجاج المرايا"
+    },
+    {
+     "c": "#8a4e24",
+     "n": "القاعدة والأرجل"
+    }
+   ],
    "files": [
     {
      "name": "ref.jpg",
      "path": "studio/prop/lib-auto-standing-mirror/ref.jpg",
      "size": 47129
+    },
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-auto-standing-mirror/model.glb",
+     "size": 938960,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-auto-standing-mirror/sheet.jpg",
+     "size": 75959,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-auto-standing-mirror/thumb.jpg",
+     "size": 32695,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-auto-standing-mirror/spec.json",
+     "size": 7300,
+     "auto": true
     }
    ],
-   "status": "building",
+   "status": "ready",
    "source_wanted": "web",
    "q": "standing mirror",
    "created": "2026-12-22T22:49:09Z",
-   "updated": "2026-12-22T22:49:22Z",
+   "updated": "2026-12-22T22:49:54Z",
    "library": "auto",
    "error": "",
    "source": {
@@ -9305,7 +9346,13 @@
     "license": "BY-NC-SA 2.0",
     "page": "https://www.flickr.com/photos/37905473@N06/5414446736",
     "from": "Openverse"
-   }
+   },
+   "spec_path": "studio/prop/lib-auto-standing-mirror/spec.json",
+   "thumb": "studio/prop/lib-auto-standing-mirror/thumb.jpg",
+   "built": "2026-12-22T22:49:54Z",
+   "engine": "studio3d",
+   "mode": "quick",
+   "pro_notes": []
   }
  ],
  "names": {
