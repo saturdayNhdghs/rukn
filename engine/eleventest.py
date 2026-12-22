@@ -30,6 +30,25 @@ def _dur(path):
         return 0.0
 
 
+def _why(r):
+    """ElevenLabs' own reason for a refusal, in one line"""
+    try:
+        d = r.json().get('detail')
+    except Exception:
+        d = r.text[:200]
+    if isinstance(d, dict):
+        st, msg = d.get('status') or d.get('code') or '', d.get('message') or ''
+    elif isinstance(d, list):
+        st, msg = '', '; '.join(str(x.get('msg', x)) for x in d)[:200]
+    else:
+        st, msg = '', str(d or '')[:200]
+    ar = {'invalid_api_key': 'المفتاح غلط أو انمسح', 'missing_permissions': 'المفتاح ناقصه صلاحيات (فعّل كل الصلاحيات للمفتاح من elevenlabs.io)',
+          'detected_unusual_activity': 'ElevenLabs قفل الحساب المجاني لأنه شاف استخدام من سيرفرات (GitHub). يحتاج باقة مدفوعة أو مفتاح من حساب مدفوع',
+          'quota_exceeded': 'الرصيد خلص', 'voice_not_found': 'الصوت مو موجود', 'paid_plan_required': 'يحتاج باقة مدفوعة',
+          'payment_required': 'يحتاج دفع', 'free_users_not_allowed': 'هذا مو متاح للحساب المجاني'}.get(st, '')
+    return f"{ar + ' · ' if ar else ''}رد ElevenLabs: {r.status_code} {st} {msg}".strip()
+
+
 def run():
     steps = []; res = {'time': store.now_iso(), 'ok': False, 'steps': steps}
     def step(name, ok, detail):
@@ -41,34 +60,32 @@ def run():
         notify('اختبار ElevenLabs ' + ('نجح ✅' if res['ok'] else 'فيه مشكلة ⚠️'), summary, None, tags='microphone')
         return res
 
-    key = os.environ.get('ELEVEN_API_KEY', '').strip()
-    if not step('المفتاح', bool(key), 'موجود في أسرار GitHub ويوصل للمحرك' if key else 'ما وصل للمحرك. حطه في GitHub ← Settings ← Secrets باسم ELEVEN_API_KEY بالضبط'):
+    raw = os.environ.get('ELEVEN_API_KEY', ''); key = raw.strip()
+    shape = f"يبدأ بـ {key[:3]}… وطوله {len(key)} حرف" + (' · فيه مسافة أو سطر زايد قبله أو بعده (لازم ينمسح)' if raw != key else '') if key else ''
+    if not step('المفتاح', bool(key), ('موجود في أسرار GitHub ويوصل للمحرك · ' + shape) if key else 'ما وصل للمحرك. حطه في GitHub ← Settings ← Secrets باسم ELEVEN_API_KEY بالضبط'):
         return finish('المفتاح مو موجود في أسرار GitHub')
     H = {'xi-api-key': key}
 
     # 2. the account and how much is left
     try:
         r = requests.get(f'{API}/user/subscription', headers=H, timeout=60)
-        if r.status_code == 401:
-            d = (r.json().get('detail') or {}) if r.headers.get('content-type', '').startswith('application/json') else {}
-            if isinstance(d, dict) and d.get('status') == 'invalid_api_key':
-                step('الحساب', False, 'المفتاح غلط أو انمسح. سوّ مفتاح جديد من elevenlabs.io وحطه في أسرار GitHub')
-                return finish('مفتاح ElevenLabs غلط')
-            step('الحساب', True, 'المفتاح ما عنده صلاحية قراءة الرصيد (عادي، نكمل)')
+        if r.status_code >= 400:
+            step('الحساب', False, _why(r) + ' (نكمل باقي الاختبار)')
         else:
-            r.raise_for_status(); sub = r.json()
+            sub = r.json()
             used, limit = int(sub.get('character_count') or 0), int(sub.get('character_limit') or 0)
             res['quota'] = {'plan': sub.get('tier', ''), 'used': used, 'limit': limit, 'left': max(0, limit - used), 'reset': sub.get('next_character_count_reset_unix')}
             left = max(0, limit - used)
             step('الحساب', left > 300, f"الباقة: {sub.get('tier', '')} · مستخدم {used:,} من {limit:,} حرف · الباقي {left:,}" + ('' if left > 300 else ' ← الرصيد قرب يخلص'))
             if left < 120: return finish('رصيد ElevenLabs خلص هذا الشهر')
     except Exception as e:
-        step('الحساب', False, f'ما قدرت أوصل ElevenLabs: {e}')
-        return finish('ما قدرت أوصل ElevenLabs')
+        step('الحساب', False, f'ما قدرت أوصل ElevenLabs: {e} (نكمل)')
 
     # 3. voices on the account
     try:
-        r = requests.get(f'{API}/voices', headers=H, timeout=60); r.raise_for_status()
+        r = requests.get(f'{API}/voices', headers=H, timeout=60)
+        if r.status_code >= 400:
+            step('الأصوات', False, _why(r)); return finish(_why(r)[:150])
         vs = r.json().get('voices') or []
         res['voices'] = [{'name': v.get('name', ''), 'id': v.get('voice_id', ''), 'category': v.get('category', ''), 'labels': v.get('labels') or {}} for v in vs][:60]
         step('الأصوات', bool(vs), f"{len(vs)} صوت في حسابك: " + '، '.join((v.get('name') or '').split()[0] for v in vs[:12]))
@@ -101,6 +118,14 @@ def run():
             shutil.copy(tmp, SAMPLE); res['sample'] = 'data/eleven_test.mp3'
     except Exception as e:
         step('تسجيل جملة تجريبية', False, str(e))
+        pre = next((v for v in vs if v.get('category') == 'premade' and v.get('voice_id') != vid), None)
+        if pre:
+            try:
+                ai.tts_eleven('اختبار.', tmp, pre['voice_id'], 1.0)
+                step('تجربة بصوت جاهز من ElevenLabs', True, f"صوت {pre.get('name', '')} اشتغل، يعني المشكلة في الصوت {vname} بس، مو في الحساب")
+                res['voice_hint'] = pre.get('voice_id')
+            except Exception as e2:
+                step('تجربة بصوت جاهز من ElevenLabs', False, f"حتى صوت {pre.get('name', '')} ما اشتغل، يعني المشكلة في الحساب أو المفتاح: {e2}")
         res['ok'] = False
         return finish('ElevenLabs رفض التسجيل: ' + str(e)[:120])
 
