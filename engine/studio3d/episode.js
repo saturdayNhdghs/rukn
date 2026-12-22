@@ -154,7 +154,7 @@ function layout(shot, f) {
     let move = walking ? (A.pose === 'run' ? 'run' : A.arms === 'sneak' ? 'sneak' : 'walk') : floor ? (actors[A.id].robe ? 'kneel' : 'sitfloor') : sit ? (talk ? 'sittalk' : 'sit') : talk ? (am && !['crossarms', 'scared', 'cry'].includes(am) ? am : emo[2]) : (am || emo[1]);
     if (A.pose === 'run' && !walking) move = 'idle';
     // the director's act for this moment: a gesture lasts ~3 s, a held posture (arms crossed, hands on hips...) until the next act
-    if (A.act && !walking && !floor) {
+    if (A.act && !walking && !floor && !['walk', 'run'].includes(A.act)) {   // walking comes from x moving, never on the spot
       const act = A.act, held = HELD.has(act), fresh = f - A._actF < 95;
       if (sit) move = act === 'talk' || act === 'sittalk' ? (talk ? 'sittalk' : 'sit') : act === 'holdup' || act === 'sitholdup' ? 'sitholdup' : move;
       else if (act === 'talk' || act === 'idle') move = talk ? (am && !['crossarms', 'scared', 'cry'].includes(am) ? am : emo[2]) : emo[1];

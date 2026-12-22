@@ -273,7 +273,7 @@ def build_plan(r, tr, by_id, pool):
                 rid = rid_of(a.get('id')) if isinstance(a, dict) else None
                 if not rid or rid not in xs: continue
                 C = {'at': at, 'id': rid}
-                if a.get('act') in ACTS and (rid not in seated or a['act'] in SIT_OK): C['act'] = a['act']
+                if a.get('act') in ACTS and a['act'] not in ('walk', 'run') and (rid not in seated or a['act'] in SIT_OK): C['act'] = a['act']
                 if a.get('expr') in EXPRS: C['expr'] = a['expr']
                 if a.get('facing') in ('left', 'right'): C['facing'] = a['facing']
                 x = a.get('x')
@@ -285,6 +285,7 @@ def build_plan(r, tr, by_id, pool):
                         x1 = min(0.9, max(0.1, hit + (0.16 if x1 >= hit else -0.16)))
                     if abs(x1 - xs[rid]) > 0.05:
                         C['x'] = [xs[rid], x1]; C['move'] = [at, min(1.0, at + (2.2 if a.get('act') != 'run' else 1.2) / span)]; xs[rid] = x1
+                        if a.get('act') == 'run': C['pose'] = 'run'
                 if a.get('exit') in ('left', 'right'):
                     C['x'] = [xs[rid], -0.4 if a['exit'] == 'left' else 1.4]; C['move'] = [at, min(1.0, at + 1.8 / span)]
                 if len(C) > 2: sc['changes'].append(C)
