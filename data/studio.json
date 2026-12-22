@@ -6589,18 +6589,83 @@
    "tags": [
     "مزرعة"
    ],
-   "colors": [],
+   "colors": [
+    {
+     "c": "#6fae3a",
+     "n": "العشب الأخضر في الأرض"
+    },
+    {
+     "c": "#6b5a4c",
+     "n": "جدران الحظيرة الخشبية"
+    },
+    {
+     "c": "#4a4540",
+     "n": "سقف الحظيرة"
+    },
+    {
+     "c": "#a2482a",
+     "n": "أبواب الحظيرة الحمراء"
+    },
+    {
+     "c": "#9db4c8",
+     "n": "المقطورة الزرقاء"
+    },
+    {
+     "c": "#2f5a32",
+     "n": "أشجار الصنوبر"
+    },
+    {
+     "c": "#d9dde0",
+     "n": "السماء الغائمة"
+    }
+   ],
    "files": [
     {
      "name": "ref.jpg",
      "path": "studio/place/lib-pl-farm/ref.jpg",
      "size": 849253
+    },
+    {
+     "name": "model.glb",
+     "path": "studio/place/lib-pl-farm/model.glb",
+     "size": 4311440,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/place/lib-pl-farm/thumb.jpg",
+     "size": 43968,
+     "auto": true
+    },
+    {
+     "name": "preview_tall.jpg",
+     "path": "studio/place/lib-pl-farm/preview_tall.jpg",
+     "size": 182411,
+     "auto": true
+    },
+    {
+     "name": "preview_wide.jpg",
+     "path": "studio/place/lib-pl-farm/preview_wide.jpg",
+     "size": 213124,
+     "auto": true
+    },
+    {
+     "name": "backdrop.jpg",
+     "path": "studio/place/lib-pl-farm/backdrop.jpg",
+     "size": 407787,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/place/lib-pl-farm/spec.json",
+     "size": 7493,
+     "auto": true
     }
    ],
    "created": "2026-12-22T16:20:50Z",
-   "updated": "2026-12-22T16:26:37Z",
+   "updated": "2026-12-22T16:26:58Z",
    "library": "starter",
-   "status": "building",
+   "status": "ready",
    "source_wanted": "web",
    "error": "",
    "source": {
@@ -6609,7 +6674,13 @@
     "license": "CC BY 2.0",
     "page": "https://commons.wikimedia.org/wiki/File:Barn_at_Philip_Foster_Farm.jpg",
     "from": "Wikimedia Commons"
-   }
+   },
+   "spec_path": "studio/place/lib-pl-farm/spec.json",
+   "thumb": "studio/place/lib-pl-farm/thumb.jpg",
+   "built": "2026-12-22T16:26:58Z",
+   "engine": "studio3d",
+   "mode": "quick",
+   "pro_notes": []
   }
  ],
  "names": {
