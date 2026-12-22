@@ -1,67 +1,6 @@
 {
  "items": [
   {
-   "id": "ssh1z1q32",
-   "kind": "char",
-   "tags": [],
-   "colors": [
-    {
-     "c": "#7A4E32",
-     "n": "البشرة"
-    },
-    {
-     "c": "#2A221C",
-     "n": "الشعر"
-    },
-    {
-     "c": "#D8C2A6",
-     "n": "فوق"
-    },
-    {
-     "c": "#2C2825",
-     "n": "تحت"
-    },
-    {
-     "c": "#EBE1D7",
-     "n": "الجزمة"
-    }
-   ],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/char/ssh1z1q32/model.glb",
-     "size": 3513162,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/char/ssh1z1q32/sheet.jpg",
-     "size": 187776,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/char/ssh1z1q32/thumb.jpg",
-     "size": 32310,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/char/ssh1z1q32/spec.json",
-     "size": 1158,
-     "auto": true
-    }
-   ],
-   "name": "بادر",
-   "status": "ready",
-   "error": "",
-   "spec_path": "studio/char/ssh1z1q32/spec.json",
-   "thumb": "studio/char/ssh1z1q32/thumb.jpg",
-   "engine": "editor",
-   "updated": "2026-12-22T15:16:45.369Z",
-   "created": "2026-12-22T14:18:42.857Z"
-  },
-  {
    "id": "sum6rd8e5",
    "kind": "prop",
    "name": "صقر",
@@ -242,6 +181,67 @@
     "ضخّمت الرأس قليلاً، وجعلت الذيل أسمك وينحني للأعلى، وأطلت الشورت إلى قرب الركبة، وكبّرت الطبعة اللهبية.",
     "عدّلت الذيل ليتدلى للأسفل بدل أن يمتد أفقياً، وصغّرت وسادتي الخدين، وأطلت الشورت، وزدت طول الساقين والذراعين قليلاً"
    ]
+  },
+  {
+   "id": "ssh1z1q32",
+   "kind": "char",
+   "tags": [],
+   "colors": [
+    {
+     "c": "#7A4E32",
+     "n": "البشرة"
+    },
+    {
+     "c": "#2A221C",
+     "n": "الشعر"
+    },
+    {
+     "c": "#D8C2A6",
+     "n": "فوق"
+    },
+    {
+     "c": "#2C2825",
+     "n": "تحت"
+    },
+    {
+     "c": "#EBE1D7",
+     "n": "الجزمة"
+    }
+   ],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/char/ssh1z1q32/model.glb",
+     "size": 3513150,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/char/ssh1z1q32/sheet.jpg",
+     "size": 187776,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/char/ssh1z1q32/thumb.jpg",
+     "size": 32310,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/char/ssh1z1q32/spec.json",
+     "size": 1170,
+     "auto": true
+    }
+   ],
+   "name": "بلاك محمود",
+   "status": "ready",
+   "error": "",
+   "spec_path": "studio/char/ssh1z1q32/spec.json",
+   "thumb": "studio/char/ssh1z1q32/thumb.jpg",
+   "engine": "editor",
+   "updated": "2026-12-22T15:26:49.256Z",
+   "created": "2026-12-22T14:18:42.857Z"
   }
  ]
 }
