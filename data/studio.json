@@ -9437,6 +9437,25 @@
    "engine": "studio3d",
    "mode": "quick",
    "pro_notes": []
+  },
+  {
+   "id": "lib-auto-mirror",
+   "kind": "prop",
+   "name": "مرآة",
+   "desc": "Mirror. ليلة عرس مشعل، والكل ينتظر الكيكة. مشعل وقف قدام المرايا وقال: الفخامة أسلوب حياة… وين الكيكة؟",
+   "tags": [
+    "Mirror",
+    "مرآة",
+    "تلقائي"
+   ],
+   "colors": [],
+   "files": [],
+   "status": "queued",
+   "source_wanted": "web",
+   "q": "Mirror",
+   "created": "2026-12-22T23:22:47Z",
+   "updated": "2026-12-22T23:22:47Z",
+   "library": "auto"
   }
  ],
  "names": {
