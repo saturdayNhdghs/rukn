@@ -9353,6 +9353,25 @@
    "engine": "studio3d",
    "mode": "quick",
    "pro_notes": []
+  },
+  {
+   "id": "lib-auto-boiling-pots",
+   "kind": "prop",
+   "name": "قدور تغلي",
+   "desc": "boiling pots. بس المطبخ… فاضي! القدور تغلي، والشيف بدر مختفي، وعلى الطاولة ورقة مكتوب فيها: لا تدورون عليه. أم سالم صرخت: خطفوا الولد! ولولوة بكت: أبي الكيكة الحين! وطارق الن",
+   "tags": [
+    "boiling pots",
+    "قدور تغلي",
+    "تلقائي"
+   ],
+   "colors": [],
+   "files": [],
+   "status": "queued",
+   "source_wanted": "web",
+   "q": "boiling pots",
+   "created": "2026-12-22T22:49:56Z",
+   "updated": "2026-12-22T22:49:56Z",
+   "library": "auto"
   }
  ],
  "names": {
