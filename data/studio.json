@@ -1,459 +1,6 @@
 {
  "items": [
   {
-   "id": "sum6rd8e5",
-   "kind": "prop",
-   "name": "صقر",
-   "desc": "صقر محلّق بجناحين مفرودين مرفوعين وريش بني مخطط وذيل طويل.",
-   "tags": [
-    "صقر",
-    "طائر",
-    "جارح",
-    "طيران",
-    "حيوان"
-   ],
-   "colors": [
-    {
-     "c": "#8a6a4e",
-     "n": "الجسم والرأس"
-    },
-    {
-     "c": "#9a7a5a",
-     "n": "الجناحان"
-    },
-    {
-     "c": "#4a3526",
-     "n": "خطوط الريش الداكنة"
-    },
-    {
-     "c": "#dcc7a4",
-     "n": "البطن"
-    },
-    {
-     "c": "#2b2b2b",
-     "n": "المنقار"
-    },
-    {
-     "c": "#e8c53a",
-     "n": "القدمان والعينان"
-    }
-   ],
-   "files": [
-    {
-     "name": "ref.jpg",
-     "path": "studio/prop/sum6rd8e5/ref.jpg",
-     "size": 26639
-    },
-    {
-     "name": "model.glb",
-     "path": "studio/prop/sum6rd8e5/model.glb",
-     "size": 894796,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/prop/sum6rd8e5/sheet.jpg",
-     "size": 71909,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/prop/sum6rd8e5/thumb.jpg",
-     "size": 31147,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/prop/sum6rd8e5/spec.json",
-     "size": 6342,
-     "auto": true
-    }
-   ],
-   "status": "ready",
-   "source_wanted": "web",
-   "pro": false,
-   "updated": "2026-12-22T15:20:44Z",
-   "created": "2026-12-22T15:18:20.857Z",
-   "error": "",
-   "source": {
-    "title": "Low-flying harrier",
-    "creator": "wolfpix",
-    "license": "BY-ND 2.0",
-    "page": "https://www.flickr.com/photos/71962092@N00/2357007890",
-    "from": "Openverse"
-   },
-   "spec_path": "studio/prop/sum6rd8e5/spec.json",
-   "thumb": "studio/prop/sum6rd8e5/thumb.jpg",
-   "built": "2026-12-22T15:20:44Z",
-   "engine": "studio3d",
-   "mode": "quick",
-   "pro_notes": []
-  },
-  {
-   "id": "lib-face-neutral",
-   "kind": "face",
-   "name": "عادي",
-   "expr": "neutral",
-   "desc": "تعبير: عادي",
-   "tags": [
-    "تعبير"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "thumb.jpg",
-     "path": "studio/face/lib-face-neutral/thumb.jpg",
-     "size": 25532,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:15:17Z",
-   "updated": "2026-12-22T16:15:17Z",
-   "library": "starter",
-   "status": "ready",
-   "thumb": "studio/face/lib-face-neutral/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:15:20Z"
-  },
-  {
-   "id": "lib-face-happy",
-   "kind": "face",
-   "name": "يضحك",
-   "expr": "happy",
-   "desc": "تعبير: يضحك",
-   "tags": [
-    "تعبير"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "thumb.jpg",
-     "path": "studio/face/lib-face-happy/thumb.jpg",
-     "size": 23322,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:15:20Z",
-   "updated": "2026-12-22T16:15:20Z",
-   "library": "starter",
-   "status": "ready",
-   "thumb": "studio/face/lib-face-happy/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:15:23Z"
-  },
-  {
-   "id": "lib-face-excited",
-   "kind": "face",
-   "name": "متحمس",
-   "expr": "excited",
-   "desc": "تعبير: متحمس",
-   "tags": [
-    "تعبير"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "thumb.jpg",
-     "path": "studio/face/lib-face-excited/thumb.jpg",
-     "size": 26128,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:15:23Z",
-   "updated": "2026-12-22T16:15:23Z",
-   "library": "starter",
-   "status": "ready",
-   "thumb": "studio/face/lib-face-excited/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:15:26Z"
-  },
-  {
-   "id": "lib-face-surprised",
-   "kind": "face",
-   "name": "مستغرب",
-   "expr": "surprised",
-   "desc": "تعبير: مستغرب",
-   "tags": [
-    "تعبير"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "thumb.jpg",
-     "path": "studio/face/lib-face-surprised/thumb.jpg",
-     "size": 24873,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:15:26Z",
-   "updated": "2026-12-22T16:15:26Z",
-   "library": "starter",
-   "status": "ready",
-   "thumb": "studio/face/lib-face-surprised/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:15:29Z"
-  },
-  {
-   "id": "lib-face-angry",
-   "kind": "face",
-   "name": "معصب",
-   "expr": "angry",
-   "desc": "تعبير: معصب",
-   "tags": [
-    "تعبير"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "thumb.jpg",
-     "path": "studio/face/lib-face-angry/thumb.jpg",
-     "size": 26433,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:15:29Z",
-   "updated": "2026-12-22T16:15:29Z",
-   "library": "starter",
-   "status": "ready",
-   "thumb": "studio/face/lib-face-angry/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:15:32Z"
-  },
-  {
-   "id": "lib-face-sad",
-   "kind": "face",
-   "name": "حزين",
-   "expr": "sad",
-   "desc": "تعبير: حزين",
-   "tags": [
-    "تعبير"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "thumb.jpg",
-     "path": "studio/face/lib-face-sad/thumb.jpg",
-     "size": 25393,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:15:32Z",
-   "updated": "2026-12-22T16:15:32Z",
-   "library": "starter",
-   "status": "ready",
-   "thumb": "studio/face/lib-face-sad/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:15:35Z"
-  },
-  {
-   "id": "lib-face-skeptical",
-   "kind": "face",
-   "name": "يشك",
-   "expr": "skeptical",
-   "desc": "تعبير: يشك",
-   "tags": [
-    "تعبير"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "thumb.jpg",
-     "path": "studio/face/lib-face-skeptical/thumb.jpg",
-     "size": 24470,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:15:35Z",
-   "updated": "2026-12-22T16:15:35Z",
-   "library": "starter",
-   "status": "ready",
-   "thumb": "studio/face/lib-face-skeptical/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:15:38Z"
-  },
-  {
-   "id": "lib-face-shocked",
-   "kind": "face",
-   "name": "مصدوم",
-   "expr": "shocked",
-   "desc": "تعبير: مصدوم",
-   "tags": [
-    "تعبير"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "thumb.jpg",
-     "path": "studio/face/lib-face-shocked/thumb.jpg",
-     "size": 24902,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:15:38Z",
-   "updated": "2026-12-22T16:15:38Z",
-   "library": "starter",
-   "status": "ready",
-   "thumb": "studio/face/lib-face-shocked/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:15:41Z"
-  },
-  {
-   "id": "lib-face-smirk",
-   "kind": "face",
-   "name": "خبيث",
-   "expr": "smirk",
-   "desc": "تعبير: خبيث",
-   "tags": [
-    "تعبير"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "thumb.jpg",
-     "path": "studio/face/lib-face-smirk/thumb.jpg",
-     "size": 25068,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:15:41Z",
-   "updated": "2026-12-22T16:15:41Z",
-   "library": "starter",
-   "status": "ready",
-   "thumb": "studio/face/lib-face-smirk/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:15:44Z"
-  },
-  {
-   "id": "lib-face-bored",
-   "kind": "face",
-   "name": "ملّان",
-   "expr": "bored",
-   "desc": "تعبير: ملّان",
-   "tags": [
-    "تعبير"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "thumb.jpg",
-     "path": "studio/face/lib-face-bored/thumb.jpg",
-     "size": 24236,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:15:44Z",
-   "updated": "2026-12-22T16:15:44Z",
-   "library": "starter",
-   "status": "ready",
-   "thumb": "studio/face/lib-face-bored/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:15:48Z"
-  },
-  {
-   "id": "lib-face-cry",
-   "kind": "face",
-   "name": "يبكي",
-   "expr": "cry",
-   "desc": "تعبير: يبكي",
-   "tags": [
-    "تعبير"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "thumb.jpg",
-     "path": "studio/face/lib-face-cry/thumb.jpg",
-     "size": 24274,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:15:48Z",
-   "updated": "2026-12-22T16:15:48Z",
-   "library": "starter",
-   "status": "ready",
-   "thumb": "studio/face/lib-face-cry/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:15:51Z"
-  },
-  {
-   "id": "lib-face-scared",
-   "kind": "face",
-   "name": "خايف",
-   "expr": "scared",
-   "desc": "تعبير: خايف",
-   "tags": [
-    "تعبير"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "thumb.jpg",
-     "path": "studio/face/lib-face-scared/thumb.jpg",
-     "size": 24610,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:15:51Z",
-   "updated": "2026-12-22T16:15:51Z",
-   "library": "starter",
-   "status": "ready",
-   "thumb": "studio/face/lib-face-scared/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:15:54Z"
-  },
-  {
-   "id": "lib-face-love",
-   "kind": "face",
-   "name": "مغرم",
-   "expr": "love",
-   "desc": "تعبير: مغرم",
-   "tags": [
-    "تعبير"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "thumb.jpg",
-     "path": "studio/face/lib-face-love/thumb.jpg",
-     "size": 25094,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:15:54Z",
-   "updated": "2026-12-22T16:15:54Z",
-   "library": "starter",
-   "status": "ready",
-   "thumb": "studio/face/lib-face-love/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:15:57Z"
-  },
-  {
-   "id": "lib-face-wink",
-   "kind": "face",
-   "name": "يغمز",
-   "expr": "wink",
-   "desc": "تعبير: يغمز",
-   "tags": [
-    "تعبير"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "thumb.jpg",
-     "path": "studio/face/lib-face-wink/thumb.jpg",
-     "size": 23938,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:15:57Z",
-   "updated": "2026-12-22T16:15:57Z",
-   "library": "starter",
-   "status": "ready",
-   "thumb": "studio/face/lib-face-wink/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:16:00Z"
-  },
-  {
    "id": "lib-face-sleepy",
    "kind": "face",
    "name": "نعسان",
@@ -9273,6 +8820,459 @@
     "voice_id": "IKne3meq5aSn9XLyUdCD",
     "voice_name": "Charlie - Deep, Confident, Energetic"
    }
+  },
+  {
+   "id": "sum6rd8e5",
+   "kind": "prop",
+   "name": "صقر",
+   "desc": "صقر محلّق بجناحين مفرودين مرفوعين وريش بني مخطط وذيل طويل.",
+   "tags": [
+    "صقر",
+    "طائر",
+    "جارح",
+    "طيران",
+    "حيوان"
+   ],
+   "colors": [
+    {
+     "c": "#8a6a4e",
+     "n": "الجسم والرأس"
+    },
+    {
+     "c": "#9a7a5a",
+     "n": "الجناحان"
+    },
+    {
+     "c": "#4a3526",
+     "n": "خطوط الريش الداكنة"
+    },
+    {
+     "c": "#dcc7a4",
+     "n": "البطن"
+    },
+    {
+     "c": "#2b2b2b",
+     "n": "المنقار"
+    },
+    {
+     "c": "#e8c53a",
+     "n": "القدمان والعينان"
+    }
+   ],
+   "files": [
+    {
+     "name": "ref.jpg",
+     "path": "studio/prop/sum6rd8e5/ref.jpg",
+     "size": 26639
+    },
+    {
+     "name": "model.glb",
+     "path": "studio/prop/sum6rd8e5/model.glb",
+     "size": 894796,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/sum6rd8e5/sheet.jpg",
+     "size": 71909,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/sum6rd8e5/thumb.jpg",
+     "size": 31147,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/sum6rd8e5/spec.json",
+     "size": 6342,
+     "auto": true
+    }
+   ],
+   "status": "ready",
+   "source_wanted": "web",
+   "pro": false,
+   "updated": "2026-12-22T20:54:54Z",
+   "created": "2026-12-22T15:18:20.857Z",
+   "error": "",
+   "source": {
+    "title": "Low-flying harrier",
+    "creator": "wolfpix",
+    "license": "BY-ND 2.0",
+    "page": "https://www.flickr.com/photos/71962092@N00/2357007890",
+    "from": "Openverse"
+   },
+   "spec_path": "studio/prop/sum6rd8e5/spec.json",
+   "thumb": "studio/prop/sum6rd8e5/thumb.jpg",
+   "built": "2026-12-22T15:20:44Z",
+   "engine": "studio3d",
+   "mode": "quick",
+   "pro_notes": []
+  },
+  {
+   "id": "lib-face-neutral",
+   "kind": "face",
+   "name": "عادي",
+   "expr": "neutral",
+   "desc": "تعبير: عادي",
+   "tags": [
+    "تعبير"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "thumb.jpg",
+     "path": "studio/face/lib-face-neutral/thumb.jpg",
+     "size": 25532,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:15:17Z",
+   "updated": "2026-12-22T20:54:59Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/face/lib-face-neutral/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:15:20Z"
+  },
+  {
+   "id": "lib-face-happy",
+   "kind": "face",
+   "name": "يضحك",
+   "expr": "happy",
+   "desc": "تعبير: يضحك",
+   "tags": [
+    "تعبير"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "thumb.jpg",
+     "path": "studio/face/lib-face-happy/thumb.jpg",
+     "size": 23322,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:15:20Z",
+   "updated": "2026-12-22T20:55:03Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/face/lib-face-happy/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:15:23Z"
+  },
+  {
+   "id": "lib-face-excited",
+   "kind": "face",
+   "name": "متحمس",
+   "expr": "excited",
+   "desc": "تعبير: متحمس",
+   "tags": [
+    "تعبير"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "thumb.jpg",
+     "path": "studio/face/lib-face-excited/thumb.jpg",
+     "size": 26128,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:15:23Z",
+   "updated": "2026-12-22T20:55:08Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/face/lib-face-excited/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:15:26Z"
+  },
+  {
+   "id": "lib-face-surprised",
+   "kind": "face",
+   "name": "مستغرب",
+   "expr": "surprised",
+   "desc": "تعبير: مستغرب",
+   "tags": [
+    "تعبير"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "thumb.jpg",
+     "path": "studio/face/lib-face-surprised/thumb.jpg",
+     "size": 24873,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:15:26Z",
+   "updated": "2026-12-22T20:55:13Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/face/lib-face-surprised/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:15:29Z"
+  },
+  {
+   "id": "lib-face-angry",
+   "kind": "face",
+   "name": "معصب",
+   "expr": "angry",
+   "desc": "تعبير: معصب",
+   "tags": [
+    "تعبير"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "thumb.jpg",
+     "path": "studio/face/lib-face-angry/thumb.jpg",
+     "size": 26433,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:15:29Z",
+   "updated": "2026-12-22T20:55:18Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/face/lib-face-angry/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:15:32Z"
+  },
+  {
+   "id": "lib-face-sad",
+   "kind": "face",
+   "name": "حزين",
+   "expr": "sad",
+   "desc": "تعبير: حزين",
+   "tags": [
+    "تعبير"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "thumb.jpg",
+     "path": "studio/face/lib-face-sad/thumb.jpg",
+     "size": 25393,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:15:32Z",
+   "updated": "2026-12-22T20:55:23Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/face/lib-face-sad/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:15:35Z"
+  },
+  {
+   "id": "lib-face-skeptical",
+   "kind": "face",
+   "name": "يشك",
+   "expr": "skeptical",
+   "desc": "تعبير: يشك",
+   "tags": [
+    "تعبير"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "thumb.jpg",
+     "path": "studio/face/lib-face-skeptical/thumb.jpg",
+     "size": 24470,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:15:35Z",
+   "updated": "2026-12-22T20:55:28Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/face/lib-face-skeptical/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:15:38Z"
+  },
+  {
+   "id": "lib-face-shocked",
+   "kind": "face",
+   "name": "مصدوم",
+   "expr": "shocked",
+   "desc": "تعبير: مصدوم",
+   "tags": [
+    "تعبير"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "thumb.jpg",
+     "path": "studio/face/lib-face-shocked/thumb.jpg",
+     "size": 24902,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:15:38Z",
+   "updated": "2026-12-22T20:55:33Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/face/lib-face-shocked/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:15:41Z"
+  },
+  {
+   "id": "lib-face-smirk",
+   "kind": "face",
+   "name": "خبيث",
+   "expr": "smirk",
+   "desc": "تعبير: خبيث",
+   "tags": [
+    "تعبير"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "thumb.jpg",
+     "path": "studio/face/lib-face-smirk/thumb.jpg",
+     "size": 25068,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:15:41Z",
+   "updated": "2026-12-22T20:55:38Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/face/lib-face-smirk/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:15:44Z"
+  },
+  {
+   "id": "lib-face-bored",
+   "kind": "face",
+   "name": "ملّان",
+   "expr": "bored",
+   "desc": "تعبير: ملّان",
+   "tags": [
+    "تعبير"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "thumb.jpg",
+     "path": "studio/face/lib-face-bored/thumb.jpg",
+     "size": 24236,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:15:44Z",
+   "updated": "2026-12-22T20:55:43Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/face/lib-face-bored/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:15:48Z"
+  },
+  {
+   "id": "lib-face-cry",
+   "kind": "face",
+   "name": "يبكي",
+   "expr": "cry",
+   "desc": "تعبير: يبكي",
+   "tags": [
+    "تعبير"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "thumb.jpg",
+     "path": "studio/face/lib-face-cry/thumb.jpg",
+     "size": 24274,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:15:48Z",
+   "updated": "2026-12-22T20:55:48Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/face/lib-face-cry/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:15:51Z"
+  },
+  {
+   "id": "lib-face-scared",
+   "kind": "face",
+   "name": "خايف",
+   "expr": "scared",
+   "desc": "تعبير: خايف",
+   "tags": [
+    "تعبير"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "thumb.jpg",
+     "path": "studio/face/lib-face-scared/thumb.jpg",
+     "size": 24610,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:15:51Z",
+   "updated": "2026-12-22T20:55:53Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/face/lib-face-scared/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:15:54Z"
+  },
+  {
+   "id": "lib-face-love",
+   "kind": "face",
+   "name": "مغرم",
+   "expr": "love",
+   "desc": "تعبير: مغرم",
+   "tags": [
+    "تعبير"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "thumb.jpg",
+     "path": "studio/face/lib-face-love/thumb.jpg",
+     "size": 25094,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:15:54Z",
+   "updated": "2026-12-22T20:55:57Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/face/lib-face-love/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:15:57Z"
+  },
+  {
+   "id": "lib-face-wink",
+   "kind": "face",
+   "name": "يغمز",
+   "expr": "wink",
+   "desc": "تعبير: يغمز",
+   "tags": [
+    "تعبير"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "thumb.jpg",
+     "path": "studio/face/lib-face-wink/thumb.jpg",
+     "size": 23938,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:15:57Z",
+   "updated": "2026-12-22T20:56:03Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/face/lib-face-wink/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:16:00Z"
   }
  ],
  "names": {
