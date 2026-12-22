@@ -90,73 +90,6 @@
    "pro_notes": []
   },
   {
-   "id": "lib-mabrouk",
-   "kind": "char",
-   "name": "مبروك",
-   "desc": "عملاق طيب بقبعة قش وبنطلون جينز",
-   "tags": [
-    "عملاق",
-    "فينيل",
-    "مزارع"
-   ],
-   "bio": {
-    "age": "عمره ما أحد يعرفه",
-    "type": "طيب",
-    "personality": "هادي، كريم، يساعد بدون ما أحد يطلب",
-    "story": "مبروك حارس المزرعة الكبير. يزرع، ويسقي، ويصلّح كل شي خربان، وما يقول إلا كلمتين بالسنة.",
-    "catchphrase": "إن شاء الله خير",
-    "likes": "الزرع، الشاي العصر",
-    "fears": "الجفاف",
-    "hooks": [
-     "ينقذ المزرعة من عاصفة",
-     "يحاول يعلّم بدر يزرع طماط"
-    ]
-   },
-   "voice": {
-    "gender": "m",
-    "age": "middle",
-    "tone": "deep gentle slow warm",
-    "pitch": -3,
-    "speed": 0.85,
-    "line": "أنا مبروك. إن شاء الله خير"
-   },
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/char/lib-mabrouk/model.glb",
-     "size": 3259176,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/char/lib-mabrouk/sheet.jpg",
-     "size": 191273,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/char/lib-mabrouk/thumb.jpg",
-     "size": 38127,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/char/lib-mabrouk/spec.json",
-     "size": 1746,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:14:01Z",
-   "updated": "2026-12-22T16:14:01Z",
-   "library": "starter",
-   "spec_path": "studio/char/lib-mabrouk/spec.json",
-   "status": "ready",
-   "thumb": "studio/char/lib-mabrouk/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:14:06Z"
-  },
-  {
    "id": "lib-dabdoub",
    "kind": "char",
    "name": "دبدوب",
@@ -9137,6 +9070,81 @@
    "thumb": "studio/char/lib-nammour/thumb.jpg",
    "engine": "library",
    "built": "2026-12-22T16:14:01Z"
+  },
+  {
+   "id": "lib-mabrouk",
+   "kind": "char",
+   "name": "مبروك",
+   "desc": "عملاق طيب بقبعة قش وبنطلون جينز",
+   "tags": [
+    "عملاق",
+    "فينيل",
+    "مزارع"
+   ],
+   "bio": {
+    "age": "عمره ما أحد يعرفه",
+    "type": "طيب",
+    "personality": "هادي، كريم، يساعد بدون ما أحد يطلب",
+    "story": "مبروك حارس المزرعة الكبير. يزرع، ويسقي، ويصلّح كل شي خربان، وما يقول إلا كلمتين بالسنة.",
+    "catchphrase": "إن شاء الله خير",
+    "likes": "الزرع، الشاي العصر",
+    "fears": "الجفاف",
+    "hooks": [
+     "ينقذ المزرعة من عاصفة",
+     "يحاول يعلّم بدر يزرع طماط"
+    ]
+   },
+   "voice": {
+    "gender": "m",
+    "age": "middle",
+    "tone": "deep gentle slow warm",
+    "pitch": -3,
+    "speed": 0.85,
+    "line": "أنا مبروك. إن شاء الله خير",
+    "voice_id": "nPczCjzI2devNBz1zQrb",
+    "voice_name": "Brian - Deep, Resonant and Comforting"
+   },
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/char/lib-mabrouk/model.glb",
+     "size": 3259176,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/char/lib-mabrouk/sheet.jpg",
+     "size": 191273,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/char/lib-mabrouk/thumb.jpg",
+     "size": 38127,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/char/lib-mabrouk/spec.json",
+     "size": 1746,
+     "auto": true
+    },
+    {
+     "name": "voice.mp3",
+     "path": "studio/char/lib-mabrouk/voice.mp3",
+     "size": 55213,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:14:01Z",
+   "updated": "2026-12-22T20:51:36Z",
+   "library": "starter",
+   "spec_path": "studio/char/lib-mabrouk/spec.json",
+   "status": "ready",
+   "thumb": "studio/char/lib-mabrouk/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:14:06Z"
   }
  ],
  "names": {
