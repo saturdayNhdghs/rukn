@@ -736,7 +736,7 @@ def _run():
         elif action == 'alert': alert()
         elif action == 'studio_build':
             from . import studio
-            studio.build_queued() if (arg == 'queued' or not eid) else studio.build(eid)
+            studio.build_queued() if (arg == 'queued' or not eid) else studio.build(eid, pro=True if arg == 'pro' else (False if arg == 'quick' else None))
         elif action == 'studio_fetch':
             from . import studio
             studio.fetch(eid)

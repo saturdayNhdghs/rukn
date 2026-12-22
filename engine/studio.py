@@ -21,9 +21,10 @@ KIND_AR = {'char': 'شخصية', 'outfit': 'ملابس', 'place': 'مكان', 'p
 OPT = {
     'eyes': ['round', 'big', 'sleepy', 'narrow'], 'brows': ['thick', 'thin', 'none'], 'nose': ['button', 'small', 'long', 'none'],
     'hair': ['curls', 'twists', 'short', 'afro', 'long', 'ponytail', 'bun', 'spiky', 'bald'],
-    'top': ['tee', 'shirt', 'hoodie', 'jacket', 'tank', 'thobe', 'abaya', 'dress'], 'print': ['none', 'xo', 'stripes', 'star', 'number', 'heart'],
+    'top': ['tee', 'shirt', 'hoodie', 'jacket', 'tank', 'thobe', 'abaya', 'dress'], 'print': ['none', 'xo', 'stripes', 'star', 'number', 'heart', 'flames', 'custom'],
     'sleeves': ['short', 'long'], 'bottom': ['joggers', 'jeans', 'shorts', 'skirt', 'none'], 'shoes': ['sneakers', 'boots', 'sandals', 'barefoot'],
     'headwear': ['none', 'cap', 'beanie', 'ghutra', 'turban', 'hijab', 'crown', 'bandana'], 'beard': ['none', 'short', 'full'],
+    'species': ['human', 'cat', 'dog', 'bear', 'rabbit', 'fox', 'mouse', 'monkey', 'lion'], 'glasses': ['none', 'round', 'sun'],
 }
 SHAPES = 'box, rbox (rounded box, "round" 0-0.5), cylinder (size [radiusTop, radiusBottom, height]), cone ([radius, height]), sphere ([r]), ' \
          'ellipsoid ([rx, ry, rz]), torus ([radius, tube], optional "arc" degrees), capsule ([radius, length]), ' \
@@ -31,16 +32,18 @@ SHAPES = 'box, rbox (rounded box, "round" 0-0.5), cylinder (size [radiusTop, rad
 TEXTURES = 'wood, stone, brick, fabric, stripes, metal, fur, leaves'
 
 SPEC_DOC = f"""Character settings (JSON):
-{{"body": {{"height": metres 0.9-1.95 (child 1.0-1.35, teen 1.4-1.65, adult 1.65-1.9), "head": 0.85-1.2, "build": 0.8-1.4, "legs": 0.85-1.2, "arms": 0.9-1.1, "belly": 0-1}},
- "skin": "#hex", "ears": 1.0-2.0,
+{{"species": {OPT['species']} (animal characters standing like people: cat, dog… use human otherwise),
+ "animal": {{"muzzle": "#hex light fur round the mouth", "nose": "#hex nose and inner ears", "whiskers": bool, "stripes": bool (tabby stripes on the forehead), "stripe": "#hex"}} (only for animals),
+ "body": {{"height": metres 0.9-1.95 (child 1.0-1.35, teen 1.4-1.65, adult 1.65-1.9), "head": 0.85-1.2, "build": 0.8-1.4, "legs": 0.85-1.2, "arms": 0.9-1.1, "belly": 0-1}},
+ "skin": "#hex (for animals: the fur colour)", "ears": 1.0-2.0,
  "face": {{"eyes": {OPT['eyes']}, "eye": "#hex iris", "brows": {OPT['brows']}, "nose": {OPT['nose']}, "lashes": bool, "blush": bool, "freckles": bool}},
- "hair": {{"style": {OPT['hair']}, "color": "#hex", "fade": bool (short faded sides)}},
+ "hair": {{"style": {OPT['hair']}, "color": "#hex", "fade": bool (short faded sides)}} (animals: spiky fur on the head = spiky, a mane = afro, plain = bald),
  "top": {{"type": {OPT['top']}, "color": "#hex", "color2": "#hex (print/stripes/trim)", "print": {OPT['print']}, "sleeves": {OPT['sleeves']}}},
  "bottom": {{"type": {OPT['bottom']} (none = under a thobe/abaya/dress), "color": "#hex", "cuffs": bool}},
  "socks": {{"color": "#hex", "stripe": "#hex or empty"}},
  "shoes": {{"type": {OPT['shoes']}, "color": "#hex", "trim": "#hex", "sole": "#hex"}},
  "headwear": {{"type": {OPT['headwear']}, "color": "#hex (ghutra: white = plain, red = shemagh)", "color2": "#hex (agal, cap peak, beanie fold)"}},
- "extras": {{"chain": bool, "glasses": bool, "beard": {OPT['beard']}, "mustache": bool, "watch": bool, "backpack": bool, "earring": bool}}}}"""
+ "extras": {{"chain": bool, "glasses": {OPT['glasses']} (sun = dark sunglasses), "glassesColor": "#hex frame", "beard": {OPT['beard']}, "mustache": bool, "watch": bool, "backpack": bool, "earring": bool}}}}"""
 
 COMMON = """Answer with JSON only. Also give: "name" (short Arabic name if none is given), "desc" (one Arabic sentence describing it),
 "tags" (3-6 short Arabic tags), "colors" (up to 8 items {"c": "#hex", "n": "Arabic: where this colour is"}).
@@ -49,7 +52,9 @@ If the request is a famous copyrighted character or a real public figure, answer
 
 CHAR_SYS = f"""You are the modeller of a cartoon studio. You turn a character design (a character sheet, a drawing, a toy or a
 description) into settings for our cartoon 3D character builder, matching the design as closely as the options allow:
-skin tone, hair style and colour, every clothing colour, prints, shoes, accessories and proportions (big head = child).
+species (an animal character stays that animal), skin or fur tone, hair or fur style and colour, every clothing colour, prints, shoes
+(bare paws = barefoot), accessories and proportions (big head = child). A brand logo on clothes becomes the closest plain print
+(flames for flame lettering, otherwise none); never write the brand.
 {SPEC_DOC}
 Return {{"spec": {{...all keys above...}}, "name", "desc", "tags", "colors"}}.
 {COMMON}"""
@@ -69,6 +74,41 @@ Cylinders, cones and capsules stand along y before "rot". Use 8-45 parts; mirror
 make it recognisable (eyes, handles, rims, legs, lids, buttons, labels as plain panels). Animals: body, neck, head, eyes, ears, legs,
 feet, tail, in natural standing pose.
 Return {{"height": real height in metres, "parts": [...], "name", "desc", "tags", "colors"}}.
+{COMMON}"""
+
+NODES = ['root', 'hips', 'spine', 'neck', 'head', 'shoulderL', 'shoulderR', 'elbowL', 'elbowR', 'wristL', 'wristR', 'hipL', 'hipR', 'kneeL', 'kneeR', 'footL', 'footR']
+HIDEABLE = ['hair', 'ear', 'nose', 'whisker', 'tail', 'tailtip', 'print', 'beard', 'lens', 'cap', 'beanie', 'ghutra', 'hijab', 'crown', 'hood', 'backpack', 'chain', 'shoe', 'sock', 'paw', 'sleeve', 'skirt', 'waist']
+SHAPE_DOC = 'type circle {"c": [x, y], "r"} | ellipse {"c", "rx", "ry", "rot"} | line {"pts": [[x, y], ...], "w" 0.005-0.05} | poly {"pts"}; each with "color" and optional "fill": false'
+PRO_CHAR_SYS = f"""You are the art director and modeller of a cartoon studio, polishing one character by eye, round after round.
+The first picture(s) are the owner's design. The LAST picture is our current 3D model of it: four views on top (front, three-quarter,
+side, back) and six faces below. Make the model match the design much better: silhouette, proportions, head size, colours, hair or fur
+shape, face, clothes details, accessories, front and back.
+{SPEC_DOC}
+Extra keys for custom work (use them freely for anything the options above cannot make):
+"addons": [{{"node": one of {NODES}, "shape": one of: {SHAPES}, "size", "pos", "rot", "color", "texture": optional {TEXTURES},
+  "name": optional, "parent": optional name of an earlier addon (then pos/rot/size are relative to it)}}]
+  Shapes fixed to a joint. On "head" the unit is the head radius: head centre is [0,0,0], top of the head y = 1, the face front z = 1,
+  the sides x = ±1 (character faces +z; its left is +x). On every other joint the unit is metres from that joint (positions below).
+  Good for: exact hair spikes, locks, quiffs, fur tufts, cheek fluff, horns, hats, masks, jewellery, belts, buckles, pockets, collars,
+  gloves, bags, buttons, patches, plain logo shapes, tails, wings, etc. Up to 60 addons.
+"hide": base parts to remove when an addon replaces them: {HIDEABLE}.
+"faceMarks": shapes painted on the head skin: {SHAPE_DOC}. Face box: x 0-1 left to right as seen, y 0-1 top to bottom; eyes at y 0.5,
+  x 0.39 and 0.61; mouth at y 0.7; x below 0 or above 1 wraps round the sides (-0.5 and 1.5 = back of the head). For freckles, scars,
+  markings, make-up, tattoos, stripes, spots.
+"top": {{..., "print": "custom", "printShapes": [same shape format, box 0-1 on the chest]}} for a chest graphic the presets lack
+  (shapes only: never letters, words or brand marks).
+The joints (metres, standing, character facing +z) and base part names are given below.
+Return {{"notes": "one short Arabic line: what you changed", "done": true only if it already matches the design closely,
+"spec": {{the FULL settings, including addons, hide and faceMarks}}}}. Keep what is right; fix what is wrong.
+{COMMON}"""
+
+PRO_OBJ_SYS = f"""You are the modeller of a cartoon studio, polishing one object or animal by eye, round after round.
+The first picture(s) show the design (or there is only a description). The LAST picture is our current 3D model from four sides.
+Make it match much better: silhouette, proportions, colours, the details that make it recognisable. Same part format as before:
+{{"name", "shape": one of: {SHAPES}, "size", "pos", "rot", "color", "texture": optional {TEXTURES}, "parent": optional}}.
+Units are metres, y up, front faces +z, ground y = 0. Up to 60 parts.
+Return {{"notes": "one short Arabic line: what you changed", "done": true only if it already matches closely,
+"height": metres, "parts": [the FULL part list]}}.
 {COMMON}"""
 
 PLACE_SYS = f"""You are the set designer of a cartoon studio. From the photo of a place, design a small cartoon 3D set:
@@ -200,10 +240,12 @@ def _settings():
     return s
 
 
-def _ask(system, text, images=(), max_tokens=7000):
+def _ask(system, text, images=(), max_tokens=7000, pro=False):
     if not os.environ.get('ANTHROPIC_API_KEY'):
         raise RuntimeError('الاستوديو يحتاج مفتاح Claude (ANTHROPIC_API_KEY) في أسرار GitHub عشان يقرأ الصور')
-    r = ai.chat(system, text, _settings(), max_tokens=max_tokens, images=list(images), json_mode=True)
+    st = _settings()
+    if pro: st['claude_model'] = st.get('studio_pro_model') or VISION_MODEL
+    r = ai.chat(system, text, st, max_tokens=max_tokens, images=list(images), json_mode=True)
     if isinstance(r, dict) and r.get('refuse'):
         raise RuntimeError(str(r['refuse'])[:200])
     return r
@@ -222,6 +264,11 @@ def clean_char(spec):
     b = s.get('body') or {}; num = lambda v, lo, hi, d: max(lo, min(hi, float(v))) if isinstance(v, (int, float)) else d
     out['body'] = {'height': num(b.get('height'), 0.8, 2.0, 1.25), 'head': num(b.get('head'), 0.8, 1.25, 1.0), 'build': num(b.get('build'), 0.75, 1.45, 1.0),
                    'legs': num(b.get('legs'), 0.8, 1.25, 1.0), 'arms': num(b.get('arms'), 0.85, 1.15, 1.0), 'belly': num(b.get('belly'), 0, 1, 0)}
+    out['species'] = pick(s.get('species'), OPT['species'], 'human')
+    an = s.get('animal') or {}
+    if out['species'] != 'human':
+        out['animal'] = {'muzzle': _hex(an.get('muzzle'), '#F3E3CF'), 'nose': _hex(an.get('nose'), '#E58C9A'), 'whiskers': an.get('whiskers') is not False,
+                         'stripes': bool(an.get('stripes')), 'stripe': _hex(an.get('stripe'), '#8a4b1c')}
     if 'skin' in s: out['skin'] = _hex(s.get('skin'), '#C48A5C')
     if 'ears' in s: out['ears'] = num(s.get('ears'), 0.9, 2.1, 1.4)
     f = s.get('face') or {}
@@ -241,21 +288,54 @@ def clean_char(spec):
     hw = s.get('headwear') or {}
     out['headwear'] = {'type': pick(hw.get('type'), OPT['headwear'], 'none'), 'color': _hex(hw.get('color'), '#ffffff'), 'color2': _hex(hw.get('color2'), '#1a1418')}
     ex = s.get('extras') or {}
-    out['extras'] = {k: bool(ex.get(k)) for k in ('chain', 'glasses', 'mustache', 'watch', 'backpack', 'earring')}
+    out['extras'] = {k: bool(ex.get(k)) for k in ('chain', 'mustache', 'watch', 'backpack', 'earring')}
+    g = ex.get('glasses'); out['extras']['glasses'] = g if g in OPT['glasses'] else ('round' if g is True else 'none')
+    out['extras']['glassesColor'] = _hex(ex.get('glassesColor'), '#C9CCD1')
     out['extras']['beard'] = pick(ex.get('beard'), OPT['beard'], 'none')
     if out['top']['type'] in ('thobe', 'abaya', 'dress'): out['bottom']['type'] = 'none'
+    # custom work from the pro build
+    if s.get('addons') and clean_parts_ok(s['addons']):
+        out['addons'] = [dict(p, node=p['node'] if p.get('node') in NODES else 'spine') for p in clean_parts(s['addons'], 60, keep=('node',))]
+    if s.get('hide'): out['hide'] = [h for h in s['hide'] if h in HIDEABLE]
+    if s.get('faceMarks'): out['faceMarks'] = clean_shapes(s['faceMarks'])
+    if out['top']['print'] == 'custom':
+        shapes = clean_shapes(t.get('printShapes'))
+        if shapes: out['top']['printShapes'] = shapes
+        else: out['top']['print'] = 'none'
+    if s.get('name'): out['name'] = str(s['name'])[:40]
+    return out
+
+
+def clean_shapes(lst, limit=60):
+    out = []
+    num = lambda v: isinstance(v, (int, float))
+    pt = lambda q: isinstance(q, list) and len(q) >= 2 and num(q[0]) and num(q[1])
+    for d in (lst or [])[:limit]:
+        if not isinstance(d, dict) or d.get('type') not in ('circle', 'ellipse', 'line', 'poly'): continue
+        q = {'type': d['type'], 'color': _hex(d.get('color'), '#000000')}
+        if pt(d.get('c')): q['c'] = [round(float(d['c'][0]), 4), round(float(d['c'][1]), 4)]
+        if isinstance(d.get('pts'), list): q['pts'] = [[round(float(p[0]), 4), round(float(p[1]), 4)] for p in d['pts'][:40] if pt(p)]
+        for k in ('r', 'rx', 'ry', 'rot', 'w'):
+            if num(d.get(k)): q[k] = float(d[k])
+        if d.get('fill') is False: q['fill'] = False
+        if d.get('stroke'): q['stroke'] = _hex(d.get('stroke'), q['color'])
+        if ('c' in q) or len(q.get('pts', [])) >= 2: out.append(q)
     return out
 
 
 SHAPE_SET = {'box', 'rbox', 'cylinder', 'cone', 'sphere', 'ellipsoid', 'torus', 'capsule', 'lathe', 'tube'}
 
 
-def clean_parts(parts, limit=60):
+def clean_parts_ok(parts):
+    return any(isinstance(p, dict) and p.get('shape') in SHAPE_SET for p in (parts or []))
+
+
+def clean_parts(parts, limit=60, keep=()):
     out = []
     for p in (parts or [])[:limit]:
         if not isinstance(p, dict) or p.get('shape') not in SHAPE_SET: continue
         q = {'shape': p['shape'], 'color': _hex(p.get('color'), '#999999')}
-        for k in ('name', 'parent', 'texture'):
+        for k in ('name', 'parent', 'texture') + tuple(keep):
             if isinstance(p.get(k), str): q[k] = p[k][:40]
         for k in ('size', 'pos', 'rot', 'scale'):
             v = p.get(k)
@@ -271,6 +351,7 @@ def clean_parts(parts, limit=60):
 
 
 def _meta(item, r):
+    if re.fullmatch(r'[\s0-9a-fA-F_\-]{6,}|(?:img|image|photo|screenshot|pxl|dsc|wa)[\s0-9_\-]*', str(item.get('name') or ''), re.I): item['name'] = ''
     for k in ('name', 'desc'):
         if r.get(k) and not str(item.get(k) or '').strip(): item[k] = str(r[k])[:120]
     if r.get('tags') and not item.get('tags'): item['tags'] = [str(t)[:24] for t in r['tags'][:8]]
@@ -299,8 +380,39 @@ def _holy(item):
         r'(?:نبي|رسول|الرسول|النبي|صحاب|صحابي|ملك من الملائكة|ملاك|جبريل|ميكائيل|عليه السلام|رضي الله)', text))
 
 
-def build(iid, quiet=False):
+def _merge(a, b):
+    """b over a, recursively for dicts; lists and values from b replace"""
+    if not isinstance(a, dict) or not isinstance(b, dict): return b
+    out = dict(a)
+    for k, v in b.items(): out[k] = _merge(a.get(k), v) if isinstance(v, dict) and isinstance(a.get(k), dict) else v
+    return out
+
+
+def refine(kind, spec, pics, item, tmp, rounds=3):
+    """the pro build: render, let Claude compare with the design and fix, a few rounds (like modelling by eye)"""
+    notes = []
+    for rnd in range(rounds):
+        print(f'pro build round {rnd + 1}/{rounds}', flush=True)
+        res = build_models({'kind': kind, 'spec': spec, 'preview': True})
+        cur = _write_data_url(res['sheet'], os.path.join(tmp, f'round{rnd}.jpg')); to_jpeg(cur, cur)
+        info = json.dumps(res.get('info') or {}, ensure_ascii=False)
+        head = f"{_text_of(item)}\nRound {rnd + 1} of {rounds}." + ('' if pics else '\nThere is no design picture: judge against the description.')
+        if kind == 'char':
+            r = _ask(PRO_CHAR_SYS, f"{head}\nJoints and base parts: {info}\nCurrent settings: {json.dumps(spec, ensure_ascii=False)}", list(pics) + [cur], 14000, pro=True)
+            new = clean_char(_merge(spec, r.get('spec') or {}))
+            if 'addons' not in (r.get('spec') or {}) and spec.get('addons'): new['addons'] = spec['addons']
+        else:
+            r = _ask(PRO_OBJ_SYS, f"{head}\nSize now: {info}\nCurrent: {json.dumps({'height': spec['height'], 'parts': spec['parts']}, ensure_ascii=False)}", list(pics) + [cur], 14000, pro=True)
+            new = dict(spec, height=float(r.get('height') or spec['height']), parts=clean_parts(r['parts'])) if clean_parts_ok(r.get('parts')) else spec
+        if r.get('notes'): notes.append(str(r['notes'])[:140])
+        spec = new
+        if r.get('done'): break
+    return spec, notes
+
+
+def build(iid, quiet=False, pro=None):
     item = get_item(iid); kind = item.get('kind', 'char')
+    pro = bool(item.get('pro')) if pro is None else pro
     if kind == 'face': raise RuntimeError('التعابير تنحفظ كمرجع، ما تتحول لمجسم')
     if kind in ('char', 'outfit') and _holy(item):
         _set(item, status='fix', error='ما نرسم الأنبياء والرسل والصحابة والملائكة كأشخاص. في الحلقات يظهرون نور فقط.')
@@ -333,6 +445,10 @@ def build(iid, quiet=False):
         else:
             raise RuntimeError('نوع غير معروف: ' + kind)
         _meta(item, r)
+        notes = []
+        if pro and kind in ('char', 'prop', 'animal'):
+            spec, notes = refine(kind, spec, pics, item, tmp)
+            job['spec'] = spec
         res = build_models(job)
         os.makedirs(absf, exist_ok=True)
         new = {}
@@ -343,10 +459,11 @@ def build(iid, quiet=False):
         new['spec.json'] = f'{folder}/spec.json'
         files = [f for f in (item.get('files') or []) if f.get('name') not in new]
         for name, path in new.items(): files.append({'name': name, 'path': path, 'size': os.path.getsize(os.path.join(store.ROOT, path)), 'auto': True})
-        item.update(files=files, status='ready', spec_path=f'{folder}/spec.json', thumb=new.get('thumb.jpg', ''), built=store.now_iso(), engine='studio3d', error='')
+        item.update(files=files, status='ready', spec_path=f'{folder}/spec.json', thumb=new.get('thumb.jpg', ''), built=store.now_iso(), engine='studio3d', error='',
+                    mode='pro' if pro and kind in ('char', 'prop', 'animal') else 'quick', pro_notes=notes)
         item['updated'] = store.now_iso()
         save_item(item, extra_paths=[folder])
-        if not quiet: notify('صار جاهز في الاستوديو ✨', f"{KIND_AR.get(kind, '')}: {item.get('name', '')}", None, tags='art')
+        if not quiet: notify('صار جاهز في الاستوديو ✨', f"{KIND_AR.get(kind, '')}: {item.get('name', '')}" + (' (بناء احترافي)' if item.get('mode') == 'pro' else ''), None, tags='art')
         return item
     except Exception as e:
         try:
