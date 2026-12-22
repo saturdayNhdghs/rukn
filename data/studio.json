@@ -6751,18 +6751,83 @@
    "tags": [
     "حارة"
    ],
-   "colors": [],
+   "colors": [
+    {
+     "c": "#b9b2a0",
+     "n": "الأرضية"
+    },
+    {
+     "c": "#2e2318",
+     "n": "الرفوف الخشبية الداكنة"
+    },
+    {
+     "c": "#5a4630",
+     "n": "الطاولات الجانبية"
+    },
+    {
+     "c": "#cfc6ad",
+     "n": "أسطح الطاولات"
+    },
+    {
+     "c": "#e8e0c8",
+     "n": "البرطمانات والميزان"
+    },
+    {
+     "c": "#8a6a3f",
+     "n": "الكرسي الخشبي"
+    },
+    {
+     "c": "#1a1510",
+     "n": "السقف الخشبي"
+    }
+   ],
    "files": [
     {
      "name": "ref.jpg",
      "path": "studio/place/lib-pl-grocery/ref.jpg",
      "size": 641162
+    },
+    {
+     "name": "model.glb",
+     "path": "studio/place/lib-pl-grocery/model.glb",
+     "size": 3960176,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/place/lib-pl-grocery/thumb.jpg",
+     "size": 33111,
+     "auto": true
+    },
+    {
+     "name": "preview_tall.jpg",
+     "path": "studio/place/lib-pl-grocery/preview_tall.jpg",
+     "size": 114349,
+     "auto": true
+    },
+    {
+     "name": "preview_wide.jpg",
+     "path": "studio/place/lib-pl-grocery/preview_wide.jpg",
+     "size": 173975,
+     "auto": true
+    },
+    {
+     "name": "backdrop.jpg",
+     "path": "studio/place/lib-pl-grocery/backdrop.jpg",
+     "size": 374416,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/place/lib-pl-grocery/spec.json",
+     "size": 7069,
+     "auto": true
     }
    ],
    "created": "2026-12-22T16:20:50Z",
-   "updated": "2026-12-22T16:27:48Z",
+   "updated": "2026-12-22T16:28:19Z",
    "library": "starter",
-   "status": "building",
+   "status": "ready",
    "source_wanted": "web",
    "error": "",
    "source": {
@@ -6771,7 +6836,13 @@
     "license": "No restrictions",
     "page": "https://commons.wikimedia.org/wiki/File:Canadian_grocer_January-June_1908_(1908)_(14762048686).jpg",
     "from": "Wikimedia Commons"
-   }
+   },
+   "spec_path": "studio/place/lib-pl-grocery/spec.json",
+   "thumb": "studio/place/lib-pl-grocery/thumb.jpg",
+   "built": "2026-12-22T16:28:19Z",
+   "engine": "studio3d",
+   "mode": "quick",
+   "pro_notes": []
   }
  ],
  "names": {
