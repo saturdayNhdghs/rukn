@@ -9364,15 +9364,79 @@
     "قدور تغلي",
     "تلقائي"
    ],
-   "colors": [],
-   "files": [],
-   "status": "building",
+   "colors": [
+    {
+     "c": "#f1e6d0",
+     "n": "الكاونتر"
+    },
+    {
+     "c": "#33363b",
+     "n": "سطح الموقد"
+    },
+    {
+     "c": "#c9ccd1",
+     "n": "القدر الفضي"
+    },
+    {
+     "c": "#d9473a",
+     "n": "القدر الأحمر"
+    },
+    {
+     "c": "#3d7fc4",
+     "n": "القدر الأزرق"
+    },
+    {
+     "c": "#ffffff",
+     "n": "البخار"
+    },
+    {
+     "c": "#fffbe8",
+     "n": "الورقة"
+    },
+    {
+     "c": "#2b2b2b",
+     "n": "المقابض"
+    }
+   ],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-auto-boiling-pots/model.glb",
+     "size": 990520,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-auto-boiling-pots/sheet.jpg",
+     "size": 64280,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-auto-boiling-pots/thumb.jpg",
+     "size": 27537,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-auto-boiling-pots/spec.json",
+     "size": 6477,
+     "auto": true
+    }
+   ],
+   "status": "ready",
    "source_wanted": "web",
    "q": "boiling pots",
    "created": "2026-12-22T22:49:56Z",
-   "updated": "2026-12-22T22:50:10Z",
+   "updated": "2026-12-22T22:50:39Z",
    "library": "auto",
-   "error": ""
+   "error": "",
+   "spec_path": "studio/prop/lib-auto-boiling-pots/spec.json",
+   "thumb": "studio/prop/lib-auto-boiling-pots/thumb.jpg",
+   "built": "2026-12-22T22:50:39Z",
+   "engine": "studio3d",
+   "mode": "quick",
+   "pro_notes": []
   }
  ],
  "names": {

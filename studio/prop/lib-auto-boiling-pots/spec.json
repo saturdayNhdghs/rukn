@@ -1,0 +1,567 @@
+{
+ "kind": "prop",
+ "name": "قدور تغلي",
+ "height": 1.6,
+ "parts": [
+  {
+   "shape": "rbox",
+   "color": "#f1e6d0",
+   "name": "counter",
+   "size": [
+    2.0,
+    0.8,
+    0.7
+   ],
+   "pos": [
+    0.0,
+    0.4,
+    0.0
+   ],
+   "round": 0.03
+  },
+  {
+   "shape": "box",
+   "color": "#33363b",
+   "name": "stove_top",
+   "size": [
+    2.02,
+    0.04,
+    0.72
+   ],
+   "pos": [
+    0.0,
+    0.82,
+    0.0
+   ]
+  },
+  {
+   "shape": "rbox",
+   "color": "#555b63",
+   "name": "oven_door",
+   "size": [
+    1.5,
+    0.45,
+    0.03
+   ],
+   "pos": [
+    0.0,
+    0.38,
+    0.35
+   ],
+   "round": 0.2
+  },
+  {
+   "shape": "rbox",
+   "color": "#222831",
+   "name": "oven_window",
+   "size": [
+    1.1,
+    0.27,
+    0.02
+   ],
+   "pos": [
+    0.0,
+    0.38,
+    0.37
+   ],
+   "round": 0.2
+  },
+  {
+   "shape": "capsule",
+   "color": "#c9ccd1",
+   "name": "oven_handle",
+   "size": [
+    0.02,
+    1.1
+   ],
+   "pos": [
+    0.0,
+    0.66,
+    0.4
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    90.0
+   ]
+  },
+  {
+   "shape": "cylinder",
+   "color": "#e04a3a",
+   "name": "knob_1",
+   "size": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "pos": [
+    -0.6,
+    0.74,
+    0.36
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "shape": "cylinder",
+   "color": "#e04a3a",
+   "name": "knob_2",
+   "size": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "pos": [
+    -0.2,
+    0.74,
+    0.36
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "shape": "cylinder",
+   "color": "#e04a3a",
+   "name": "knob_3",
+   "size": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "pos": [
+    0.2,
+    0.74,
+    0.36
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "shape": "cylinder",
+   "color": "#e04a3a",
+   "name": "knob_4",
+   "size": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "pos": [
+    0.6,
+    0.74,
+    0.36
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "shape": "cylinder",
+   "color": "#c9ccd1",
+   "name": "pot1_body",
+   "texture": "metal",
+   "size": [
+    0.22,
+    0.22,
+    0.3
+   ],
+   "pos": [
+    -0.6,
+    0.99,
+    0.0
+   ]
+  },
+  {
+   "shape": "cylinder",
+   "color": "#b5b9bf",
+   "name": "pot1_lid",
+   "texture": "metal",
+   "size": [
+    0.1,
+    0.235,
+    0.06
+   ],
+   "pos": [
+    -0.6,
+    1.17,
+    0.0
+   ]
+  },
+  {
+   "shape": "sphere",
+   "color": "#2b2b2b",
+   "name": "pot1_knob",
+   "size": [
+    0.04
+   ],
+   "pos": [
+    -0.6,
+    1.23,
+    0.0
+   ]
+  },
+  {
+   "shape": "rbox",
+   "color": "#2b2b2b",
+   "name": "pot1_handle_l",
+   "size": [
+    0.09,
+    0.035,
+    0.06
+   ],
+   "pos": [
+    -0.86,
+    1.1,
+    0.0
+   ],
+   "round": 0.3
+  },
+  {
+   "shape": "rbox",
+   "color": "#2b2b2b",
+   "name": "pot1_handle_r",
+   "size": [
+    0.09,
+    0.035,
+    0.06
+   ],
+   "pos": [
+    -0.34,
+    1.1,
+    0.0
+   ],
+   "round": 0.3
+  },
+  {
+   "shape": "cylinder",
+   "color": "#d9473a",
+   "name": "pot2_body",
+   "size": [
+    0.27,
+    0.27,
+    0.38
+   ],
+   "pos": [
+    -0.05,
+    1.03,
+    0.0
+   ]
+  },
+  {
+   "shape": "cylinder",
+   "color": "#b83a30",
+   "name": "pot2_lid",
+   "size": [
+    0.12,
+    0.285,
+    0.07
+   ],
+   "pos": [
+    -0.05,
+    1.255,
+    0.0
+   ]
+  },
+  {
+   "shape": "sphere",
+   "color": "#f5d34b",
+   "name": "pot2_knob",
+   "size": [
+    0.045
+   ],
+   "pos": [
+    -0.05,
+    1.32,
+    0.0
+   ]
+  },
+  {
+   "shape": "rbox",
+   "color": "#2b2b2b",
+   "name": "pot2_handle_l",
+   "size": [
+    0.1,
+    0.04,
+    0.07
+   ],
+   "pos": [
+    -0.35,
+    1.12,
+    0.0
+   ],
+   "round": 0.3
+  },
+  {
+   "shape": "rbox",
+   "color": "#2b2b2b",
+   "name": "pot2_handle_r",
+   "size": [
+    0.1,
+    0.04,
+    0.07
+   ],
+   "pos": [
+    0.25,
+    1.12,
+    0.0
+   ],
+   "round": 0.3
+  },
+  {
+   "shape": "cylinder",
+   "color": "#3d7fc4",
+   "name": "pot3_body",
+   "size": [
+    0.18,
+    0.18,
+    0.26
+   ],
+   "pos": [
+    0.5,
+    0.97,
+    0.0
+   ]
+  },
+  {
+   "shape": "cylinder",
+   "color": "#9fd8f0",
+   "name": "pot3_water",
+   "size": [
+    0.165,
+    0.165,
+    0.02
+   ],
+   "pos": [
+    0.5,
+    1.09,
+    0.0
+   ]
+  },
+  {
+   "shape": "rbox",
+   "color": "#2b2b2b",
+   "name": "pot3_handle_l",
+   "size": [
+    0.08,
+    0.03,
+    0.05
+   ],
+   "pos": [
+    0.27,
+    1.05,
+    0.0
+   ],
+   "round": 0.3
+  },
+  {
+   "shape": "rbox",
+   "color": "#2b2b2b",
+   "name": "pot3_handle_r",
+   "size": [
+    0.08,
+    0.03,
+    0.05
+   ],
+   "pos": [
+    0.73,
+    1.05,
+    0.0
+   ],
+   "round": 0.3
+  },
+  {
+   "shape": "sphere",
+   "color": "#e8f7fc",
+   "name": "bubble_1",
+   "size": [
+    0.04
+   ],
+   "pos": [
+    0.45,
+    1.13,
+    0.03
+   ]
+  },
+  {
+   "shape": "sphere",
+   "color": "#e8f7fc",
+   "name": "bubble_2",
+   "size": [
+    0.03
+   ],
+   "pos": [
+    0.55,
+    1.13,
+    -0.04
+   ]
+  },
+  {
+   "shape": "sphere",
+   "color": "#f4f4f4",
+   "name": "steam_1a",
+   "size": [
+    0.07
+   ],
+   "pos": [
+    -0.6,
+    1.35,
+    0.0
+   ]
+  },
+  {
+   "shape": "sphere",
+   "color": "#ffffff",
+   "name": "steam_1b",
+   "size": [
+    0.09
+   ],
+   "pos": [
+    -0.57,
+    1.5,
+    0.0
+   ]
+  },
+  {
+   "shape": "sphere",
+   "color": "#f4f4f4",
+   "name": "steam_2a",
+   "size": [
+    0.08
+   ],
+   "pos": [
+    -0.05,
+    1.43,
+    0.0
+   ]
+  },
+  {
+   "shape": "sphere",
+   "color": "#ffffff",
+   "name": "steam_2b",
+   "size": [
+    0.1
+   ],
+   "pos": [
+    -0.02,
+    1.55,
+    0.0
+   ]
+  },
+  {
+   "shape": "sphere",
+   "color": "#f4f4f4",
+   "name": "steam_3a",
+   "size": [
+    0.07
+   ],
+   "pos": [
+    0.5,
+    1.22,
+    0.0
+   ]
+  },
+  {
+   "shape": "sphere",
+   "color": "#ffffff",
+   "name": "steam_3b",
+   "size": [
+    0.09
+   ],
+   "pos": [
+    0.53,
+    1.37,
+    0.0
+   ]
+  },
+  {
+   "shape": "box",
+   "color": "#fffbe8",
+   "name": "note_paper",
+   "size": [
+    0.22,
+    0.006,
+    0.28
+   ],
+   "pos": [
+    0.85,
+    0.846,
+    0.1
+   ],
+   "rot": [
+    0.0,
+    -15.0,
+    0.0
+   ]
+  },
+  {
+   "shape": "box",
+   "color": "#d9473a",
+   "name": "note_line_1",
+   "size": [
+    0.15,
+    0.002,
+    0.016
+   ],
+   "pos": [
+    0.85,
+    0.851,
+    0.04
+   ],
+   "rot": [
+    0.0,
+    -15.0,
+    0.0
+   ]
+  },
+  {
+   "shape": "box",
+   "color": "#d9473a",
+   "name": "note_line_2",
+   "size": [
+    0.15,
+    0.002,
+    0.016
+   ],
+   "pos": [
+    0.85,
+    0.851,
+    0.1
+   ],
+   "rot": [
+    0.0,
+    -15.0,
+    0.0
+   ]
+  },
+  {
+   "shape": "box",
+   "color": "#d9473a",
+   "name": "note_line_3",
+   "size": [
+    0.1,
+    0.002,
+    0.016
+   ],
+   "pos": [
+    0.85,
+    0.851,
+    0.16
+   ],
+   "rot": [
+    0.0,
+    -15.0,
+    0.0
+   ]
+  }
+ ]
+}
