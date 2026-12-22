@@ -138,8 +138,8 @@
      "auto": true
     }
    ],
-   "status": "queued",
-   "updated": "2026-12-22T15:15:26.078Z",
+   "status": "building",
+   "updated": "2026-12-22T15:16:20Z",
    "created": "2026-12-22T14:22:05.482Z",
    "error": "",
    "spec_path": "studio/char/file-000000002d808-slhk9nue/spec.json",
