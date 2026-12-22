@@ -1,1 +1,1 @@
-{"format":"rukn-progress-1","run":"51196441395","attempt":1,"steps":[{"key":"load","at":1797981712}],"updated":1797981712}
+{"format":"rukn-progress-1","run":"51196441395","attempt":1,"steps":[{"key":"load","at":1797981712},{"key":"reuse","at":1797981745},{"key":"setup","at":1797981745},{"key":"probe","at":1797981747}],"updated":1797981747}
