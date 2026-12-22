@@ -90,73 +90,6 @@
    "pro_notes": []
   },
   {
-   "id": "lib-piku",
-   "kind": "char",
-   "name": "بيكو",
-   "desc": "ثعلب برتقالي صغير بعيون كبيرة",
-   "tags": [
-    "ثعلب",
-    "فينيل",
-    "حيوان"
-   ],
-   "bio": {
-    "age": "صغير",
-    "type": "مكّار",
-    "personality": "ذكي ولطيف، يدبّر المقالب بابتسامة بريئة",
-    "story": "بيكو ثعلب الواحة. الكل يحبه، وما أحد يدري إنه ورا نص المقالب اللي تصير.",
-    "catchphrase": "أنا؟ مستحيل!",
-    "likes": "المقالب، العنب",
-    "fears": "إن أحد يكشفه",
-    "hooks": [
-     "يخطط أكبر مقلب في تاريخ الواحة",
-     "ينقلب عليه مقلبه"
-    ]
-   },
-   "voice": {
-    "gender": "m",
-    "age": "young",
-    "tone": "sly playful clever",
-    "pitch": 5,
-    "speed": 1.05,
-    "line": "أنا بيكو. أنا؟ مستحيل!"
-   },
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/char/lib-piku/model.glb",
-     "size": 458924,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/char/lib-piku/sheet.jpg",
-     "size": 166436,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/char/lib-piku/thumb.jpg",
-     "size": 32613,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/char/lib-piku/spec.json",
-     "size": 1168,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:13:47Z",
-   "updated": "2026-12-22T16:13:47Z",
-   "library": "starter",
-   "spec_path": "studio/char/lib-piku/spec.json",
-   "status": "ready",
-   "thumb": "studio/char/lib-piku/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:13:52Z"
-  },
-  {
    "id": "lib-thiban",
    "kind": "char",
    "name": "ذيبان",
@@ -9113,6 +9046,81 @@
    "thumb": "studio/char/lib-sousou/thumb.jpg",
    "engine": "library",
    "built": "2026-12-22T16:13:47Z"
+  },
+  {
+   "id": "lib-piku",
+   "kind": "char",
+   "name": "بيكو",
+   "desc": "ثعلب برتقالي صغير بعيون كبيرة",
+   "tags": [
+    "ثعلب",
+    "فينيل",
+    "حيوان"
+   ],
+   "bio": {
+    "age": "صغير",
+    "type": "مكّار",
+    "personality": "ذكي ولطيف، يدبّر المقالب بابتسامة بريئة",
+    "story": "بيكو ثعلب الواحة. الكل يحبه، وما أحد يدري إنه ورا نص المقالب اللي تصير.",
+    "catchphrase": "أنا؟ مستحيل!",
+    "likes": "المقالب، العنب",
+    "fears": "إن أحد يكشفه",
+    "hooks": [
+     "يخطط أكبر مقلب في تاريخ الواحة",
+     "ينقلب عليه مقلبه"
+    ]
+   },
+   "voice": {
+    "gender": "m",
+    "age": "young",
+    "tone": "sly playful clever",
+    "pitch": 5,
+    "speed": 1.05,
+    "line": "أنا بيكو. أنا؟ مستحيل!",
+    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+    "voice_name": "Liam - Energetic, Social Media Creator"
+   },
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/char/lib-piku/model.glb",
+     "size": 458924,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/char/lib-piku/sheet.jpg",
+     "size": 166436,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/char/lib-piku/thumb.jpg",
+     "size": 32613,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/char/lib-piku/spec.json",
+     "size": 1168,
+     "auto": true
+    },
+    {
+     "name": "voice.mp3",
+     "path": "studio/char/lib-piku/voice.mp3",
+     "size": 59811,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:13:47Z",
+   "updated": "2026-12-22T20:51:20Z",
+   "library": "starter",
+   "spec_path": "studio/char/lib-piku/spec.json",
+   "status": "ready",
+   "thumb": "studio/char/lib-piku/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:13:52Z"
   }
  ],
  "names": {
