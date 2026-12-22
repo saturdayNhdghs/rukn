@@ -1,1 +1,1 @@
-{"format":"rukn-progress-1","run":"51197581695","attempt":1,"steps":[{"key":"load","at":1797982104},{"key":"reuse","at":1797982130},{"key":"setup","at":1797982130},{"key":"probe","at":1797982131},{"key":"draw","at":1797982170,"done":1589,"total":2873,"eta":764}],"updated":1797983076}
+{"format":"rukn-progress-1","run":"51197581695","attempt":1,"steps":[{"key":"load","at":1797982104},{"key":"reuse","at":1797982130},{"key":"setup","at":1797982130},{"key":"probe","at":1797982131},{"key":"draw","at":1797982170,"done":1659,"total":2873,"eta":701}],"updated":1797983106}
