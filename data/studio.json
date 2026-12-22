@@ -6674,18 +6674,75 @@
    "tags": [
     "جبال"
    ],
-   "colors": [],
+   "colors": [
+    {
+     "c": "#c9a577",
+     "n": "الصخور والبيوت الطينية"
+    },
+    {
+     "c": "#4a7a35",
+     "n": "أشجار النخيل في الواحة"
+    },
+    {
+     "c": "#4d5058",
+     "n": "الجبال البعيدة"
+    },
+    {
+     "c": "#d8d8da",
+     "n": "السماء الغائمة"
+    },
+    {
+     "c": "#8a8f4a",
+     "n": "الأرض الخضراء"
+    }
+   ],
    "files": [
     {
      "name": "ref.jpg",
      "path": "studio/place/lib-pl-mountain/ref.jpg",
      "size": 515251
+    },
+    {
+     "name": "model.glb",
+     "path": "studio/place/lib-pl-mountain/model.glb",
+     "size": 7501276,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/place/lib-pl-mountain/thumb.jpg",
+     "size": 81274,
+     "auto": true
+    },
+    {
+     "name": "preview_tall.jpg",
+     "path": "studio/place/lib-pl-mountain/preview_tall.jpg",
+     "size": 313274,
+     "auto": true
+    },
+    {
+     "name": "preview_wide.jpg",
+     "path": "studio/place/lib-pl-mountain/preview_wide.jpg",
+     "size": 343581,
+     "auto": true
+    },
+    {
+     "name": "backdrop.jpg",
+     "path": "studio/place/lib-pl-mountain/backdrop.jpg",
+     "size": 993150,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/place/lib-pl-mountain/spec.json",
+     "size": 5541,
+     "auto": true
     }
    ],
    "created": "2026-12-22T16:20:50Z",
-   "updated": "2026-12-22T16:27:13Z",
+   "updated": "2026-12-22T16:27:33Z",
    "library": "starter",
-   "status": "building",
+   "status": "ready",
    "source_wanted": "web",
    "error": "",
    "source": {
@@ -6694,7 +6751,13 @@
     "license": "CC BY 2.0",
     "page": "https://commons.wikimedia.org/wiki/File:Aur%C3%A8s_Ghoufi.jpg",
     "from": "Wikimedia Commons"
-   }
+   },
+   "spec_path": "studio/place/lib-pl-mountain/spec.json",
+   "thumb": "studio/place/lib-pl-mountain/thumb.jpg",
+   "built": "2026-12-22T16:27:33Z",
+   "engine": "studio3d",
+   "mode": "quick",
+   "pro_notes": []
   }
  ],
  "names": {
