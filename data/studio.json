@@ -90,73 +90,6 @@
    "pro_notes": []
   },
   {
-   "id": "lib-zaafaran",
-   "kind": "char",
-   "name": "زعفران",
-   "desc": "قطو برتقالي مخطط وتعابيره كثيرة",
-   "tags": [
-    "قطو",
-    "فينيل",
-    "برتقالي"
-   ],
-   "bio": {
-    "age": "٣ سنين قطاوي",
-    "type": "مرح",
-    "personality": "درامي جدًا، يضحك ويبكي بنفس الدقيقة",
-    "story": "زعفران قطو البيت، يعتبر نفسه ملك. يمثّل إنه جوعان كل ساعة، وعنده تعبير لكل موقف.",
-    "catchphrase": "مياااو… يعني وين الأكل؟",
-    "likes": "التونة، النوم في الشمس",
-    "fears": "المكنسة الكهربائية",
-    "hooks": [
-     "يحاول يقنع العايلة إنه ما أكل من أسبوع",
-     "يدخل مسابقة أجمل قطو"
-    ]
-   },
-   "voice": {
-    "gender": "m",
-    "age": "young",
-    "tone": "dramatic expressive playful",
-    "pitch": 5,
-    "speed": 1.05,
-    "line": "أنا زعفران. مياااو… يعني وين الأكل؟"
-   },
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/char/lib-zaafaran/model.glb",
-     "size": 450684,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/char/lib-zaafaran/sheet.jpg",
-     "size": 161036,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/char/lib-zaafaran/thumb.jpg",
-     "size": 31590,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/char/lib-zaafaran/spec.json",
-     "size": 1174,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:13:37Z",
-   "updated": "2026-12-22T16:13:37Z",
-   "library": "starter",
-   "spec_path": "studio/char/lib-zaafaran/spec.json",
-   "status": "ready",
-   "thumb": "studio/char/lib-zaafaran/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:13:43Z"
-  },
-  {
    "id": "lib-sousou",
    "kind": "char",
    "name": "صوصو",
@@ -9097,6 +9030,81 @@
    "thumb": "studio/char/lib-hamoudi/thumb.jpg",
    "engine": "library",
    "built": "2026-12-22T16:13:37Z"
+  },
+  {
+   "id": "lib-zaafaran",
+   "kind": "char",
+   "name": "زعفران",
+   "desc": "قطو برتقالي مخطط وتعابيره كثيرة",
+   "tags": [
+    "قطو",
+    "فينيل",
+    "برتقالي"
+   ],
+   "bio": {
+    "age": "٣ سنين قطاوي",
+    "type": "مرح",
+    "personality": "درامي جدًا، يضحك ويبكي بنفس الدقيقة",
+    "story": "زعفران قطو البيت، يعتبر نفسه ملك. يمثّل إنه جوعان كل ساعة، وعنده تعبير لكل موقف.",
+    "catchphrase": "مياااو… يعني وين الأكل؟",
+    "likes": "التونة، النوم في الشمس",
+    "fears": "المكنسة الكهربائية",
+    "hooks": [
+     "يحاول يقنع العايلة إنه ما أكل من أسبوع",
+     "يدخل مسابقة أجمل قطو"
+    ]
+   },
+   "voice": {
+    "gender": "m",
+    "age": "young",
+    "tone": "dramatic expressive playful",
+    "pitch": 5,
+    "speed": 1.05,
+    "line": "أنا زعفران. مياااو… يعني وين الأكل؟",
+    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+    "voice_name": "Liam - Energetic, Social Media Creator"
+   },
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/char/lib-zaafaran/model.glb",
+     "size": 450684,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/char/lib-zaafaran/sheet.jpg",
+     "size": 161036,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/char/lib-zaafaran/thumb.jpg",
+     "size": 31590,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/char/lib-zaafaran/spec.json",
+     "size": 1174,
+     "auto": true
+    },
+    {
+     "name": "voice.mp3",
+     "path": "studio/char/lib-zaafaran/voice.mp3",
+     "size": 76111,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:13:37Z",
+   "updated": "2026-12-22T20:51:13Z",
+   "library": "starter",
+   "spec_path": "studio/char/lib-zaafaran/spec.json",
+   "status": "ready",
+   "thumb": "studio/char/lib-zaafaran/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:13:43Z"
   }
  ],
  "names": {
