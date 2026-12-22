@@ -257,11 +257,12 @@
      "size": 119246
     }
    ],
-   "status": "queued",
+   "status": "building",
    "auto_name": false,
    "pro": true,
-   "updated": "2026-12-22T15:30:13.653Z",
-   "created": "2026-12-22T15:30:13.653Z"
+   "updated": "2026-12-22T15:31:14Z",
+   "created": "2026-12-22T15:30:13.653Z",
+   "error": ""
   }
  ]
 }
