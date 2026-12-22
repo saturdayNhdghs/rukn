@@ -138,14 +138,15 @@
      "auto": true
     }
    ],
-   "status": "ready",
-   "updated": "2026-12-22T14:23:47Z",
+   "status": "queued",
+   "updated": "2026-12-22T15:15:26.078Z",
    "created": "2026-12-22T14:22:05.482Z",
    "error": "",
    "spec_path": "studio/char/file-000000002d808-slhk9nue/spec.json",
    "thumb": "studio/char/file-000000002d808-slhk9nue/thumb.jpg",
    "built": "2026-12-22T14:23:47Z",
-   "engine": "studio3d"
+   "engine": "studio3d",
+   "pro": true
   }
  ]
 }
