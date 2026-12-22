@@ -126,6 +126,7 @@ def cast(plan, settings):
     used = set(chosen.values())
     for pid, c in people.items():   # rules for anyone left (and a sanity check on gender and age)
         g, age = _gender_age(c)
+        if pid in chosen and fixed.get(pid) == chosen[pid]: continue   # the actor whose voice says the lines stays
         if pid in chosen:
             x, s = next((x, s) for x, s in pool if x['id'] == chosen[pid])
             sg, sa, sp = _studio_profile(x, s)
@@ -173,10 +174,11 @@ BG_DEFAULT = {'room': 'lib-pl-living', 'house': 'lib-pl-majlis', 'palace': 'lib-
               'garden': 'lib-pl-park', 'sea': 'lib-pl-corniche', 'street': 'lib-pl-street'}
 NIGHT_DEFAULT = {'street': 'lib-pl-citynight', 'desert': 'lib-pl-desertcamp', 'market': 'lib-pl-citynight'}
 # planner objects the library may lack -> ready-made objects (engine/studio3d props catalog)
-OBJ_BUILTIN = {'tea': 'tea_tray', 'lamp': 'lantern', 'lantern': 'lantern', 'palm': 'palm', 'chest': 'crate', 'tree': 'tree', 'table': 'table', 'chair': 'chair',
+OBJ_BUILTIN = {'scroll': 'paper', 'paper': 'paper', 'letter': 'paper', 'note': 'paper', 'cake': 'cake', 'phone': 'phone', 'book': 'book', 'gift': 'gift', 'heart': 'gift',
+               'cup': 'cup', 'ball': 'ball', 'tea': 'tea_tray', 'lamp': 'lantern', 'lantern': 'lantern', 'palm': 'palm', 'chest': 'crate', 'tree': 'tree', 'table': 'table', 'chair': 'chair',
                'car': 'car', 'tent': 'tent', 'fire': 'campfire', 'campfire': 'campfire', 'boat': 'boat', 'bed': 'bed', 'sofa': 'sofa', 'tv': 'tv', 'plant': 'plant',
                'rock': 'rock', 'jar': 'jar', 'coffee': 'coffee_set', 'dallah': 'coffee_set', 'food': 'tea_tray', 'bench': 'bench', 'books': 'bookshelf', 'desk': 'desk',
-               'fridge': 'fridge', 'board': 'board', 'ball': None}
+               'fridge': 'fridge', 'board': 'board'}
 
 
 def place_pool():
@@ -195,9 +197,35 @@ def place_pool():
     return pool
 
 
+PLACE_WORDS = [('lib-pl-kitchen', ['مطبخ', 'المطبخ', 'يطبخ', 'طبخ']), ('lib-pl-majlis', ['مجلس', 'المجلس', 'الضيوف', 'الديوانية', 'عرس', 'العرس']),
+               ('lib-pl-bedroom', ['غرفة النوم', 'غرفته', 'غرفتها', 'سرير', 'المرايا', 'المراية']), ('lib-pl-living', ['الصالة', 'صالة', 'التلفزيون']),
+               ('lib-pl-classroom', ['فصل', 'الفصل', 'المدرسة', 'مدرسة', 'السبورة']), ('lib-pl-hospital', ['عيادة', 'العيادة', 'مستشفى', 'الدكتور', 'الدكتورة']),
+               ('lib-pl-cafe', ['كوفي', 'الكوفي', 'مقهى', 'كافيه']), ('lib-pl-grocery', ['بقالة', 'البقالة', 'دكان', 'سوبرماركت']),
+               ('lib-pl-souq', ['سوق', 'السوق']), ('lib-pl-office', ['مكتب', 'المكتب', 'الدوام', 'الشركة']),
+               ('lib-pl-desertcamp', ['مخيم', 'المخيم', 'كشتة', 'خيمة', 'بيت الشعر']), ('lib-pl-dunes', ['صحراء', 'الصحراء', 'كثبان', 'الرمل', 'البر']),
+               ('lib-pl-oasis', ['واحة', 'نخيل', 'النخل']), ('lib-pl-corniche', ['كورنيش', 'الكورنيش']), ('lib-pl-beach', ['شاطئ', 'الشاطئ', 'البحر', 'بحر']),
+               ('lib-pl-citynight', ['الشارع بالليل', 'بالظلام', 'الظلام']), ('lib-pl-street', ['الشارع', 'شارع', 'الحارة', 'حارة', 'الحي']),
+               ('lib-pl-park', ['حديقة', 'الحديقة', 'منتزه']), ('lib-pl-stadium', ['ملعب', 'الملعب', 'مباراة', 'كورة']),
+               ('lib-pl-mountain', ['جبل', 'الجبل', 'القرية الجبلية']), ('lib-pl-mudvillage', ['قرية', 'القرية', 'بيوت الطين'])]
+
+
+def place_from_words(text, pool):
+    t = text or ''
+    best = None
+    for pid, ws in PLACE_WORDS:
+        if pid not in pool: continue
+        pos = max((t.rfind(w) for w in ws), default=-1)
+        if pos >= 0 and (best is None or pos > best[0]): best = (pos, pid)   # the place named last in the scene's words
+    return best[1] if best else None
+
+
 def pick_places(shots, pool, scene_texts=None, summary='', fixed=None):
-    """one place per scene: Claude reads the scenes and picks from our places; otherwise the background words decide"""
+    """one place per scene: a place named in the scene's own words first («دخلوا المطبخ»), then Claude, then the place of the scene before"""
     pick = {int(k): v for k, v in (fixed or {}).items() if str(k).isdigit() and v in pool and int(k) < len(shots)}
+    for i in range(len(shots)):
+        if i in pick: continue
+        w = place_from_words((scene_texts or {}).get(i, ''), pool)
+        if w: pick[i] = w
     names = [{'id': p['id'], 'name': p['name'], 'about': p['desc'][:80]} for p in pool.values() if p['src'] != 'photo' or p['id'] == 'lib-pl-farm']
     if os.environ.get('ANTHROPIC_API_KEY') and names and len(pick) < len(shots):
         try:
@@ -211,6 +239,9 @@ def pick_places(shots, pool, scene_texts=None, summary='', fixed=None):
                 if v in pool and str(k).isdigit() and int(k) not in pick: pick[int(k)] = v
         except Exception as e:
             print('places by Claude failed, picking by words:', e)
+    for i, sh in enumerate(shots):   # no place word: the story is still where it was (unless the kind of place changed)
+        if i in pick or i == 0: continue
+        if (i - 1) in pick and shots[i - 1]['set'] == sh['set']: pick[i] = pick[i - 1]
     for i, sh in enumerate(shots):
         if i in pick: continue
         bg, night = sh['set'], sh.get('time') == 'night'
@@ -260,6 +291,134 @@ def resources(shots, web, scene_texts=None, summary='', fixed=None):
     return places, objects
 
 
+# ---------------------------------------------------------------- things the story needs on screen
+STORY_OBJ_SYS = """You are the props master of a 3D cartoon. From the scene texts, list the physical objects the viewer must SEE
+for each scene to make sense (a paper someone reads, the cake everyone waits for, a phone that rings, a key, a gift, a mirror...).
+Skip people, animals, places, food in general, and furniture every room already has (table, chair, sofa, bed, door, window).
+At most 2 per scene and 6 in total; only things the text names or clearly needs. Answer JSON only:
+{"objects": [{"scene": scene number, "en": "short English name (1-3 words)", "ar": "Arabic name", "holder": "character id holding it, or empty", "on": "hand" | "table" | "floor"}]}"""
+AUTO_MAX = 3   # new objects drawn per episode (each one: a free photo from the internet as the reference, modelled in the studio's clay style)
+
+
+def _slug(t):
+    return re.sub(r'[^a-z0-9]+', '_', str(t or '').lower()).strip('_')[:32]
+
+
+def story_objects(texts, chars):
+    """the objects named in the story, per scene (one cheap call)"""
+    if not texts or not os.environ.get('ANTHROPIC_API_KEY'): return []
+    s = dict(store.settings()); s['llm_provider'] = 'claude'
+    body = '\n'.join(f'scene {i}: {t[:600]}' for i, t in sorted(texts.items()) if t.strip())
+    try:
+        r = ai.chat(STORY_OBJ_SYS, f"Characters (id: name): {json.dumps(chars, ensure_ascii=False)}\n\n{body}", s, max_tokens=900, json_mode=True)
+        out = []
+        for o in (r.get('objects') or [])[:6]:
+            if isinstance(o, dict) and _slug(o.get('en')) and str(o.get('scene', '')).lstrip('-').isdigit(): out.append(o)
+        return out
+    except Exception as e:
+        print('story objects failed:', e); return []
+
+
+def auto_object(en, ar, ctx=''):
+    """an object the story needs that nobody drew yet: a free photo from the internet as the reference, modelled in clay
+    by the studio, saved in the library (the next episode just reuses it). Returns its spec, or None."""
+    iid = 'lib-auto-' + _slug(en).replace('_', '-')
+    try:
+        it = next((x for x in studio._latest_lib()['items'] if x.get('id') == iid), None)
+        if it and it.get('status') == 'ready' and it.get('spec_path'): return store.load(os.path.join(store.ROOT, it['spec_path']), None)
+        if it and it.get('status') == 'fix': return None   # failed before: don't pay for it again every episode
+        now = store.now_iso()
+        studio.save_item({'id': iid, 'kind': 'prop', 'name': (ar or en)[:60], 'desc': f'{en}. {ctx}'[:200], 'tags': [en, ar, 'تلقائي'], 'colors': [], 'files': [],
+                          'status': 'queued', 'source_wanted': 'web', 'q': en, 'created': now, 'updated': now, 'library': 'auto'})
+        print('studio3d: drawing a new object for the library:', en, ar, flush=True)
+        try: built = studio.fetch(iid, quiet=True)
+        except Exception as e:
+            print('no usable photo, modelling from the name:', e); built = studio.build(iid, quiet=True)
+        return store.load(os.path.join(store.ROOT, built['spec_path']), None) if built and built.get('spec_path') else None
+    except Exception as e:
+        print('auto object failed:', en, e); return None
+
+
+def add_story_objects(st, texts, objects, items, names=None, given=None):
+    """put the story's objects into the shots: on the table, on the floor, or in a character's hand"""
+    chars = {k: (v or {}).get('role', k) for k, v in (names or {}).items() if isinstance(v, dict)}
+    found = list(given) if given else story_objects(texts, chars or {a['id']: a['id'] for sh in st['shots'] for a in sh.get('actors', [])})   # the film director already chose them
+    objs = [x for x in items if x.get('kind') == 'prop' and x.get('spec_path')]
+    made = 0
+    for o in found:
+        i = int(o['scene'])
+        if not (0 <= i < len(st['shots'])): continue
+        sh = st['shots'][i]; key = 'obj_' + _slug(o['en'])
+        if key not in objects:
+            x = _match([w for w in (o.get('ar'), o.get('en')) if w and len(w) > 2], objs)
+            sp = store.load(os.path.join(store.ROOT, x['spec_path']), None) if x else None
+            if not sp:
+                b = next((v for k, v in OBJ_BUILTIN.items() if k in str(o['en']).lower().split()), None)
+                if b: sp = {'builtin': b, 'style': 'clay'}
+            if not sp and made < AUTO_MAX:
+                sp = auto_object(o['en'], o.get('ar', ''), texts.get(i, '')[:160]); made += 1
+            if not sp: continue
+            objects[key] = sp
+        ids = [a['id'] for a in sh.get('actors', [])]
+        holder = o.get('holder') if o.get('holder') in ids else None
+        on = 'hand' if holder else o.get('on')
+        has_table = any(p.get('type') == 'table' for p in sh['props3d'])
+        P = {'type': key, 's': 1.0, 'a': sh['a'], 'b': sh['b']}
+        if on == 'hand' and ids: P.update(x=0.0, y=1.0, z=0.5, hold=holder or ids[0])
+        elif has_table or on == 'table':
+            if not has_table:   # "a paper on the table": then there is a table
+                objects.setdefault('table', {'builtin': 'table', 'style': 'clay'}); sh['props3d'].append({'type': 'table', 'x': 0.0, 'y': 0, 'z': -0.95, 's': 1.0, 'a': sh['a'], 'b': sh['b']})
+            tx = next((p['x'] for p in sh['props3d'] if p.get('type') == 'table'), 0.0)
+            P.update(x=tx + 0.25 * (len(sh['props3d']) % 3 - 1), y=0.77, z=-0.95)
+        else: P.update(x=(1.3 if len(sh['props3d']) % 2 else -1.3), y=0.0, z=-1.4)   # on the floor at the side, behind the actors: never between them and the camera
+        sh['props3d'].append(P)
+    if found: print('studio3d: story objects', [(o['scene'], o['en'], o.get('holder', '')) for o in found], flush=True)
+
+
+def merge_scenes(plan, tr, max_len=14.0):
+    """fewer cuts: scenes that follow each other in the same kind of place become one continuous scene with everybody in it;
+    each old cut becomes a camera move to whoever speaks then (a close-up or a two-shot), so nobody vanishes and nothing jumps"""
+    import copy
+    scenes = (plan or {}).get('scenes') or []; segs = (tr or {}).get('segments') or []
+    if len(scenes) < 2: return plan
+    sp = plan.get('speakers') or []
+    def t_of(i): return float(segs[min(len(segs) - 1, max(0, scenes[i].get('from', 0)))]['start']) if segs else 0.0
+    end_t = float(segs[-1]['end']) if segs else 0.0
+    groups, cur = [], [0]
+    for i in range(1, len(scenes)):
+        a, b = scenes[cur[0]], scenes[i]
+        same = a.get('bg') == b.get('bg') and bool(a.get('night')) == bool(b.get('night')) and bool(a.get('dream')) == bool(b.get('dream')) and not b.get('earth_only') and not a.get('earth_only')
+        if same and (t_of(i) - t_of(cur[0])) < max_len and not b.get('cut'): cur.append(i)
+        else: groups.append(cur); cur = [i]
+    groups.append(cur)
+    out = copy.deepcopy(plan); new = []
+    for g in groups:
+        base = copy.deepcopy(scenes[g[0]]); t0 = t_of(g[0]); t1 = t_of(g[-1] + 1) if g[-1] + 1 < len(scenes) else end_t
+        span = max(0.1, t1 - t0)
+        seen = {a['id'] for a in base.get('actors') or []}
+        for k in g[1:]:
+            for a in scenes[k].get('actors') or []:   # everyone of the merged scenes is there from the start (standing apart)
+                if a['id'] not in seen and len(seen) < 5:
+                    b = {kk: vv for kk, vv in a.items() if kk not in ('enter', 'exit')}; b['x'] = b['x'][0] if isinstance(b.get('x'), list) else b.get('x', 0.5)
+                    base.setdefault('actors', []).append(b); seen.add(a['id'])
+        xs = sorted(base.get('actors') or [], key=lambda a: a['x'] if not isinstance(a.get('x'), list) else a['x'][0])
+        for j, a in enumerate(xs):   # spread them so nobody stands inside somebody else
+            if not isinstance(a.get('x'), list): a['x'] = round(0.15 + 0.7 * (j + 0.5) / len(xs), 3)
+        ch = list(base.get('changes') or [])
+        for k in g[1:]:
+            at = round((t_of(k) - t0) / span, 3); sc = scenes[k]; seg_i = sc.get('from', 0)
+            who = sp[seg_i] if seg_i < len(sp) else 'narrator'
+            cam = sc.get('camera') if sc.get('camera') in ('wide', 'close', 'two') else 'wide'
+            if who and who != 'narrator' and who in seen: ch.append({'at': at, 'camera': 'close' if cam == 'close' else 'two', 'focus': who})
+            else: ch.append({'at': at, 'camera': cam, 'focus': sc.get('focus') if sc.get('focus') in seen else None})
+            for a in sc.get('actors') or []:   # their faces and poses change at that moment
+                if a['id'] in seen: ch.append({'at': at, 'id': a['id'], **{kk: a[kk] for kk in ('expr', 'arms', 'pose', 'facing', 'extras') if kk in a}})
+            base['props'] = (base.get('props') or []) + [p for p in (sc.get('props') or []) if p.get('type') not in {q.get('type') for q in base.get('props') or []}]
+        base['changes'] = ch; new.append(base)
+    out['scenes'] = new
+    return out
+
+
 def web_dir(dst):
     if os.path.exists(dst): shutil.rmtree(dst)
     os.makedirs(dst)
@@ -282,6 +441,8 @@ class RendererStudio(T.RendererToon):
         for i, (t0, t1, sc) in enumerate(getattr(self, 'scenes', []) or []):
             texts[i] = ' '.join((g.get('text') or '') for g in (self.segs or []) if g.get('start', 0) >= t0 - 0.05 and g.get('start', 0) < t1)
         st['places'], st['objects'] = resources(st['shots'], web, texts, (self.plan or {}).get('story_summary') or (self.plan or {}).get('description', ''), ((self.plan or {}).get('studio') or {}).get('places'))
+        try: add_story_objects(st, texts, st['objects'], [x for x in studio.lib().get('items', []) if x.get('status') == 'ready'], self.cast_names, ((self.plan or {}).get('studio') or {}).get('objects'))
+        except Exception as e: print('story objects skipped:', e)
         self.studio_picks = {'cast': {k: v['studio_id'] for k, v in self.cast_names.items() if v.get('studio_id')}, 'places': getattr(resources, 'picks', {})}
         total = st['total']; plan_path = os.path.join(web, 'plan.json')
         def write_stage(w, h):

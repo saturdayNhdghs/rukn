@@ -12,11 +12,15 @@ const hash = (s) => { let h = 2166136261; for (const c of String(s)) h = Math.im
 
 // planner expressions -> our faces, and the body language that goes with them (standing, talking)
 const EMO = {
-  normal: ['neutral', 'idle', 'talk'], happy: ['happy', 'idle', 'talk'], sad: ['sad', 'hands', 'talk'], angry: ['angry', 'crossarms', 'angry'],
-  scared: ['scared', 'scared', 'scared'], surprised: ['surprised', 'shrug', 'talk'], sparkle: ['excited', 'cheer', 'talk'], love: ['love', 'hands', 'talk'],
+  normal: ['neutral', 'idle', 'talk'], happy: ['happy', 'idle', 'talk'], sad: ['sad', 'sadstand', 'talk'], angry: ['angry', 'crossarms', 'angry'],
+  scared: ['scared', 'scared', 'scared'], surprised: ['surprised', 'idle', 'talk'], sparkle: ['excited', 'idle', 'talk'], love: ['love', 'idle', 'talk'],
   sleepy: ['sleepy', 'yawn', 'talk'], dizzy: ['dizzy', 'look', 'talk'], hurt: ['cry', 'cry', 'talk'],
 };
-const ARM_MOVE = { raise: 'cheer', surrender: 'scared', point: 'point', cheeks: 'facepalm', angry: 'angry', think: 'think', hold: 'hands', give: 'point', cross: 'crossarms', wave: 'wave', talk: 'talk', sneak: 'sneak', lap: 'idle', hips: 'hips', scratch: 'scratch' };
+// the planner's arm words (from the 2D engine) -> natural moves; null = let the feeling and the talking decide
+const armMove = (A) => { const a = A.arms, e = A.expr;
+  if (a === 'raise') return ['happy', 'sparkle'].includes(e) ? 'cheer' : e === 'angry' ? 'angry' : null;
+  if (a === 'cheeks') return e === 'scared' ? 'scared' : e === 'hurt' || e === 'sad' ? 'cry' : 'facepalm';
+  return { point: 'point', angry: 'angry', think: 'think', cross: 'crossarms', wave: 'wave', sneak: 'sneak', surrender: 'scared', hips: 'hips', scratch: 'scratch', give: 'point' }[a] || null; };
 // the warm edge light changes with the mood
 const MOOD_RIM = { angry: ['#ff7a4a', 0.12], love: ['#ff8fb8', 0.1], sad: ['#9fb8ff', 0.04], scared: ['#a6b4ff', 0.06], sparkle: ['#ffd36a', 0.1] };
 
@@ -125,9 +129,12 @@ function objectFor(key, i) {
   const o = S.buildObject(spec); if (spec.style !== 'clay') S.addInk(o.root, 0.005); o.root.traverse((m) => { if (m.isMesh) m.castShadow = true; }); o.root.visible = false; scene.add(o.root); return (objCache[k] = o);
 }
 
+const HELD = new Set(['crossarms', 'hips', 'behind', 'sadstand', 'holdup', 'phone', 'sneak', 'dance', 'cry', 'scared', 'think']);
+const HAND = new Set(['scroll', 'paper', 'letter', 'note', 'phone', 'book', 'key', 'cup', 'coins']);
+const handable = (p) => HAND.has(p.type) || ['paper', 'phone', 'book', 'cup'].includes((P.objects && P.objects[p.type] || {}).builtin);
 // ---------------- where everybody is and what they do at frame f (pure, cheap: called for nearby frames too) ----------------
 const speaking = (shot, id, f) => shot.speakers.some((z) => z.id === id && f >= z.a && f <= z.b);
-function actorState(shot, A, f) { const st = { ...A }; for (const c of shot.changes) if (c.f <= f && c.id === A.id) Object.assign(st, c); return st; }
+function actorState(shot, A, f) { const st = { ...A, _actF: shot.a }; for (const c of shot.changes) if (c.f <= f && c.id === A.id) { Object.assign(st, c); if (c.act) st._actF = c.f; } return st; }
 function camState(shot, f) { let cam = shot.cam, focus = shot.focus, since = shot.a; for (const c of shot.changes) if (c.f <= f && c.camera) { cam = c.camera; focus = c.focus || focus; since = c.f; } return { cam, focus, since }; }
 const LCACHE = new Map();
 function layout(shot, f) {
@@ -143,10 +150,31 @@ function layout(shot, f) {
     if (A.exit && fout < 18) { const k = ease(1 - fout / 18); if (A.exit === 'left') { X = lerp(X, -4.5, k); dir = -1; } else if (A.exit === 'right') { X = lerp(X, 4.5, k); dir = 1; } else alpha = 1 - k; walking = walking || (A.exit !== 'fade' && k > 0); }
     const talk = speaking(shot, A.id, f), emo = EMO[A.expr] || EMO.normal, sit = (A.pose === 'sit' || A.pose === 'lie') && !walking;
     const floor = sit && (['cushion', 'floor', 'carpet', 'rug', 'ground', 'sand'].includes(A.seat) || (!A.seat && ['desert', 'sea'].includes(shot.set)));
-    let move = walking ? (A.pose === 'run' ? 'run' : A.arms === 'sneak' ? 'sneak' : 'walk') : floor ? (actors[A.id].robe ? 'kneel' : 'sitfloor') : sit ? 'sit' : talk ? (ARM_MOVE[A.arms] && A.arms !== 'lap' && A.arms !== 'cross' ? ARM_MOVE[A.arms] : emo[2]) : (ARM_MOVE[A.arms] || emo[1]);
+    const am = armMove(A);
+    let move = walking ? (A.pose === 'run' ? 'run' : A.arms === 'sneak' ? 'sneak' : 'walk') : floor ? (actors[A.id].robe ? 'kneel' : 'sitfloor') : sit ? (talk ? 'sittalk' : 'sit') : talk ? (am && !['crossarms', 'scared', 'cry'].includes(am) ? am : emo[2]) : (am || emo[1]);
     if (A.pose === 'run' && !walking) move = 'idle';
+    // the director's act for this moment: a gesture lasts ~3 s, a held posture (arms crossed, hands on hips...) until the next act
+    if (A.act && !walking && !floor) {
+      const act = A.act, held = HELD.has(act), fresh = f - A._actF < 95;
+      if (sit) move = act === 'talk' || act === 'sittalk' ? (talk ? 'sittalk' : 'sit') : act === 'holdup' || act === 'sitholdup' ? 'sitholdup' : move;
+      else if (act === 'talk' || act === 'idle') move = talk ? (am && !['crossarms', 'scared', 'cry'].includes(am) ? am : emo[2]) : emo[1];
+      else if (held || fresh) move = act;
+    }
     out[A.id] = { A, X, Z, alpha, walking, dir, move, talk, sit, floor, i };
   });
+  // small things in the air (a paper, a phone, a letter) are in somebody's hand: whoever the story names, else whoever stands closest
+  [...shot.props3d, ...shot.props].forEach((p) => {
+    if (f < p.a || f > p.b || !(p.hold || (HAND.has(p.type) && (p.y || 0) > 0.3 && (p.z === undefined || p.z > 0)))) return;
+    let id = p.hold && out[p.hold] ? p.hold : null;
+    if (!id) { let best = 1e9; const px = p.x !== undefined && p.x <= 1.01 && p.z === undefined ? (p.x - 0.5) * SPREAD : p.x || 0;
+      for (const k in out) { const d = Math.abs(out[k].X - px); if (!out[k].walking && !out[k].floor && d < best) { best = d; id = k; } } }
+    const o = id && out[id]; if (!o || o.holds || o.walking) return;
+    o.holds = p; if (!o.floor && (!o.talk || o.move === 'idle' || o.move === 'sit')) o.move = o.sit ? 'sitholdup' : 'holdup';
+  });
+  // whoever reads or checks something takes the paper / phone / book that is in the scene
+  for (const id in out) { const o = out[id]; if (o.holds || !['holdup', 'sitholdup', 'phone'].includes(o.move)) continue;
+    const p = [...shot.props3d, ...shot.props].find((q) => f >= q.a && f <= q.b && handable(q) && !Object.values(out).some((z) => z.holds === q));
+    if (p) o.holds = p; }
   if (LCACHE.size > 400) LCACHE.clear(); LCACHE.set(key, out); return out;
 }
 /** which way each body wants to face at frame f */
@@ -216,6 +244,15 @@ window.renderFrame = (f) => {
   [...shot.props3d, ...shot.props].forEach((p, i) => {
     if (f < p.a || f > p.b) return; const o = objectFor(p.type, i); if (!o) return;
     o.root.visible = true; live.push(o.root);
+    const hid = Object.keys(L).find((id) => L[id].holds === p), ha = hid && actors[hid];
+    if (ha && ha.rig) {   // in the hand, facing whoever holds it
+      ha.root.updateMatrixWorld(true); const w = ha.rig.wristR.getWorldPosition(new THREE.Vector3()), hk = ha.hipY / 0.5;
+      if (!o.root.userData.sz) { o.root.scale.setScalar(1); o.root.rotation.set(0, 0, 0); o.root.position.set(0, 0, 0); o.root.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(o.root); o.root.userData.sz = Math.max(0.05, b.max.x - b.min.x, b.max.y - b.min.y, b.max.z - b.min.z); }
+      const flat = ['scroll', 'paper', 'letter', 'note'].includes(p.type) || (P.objects[p.type] || {}).builtin === 'paper';
+      o.root.scale.setScalar(Math.min(1, 0.24 / o.root.userData.sz) * hk);
+      o.root.rotation.set(flat ? -1.2 : 0, rad(Y[hid] || 0), 0, 'YXZ'); o.root.position.set(w.x, w.y - (flat ? 0.03 : 0.06) * hk, w.z + 0.02);
+      return;
+    }
     const x = p.x !== undefined && p.x <= 1.01 && p.z === undefined ? (p.x - 0.5) * SPREAD : p.x || 0;
     o.root.position.set(x, p.y && p.z !== undefined ? p.y : 0, p.z !== undefined ? p.z : -0.9 - (i % 3) * 0.5);
     o.root.rotation.y = rad(-15 + (i % 3) * 15); o.root.scale.setScalar(p.s || 1);

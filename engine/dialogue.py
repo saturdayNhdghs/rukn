@@ -9,6 +9,7 @@ from .render import duration
 
 TITLES = ('الشيف', 'الجار', 'الشرطي', 'الأستاذ', 'الأستاذة', 'الدكتور', 'الدكتورة', 'عم', 'العم', 'خالة', 'الخالة', 'الشيخ')
 TAIL_WORDS = ('النكدي', 'قيمر')
+NOT_SPOKEN = ('ورقة', 'مكتوب', 'كتب', 'لوحة', 'رسالة', 'الضيوف', 'الناس', 'الجماهير', 'الجمهور', 'الكل', 'الجميع', 'يصفقون', 'يهتفون')
 QUOTE = re.compile(r'«([^»]+)»')
 TASH = re.compile(r'[\u064B-\u0652\u0670\u0640]')
 # how a line is said, from the words just before it
@@ -50,11 +51,15 @@ def split(story, ros):
     for m in QUOTE.finditer(story):
         before = story[pos:m.start()]
         if before.strip(): parts.append({'who': '', 'id': '', 'text': before.strip(' \n'), 'emo': ''})
-        ctx = before[-200:]; hits = _names_in(ctx, ros)
-        sp = hits[-1][1] if hits else last
-        sc = strip(ctx); at = hits[-1][2] if hits else len(sc)
-        cut = max(sc.rfind(c, 0, at) for c in '.!؟…،\n')   # only the speaker's own clause tells how the line is said
-        near = sc[cut + 1:] if cut >= 0 else sc[-70:]
+        ctx = before[-200:]; sc = strip(ctx)
+        cut0 = max(sc.rfind(c) for c in '.!؟…،\n')   # the quote belongs to the clause right before it
+        clause = sc[cut0 + 1:] if cut0 >= 0 else sc
+        hits = _names_in(clause, ros) if clause.strip() else []
+        if hits: sp = hits[-1][1]                                    # «قال أبو سالم: ...»
+        elif any(w in clause for w in NOT_SPOKEN): sp = None         # a written note, a sign, a crowd: the narrator reads it
+        else:                                                        # the person the sentence before was about (… يبتسم. «...»)
+            far = _names_in(ctx, ros); sp = far[-1][1] if far else last
+        near = clause
         emo = next((e for e, ws in EMO_WORDS if any(w in near for w in ws)), '')
         q = m.group(1).strip()
         if not emo and sp:   # the character's nature: a psycho or a mysterious one speaks quietly, a gloomy one heavily
@@ -66,7 +71,13 @@ def split(story, ros):
         pos = m.end()
     tail = story[pos:]
     if tail.strip(): parts.append({'who': '', 'id': '', 'text': tail.strip(' \n'), 'emo': ''})
-    return [p for p in parts if strip(p['text']).strip(' .،…!؟:\n')]
+    out = []
+    for p in parts:   # narration in one flowing piece (a quoted note read by the narrator joins it), no stray dots at the start
+        p['text'] = p['text'].lstrip(' .،\n') if not p['id'] else p['text']
+        if not strip(p['text']).strip(' .،…!؟:\n'): continue
+        if out and not p['id'] and not out[-1]['id']: out[-1]['text'] = out[-1]['text'].rstrip() + ' ' + p['text']
+        else: out.append(p)
+    return out
 
 
 _VOICES = {}
@@ -112,9 +123,10 @@ def _post(vid, body):
     return base64.b64decode(js['audio_base64']), words
 
 
-def _tts(text, out, vid, speed, emo):
-    """the newest model first (clearer Arabic, real shouting and whispering), Arabic locked; the proven one if it refuses"""
-    st = store.settings(); model = st.get('eleven_dialog_model', 'eleven_v3')
+def _tts(text, out, vid, speed, emo, prev='', nxt=''):
+    """multilingual v2 by default (clear, stable Arabic); the text before and after each line is sent along so a short piece keeps
+    the tone of the whole sentence (no broken fragments). eleven_v3 only if chosen in the settings."""
+    st = store.settings(); model = st.get('eleven_dialog_model', 'eleven_multilingual_v2')
     if model == 'eleven_v3':
         try:
             audio, words = _post(vid, {'text': (V3_TAG.get(emo, '') + ' ' + text).strip(), 'model_id': 'eleven_v3', 'language_code': 'ar',
@@ -122,9 +134,11 @@ def _tts(text, out, vid, speed, emo):
             open(out, 'wb').write(audio); return words
         except Exception as e: print('eleven_v3 refused, using multilingual v2:', str(e)[:160])
     stab, sty, _ = EMO_SET.get(emo, EMO_SET[''])
+    body = {'text': text, 'model_id': 'eleven_multilingual_v2', 'voice_settings': {'stability': max(0.45, stab), 'similarity_boost': 0.8, 'style': min(0.5, sty), 'use_speaker_boost': True, 'speed': max(0.85, min(1.05, speed))}}
+    if prev: body['previous_text'] = prev[-300:]
+    if nxt: body['next_text'] = nxt[:300]
     try:
-        audio, words = _post(vid, {'text': text, 'model_id': 'eleven_multilingual_v2', 'language_code': 'ar',
-                                   'voice_settings': {'stability': max(0.4, stab), 'similarity_boost': 0.8, 'style': sty, 'speed': max(0.8, min(1.15, speed))}})
+        audio, words = _post(vid, body)
         open(out, 'wb').write(audio); return words
     except Exception as e:
         print('multilingual v2 with settings refused, plain call:', str(e)[:160])
@@ -141,12 +155,12 @@ def _clean(src, dst, semis=0.0, speed=1.0, gain=0):
     return duration(dst)
 
 
-def line_audio(text, sid, emo, tmp, tag, narrator_vid, narrator_speed=1.0):
+def line_audio(text, sid, emo, tmp, tag, narrator_vid, narrator_speed=1.0, prev='', nxt=''):
     """one line spoken by a character (sid) or the narrator (sid ''): returns (wav, seconds, words with times from 0)"""
     v = voice_of(sid) if sid else None
     vid, semis, speed = v if v else (narrator_vid, 0.0, narrator_speed)
     raw, wav = os.path.join(tmp, f'{tag}.mp3'), os.path.join(tmp, f'{tag}.wav')
-    words = _tts(text, raw, vid, speed, emo if sid else '')
+    words = _tts(text, raw, vid, speed, emo if sid else '', prev, nxt)
     lead = 0.0
     try:   # where the speech starts in the raw file, to move the word times with the trimmed silence
         out = subprocess.run(['ffmpeg', '-i', raw, '-af', 'silencedetect=n=-45dB:d=0.05', '-f', 'null', '-'], capture_output=True, text=True).stderr
@@ -165,23 +179,24 @@ def record(story, out_mp3, settings):
     if not any(p['id'] for p in parts): return None   # no studio character speaks: the narrator alone is fine
     # vowel marks for the whole story at once, then the same split (so names are still found in the plain text)
     spoken = None
-    if settings.get('tashkeel', True):
+    if settings.get('play_tashkeel', False):
         try:
             d = planner.diacritize(story, settings)
             sp_parts = split(d, ros) if d else []
             if len(sp_parts) == len(parts): spoken = [p['text'] for p in sp_parts]
         except Exception as e: print('diacritics skipped:', e)
-    pace = settings.get('tts_pace', 'normal'); nspeed = {'slow': 0.9, 'normal': 1.0, 'fast': 1.1}.get(pace, 1.0)
+    pace = settings.get('tts_pace', 'normal'); nspeed = {'slow': 0.92, 'normal': 1.0, 'fast': 1.04}.get(pace, 1.0)
     nvid = (settings.get('eleven_voice') or '').strip() or ai.eleven_voice_auto()
     tmp = tempfile.mkdtemp(prefix='play-'); pieces, segs, t = [], [], 0.0
     try:
-        prev = None
+        prev_id = None
         for i, p in enumerate(parts):
             text = (spoken[i] if spoken else p['text']).strip()
-            try: wav, d, words = line_audio(text, p['id'], p['emo'], tmp, f'l{i}', nvid, nspeed)
+            prev = ' '.join(x['text'] for x in parts[max(0, i - 2):i]); nxt = ' '.join(x['text'] for x in parts[i + 1:i + 3])
+            try: wav, d, words = line_audio(text, p['id'], p['emo'], tmp, f'l{i}', nvid, nspeed, prev, nxt)
             except Exception as e:
-                print('line failed, the narrator reads it:', p['who'], e); wav, d, words = line_audio(text, '', '', tmp, f'l{i}', nvid, nspeed)
-            gap = 0.0 if prev is None else (0.12 if prev == p['id'] else 0.32 if not p['id'] else 0.22)
+                print('line failed, the narrator reads it:', p['who'], e); wav, d, words = line_audio(text, '', '', tmp, f'l{i}', nvid, nspeed, prev, nxt)
+            gap = 0.0 if prev_id is None else (0.12 if prev_id == p['id'] else 0.32 if not p['id'] else 0.22)
             if gap:
                 g = os.path.join(tmp, f'g{i}.wav'); subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'lavfi', '-i', f'anullsrc=r=44100:cl=stereo:d={gap}', g], check=True)
                 pieces.append(g); t += gap
@@ -196,7 +211,7 @@ def record(story, out_mp3, settings):
                 if not p['id'] and re.search(r'[.!؟…]$', w['word']) and len(cur) >= 3:
                     segs.append({'start': cur[0]['start'], 'end': cur[-1]['end'], 'text': ' '.join(x['word'] for x in cur), 'words': cur, 'who': '', 'speaker_id': ''}); cur = []
             if cur: segs.append({'start': cur[0]['start'], 'end': cur[-1]['end'], 'text': ' '.join(x['word'] for x in cur), 'words': cur, 'who': p['who'], 'speaker_id': p['id'], 'emo': p['emo'] if p['id'] else ''})
-            t += d; prev = p['id']
+            t += d; prev_id = p['id']
         lst = os.path.join(tmp, 'list.txt')
         with open(lst, 'w') as f: f.write(''.join(f"file '{x}'\n" for x in pieces))
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', lst, '-b:a', '192k', out_mp3], check=True)

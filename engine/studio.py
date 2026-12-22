@@ -135,7 +135,7 @@ Return {{"notes": "one short Arabic line: what you changed", "done": true only i
 
 PROP_IDS = ['table', 'round_table', 'chair', 'stool', 'sofa', 'armchair', 'bed', 'nightstand', 'desk', 'bookshelf', 'counter', 'fridge', 'plant', 'cactus', 'floor_lamp', 'tv',
             'school_desk', 'clinic_bed', 'jalsa', 'coffee_set', 'palm', 'tree', 'bush', 'rock', 'bench', 'street_lamp', 'tent', 'campfire', 'stall', 'crate', 'jar',
-            'goods_shelf', 'cashier', 'car', 'goal', 'espresso', 'lantern', 'fence', 'umbrella', 'boat', 'board', 'tea_tray']
+            'goods_shelf', 'cashier', 'car', 'goal', 'espresso', 'lantern', 'fence', 'umbrella', 'boat', 'board', 'tea_tray', 'paper', 'cake', 'phone', 'book', 'gift', 'cup', 'ball']
 SET_EXAMPLE = {"kind": "place", "name": "مطبخ", "set": "room", "palette": {"wall": "#2BA8A6", "floor": "#C99B6B", "trim": "#F4EFE6", "accent": "#E0703A", "accent2": "#F2C14E"},
   "wall": {"mat": "plaster", "color": "#2BA8A6"}, "floor": {"mat": "wood", "color": "#C99B6B", "n": 10},
   "features": [{"type": "pool", "x": 0.3, "y": 1.8, "color": "#fff4dc", "power": 1.3}, {"type": "pendant", "x": -0.9, "z": -1.3, "len": 1.9, "color": "#5d6166"},

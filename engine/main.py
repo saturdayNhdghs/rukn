@@ -2,7 +2,7 @@
 
 actions: process, topic, prepare, render, replan, edit, publish, style, remind, alert
 """
-import shutil, json, os, random, subprocess, sys, tempfile, time, traceback, datetime
+import shutil, json, os, random, re, subprocess, sys, tempfile, time, traceback, datetime
 
 from . import store, progress as checkpoints
 from . import ai, planner, render as R, reverence
@@ -77,12 +77,30 @@ def process(eid):
         notify('النص جاهز للمراجعة', f"{m.get('title') or 'مقطع جديد'}: {len(tr['segments'])} سطر، منها {flagged} تحتاج نظرة", link(eid))
 
 
+def _is_story(t):
+    """a finished story rather than an idea: long, several sentences, or written dialogue in «»"""
+    t = t or ''
+    return len(t) >= 280 and (t.count('«') >= 2 or sum(t.count(c) for c in '.!؟…') >= 5)
+
+
 def topic(eid):
     """Episode from a text idea: the model writes the story, edge-tts reads it."""
     s = store.settings(); m = store.meta(eid)
     set_status(eid, 'writing')
     checkpoints.phase('story')
-    st = planner.write_story(m.get('topic') or s.get('auto_topic_theme') or 'قصة قصيرة طريفة فيها عبرة', s, int(m.get('length') or s.get('story_seconds', 55)))
+    idea = (m.get('topic') or '').strip()
+    if _is_story(idea):   # the owner pasted a finished story: it is read exactly as written, never rewritten
+        lines = [x.strip() for x in re.split(r'\n+|\s{2,}', idea) if x.strip()]   # the app may join lines with double spaces
+        title = lines[0] if lines and len(lines[0]) <= 60 and not any(c in lines[0] for c in '«».:،') else ''
+        st = {'story': '\n'.join(lines[1:] if title else lines), 'title': title, 'lesson': ''}
+    else:
+        idea = idea or s.get('auto_topic_theme') or 'قصة قصيرة طريفة فيها عبرة'; secs = int(m.get('length') or s.get('story_seconds', 55)); st = None
+        if (find_style(m, s) or {}).get('engine') == 'studio3d':   # our troupe, their personalities, every line with its speaker and tone
+            try:
+                from . import filmdirector
+                st = filmdirector.write_story(idea, s, secs)
+            except Exception as e: print('troupe writer failed, the plain writer takes over:', e)
+        st = st or planner.write_story(idea, s, secs)
     if not isinstance(st, dict) or len(str(st.get('story', ''))) < 40:
         raise RuntimeError('النموذج ما كتب قصة صالحة، جرّب مرة ثانية')
     voice(eid, st['story'])
@@ -180,7 +198,14 @@ def render_ep(eid, replan=False, hint=''):
         tr = protect_text(tr)
     if replan or not plan:
         checkpoints.phase('script')
-        plan = planner.make_plan(tr, s, style, hint)
+        plan = None
+        if (style or {}).get('engine') == 'studio3d':
+            try:   # the film director stages the whole story (places, blocking, acting, camera, objects)
+                from . import filmdirector
+                plan = reverence.guard(filmdirector.make_plan(tr, s, style, hint), tr)
+            except Exception as e:
+                print('film director failed, the scene planner takes over:', e); plan = None
+        if not plan: plan = planner.make_plan(tr, s, style, hint)
         store.save(plan_path, plan)
         plan['_fresh'] = True   # «draw it again completely»: the cinematic shots are planned from scratch too
         m = store.meta(eid)
@@ -277,7 +302,11 @@ def render_ep(eid, replan=False, hint=''):
         if usestudio and tr.get('voices') == 'play':
             from . import dialogue
             plan = dialogue.apply_to_plan(plan, tr); store.save(plan_path, plan)
-        total = RT.render(plan, tr, audio, out, **kw)
+        if usestudio:
+            from . import studioep
+            total = RT.render(plan if plan.get('film') else studioep.merge_scenes(plan, tr), tr, audio, out, **kw)
+        else:
+            total = RT.render(plan, tr, audio, out, **kw)
         m = store.meta(eid); m['engine_used'] = 'studio3d' if usestudio else 'toon3d'
         if usestudio: m['studio_cast'] = getattr(RT.render, 'cast_names', {})
         store.save_meta(eid, m)
@@ -424,8 +453,13 @@ def edit(eid, arg):
     if not plan and index >= 0:
         plan = planner.make_plan(tr, s, style)
     checkpoints.phase('edit')
-    new = planner.edit_plan(plan or {}, tr, index, a.get('request', ''), s, style)
-    if (plan or {}).get('studio'): new['studio'] = json.loads(json.dumps(plan['studio']))   # same actors and places: only the asked scene changes
+    film = bool((plan or {}).get('film')) and index >= 0
+    if film:   # the film director re-stages only that sequence from the owner's note
+        from . import filmdirector
+        new = filmdirector.edit(plan, tr, index, a.get('request', ''), s)
+    else:
+        new = planner.edit_plan(plan or {}, tr, index, a.get('request', ''), s, style)
+        if (plan or {}).get('studio'): new['studio'] = json.loads(json.dumps(plan['studio']))   # same actors and places: only the asked scene changes
     if m.get('style') == 'studio3d' and index >= 0:   # «خلّهم في المطبخ»: a studio place named in the request moves this scene there
         try:
             from . import studioep

@@ -59,7 +59,7 @@ def stage_plan(rr, plan, w=1080, h=1920):
             shot.update(directed=True, cut=bool(sc.get('cut')))
         acts = [x for x in (sc.get('actors') or []) if x.get('id') in chars]
         for x in acts:
-            A = {k: x.get(k) for k in ('id', 'x', 'move', 'pose', 'seat', 'facing', 'arms', 'expr', 'enter', 'exit', 'copies', 'scale', 'mount') if x.get(k) is not None}
+            A = {k: x.get(k) for k in ('id', 'x', 'move', 'pose', 'seat', 'facing', 'arms', 'expr', 'enter', 'exit', 'copies', 'scale', 'mount', 'act', 'hide') if x.get(k) is not None}
             ex = [e for e in (x.get('extras') or []) if e in ('sweat', 'tear', 'bandage')]
             if ex: A['extras'] = ex
             if isinstance(A.get('x'), list) and len(A['x']) == 2: A['x'] = [float(A['x'][0]), float(A['x'][1])]

@@ -71,7 +71,7 @@ def chat(system, user, settings, max_tokens=6000, images=None, json_mode=True):
                     content.append({'type': 'image', 'source': {'type': 'base64', 'media_type': 'image/jpeg',
                                                                 'data': base64.b64encode(open(im, 'rb').read()).decode()}})
                 content.append({'type': 'text', 'text': user})
-                r = requests.post('https://api.anthropic.com/v1/messages', timeout=240, headers={
+                r = requests.post('https://api.anthropic.com/v1/messages', timeout=max(240, int(max_tokens / 30)), headers={   # a long answer (the film director) takes minutes
                     'x-api-key': _key('ANTHROPIC_API_KEY'), 'anthropic-version': '2023-06-01', 'content-type': 'application/json'},
                     json={'model': settings.get('claude_model', 'claude-haiku-5-5'), 'max_tokens': max_tokens, 'system': system,
                           'messages': [{'role': 'user', 'content': content}]})
