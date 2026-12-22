@@ -1,673 +1,6 @@
 {
  "items": [
   {
-   "id": "lib-o-football",
-   "kind": "outfit",
-   "name": "طقم كورة",
-   "desc": "تيشيرت أخضر برقم وشورت أبيض",
-   "tags": [
-    "رياضة"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/outfit/lib-o-football/model.glb",
-     "size": 3500004,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/outfit/lib-o-football/sheet.jpg",
-     "size": 187907,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/outfit/lib-o-football/thumb.jpg",
-     "size": 33874,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/outfit/lib-o-football/spec.json",
-     "size": 620,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:18:52Z",
-   "updated": "2026-12-22T16:18:52Z",
-   "library": "starter",
-   "spec_path": "studio/outfit/lib-o-football/spec.json",
-   "status": "ready",
-   "thumb": "studio/outfit/lib-o-football/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:18:56Z"
-  },
-  {
-   "id": "lib-o-gym",
-   "kind": "outfit",
-   "name": "لبس رياضة",
-   "desc": "هودي رمادي وجوقر",
-   "tags": [
-    "رياضة",
-    "كاجوال"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/outfit/lib-o-gym/model.glb",
-     "size": 3500408,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/outfit/lib-o-gym/sheet.jpg",
-     "size": 186407,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/outfit/lib-o-gym/thumb.jpg",
-     "size": 32037,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/outfit/lib-o-gym/spec.json",
-     "size": 615,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:18:56Z",
-   "updated": "2026-12-22T16:18:56Z",
-   "library": "starter",
-   "spec_path": "studio/outfit/lib-o-gym/spec.json",
-   "status": "ready",
-   "thumb": "studio/outfit/lib-o-gym/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:19:01Z"
-  },
-  {
-   "id": "lib-o-street",
-   "kind": "outfit",
-   "name": "ستريت ستايل",
-   "desc": "جاكيت أسود وجينز وبوت وسلسال",
-   "tags": [
-    "كشخة"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/outfit/lib-o-street/model.glb",
-     "size": 3692852,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/outfit/lib-o-street/sheet.jpg",
-     "size": 169000,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/outfit/lib-o-street/thumb.jpg",
-     "size": 31648,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/outfit/lib-o-street/spec.json",
-     "size": 608,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:19:01Z",
-   "updated": "2026-12-22T16:19:01Z",
-   "library": "starter",
-   "spec_path": "studio/outfit/lib-o-street/spec.json",
-   "status": "ready",
-   "thumb": "studio/outfit/lib-o-street/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:19:06Z"
-  },
-  {
-   "id": "lib-o-summer",
-   "kind": "outfit",
-   "name": "لبس صيفي",
-   "desc": "تيشيرت أصفر وشورت ونعال",
-   "tags": [
-    "صيف",
-    "بحر"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/outfit/lib-o-summer/model.glb",
-     "size": 3087280,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/outfit/lib-o-summer/sheet.jpg",
-     "size": 192453,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/outfit/lib-o-summer/thumb.jpg",
-     "size": 34950,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/outfit/lib-o-summer/spec.json",
-     "size": 609,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:19:06Z",
-   "updated": "2026-12-22T16:19:06Z",
-   "library": "starter",
-   "spec_path": "studio/outfit/lib-o-summer/spec.json",
-   "status": "ready",
-   "thumb": "studio/outfit/lib-o-summer/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:19:10Z"
-  },
-  {
-   "id": "lib-o-pajama",
-   "kind": "outfit",
-   "name": "بيجامة",
-   "desc": "بيجامة مخططة زرقا",
-   "tags": [
-    "بيت"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/outfit/lib-o-pajama/model.glb",
-     "size": 3028232,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/outfit/lib-o-pajama/sheet.jpg",
-     "size": 189618,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/outfit/lib-o-pajama/thumb.jpg",
-     "size": 32944,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/outfit/lib-o-pajama/spec.json",
-     "size": 615,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:19:10Z",
-   "updated": "2026-12-22T16:19:10Z",
-   "library": "starter",
-   "spec_path": "studio/outfit/lib-o-pajama/spec.json",
-   "status": "ready",
-   "thumb": "studio/outfit/lib-o-pajama/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:19:15Z"
-  },
-  {
-   "id": "lib-o-gaming",
-   "kind": "outfit",
-   "name": "لبس قيمر",
-   "desc": "هودي بنفسجي وجوقر أسود",
-   "tags": [
-    "قيمر"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/outfit/lib-o-gaming/model.glb",
-     "size": 3518364,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/outfit/lib-o-gaming/sheet.jpg",
-     "size": 187474,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/outfit/lib-o-gaming/thumb.jpg",
-     "size": 33057,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/outfit/lib-o-gaming/spec.json",
-     "size": 615,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:19:15Z",
-   "updated": "2026-12-22T16:19:15Z",
-   "library": "starter",
-   "spec_path": "studio/outfit/lib-o-gaming/spec.json",
-   "status": "ready",
-   "thumb": "studio/outfit/lib-o-gaming/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:19:19Z"
-  },
-  {
-   "id": "lib-o-princess",
-   "kind": "outfit",
-   "name": "فستان أميرة",
-   "desc": "فستان وردي وتاج",
-   "tags": [
-    "بنات",
-    "مدللة"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/outfit/lib-o-princess/model.glb",
-     "size": 3501008,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/outfit/lib-o-princess/sheet.jpg",
-     "size": 213181,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/outfit/lib-o-princess/thumb.jpg",
-     "size": 35739,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/outfit/lib-o-princess/spec.json",
-     "size": 613,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:19:19Z",
-   "updated": "2026-12-22T16:19:19Z",
-   "library": "starter",
-   "spec_path": "studio/outfit/lib-o-princess/spec.json",
-   "status": "ready",
-   "thumb": "studio/outfit/lib-o-princess/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:19:24Z"
-  },
-  {
-   "id": "lib-o-worker",
-   "kind": "outfit",
-   "name": "لبس عامل",
-   "desc": "قميص برتقالي وجينز وبوت",
-   "tags": [
-    "شغل"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/outfit/lib-o-worker/model.glb",
-     "size": 3556712,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/outfit/lib-o-worker/sheet.jpg",
-     "size": 190936,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/outfit/lib-o-worker/thumb.jpg",
-     "size": 32612,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/outfit/lib-o-worker/spec.json",
-     "size": 607,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:19:24Z",
-   "updated": "2026-12-22T16:19:24Z",
-   "library": "starter",
-   "spec_path": "studio/outfit/lib-o-worker/spec.json",
-   "status": "ready",
-   "thumb": "studio/outfit/lib-o-worker/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:19:29Z"
-  },
-  {
-   "id": "lib-o-bedouin",
-   "kind": "outfit",
-   "name": "لبس بدوي",
-   "desc": "ثوب بيج مع شماغ أحمر وصندل",
-   "tags": [
-    "بادية"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/outfit/lib-o-bedouin/model.glb",
-     "size": 681128,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/outfit/lib-o-bedouin/sheet.jpg",
-     "size": 207379,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/outfit/lib-o-bedouin/thumb.jpg",
-     "size": 31084,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/outfit/lib-o-bedouin/spec.json",
-     "size": 613,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:19:29Z",
-   "updated": "2026-12-22T16:19:29Z",
-   "library": "starter",
-   "spec_path": "studio/outfit/lib-o-bedouin/spec.json",
-   "status": "ready",
-   "thumb": "studio/outfit/lib-o-bedouin/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:19:33Z"
-  },
-  {
-   "id": "lib-p-dallah",
-   "kind": "prop",
-   "name": "دلة قهوة",
-   "desc": "دلة نحاسية لامعة",
-   "tags": [
-    "قهوة",
-    "مجلس"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/prop/lib-p-dallah/model.glb",
-     "size": 235032,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/prop/lib-p-dallah/sheet.jpg",
-     "size": 84615,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/prop/lib-p-dallah/thumb.jpg",
-     "size": 30381,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/prop/lib-p-dallah/spec.json",
-     "size": 1307,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:19:33Z",
-   "updated": "2026-12-22T16:19:33Z",
-   "library": "starter",
-   "spec_path": "studio/prop/lib-p-dallah/spec.json",
-   "status": "ready",
-   "thumb": "studio/prop/lib-p-dallah/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:19:36Z"
-  },
-  {
-   "id": "lib-p-finjan",
-   "kind": "prop",
-   "name": "فنجال",
-   "desc": "فنجال قهوة أبيض بحافة ذهبية",
-   "tags": [
-    "قهوة"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/prop/lib-p-finjan/model.glb",
-     "size": 78384,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/prop/lib-p-finjan/sheet.jpg",
-     "size": 49006,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/prop/lib-p-finjan/thumb.jpg",
-     "size": 17051,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/prop/lib-p-finjan/spec.json",
-     "size": 571,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:19:36Z",
-   "updated": "2026-12-22T16:19:36Z",
-   "library": "starter",
-   "spec_path": "studio/prop/lib-p-finjan/spec.json",
-   "status": "ready",
-   "thumb": "studio/prop/lib-p-finjan/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:19:38Z"
-  },
-  {
-   "id": "lib-p-istikana",
-   "kind": "prop",
-   "name": "استكانة شاي",
-   "desc": "استكانة شاي أحمر على صحن",
-   "tags": [
-    "شاي"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/prop/lib-p-istikana/model.glb",
-     "size": 62352,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/prop/lib-p-istikana/sheet.jpg",
-     "size": 51747,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/prop/lib-p-istikana/thumb.jpg",
-     "size": 17024,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/prop/lib-p-istikana/spec.json",
-     "size": 665,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:19:38Z",
-   "updated": "2026-12-22T16:19:38Z",
-   "library": "starter",
-   "spec_path": "studio/prop/lib-p-istikana/spec.json",
-   "status": "ready",
-   "thumb": "studio/prop/lib-p-istikana/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:19:41Z"
-  },
-  {
-   "id": "lib-p-dates",
-   "kind": "prop",
-   "name": "صحن تمر",
-   "desc": "صحن تمر للضيافة",
-   "tags": [
-    "تمر",
-    "ضيافة"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/prop/lib-p-dates/model.glb",
-     "size": 163912,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/prop/lib-p-dates/sheet.jpg",
-     "size": 53532,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/prop/lib-p-dates/thumb.jpg",
-     "size": 19952,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/prop/lib-p-dates/spec.json",
-     "size": 1807,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:19:41Z",
-   "updated": "2026-12-22T16:19:41Z",
-   "library": "starter",
-   "spec_path": "studio/prop/lib-p-dates/spec.json",
-   "status": "ready",
-   "thumb": "studio/prop/lib-p-dates/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:19:43Z"
-  },
-  {
-   "id": "lib-p-kabsa",
-   "kind": "prop",
-   "name": "صحن كبسة",
-   "desc": "صحن كبسة دجاج",
-   "tags": [
-    "أكل",
-    "كبسة"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/prop/lib-p-kabsa/model.glb",
-     "size": 316652,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/prop/lib-p-kabsa/sheet.jpg",
-     "size": 69309,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/prop/lib-p-kabsa/thumb.jpg",
-     "size": 22770,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/prop/lib-p-kabsa/spec.json",
-     "size": 1763,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:19:43Z",
-   "updated": "2026-12-22T16:19:43Z",
-   "library": "starter",
-   "spec_path": "studio/prop/lib-p-kabsa/spec.json",
-   "status": "ready",
-   "thumb": "studio/prop/lib-p-kabsa/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:19:46Z"
-  },
-  {
-   "id": "lib-p-coffee-cup",
-   "kind": "prop",
-   "name": "كوب قهوة",
-   "desc": "كوب قهوة سفري",
-   "tags": [
-    "قهوة",
-    "كوفي"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/prop/lib-p-coffee-cup/model.glb",
-     "size": 22464,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/prop/lib-p-coffee-cup/sheet.jpg",
-     "size": 51793,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/prop/lib-p-coffee-cup/thumb.jpg",
-     "size": 17223,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/prop/lib-p-coffee-cup/spec.json",
-     "size": 530,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:19:46Z",
-   "updated": "2026-12-22T16:19:46Z",
-   "library": "starter",
-   "spec_path": "studio/prop/lib-p-coffee-cup/spec.json",
-   "status": "ready",
-   "thumb": "studio/prop/lib-p-coffee-cup/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:19:49Z"
-  },
-  {
    "id": "lib-p-football",
    "kind": "prop",
    "name": "كورة",
@@ -9273,6 +8606,673 @@
    "thumb": "studio/outfit/lib-o-school-girl/thumb.jpg",
    "engine": "library",
    "built": "2026-12-22T16:18:52Z"
+  },
+  {
+   "id": "lib-o-football",
+   "kind": "outfit",
+   "name": "طقم كورة",
+   "desc": "تيشيرت أخضر برقم وشورت أبيض",
+   "tags": [
+    "رياضة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/outfit/lib-o-football/model.glb",
+     "size": 3500004,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/outfit/lib-o-football/sheet.jpg",
+     "size": 187907,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/outfit/lib-o-football/thumb.jpg",
+     "size": 33874,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/outfit/lib-o-football/spec.json",
+     "size": 620,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:18:52Z",
+   "updated": "2026-12-22T21:00:39Z",
+   "library": "starter",
+   "spec_path": "studio/outfit/lib-o-football/spec.json",
+   "status": "ready",
+   "thumb": "studio/outfit/lib-o-football/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:18:56Z"
+  },
+  {
+   "id": "lib-o-gym",
+   "kind": "outfit",
+   "name": "لبس رياضة",
+   "desc": "هودي رمادي وجوقر",
+   "tags": [
+    "رياضة",
+    "كاجوال"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/outfit/lib-o-gym/model.glb",
+     "size": 3500408,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/outfit/lib-o-gym/sheet.jpg",
+     "size": 186407,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/outfit/lib-o-gym/thumb.jpg",
+     "size": 32037,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/outfit/lib-o-gym/spec.json",
+     "size": 615,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:18:56Z",
+   "updated": "2026-12-22T21:00:46Z",
+   "library": "starter",
+   "spec_path": "studio/outfit/lib-o-gym/spec.json",
+   "status": "ready",
+   "thumb": "studio/outfit/lib-o-gym/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:19:01Z"
+  },
+  {
+   "id": "lib-o-street",
+   "kind": "outfit",
+   "name": "ستريت ستايل",
+   "desc": "جاكيت أسود وجينز وبوت وسلسال",
+   "tags": [
+    "كشخة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/outfit/lib-o-street/model.glb",
+     "size": 3692852,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/outfit/lib-o-street/sheet.jpg",
+     "size": 169000,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/outfit/lib-o-street/thumb.jpg",
+     "size": 31648,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/outfit/lib-o-street/spec.json",
+     "size": 608,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:19:01Z",
+   "updated": "2026-12-22T21:00:54Z",
+   "library": "starter",
+   "spec_path": "studio/outfit/lib-o-street/spec.json",
+   "status": "ready",
+   "thumb": "studio/outfit/lib-o-street/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:19:06Z"
+  },
+  {
+   "id": "lib-o-summer",
+   "kind": "outfit",
+   "name": "لبس صيفي",
+   "desc": "تيشيرت أصفر وشورت ونعال",
+   "tags": [
+    "صيف",
+    "بحر"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/outfit/lib-o-summer/model.glb",
+     "size": 3087280,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/outfit/lib-o-summer/sheet.jpg",
+     "size": 192453,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/outfit/lib-o-summer/thumb.jpg",
+     "size": 34950,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/outfit/lib-o-summer/spec.json",
+     "size": 609,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:19:06Z",
+   "updated": "2026-12-22T21:01:01Z",
+   "library": "starter",
+   "spec_path": "studio/outfit/lib-o-summer/spec.json",
+   "status": "ready",
+   "thumb": "studio/outfit/lib-o-summer/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:19:10Z"
+  },
+  {
+   "id": "lib-o-pajama",
+   "kind": "outfit",
+   "name": "بيجامة",
+   "desc": "بيجامة مخططة زرقا",
+   "tags": [
+    "بيت"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/outfit/lib-o-pajama/model.glb",
+     "size": 3028232,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/outfit/lib-o-pajama/sheet.jpg",
+     "size": 189618,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/outfit/lib-o-pajama/thumb.jpg",
+     "size": 32944,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/outfit/lib-o-pajama/spec.json",
+     "size": 615,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:19:10Z",
+   "updated": "2026-12-22T21:01:09Z",
+   "library": "starter",
+   "spec_path": "studio/outfit/lib-o-pajama/spec.json",
+   "status": "ready",
+   "thumb": "studio/outfit/lib-o-pajama/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:19:15Z"
+  },
+  {
+   "id": "lib-o-gaming",
+   "kind": "outfit",
+   "name": "لبس قيمر",
+   "desc": "هودي بنفسجي وجوقر أسود",
+   "tags": [
+    "قيمر"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/outfit/lib-o-gaming/model.glb",
+     "size": 3518364,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/outfit/lib-o-gaming/sheet.jpg",
+     "size": 187474,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/outfit/lib-o-gaming/thumb.jpg",
+     "size": 33057,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/outfit/lib-o-gaming/spec.json",
+     "size": 615,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:19:15Z",
+   "updated": "2026-12-22T21:01:17Z",
+   "library": "starter",
+   "spec_path": "studio/outfit/lib-o-gaming/spec.json",
+   "status": "ready",
+   "thumb": "studio/outfit/lib-o-gaming/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:19:19Z"
+  },
+  {
+   "id": "lib-o-princess",
+   "kind": "outfit",
+   "name": "فستان أميرة",
+   "desc": "فستان وردي وتاج",
+   "tags": [
+    "بنات",
+    "مدللة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/outfit/lib-o-princess/model.glb",
+     "size": 3501008,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/outfit/lib-o-princess/sheet.jpg",
+     "size": 213181,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/outfit/lib-o-princess/thumb.jpg",
+     "size": 35739,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/outfit/lib-o-princess/spec.json",
+     "size": 613,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:19:19Z",
+   "updated": "2026-12-22T21:01:24Z",
+   "library": "starter",
+   "spec_path": "studio/outfit/lib-o-princess/spec.json",
+   "status": "ready",
+   "thumb": "studio/outfit/lib-o-princess/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:19:24Z"
+  },
+  {
+   "id": "lib-o-worker",
+   "kind": "outfit",
+   "name": "لبس عامل",
+   "desc": "قميص برتقالي وجينز وبوت",
+   "tags": [
+    "شغل"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/outfit/lib-o-worker/model.glb",
+     "size": 3556712,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/outfit/lib-o-worker/sheet.jpg",
+     "size": 190936,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/outfit/lib-o-worker/thumb.jpg",
+     "size": 32612,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/outfit/lib-o-worker/spec.json",
+     "size": 607,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:19:24Z",
+   "updated": "2026-12-22T21:01:32Z",
+   "library": "starter",
+   "spec_path": "studio/outfit/lib-o-worker/spec.json",
+   "status": "ready",
+   "thumb": "studio/outfit/lib-o-worker/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:19:29Z"
+  },
+  {
+   "id": "lib-o-bedouin",
+   "kind": "outfit",
+   "name": "لبس بدوي",
+   "desc": "ثوب بيج مع شماغ أحمر وصندل",
+   "tags": [
+    "بادية"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/outfit/lib-o-bedouin/model.glb",
+     "size": 681128,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/outfit/lib-o-bedouin/sheet.jpg",
+     "size": 207379,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/outfit/lib-o-bedouin/thumb.jpg",
+     "size": 31084,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/outfit/lib-o-bedouin/spec.json",
+     "size": 613,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:19:29Z",
+   "updated": "2026-12-22T21:01:40Z",
+   "library": "starter",
+   "spec_path": "studio/outfit/lib-o-bedouin/spec.json",
+   "status": "ready",
+   "thumb": "studio/outfit/lib-o-bedouin/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:19:33Z"
+  },
+  {
+   "id": "lib-p-dallah",
+   "kind": "prop",
+   "name": "دلة قهوة",
+   "desc": "دلة نحاسية لامعة",
+   "tags": [
+    "قهوة",
+    "مجلس"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-p-dallah/model.glb",
+     "size": 235032,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-p-dallah/sheet.jpg",
+     "size": 84615,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-p-dallah/thumb.jpg",
+     "size": 30381,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-p-dallah/spec.json",
+     "size": 1307,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:19:33Z",
+   "updated": "2026-12-22T21:01:45Z",
+   "library": "starter",
+   "spec_path": "studio/prop/lib-p-dallah/spec.json",
+   "status": "ready",
+   "thumb": "studio/prop/lib-p-dallah/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:19:36Z"
+  },
+  {
+   "id": "lib-p-finjan",
+   "kind": "prop",
+   "name": "فنجال",
+   "desc": "فنجال قهوة أبيض بحافة ذهبية",
+   "tags": [
+    "قهوة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-p-finjan/model.glb",
+     "size": 78384,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-p-finjan/sheet.jpg",
+     "size": 49006,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-p-finjan/thumb.jpg",
+     "size": 17051,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-p-finjan/spec.json",
+     "size": 571,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:19:36Z",
+   "updated": "2026-12-22T21:01:49Z",
+   "library": "starter",
+   "spec_path": "studio/prop/lib-p-finjan/spec.json",
+   "status": "ready",
+   "thumb": "studio/prop/lib-p-finjan/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:19:38Z"
+  },
+  {
+   "id": "lib-p-istikana",
+   "kind": "prop",
+   "name": "استكانة شاي",
+   "desc": "استكانة شاي أحمر على صحن",
+   "tags": [
+    "شاي"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-p-istikana/model.glb",
+     "size": 62352,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-p-istikana/sheet.jpg",
+     "size": 51747,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-p-istikana/thumb.jpg",
+     "size": 17024,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-p-istikana/spec.json",
+     "size": 665,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:19:38Z",
+   "updated": "2026-12-22T21:01:53Z",
+   "library": "starter",
+   "spec_path": "studio/prop/lib-p-istikana/spec.json",
+   "status": "ready",
+   "thumb": "studio/prop/lib-p-istikana/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:19:41Z"
+  },
+  {
+   "id": "lib-p-dates",
+   "kind": "prop",
+   "name": "صحن تمر",
+   "desc": "صحن تمر للضيافة",
+   "tags": [
+    "تمر",
+    "ضيافة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-p-dates/model.glb",
+     "size": 163912,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-p-dates/sheet.jpg",
+     "size": 53532,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-p-dates/thumb.jpg",
+     "size": 19952,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-p-dates/spec.json",
+     "size": 1807,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:19:41Z",
+   "updated": "2026-12-22T21:01:58Z",
+   "library": "starter",
+   "spec_path": "studio/prop/lib-p-dates/spec.json",
+   "status": "ready",
+   "thumb": "studio/prop/lib-p-dates/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:19:43Z"
+  },
+  {
+   "id": "lib-p-kabsa",
+   "kind": "prop",
+   "name": "صحن كبسة",
+   "desc": "صحن كبسة دجاج",
+   "tags": [
+    "أكل",
+    "كبسة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-p-kabsa/model.glb",
+     "size": 316652,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-p-kabsa/sheet.jpg",
+     "size": 69309,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-p-kabsa/thumb.jpg",
+     "size": 22770,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-p-kabsa/spec.json",
+     "size": 1763,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:19:43Z",
+   "updated": "2026-12-22T21:02:02Z",
+   "library": "starter",
+   "spec_path": "studio/prop/lib-p-kabsa/spec.json",
+   "status": "ready",
+   "thumb": "studio/prop/lib-p-kabsa/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:19:46Z"
+  },
+  {
+   "id": "lib-p-coffee-cup",
+   "kind": "prop",
+   "name": "كوب قهوة",
+   "desc": "كوب قهوة سفري",
+   "tags": [
+    "قهوة",
+    "كوفي"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-p-coffee-cup/model.glb",
+     "size": 22464,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-p-coffee-cup/sheet.jpg",
+     "size": 51793,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-p-coffee-cup/thumb.jpg",
+     "size": 17223,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-p-coffee-cup/spec.json",
+     "size": 530,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:19:46Z",
+   "updated": "2026-12-22T21:02:06Z",
+   "library": "starter",
+   "spec_path": "studio/prop/lib-p-coffee-cup/spec.json",
+   "status": "ready",
+   "thumb": "studio/prop/lib-p-coffee-cup/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:19:49Z"
   }
  ],
  "names": {
