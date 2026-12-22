@@ -6174,18 +6174,79 @@
    "tags": [
     "بادية"
    ],
-   "colors": [],
+   "colors": [
+    {
+     "c": "#e8a53c",
+     "n": "الرمال المضاءة بنور الغروب"
+    },
+    {
+     "c": "#c98a3a",
+     "n": "أرضية الرمل"
+    },
+    {
+     "c": "#5a3a1c",
+     "n": "الظلال العميقة بين الكثبان"
+    },
+    {
+     "c": "#f0b858",
+     "n": "قمم الكثبان الساطعة"
+    },
+    {
+     "c": "#8a5a2a",
+     "n": "سفوح الكثبان المظللة"
+    },
+    {
+     "c": "#3a2614",
+     "n": "أعمق الظلال"
+    }
+   ],
    "files": [
     {
      "name": "ref.jpg",
      "path": "studio/place/lib-pl-dunes/ref.jpg",
      "size": 185830
+    },
+    {
+     "name": "model.glb",
+     "path": "studio/place/lib-pl-dunes/model.glb",
+     "size": 4589000,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/place/lib-pl-dunes/thumb.jpg",
+     "size": 26917,
+     "auto": true
+    },
+    {
+     "name": "preview_tall.jpg",
+     "path": "studio/place/lib-pl-dunes/preview_tall.jpg",
+     "size": 101704,
+     "auto": true
+    },
+    {
+     "name": "preview_wide.jpg",
+     "path": "studio/place/lib-pl-dunes/preview_wide.jpg",
+     "size": 138490,
+     "auto": true
+    },
+    {
+     "name": "backdrop.jpg",
+     "path": "studio/place/lib-pl-dunes/backdrop.jpg",
+     "size": 444361,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/place/lib-pl-dunes/spec.json",
+     "size": 4490,
+     "auto": true
     }
    ],
    "created": "2026-12-22T16:20:50Z",
-   "updated": "2026-12-22T16:22:05Z",
+   "updated": "2026-12-22T16:22:27Z",
    "library": "starter",
-   "status": "building",
+   "status": "ready",
    "source_wanted": "web",
    "error": "",
    "source": {
@@ -6194,7 +6255,13 @@
     "license": "BY 2.0",
     "page": "https://www.flickr.com/photos/10208972@N04/3517556519",
     "from": "Openverse"
-   }
+   },
+   "spec_path": "studio/place/lib-pl-dunes/spec.json",
+   "thumb": "studio/place/lib-pl-dunes/thumb.jpg",
+   "built": "2026-12-22T16:22:27Z",
+   "engine": "studio3d",
+   "mode": "quick",
+   "pro_notes": []
   }
  ],
  "names": {
