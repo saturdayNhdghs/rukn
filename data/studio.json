@@ -5497,23 +5497,6 @@
    "built": "2026-12-22T16:20:47Z"
   },
   {
-   "id": "lib-pl-dunes",
-   "kind": "place",
-   "name": "صحراء كثبان",
-   "q": "desert sand dunes sunset",
-   "desc": "كثبان رملية وقت الغروب",
-   "tags": [
-    "بادية"
-   ],
-   "colors": [],
-   "files": [],
-   "created": "2026-12-22T16:20:50Z",
-   "updated": "2026-12-22T16:20:50Z",
-   "library": "starter",
-   "status": "queued",
-   "source_wanted": "web"
-  },
-  {
    "id": "lib-pl-oasis",
    "kind": "place",
    "name": "واحة نخيل",
@@ -6181,6 +6164,24 @@
    "status": "fix",
    "source_wanted": "web",
    "error": "ما لقيت صورة مجانية لهذا الشي في النت. ارفع صورة بنفسك"
+  },
+  {
+   "id": "lib-pl-dunes",
+   "kind": "place",
+   "name": "صحراء كثبان",
+   "q": "desert sand dunes sunset",
+   "desc": "كثبان رملية وقت الغروب",
+   "tags": [
+    "بادية"
+   ],
+   "colors": [],
+   "files": [],
+   "created": "2026-12-22T16:20:50Z",
+   "updated": "2026-12-22T16:21:51Z",
+   "library": "starter",
+   "status": "building",
+   "source_wanted": "web",
+   "error": ""
   }
  ],
  "names": {
