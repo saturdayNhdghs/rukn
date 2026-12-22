@@ -9286,12 +9286,13 @@
    ],
    "colors": [],
    "files": [],
-   "status": "queued",
+   "status": "building",
    "source_wanted": "web",
    "q": "standing mirror",
    "created": "2026-12-22T22:49:09Z",
-   "updated": "2026-12-22T22:49:09Z",
-   "library": "auto"
+   "updated": "2026-12-22T22:49:11Z",
+   "library": "auto",
+   "error": ""
   }
  ],
  "names": {
