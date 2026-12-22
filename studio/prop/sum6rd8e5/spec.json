@@ -1,0 +1,561 @@
+{
+ "kind": "prop",
+ "name": "صقر",
+ "height": 0.5,
+ "parts": [
+  {
+   "shape": "ellipsoid",
+   "color": "#8a6a4e",
+   "name": "body",
+   "texture": "fur",
+   "size": [
+    0.13,
+    0.12,
+    0.36
+   ],
+   "pos": [
+    0.0,
+    0.6,
+    0.0
+   ],
+   "rot": [
+    -5.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "shape": "ellipsoid",
+   "color": "#dcc7a4",
+   "name": "belly",
+   "texture": "fur",
+   "size": [
+    0.11,
+    0.08,
+    0.3
+   ],
+   "pos": [
+    0.0,
+    0.54,
+    -0.02
+   ],
+   "rot": [
+    -5.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "shape": "sphere",
+   "color": "#7a5a42",
+   "name": "head",
+   "texture": "fur",
+   "size": [
+    0.11
+   ],
+   "pos": [
+    0.0,
+    0.65,
+    0.4
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "shape": "ellipsoid",
+   "color": "#e6d5b8",
+   "name": "face_patch",
+   "size": [
+    0.09,
+    0.07,
+    0.06
+   ],
+   "pos": [
+    0.0,
+    0.62,
+    0.45
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "shape": "cone",
+   "color": "#2b2b2b",
+   "name": "beak",
+   "size": [
+    0.035,
+    0.09
+   ],
+   "pos": [
+    0.0,
+    0.62,
+    0.54
+   ],
+   "rot": [
+    105.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "shape": "sphere",
+   "color": "#e8c53a",
+   "name": "cere",
+   "size": [
+    0.025
+   ],
+   "pos": [
+    0.0,
+    0.645,
+    0.5
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "shape": "sphere",
+   "color": "#f0d040",
+   "name": "eye_right",
+   "size": [
+    0.026
+   ],
+   "pos": [
+    0.08,
+    0.67,
+    0.46
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "shape": "sphere",
+   "color": "#111111",
+   "name": "pupil_right",
+   "size": [
+    0.014
+   ],
+   "pos": [
+    0.095,
+    0.67,
+    0.475
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "shape": "sphere",
+   "color": "#f0d040",
+   "name": "eye_left",
+   "size": [
+    0.026
+   ],
+   "pos": [
+    -0.08,
+    0.67,
+    0.46
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "shape": "sphere",
+   "color": "#111111",
+   "name": "pupil_left",
+   "size": [
+    0.014
+   ],
+   "pos": [
+    -0.095,
+    0.67,
+    0.475
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "shape": "rbox",
+   "color": "#9a7a5a",
+   "name": "wing_right",
+   "texture": "fur",
+   "size": [
+    0.7,
+    0.03,
+    0.38
+   ],
+   "pos": [
+    0.44,
+    0.75,
+    -0.02
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    25.0
+   ],
+   "round": 0.3
+  },
+  {
+   "shape": "rbox",
+   "color": "#9a7a5a",
+   "name": "wing_left",
+   "texture": "fur",
+   "size": [
+    0.7,
+    0.03,
+    0.38
+   ],
+   "pos": [
+    -0.44,
+    0.75,
+    -0.02
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    -25.0
+   ],
+   "round": 0.3
+  },
+  {
+   "shape": "box",
+   "color": "#4a3526",
+   "name": "stripe_r1",
+   "parent": "wing_right",
+   "size": [
+    0.45,
+    0.006,
+    0.035
+   ],
+   "pos": [
+    0.0,
+    0.017,
+    -0.05
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "shape": "box",
+   "color": "#4a3526",
+   "name": "stripe_r2",
+   "parent": "wing_right",
+   "size": [
+    0.4,
+    0.006,
+    0.035
+   ],
+   "pos": [
+    0.0,
+    0.017,
+    0.07
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "shape": "box",
+   "color": "#4a3526",
+   "name": "stripe_l1",
+   "parent": "wing_left",
+   "size": [
+    0.45,
+    0.006,
+    0.035
+   ],
+   "pos": [
+    0.0,
+    0.017,
+    -0.05
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "shape": "box",
+   "color": "#4a3526",
+   "name": "stripe_l2",
+   "parent": "wing_left",
+   "size": [
+    0.4,
+    0.006,
+    0.035
+   ],
+   "pos": [
+    0.0,
+    0.017,
+    0.07
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "shape": "rbox",
+   "color": "#6e5139",
+   "name": "finger_r1",
+   "parent": "wing_right",
+   "size": [
+    0.24,
+    0.02,
+    0.07
+   ],
+   "pos": [
+    0.42,
+    0.0,
+    0.12
+   ],
+   "rot": [
+    0.0,
+    -12.0,
+    0.0
+   ],
+   "round": 0.4
+  },
+  {
+   "shape": "rbox",
+   "color": "#6e5139",
+   "name": "finger_r2",
+   "parent": "wing_right",
+   "size": [
+    0.26,
+    0.02,
+    0.07
+   ],
+   "pos": [
+    0.44,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "round": 0.4
+  },
+  {
+   "shape": "rbox",
+   "color": "#6e5139",
+   "name": "finger_r3",
+   "parent": "wing_right",
+   "size": [
+    0.24,
+    0.02,
+    0.07
+   ],
+   "pos": [
+    0.42,
+    0.0,
+    -0.12
+   ],
+   "rot": [
+    0.0,
+    14.0,
+    0.0
+   ],
+   "round": 0.4
+  },
+  {
+   "shape": "rbox",
+   "color": "#6e5139",
+   "name": "finger_l1",
+   "parent": "wing_left",
+   "size": [
+    0.24,
+    0.02,
+    0.07
+   ],
+   "pos": [
+    -0.42,
+    0.0,
+    0.12
+   ],
+   "rot": [
+    0.0,
+    12.0,
+    0.0
+   ],
+   "round": 0.4
+  },
+  {
+   "shape": "rbox",
+   "color": "#6e5139",
+   "name": "finger_l2",
+   "parent": "wing_left",
+   "size": [
+    0.26,
+    0.02,
+    0.07
+   ],
+   "pos": [
+    -0.44,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "round": 0.4
+  },
+  {
+   "shape": "rbox",
+   "color": "#6e5139",
+   "name": "finger_l3",
+   "parent": "wing_left",
+   "size": [
+    0.24,
+    0.02,
+    0.07
+   ],
+   "pos": [
+    -0.42,
+    0.0,
+    -0.12
+   ],
+   "rot": [
+    0.0,
+    -14.0,
+    0.0
+   ],
+   "round": 0.4
+  },
+  {
+   "shape": "rbox",
+   "color": "#8a6a4e",
+   "name": "tail",
+   "texture": "fur",
+   "size": [
+    0.2,
+    0.025,
+    0.42
+   ],
+   "pos": [
+    0.0,
+    0.56,
+    -0.55
+   ],
+   "rot": [
+    -8.0,
+    0.0,
+    0.0
+   ],
+   "round": 0.3
+  },
+  {
+   "shape": "box",
+   "color": "#4a3526",
+   "name": "tail_band1",
+   "parent": "tail",
+   "size": [
+    0.2,
+    0.005,
+    0.04
+   ],
+   "pos": [
+    0.0,
+    0.016,
+    -0.08
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "shape": "box",
+   "color": "#4a3526",
+   "name": "tail_band2",
+   "parent": "tail",
+   "size": [
+    0.19,
+    0.005,
+    0.04
+   ],
+   "pos": [
+    0.0,
+    0.016,
+    0.08
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "shape": "cylinder",
+   "color": "#e8c53a",
+   "name": "leg_right",
+   "size": [
+    0.012,
+    0.012,
+    0.12
+   ],
+   "pos": [
+    0.04,
+    0.48,
+    -0.12
+   ],
+   "rot": [
+    80.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "shape": "cylinder",
+   "color": "#e8c53a",
+   "name": "leg_left",
+   "size": [
+    0.012,
+    0.012,
+    0.12
+   ],
+   "pos": [
+    -0.04,
+    0.48,
+    -0.12
+   ],
+   "rot": [
+    80.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

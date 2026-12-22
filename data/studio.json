@@ -158,20 +158,75 @@
    "id": "sum6rd8e5",
    "kind": "prop",
    "name": "صقر",
-   "desc": "",
-   "tags": [],
-   "colors": [],
+   "desc": "صقر محلّق بجناحين مفرودين مرفوعين وريش بني مخطط وذيل طويل.",
+   "tags": [
+    "صقر",
+    "طائر",
+    "جارح",
+    "طيران",
+    "حيوان"
+   ],
+   "colors": [
+    {
+     "c": "#8a6a4e",
+     "n": "الجسم والرأس"
+    },
+    {
+     "c": "#9a7a5a",
+     "n": "الجناحان"
+    },
+    {
+     "c": "#4a3526",
+     "n": "خطوط الريش الداكنة"
+    },
+    {
+     "c": "#dcc7a4",
+     "n": "البطن"
+    },
+    {
+     "c": "#2b2b2b",
+     "n": "المنقار"
+    },
+    {
+     "c": "#e8c53a",
+     "n": "القدمان والعينان"
+    }
+   ],
    "files": [
     {
      "name": "ref.jpg",
      "path": "studio/prop/sum6rd8e5/ref.jpg",
      "size": 26639
+    },
+    {
+     "name": "model.glb",
+     "path": "studio/prop/sum6rd8e5/model.glb",
+     "size": 894796,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/sum6rd8e5/sheet.jpg",
+     "size": 71909,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/sum6rd8e5/thumb.jpg",
+     "size": 31147,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/sum6rd8e5/spec.json",
+     "size": 6342,
+     "auto": true
     }
    ],
-   "status": "building",
+   "status": "ready",
    "source_wanted": "web",
    "pro": false,
-   "updated": "2026-12-22T15:20:03Z",
+   "updated": "2026-12-22T15:20:44Z",
    "created": "2026-12-22T15:18:20.857Z",
    "error": "",
    "source": {
@@ -180,7 +235,13 @@
     "license": "BY-ND 2.0",
     "page": "https://www.flickr.com/photos/71962092@N00/2357007890",
     "from": "Openverse"
-   }
+   },
+   "spec_path": "studio/prop/sum6rd8e5/spec.json",
+   "thumb": "studio/prop/sum6rd8e5/thumb.jpg",
+   "built": "2026-12-22T15:20:44Z",
+   "engine": "studio3d",
+   "mode": "quick",
+   "pro_notes": []
   }
  ]
 }
