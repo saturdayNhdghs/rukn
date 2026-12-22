@@ -429,6 +429,7 @@ def web_dir(dst):
 
 
 class RendererStudio(T.RendererToon):
+    no_mascot = True   # the studio's own cast tells the story: the channel character never appears on the cards
     def prerender(self, tmp, progress=None):
         T.ensure_browser()
         web = web_dir(os.path.join(tmp, 'web'))

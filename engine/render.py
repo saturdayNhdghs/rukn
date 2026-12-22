@@ -448,7 +448,7 @@ class Renderer:
         D.bg(c, 'card', T, self.pal)
         talking = (which == 'intro') or self.outro_has_voice
         m = self.mouth(T, talking)
-        D.person(c, self.mascot, 540, 1340, 1.2, -1 if which == 'outro' else 1, 'stand', 0,
+        if not getattr(self, 'no_mascot', False): D.person(c, self.mascot, 540, 1340, 1.2, -1 if which == 'outro' else 1, 'stand', 0,
                  'talk' if m > 0 else ('raise' if which == 'outro' and t < 0.6 else 'rest'), 'happy' if m == 0 else 'normal',
                  m, ((T % 3.1) < 0.12), 0.0, 0, 0, math.sin(T * 5))
         brand = self.text_cached(('brand', self.brand), lambda: text_img(self.brand, font(800, 84), (242, 181, 68, 255), 6))

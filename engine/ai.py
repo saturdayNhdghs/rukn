@@ -76,7 +76,11 @@ def chat(system, user, settings, max_tokens=6000, images=None, json_mode=True):
                     json={'model': settings.get('claude_model', 'claude-haiku-5-5'), 'max_tokens': max_tokens, 'system': system,
                           'messages': [{'role': 'user', 'content': content}]})
                 if r.status_code in (429, 529, 500, 503): time.sleep(15 * (attempt + 1)); continue
-                r.raise_for_status()
+                if r.status_code >= 400:   # say WHY (no credit, wrong model name...) instead of a bare "400 Bad Request"
+                    try: why = (r.json().get('error') or {}).get('message') or r.text[:200]
+                    except Exception: why = r.text[:200]
+                    if 'credit balance' in why.lower(): raise RuntimeError('رصيد Claude في Anthropic خلص. اشحنه من console.anthropic.com (Plans & Billing) وبعدين أعد الرسم')
+                    raise RuntimeError(f'Claude رفض الطلب ({r.status_code}): {why[:200]}')
                 js = r.json(); us = js.get('usage') or {}
                 _count(settings.get('claude_model', 'claude-haiku-5-5'), us.get('input_tokens', 0) + us.get('cache_read_input_tokens', 0) + us.get('cache_creation_input_tokens', 0), us.get('output_tokens', 0))
                 text = ''.join(b.get('text', '') for b in js.get('content', []) if b.get('type') == 'text')
