@@ -1,0 +1,158 @@
+"""Arabic voices for the studio cast.
+
+ElevenLabs reads Arabic with the accent of the voice it is given: the account's own voices are mostly English (Liam, Charlie, Daniel...),
+so the dialect came out broken. Here we take native Saudi / Gulf voices from the ElevenLabs Voice Library, add the best ones to the
+account (as many as its free voice slots allow), and give every character one that fits its gender, age and personality,
+spreading them so the main characters do not share a voice. A sample line is recorded for each character (heard in the studio)."""
+import math, os, re, shutil, tempfile
+
+import requests
+
+from . import store, studio, ai
+
+API = 'https://api.elevenlabs.io/v1'
+GULF = ('saudi', 'gulf', 'khaleeji', 'khaliji', 'emirati', 'kuwaiti', 'qatari', 'bahraini', 'omani', 'najdi', 'hijazi', 'jeddah', 'jeddawi', 'riyadh',
+        'سعود', 'خليج', 'نجد', 'كويت', 'إمارات', 'امارات', 'قطر', 'بحرين', 'عمان', 'جدة', 'جداوي', 'الرياض')
+NOT_GULF = ('egypt', 'masri', 'levant', 'syria', 'leban', 'jordan', 'palestin', 'iraq', 'morocc', 'maghreb', 'algeri', 'tunis', 'sudan',
+            'مصر', 'شام', 'سوري', 'لبنان', 'أردن', 'فلسطين', 'عراق', 'مغرب', 'جزائر', 'تونس', 'سودان')
+
+
+def _h(): return {'xi-api-key': os.environ['ELEVEN_API_KEY']}
+
+
+def _text(v):
+    vl = ' '.join(f"{x.get('accent', '')} {x.get('locale', '')}" for x in (v.get('verified_languages') or []) if isinstance(x, dict))
+    return ' '.join(str(v.get(k) or '') for k in ('name', 'accent', 'description', 'descriptive', 'use_case', 'locale')).lower() + ' ' + vl.lower()
+
+
+def library(pages=3):
+    """Arabic voices from the public Voice Library (most used first), Gulf / Saudi ones marked"""
+    seen, out = set(), []
+    for q in ({'language': 'ar'}, {'language': 'ar', 'search': 'saudi'}, {'language': 'ar', 'search': 'gulf'}, {'language': 'ar', 'search': 'khaleeji'},
+              {'language': 'ar', 'search': 'old'}, {'language': 'ar', 'search': 'child'}):
+        for page in range(pages):
+            try:
+                r = requests.get(f'{API}/shared-voices', headers=_h(), timeout=60, params={**q, 'page_size': 100, 'page': page, 'sort': 'usage_character_count_1y'})
+            except Exception as e: print('voice library failed:', e); break
+            if not r.ok: print('voice library', r.status_code, r.text[:200]); break
+            js = r.json()
+            for v in js.get('voices') or []:
+                if not v.get('voice_id') or v['voice_id'] in seen or not v.get('public_owner_id'): continue
+                if v.get('rate') not in (None, 0, 1, 1.0) or v.get('notice_period'): continue   # custom-priced voices cost extra: never
+                seen.add(v['voice_id']); t = _text(v)
+                v['_gulf'] = any(w in t for w in GULF) and not any(w in t for w in NOT_GULF)
+                v['_other'] = any(w in t for w in NOT_GULF)
+                out.append(v)
+            if not js.get('has_more'): break
+    print(f'voice library: {len(out)} Arabic voices, {sum(1 for v in out if v["_gulf"])} Gulf/Saudi', flush=True)
+    return out
+
+
+def free_slots():
+    try:
+        r = requests.get(f'{API}/user/subscription', headers=_h(), timeout=30); s = r.json()
+        return max(0, int(s.get('voice_limit', 10)) - int(s.get('voice_slots_used', 0))), s
+    except Exception as e:
+        print('subscription check failed:', e); return 5, {}
+
+
+def _pool(t):
+    age = 'young' if t['age'] in ('child', 'young') else t['age'] if t['age'] in ('middle', 'old') else 'young'
+    return (t['gender'], age)
+
+
+def _score(v, g, age, tone=''):
+    vg = str(v.get('gender') or '').lower(); va = str(v.get('age') or '').lower()
+    if vg and vg[0] != g: return -99
+    s = 0.0
+    s += 8 if v.get('_gulf') else (-4 if v.get('_other') else 0)
+    want = {'young': ('young',), 'middle': ('middle', 'middle_aged'), 'old': ('old',)}[age]
+    s += 4 if any(w in va for w in want) else (1 if not va else -2)
+    s += math.log10(1 + float(v.get('usage_character_count_1y') or 0)) * 0.6 + math.log10(1 + float(v.get('cloned_by_count') or 0)) * 0.8
+    t = _text(v)
+    s += sum(1.2 for w in str(tone).lower().split() if len(w) > 3 and w in t)
+    if any(w in t for w in ('narrat', 'audiobook', 'story', 'character', 'animation', 'conversational', 'social')): s += 0.8
+    return s
+
+
+def run(slots=None):
+    if not os.environ.get('ELEVEN_API_KEY'): raise RuntimeError('أصوات الشخصيات تحتاج مفتاح ElevenLabs في أسرار GitHub')
+    L = studio._latest_lib()
+    chars = []
+    for x in L['items']:
+        if x.get('kind') != 'char' or x.get('status') != 'ready': continue
+        spec = store.load(os.path.join(store.ROOT, x.get('spec_path', '')), {}) if x.get('spec_path') else {}
+        chars.append((x, studio._traits(x, spec)))
+    if not chars: raise RuntimeError('ما فيه شخصيات في الاستوديو')
+    lib = library()
+    if not lib: raise RuntimeError('ما لقيت أصوات عربية في مكتبة ElevenLabs')
+    # Arabic voices already in the account are free to use
+    mine = []
+    try:
+        r = requests.get(f'{API}/voices', headers=_h(), timeout=60)
+        for v in r.json().get('voices') or []:
+            lab = {k: str(x).lower() for k, x in (v.get('labels') or {}).items()}
+            vv = {'voice_id': v['voice_id'], 'name': v.get('name', ''), 'gender': lab.get('gender', ''), 'age': lab.get('age', ''), 'accent': lab.get('accent', ''),
+                  'description': lab.get('description', '') + ' ' + (v.get('description') or ''), 'descriptive': lab.get('descriptive', ''), 'use_case': lab.get('use_case', ''), 'owned': True}
+            t = _text(vv); vv['_gulf'] = any(w in t for w in GULF) and not any(w in t for w in NOT_GULF); vv['_other'] = any(w in t for w in NOT_GULF)
+            if 'arab' in t or vv['_gulf'] or str(v.get('name', '')).startswith('ركن'): mine.append(vv)
+    except Exception as e: print('account voices failed:', e)
+    free, sub = free_slots()
+    n_new = min(free, int(slots or store.settings().get('eleven_voice_slots', 9)))
+    print(f'account: {len(mine)} Arabic voices already, {free} free voice slots (plan {sub.get("tier", "?")}), adding up to {n_new}', flush=True)
+    # how many voices each pool (gender x age) deserves: at least one where there are characters, the rest by how many characters
+    need = {}
+    for x, t in chars: need[_pool(t)] = need.get(_pool(t), 0) + 1
+    def fits(v, p):   # right gender and an age that suits the pool (unknown age counts as young)
+        va = str(v.get('age') or '').lower()
+        return _score(v, p[0], p[1]) > -50 and (('old' in va) if p[1] == 'old' else ('middle' in va) if p[1] == 'middle' else ('old' not in va and 'middle' not in va))
+    have = {p: [v for v in mine if v.get('_gulf') and fits(v, p)] for p in need}
+    budget = n_new; want = {p: 0 for p in need}
+    for p in sorted(need, key=lambda p: -need[p]):
+        if not have[p] and budget > 0: want[p] += 1; budget -= 1
+    while budget > 0:
+        p = max(need, key=lambda p: need[p] / (1 + len(have[p]) + want[p]))
+        if need[p] <= len(have[p]) + want[p]: break
+        want[p] += 1; budget -= 1
+    used = {v['voice_id'] for v in mine}; added = []
+    for p, k in sorted(want.items(), key=lambda z: -need[z[0]]):
+        cands = sorted([v for v in lib if v['voice_id'] not in used and _score(v, p[0], p[1]) > 0], key=lambda v: (not fits(v, p), -_score(v, p[0], p[1])))
+        for v in cands[:k]:
+            try:
+                r = requests.post(f"{API}/voices/add/{v['public_owner_id']}/{v['voice_id']}", headers={**_h(), 'content-type': 'application/json'}, timeout=60,
+                                  json={'new_name': f"ركن {v.get('name', '')}"[:40]})
+                if not r.ok: print('could not add voice:', v.get('name'), r.status_code, r.text[:200]); continue
+                nv = dict(v, voice_id=r.json().get('voice_id') or v['voice_id'], owned=True); used.add(v['voice_id'])
+                have[p].append(nv); added.append(nv)
+                print('added voice:', v.get('name'), v.get('accent'), v.get('gender'), v.get('age'), 'gulf' if v.get('_gulf') else '', flush=True)
+            except Exception as e: print('add voice failed:', v.get('name'), e)
+    # give each character a voice: the best fit in its pool, spread so the same voice repeats as little as possible
+    count = {}; items, paths = [], []
+    order = sorted(chars, key=lambda c: -(len(str((c[0].get('bio') or {}).get('personality', ''))) + (30 if (c[0].get('bio') or {}).get('catchphrase') else 0)))
+    for x, t in order:
+        p = _pool(t); pool = have.get(p) or [v for q in have for v in have[q] if q[0] == p[0]] or [v for q in have for v in have[q]]
+        if not pool: continue
+        v = max(pool, key=lambda v: _score(v, p[0], p[1], t.get('tone', '')) - 6 * count.get(v['voice_id'], 0))
+        count[v['voice_id']] = count.get(v['voice_id'], 0) + 1
+        k = count[v['voice_id']] - 1   # a second / third character on the same voice: a little higher or lower so they still differ
+        shift = [0, 1.0, -1.0, 1.8, -1.8][k % 5]
+        base = 1.5 if t['age'] == 'child' else 0.0   # small moves only (the voice engine allows ±2): bigger ones sound broken
+        t = dict(t, voice_id=v['voice_id'], voice_name=v.get('name', ''), accent=v.get('accent', ''), pitch=str(round(max(-2.0, min(2.0, base + shift)), 1)), arabic=True)
+        tmp = tempfile.mkdtemp(prefix='voice-')
+        try:
+            raw = os.path.join(tmp, 'raw.mp3'); ai.tts_eleven(t['line'], raw, v['voice_id'], speed=1.0)
+            folder = f"studio/{x.get('kind', 'char')}/{x['id']}"; os.makedirs(os.path.join(store.ROOT, folder), exist_ok=True)
+            dst = os.path.join(store.ROOT, folder, 'voice.mp3'); studio._pitch(raw, dst, float(t['pitch']), float(t.get('speed') or 1))
+            it = dict(x); it['voice'] = t; it['updated'] = store.now_iso()
+            it['files'] = [f for f in (it.get('files') or []) if f.get('name') != 'voice.mp3'] + [{'name': 'voice.mp3', 'path': f'{folder}/voice.mp3', 'size': os.path.getsize(dst), 'auto': True}]
+            items.append(it); paths.append(folder)
+            print(f"{x.get('name')}: {v.get('name')} ({v.get('accent', '')}) pitch {t['pitch']}", flush=True)
+        except Exception as e: print('sample failed:', x.get('name'), e)
+        finally: shutil.rmtree(tmp, ignore_errors=True)
+    if not items: raise RuntimeError('ما قدرت أسجّل أي صوت عربي')
+    studio.save_items(items, paths, f'studio: أصوات عربية ({len(items)})')
+    try:
+        from .publish import notify
+        notify('أصوات عربية للشخصيات 🔊', f'أضفت {len(added)} صوت عربي للحساب ووزعتها على {len(items)} شخصية. اسمعها في الاستوديو', None, tags='speaker')
+    except Exception as e: print('notify skipped:', e)
+    return {'added': [v.get('name') for v in added], 'cast': len(items)}

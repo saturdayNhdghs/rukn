@@ -165,6 +165,20 @@ def edit(plan, tr, i, request, settings):
     return new
 
 
+def rebuild(plan, tr):
+    """the same direction on a newly recorded voice track (new timings): no model call, the beats follow their lines"""
+    from .studioep import place_pool
+    raw = plan.get('film_raw')
+    if not raw or not raw.get('sequences'): return plan
+    by_id = {r['studio']: r for r in roster()}
+    new = build_plan(json.loads(json.dumps(raw)), tr, by_id, place_pool())
+    old = plan.get('studio') or {}
+    new['studio']['cast'] = dict(new['studio']['cast'], **{k: v for k, v in (old.get('cast') or {}).items() if k in new['characters']})
+    for k in ('title', 'description', 'tags', 'lesson'):
+        if plan.get(k): new[k] = plan[k]
+    return new
+
+
 def make_plan(tr, settings, style=None, hint=''):
     """the whole film in one pass (Claude Opus by default; settings 'film_model')"""
     if not os.environ.get('ANTHROPIC_API_KEY'): raise RuntimeError('المخرج يحتاج مفتاح Claude')
