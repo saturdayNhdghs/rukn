@@ -19,7 +19,7 @@ const toB64 = (buf) => new Promise((ok) => { const r = new FileReader(); r.onloa
       else out.glb = await toB64(await S.toGLB(r.model.root));
     } else if (job.kind === 'place') {
       const r = await S.placePictures(job.spec);
-      out.tall = r.tall; out.wide = r.wide; out.thumb = r.thumb; out.glb = await toB64(await S.toGLB(r.model.root));
+      out.tall = r.tall; out.wide = r.wide; out.thumb = r.thumb; if (!job.spec.set) out.glb = await toB64(await S.toGLB(r.model.root));   // 3D sets are rebuilt from their spec, no model file needed
     } else if (job.kind === 'motion') {
       const r = await S.movePictures(job.spec || {}, job.move || 'idle', job.expr || 'neutral');
       out.sheet = r.sheet; out.thumb = r.thumb;
