@@ -1,0 +1,153 @@
+{
+ "body": {
+  "height": 0.96,
+  "head": 1.5,
+  "build": 1.25,
+  "legs": 0.78,
+  "limbs": 1.0,
+  "arms": 1.0,
+  "belly": 0.7,
+  "armsOut": 0
+ },
+ "species": "human",
+ "style": "vinyl",
+ "skin": "#F2C9A8",
+ "face": {
+  "eyes": "round",
+  "eye": "#140c08",
+  "brows": "thick",
+  "nose": "button",
+  "lashes": false,
+  "blush": true,
+  "freckles": false
+ },
+ "hair": {
+  "style": "short",
+  "color": "#5a3420",
+  "fade": true
+ },
+ "top": {
+  "type": "tee",
+  "color": "#f3c22c",
+  "color2": "#2a1d16",
+  "print": "none",
+  "sleeves": "short"
+ },
+ "bottom": {
+  "type": "shorts",
+  "color": "#f3c22c",
+  "cuffs": true
+ },
+ "socks": {
+  "color": "#ffffff",
+  "stripe": ""
+ },
+ "shoes": {
+  "type": "sneakers",
+  "color": "#d63c3c",
+  "trim": "#ffffff",
+  "sole": "#ffffff"
+ },
+ "headwear": {
+  "type": "none",
+  "color": "#ffffff",
+  "color2": "#1a1418"
+ },
+ "extras": {
+  "chain": false,
+  "mustache": false,
+  "watch": false,
+  "backpack": false,
+  "earring": false,
+  "glasses": "none",
+  "glassesColor": "#C9CCD1",
+  "beard": "none"
+ },
+ "addons": [
+  {
+   "shape": "cylinder",
+   "color": "#ffffff",
+   "name": "hat",
+   "node": "head",
+   "size": [
+    0.78,
+    0.72,
+    0.55
+   ],
+   "pos": [
+    0.0,
+    1.02,
+    -0.02
+   ]
+  },
+  {
+   "shape": "ellipsoid",
+   "color": "#ffffff",
+   "node": "head",
+   "size": [
+    0.95,
+    0.6,
+    0.9
+   ],
+   "pos": [
+    0.0,
+    1.42,
+    -0.02
+   ]
+  },
+  {
+   "shape": "cylinder",
+   "color": "#e3b23c",
+   "node": "head",
+   "size": [
+    0.16,
+    0.16,
+    0.05
+   ],
+   "pos": [
+    0.0,
+    1.15,
+    0.74
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "shape": "rbox",
+   "color": "#d63c3c",
+   "name": "apron",
+   "node": "spine",
+   "size": [
+    0.22,
+    0.3,
+    0.02
+   ],
+   "pos": [
+    0.0,
+    0.1,
+    0.107
+   ],
+   "round": 0.15
+  },
+  {
+   "shape": "rbox",
+   "color": "#b72f2f",
+   "node": "spine",
+   "size": [
+    0.09,
+    0.06,
+    0.012
+   ],
+   "pos": [
+    0.0,
+    0.04,
+    0.12
+   ],
+   "round": 0.2
+  }
+ ],
+ "mood": "excited"
+}

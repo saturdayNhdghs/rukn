@@ -1,0 +1,115 @@
+{
+ "body": {
+  "height": 1.08,
+  "head": 1.55,
+  "build": 0.88,
+  "legs": 0.88,
+  "limbs": 1.0,
+  "arms": 1.0,
+  "belly": 0,
+  "armsOut": 0
+ },
+ "species": "human",
+ "style": "vinyl",
+ "skin": "#F3CBB0",
+ "face": {
+  "eyes": "big",
+  "eye": "#8e1b1b",
+  "brows": "thin",
+  "nose": "button",
+  "lashes": false,
+  "blush": true,
+  "freckles": false
+ },
+ "hair": {
+  "style": "spiky",
+  "color": "#e8e4dc",
+  "fade": true
+ },
+ "top": {
+  "type": "jacket",
+  "color": "#f4f4f4",
+  "color2": "#2f5fd0",
+  "print": "none",
+  "sleeves": "long"
+ },
+ "bottom": {
+  "type": "shorts",
+  "color": "#2f5fd0",
+  "cuffs": true
+ },
+ "socks": {
+  "color": "#ffffff",
+  "stripe": "#2f5fd0"
+ },
+ "shoes": {
+  "type": "sneakers",
+  "color": "#f4f4f4",
+  "trim": "#2f5fd0",
+  "sole": "#e6e6e6"
+ },
+ "headwear": {
+  "type": "cap",
+  "color": "#f4f4f4",
+  "color2": "#f4f4f4"
+ },
+ "extras": {
+  "chain": false,
+  "mustache": false,
+  "watch": false,
+  "backpack": false,
+  "earring": false,
+  "glasses": "none",
+  "glassesColor": "#C9CCD1",
+  "beard": "none"
+ },
+ "addons": [
+  {
+   "shape": "cylinder",
+   "color": "#ffffff",
+   "name": "cup",
+   "node": "wristL",
+   "size": [
+    0.028,
+    0.022,
+    0.075
+   ],
+   "pos": [
+    0.0,
+    -0.05,
+    0.03
+   ]
+  },
+  {
+   "shape": "cylinder",
+   "color": "#2f5fd0",
+   "node": "wristL",
+   "size": [
+    0.03,
+    0.03,
+    0.012
+   ],
+   "pos": [
+    0.0,
+    -0.008,
+    0.03
+   ]
+  },
+  {
+   "shape": "cylinder",
+   "color": "#2f5fd0",
+   "node": "wristL",
+   "size": [
+    0.0285,
+    0.0255,
+    0.025
+   ],
+   "pos": [
+    0.0,
+    -0.05,
+    0.03
+   ]
+  }
+ ],
+ "mood": "proud"
+}

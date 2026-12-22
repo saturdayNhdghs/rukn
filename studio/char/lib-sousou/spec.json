@@ -1,0 +1,172 @@
+{
+ "body": {
+  "height": 0.9,
+  "head": 1.65,
+  "build": 1.0,
+  "legs": 0.6,
+  "limbs": 1.2,
+  "arms": 1.0,
+  "belly": 0,
+  "armsOut": 0
+ },
+ "species": "human",
+ "style": "vinyl",
+ "skin": "#F7F1E3",
+ "face": {
+  "eyes": "big",
+  "eye": "#140c08",
+  "brows": "thin",
+  "nose": "none",
+  "lashes": false,
+  "blush": false,
+  "freckles": false
+ },
+ "hair": {
+  "style": "bald",
+  "color": "#F7F1E3",
+  "fade": true
+ },
+ "top": {
+  "type": "tank",
+  "color": "#F7F1E3",
+  "color2": "#2a1d16",
+  "print": "none",
+  "sleeves": "short"
+ },
+ "bottom": {
+  "type": "shorts",
+  "color": "#F7F1E3",
+  "cuffs": true
+ },
+ "socks": {
+  "color": "#F3F0EA",
+  "stripe": ""
+ },
+ "shoes": {
+  "type": "boots",
+  "color": "#f2a51e",
+  "trim": "#e08f10",
+  "sole": "#e08f10"
+ },
+ "headwear": {
+  "type": "none",
+  "color": "#ffffff",
+  "color2": "#1a1418"
+ },
+ "extras": {
+  "chain": false,
+  "mustache": false,
+  "watch": false,
+  "backpack": false,
+  "earring": false,
+  "glasses": "none",
+  "glassesColor": "#C9CCD1",
+  "beard": "none"
+ },
+ "addons": [
+  {
+   "shape": "ellipsoid",
+   "color": "#e8322e",
+   "node": "head",
+   "size": [
+    0.12,
+    0.3,
+    0.2
+   ],
+   "pos": [
+    0.0,
+    1.12,
+    0.12
+   ],
+   "rot": [
+    -15.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "shape": "ellipsoid",
+   "color": "#e8322e",
+   "node": "head",
+   "size": [
+    0.11,
+    0.24,
+    0.17
+   ],
+   "pos": [
+    0.0,
+    1.06,
+    -0.2
+   ],
+   "rot": [
+    25.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "shape": "cone",
+   "color": "#f2a51e",
+   "name": "beak",
+   "node": "head",
+   "size": [
+    0.17,
+    0.3
+   ],
+   "pos": [
+    0.0,
+    -0.22,
+    1.06
+   ],
+   "rot": [
+    90.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "shape": "ellipsoid",
+   "color": "#EFE6D2",
+   "node": "shoulderL",
+   "size": [
+    0.03,
+    0.12,
+    0.08
+   ],
+   "pos": [
+    0.02,
+    -0.1,
+    -0.01
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    -12.0
+   ]
+  },
+  {
+   "shape": "ellipsoid",
+   "color": "#EFE6D2",
+   "node": "shoulderR",
+   "size": [
+    0.03,
+    0.12,
+    0.08
+   ],
+   "pos": [
+    -0.02,
+    -0.1,
+    -0.01
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    12.0
+   ]
+  }
+ ],
+ "hide": [
+  "ear"
+ ],
+ "mood": "surprised"
+}

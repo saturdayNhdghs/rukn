@@ -1,0 +1,105 @@
+{
+ "body": {
+  "height": 1.7,
+  "head": 1.0,
+  "build": 0.95,
+  "legs": 1.0,
+  "limbs": 1.0,
+  "arms": 1.0,
+  "belly": 0.35,
+  "armsOut": 0
+ },
+ "species": "human",
+ "style": "toon",
+ "skin": "#B57E55",
+ "face": {
+  "eyes": "narrow",
+  "eye": "#140c08",
+  "brows": "thick",
+  "nose": "button",
+  "lashes": false,
+  "blush": false,
+  "freckles": false
+ },
+ "hair": {
+  "style": "bald",
+  "color": "#efefef",
+  "fade": true
+ },
+ "top": {
+  "type": "thobe",
+  "color": "#f4f1ea",
+  "color2": "#2a1d16",
+  "print": "none",
+  "sleeves": "short"
+ },
+ "bottom": {
+  "type": "none",
+  "color": "#2C2825",
+  "cuffs": true
+ },
+ "socks": {
+  "color": "#F3F0EA",
+  "stripe": ""
+ },
+ "shoes": {
+  "type": "sandals",
+  "color": "#6b4428",
+  "trim": "#3a2418",
+  "sole": "#E8DCC8"
+ },
+ "headwear": {
+  "type": "ghutra",
+  "color": "#ffffff",
+  "color2": "#1a1418"
+ },
+ "extras": {
+  "chain": false,
+  "mustache": true,
+  "watch": false,
+  "backpack": false,
+  "earring": false,
+  "glasses": "none",
+  "glassesColor": "#C9CCD1",
+  "beard": "full"
+ },
+ "addons": [
+  {
+   "shape": "cylinder",
+   "color": "#6b4428",
+   "name": "cane",
+   "node": "wristR",
+   "size": [
+    0.012,
+    0.012,
+    0.62
+   ],
+   "pos": [
+    0.0,
+    -0.33,
+    0.04
+   ]
+  },
+  {
+   "shape": "torus",
+   "color": "#6b4428",
+   "node": "wristR",
+   "size": [
+    0.035,
+    0.011
+   ],
+   "pos": [
+    0.0,
+    -0.02,
+    0.07
+   ],
+   "rot": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "arc": 180.0
+  }
+ ],
+ "mood": "happy"
+}

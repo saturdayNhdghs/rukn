@@ -1,0 +1,155 @@
+{
+ "body": {
+  "height": 1.0,
+  "head": 1.5,
+  "build": 1.0,
+  "legs": 0.75,
+  "limbs": 1.0,
+  "arms": 1.0,
+  "belly": 0,
+  "armsOut": 0
+ },
+ "species": "dog",
+ "style": "vinyl",
+ "animal": {
+  "muzzle": "#9a9aa0",
+  "nose": "#1b1b1d",
+  "whiskers": false,
+  "stripes": false,
+  "stripe": "#8a4b1c"
+ },
+ "skin": "#4a4a4f",
+ "face": {
+  "eyes": "round",
+  "eye": "#140c08",
+  "brows": "none",
+  "nose": "button",
+  "lashes": false,
+  "blush": false,
+  "freckles": false
+ },
+ "hair": {
+  "style": "bald",
+  "color": "#4a4a4f",
+  "fade": true
+ },
+ "top": {
+  "type": "jacket",
+  "color": "#3c3c41",
+  "color2": "#f2c21b",
+  "print": "none",
+  "sleeves": "long"
+ },
+ "bottom": {
+  "type": "joggers",
+  "color": "#3c3c41",
+  "cuffs": true
+ },
+ "socks": {
+  "color": "#F3F0EA",
+  "stripe": ""
+ },
+ "shoes": {
+  "type": "barefoot",
+  "color": "#EBE1D7",
+  "trim": "#1B1B1D",
+  "sole": "#E8DCC8"
+ },
+ "headwear": {
+  "type": "none",
+  "color": "#ffffff",
+  "color2": "#1a1418"
+ },
+ "extras": {
+  "chain": false,
+  "mustache": false,
+  "watch": false,
+  "backpack": false,
+  "earring": false,
+  "glasses": "none",
+  "glassesColor": "#C9CCD1",
+  "beard": "none"
+ },
+ "addons": [
+  {
+   "shape": "cone",
+   "color": "#4a4a4f",
+   "node": "head",
+   "size": [
+    0.26,
+    0.5
+   ],
+   "pos": [
+    0.55,
+    0.85,
+    -0.05
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    -22.0
+   ]
+  },
+  {
+   "shape": "cone",
+   "color": "#4a4a4f",
+   "node": "head",
+   "size": [
+    0.26,
+    0.5
+   ],
+   "pos": [
+    -0.55,
+    0.85,
+    -0.05
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    22.0
+   ]
+  },
+  {
+   "shape": "cone",
+   "color": "#f2c21b",
+   "node": "head",
+   "size": [
+    0.14,
+    0.3
+   ],
+   "pos": [
+    0.55,
+    0.83,
+    0.04
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    -22.0
+   ]
+  },
+  {
+   "shape": "cone",
+   "color": "#f2c21b",
+   "node": "head",
+   "size": [
+    0.14,
+    0.3
+   ],
+   "pos": [
+    -0.55,
+    0.83,
+    0.04
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    22.0
+   ]
+  }
+ ],
+ "hide": [
+  "ear"
+ ],
+ "mood": "neutral"
+}
