@@ -90,73 +90,6 @@
    "pro_notes": []
   },
   {
-   "id": "lib-dr-noura",
-   "kind": "char",
-   "name": "الدكتورة نورة",
-   "desc": "دكتورة بمعطف أبيض وحجاب وسماعة",
-   "tags": [
-    "دكتورة",
-    "واقعي",
-    "حجاب"
-   ],
-   "bio": {
-    "age": "٣٢ سنة",
-    "type": "واقعي",
-    "personality": "هادية، ذكية، تضحك المرضى حتى وهم تعبانين",
-    "story": "الدكتورة نورة دكتورة الأطفال اللي الكل يبي يمرض عشان يزورها. عندها ملصق لكل طفل شجاع.",
-    "catchphrase": "ما فيك إلا العافية",
-    "likes": "الأطفال، القراءة",
-    "fears": "الإبر (سر ما أحد يعرفه)",
-    "hooks": [
-     "يجيها مريض يدعي المرض عشان يهرب من المدرسة",
-     "تعالج قطو الحارة"
-    ]
-   },
-   "voice": {
-    "gender": "f",
-    "age": "young",
-    "tone": "calm kind warm",
-    "pitch": 0,
-    "speed": 1,
-    "line": "أنا الدكتورة نورة. ما فيك إلا العافية"
-   },
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/char/lib-dr-noura/model.glb",
-     "size": 1212464,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/char/lib-dr-noura/sheet.jpg",
-     "size": 197087,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/char/lib-dr-noura/thumb.jpg",
-     "size": 33783,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/char/lib-dr-noura/spec.json",
-     "size": 1584,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:14:43Z",
-   "updated": "2026-12-22T16:14:43Z",
-   "library": "starter",
-   "spec_path": "studio/char/lib-dr-noura/spec.json",
-   "status": "ready",
-   "thumb": "studio/char/lib-dr-noura/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:14:47Z"
-  },
-  {
    "id": "lib-majed",
    "kind": "char",
    "name": "الشرطي ماجد",
@@ -9209,6 +9142,81 @@
    "thumb": "studio/char/lib-raed/thumb.jpg",
    "engine": "library",
    "built": "2026-12-22T16:14:43Z"
+  },
+  {
+   "id": "lib-dr-noura",
+   "kind": "char",
+   "name": "الدكتورة نورة",
+   "desc": "دكتورة بمعطف أبيض وحجاب وسماعة",
+   "tags": [
+    "دكتورة",
+    "واقعي",
+    "حجاب"
+   ],
+   "bio": {
+    "age": "٣٢ سنة",
+    "type": "واقعي",
+    "personality": "هادية، ذكية، تضحك المرضى حتى وهم تعبانين",
+    "story": "الدكتورة نورة دكتورة الأطفال اللي الكل يبي يمرض عشان يزورها. عندها ملصق لكل طفل شجاع.",
+    "catchphrase": "ما فيك إلا العافية",
+    "likes": "الأطفال، القراءة",
+    "fears": "الإبر (سر ما أحد يعرفه)",
+    "hooks": [
+     "يجيها مريض يدعي المرض عشان يهرب من المدرسة",
+     "تعالج قطو الحارة"
+    ]
+   },
+   "voice": {
+    "gender": "f",
+    "age": "young",
+    "tone": "calm kind warm",
+    "pitch": 0,
+    "speed": 1,
+    "line": "أنا الدكتورة نورة. ما فيك إلا العافية",
+    "voice_id": "cgSgspJ2msm6clMCkdW9",
+    "voice_name": "Jessica - Playful, Bright, Warm"
+   },
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/char/lib-dr-noura/model.glb",
+     "size": 1212464,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/char/lib-dr-noura/sheet.jpg",
+     "size": 197087,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/char/lib-dr-noura/thumb.jpg",
+     "size": 33783,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/char/lib-dr-noura/spec.json",
+     "size": 1584,
+     "auto": true
+    },
+    {
+     "name": "voice.mp3",
+     "path": "studio/char/lib-dr-noura/voice.mp3",
+     "size": 54377,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:14:43Z",
+   "updated": "2026-12-22T20:52:21Z",
+   "library": "starter",
+   "spec_path": "studio/char/lib-dr-noura/spec.json",
+   "status": "ready",
+   "thumb": "studio/char/lib-dr-noura/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:14:47Z"
   }
  ],
  "names": {
