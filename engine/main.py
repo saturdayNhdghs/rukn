@@ -648,7 +648,7 @@ def save_usage(eid):
 
 
 AR = {'revoice': 'إعادة صوت الراوي', 'remix': 'تعديل الصوت', 'process': 'التفريغ', 'topic': 'كتابة القصة', 'prepare': 'تجهيز حلقة اليوم', 'render': 'الرسم', 'replan': 'إعادة الرسم',
-      'edit': 'التعديل', 'publish': 'النشر', 'style': 'الستايل', 'style_test': 'صورة التجربة', 'cine_demo': 'صور الستايلات', 'remind': 'التذكير', 'alert': 'التنبيه'}
+      'edit': 'التعديل', 'publish': 'النشر', 'studio_build': 'بناء مجسم في الاستوديو', 'studio_fetch': 'جلب صورة من النت للاستوديو', 'style': 'الستايل', 'style_test': 'صورة التجربة', 'cine_demo': 'صور الستايلات', 'remind': 'التذكير', 'alert': 'التنبيه'}
 
 
 BUILTIN_STYLES = {
@@ -734,6 +734,12 @@ def _run():
         elif action == 'cine_demo': cine_demo(eid)
         elif action == 'remind': remind(eid)
         elif action == 'alert': alert()
+        elif action == 'studio_build':
+            from . import studio
+            studio.build_queued() if (arg == 'queued' or not eid) else studio.build(eid)
+        elif action == 'studio_fetch':
+            from . import studio
+            studio.fetch(eid)
         else: raise SystemExit('unknown action ' + action)
     except Exception as e:
         traceback.print_exc()
@@ -742,7 +748,7 @@ def _run():
             # Never retry an uncertain YouTube upload as a render.
             set_status(target, 'check_youtube', error='تعذّر تأكيد الرفع. راجع YouTube Studio قبل أي محاولة جديدة.')
             target = None
-        if target and not store.meta(target).get('youtube_id') and action not in ('style', 'alert', 'style_test', 'cine_demo'):
+        if target and not store.meta(target).get('youtube_id') and action not in ('style', 'alert', 'style_test', 'cine_demo', 'studio_build', 'studio_fetch'):
             try:
                 m = store.meta(target); set_status(target, 'failed', error=str(e)[:300], failed_action='topic' if action == 'prepare' and m.get('generated') and not m.get('story') else ('render' if action == 'prepare' else action), retries=m.get('retries', 0) + (action == 'publish'))
             except Exception: pass

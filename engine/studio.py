@@ -1,0 +1,458 @@
+"""الاستوديو: turn a character sheet, a photo, or just a name into a 3D model in the studio library.
+
+python -m engine.main studio_build <item id>        build one item (from its pictures, or from its name and description)
+python -m engine.main studio_build "" queued         build every item waiting in the queue (bulk import)
+python -m engine.main studio_fetch <item id>         find a free photo on the internet (Openverse / Wikimedia Commons), then build
+
+No paid image service: Claude reads the picture and writes the settings, and our own three.js builder makes the model
+in headless Chromium (the same code the editor in the app uses), so a model looks the same on the phone and here.
+"""
+import base64, datetime, json, os, re, shutil, subprocess, sys, tempfile, time
+import cv2, numpy as np, requests
+
+from . import store, ai, reverence
+from .publish import notify
+
+LIB = store._p('studio.json')
+WEB = os.path.join(os.path.dirname(__file__), 'studio3d')
+UA = {'User-Agent': 'RuknStudio/1.0 (https://github.com/saturdayNhdghs/rukn; cartoon studio, educational)'}
+VISION_MODEL = 'claude-sonnet-5-5'
+KIND_AR = {'char': 'شخصية', 'outfit': 'ملابس', 'place': 'مكان', 'prop': 'غرض', 'animal': 'حيوان', 'face': 'تعبير'}
+OPT = {
+    'eyes': ['round', 'big', 'sleepy', 'narrow'], 'brows': ['thick', 'thin', 'none'], 'nose': ['button', 'small', 'long', 'none'],
+    'hair': ['curls', 'twists', 'short', 'afro', 'long', 'ponytail', 'bun', 'spiky', 'bald'],
+    'top': ['tee', 'shirt', 'hoodie', 'jacket', 'tank', 'thobe', 'abaya', 'dress'], 'print': ['none', 'xo', 'stripes', 'star', 'number', 'heart'],
+    'sleeves': ['short', 'long'], 'bottom': ['joggers', 'jeans', 'shorts', 'skirt', 'none'], 'shoes': ['sneakers', 'boots', 'sandals', 'barefoot'],
+    'headwear': ['none', 'cap', 'beanie', 'ghutra', 'turban', 'hijab', 'crown', 'bandana'], 'beard': ['none', 'short', 'full'],
+}
+SHAPES = 'box, rbox (rounded box, "round" 0-0.5), cylinder (size [radiusTop, radiusBottom, height]), cone ([radius, height]), sphere ([r]), ' \
+         'ellipsoid ([rx, ry, rz]), torus ([radius, tube], optional "arc" degrees), capsule ([radius, length]), ' \
+         'lathe ("profile": [[radius, y], ...] from bottom to top: vases, jars, bottles, lamps, domes), tube ("path": [[x,y,z], ...], size [radius]: necks, tails, handles, pipes, branches)'
+TEXTURES = 'wood, stone, brick, fabric, stripes, metal, fur, leaves'
+
+SPEC_DOC = f"""Character settings (JSON):
+{{"body": {{"height": metres 0.9-1.95 (child 1.0-1.35, teen 1.4-1.65, adult 1.65-1.9), "head": 0.85-1.2, "build": 0.8-1.4, "legs": 0.85-1.2, "arms": 0.9-1.1, "belly": 0-1}},
+ "skin": "#hex", "ears": 1.0-2.0,
+ "face": {{"eyes": {OPT['eyes']}, "eye": "#hex iris", "brows": {OPT['brows']}, "nose": {OPT['nose']}, "lashes": bool, "blush": bool, "freckles": bool}},
+ "hair": {{"style": {OPT['hair']}, "color": "#hex", "fade": bool (short faded sides)}},
+ "top": {{"type": {OPT['top']}, "color": "#hex", "color2": "#hex (print/stripes/trim)", "print": {OPT['print']}, "sleeves": {OPT['sleeves']}}},
+ "bottom": {{"type": {OPT['bottom']} (none = under a thobe/abaya/dress), "color": "#hex", "cuffs": bool}},
+ "socks": {{"color": "#hex", "stripe": "#hex or empty"}},
+ "shoes": {{"type": {OPT['shoes']}, "color": "#hex", "trim": "#hex", "sole": "#hex"}},
+ "headwear": {{"type": {OPT['headwear']}, "color": "#hex (ghutra: white = plain, red = shemagh)", "color2": "#hex (agal, cap peak, beanie fold)"}},
+ "extras": {{"chain": bool, "glasses": bool, "beard": {OPT['beard']}, "mustache": bool, "watch": bool, "backpack": bool, "earring": bool}}}}"""
+
+COMMON = """Answer with JSON only. Also give: "name" (short Arabic name if none is given), "desc" (one Arabic sentence describing it),
+"tags" (3-6 short Arabic tags), "colors" (up to 8 items {"c": "#hex", "n": "Arabic: where this colour is"}).
+Never copy brand logos, trademarks or famous copyrighted characters: use plain colours or a simple generic shape instead.
+If the request is a famous copyrighted character or a real public figure, answer {"refuse": "Arabic reason"} only."""
+
+CHAR_SYS = f"""You are the modeller of a cartoon studio. You turn a character design (a character sheet, a drawing, a toy or a
+description) into settings for our cartoon 3D character builder, matching the design as closely as the options allow:
+skin tone, hair style and colour, every clothing colour, prints, shoes, accessories and proportions (big head = child).
+{SPEC_DOC}
+Return {{"spec": {{...all keys above...}}, "name", "desc", "tags", "colors"}}.
+{COMMON}"""
+
+OUTFIT_SYS = f"""You are the costume designer of a cartoon studio. Turn the outfit in the picture or description into these
+clothing settings (only the clothing keys: top, bottom, socks, shoes, headwear, extras):
+{SPEC_DOC}
+Return {{"spec": {{"top", "bottom", "socks", "shoes", "headwear", "extras"}}, "name", "desc", "tags", "colors"}}.
+{COMMON}"""
+
+OBJ_SYS = f"""You are the modeller of a cartoon studio. Build the object or animal from simple solid shapes so it reads clearly
+and looks like a charming cartoon toy (chunky, clean, recognisable silhouette, correct proportions and colours).
+Units are metres, y is up, the front faces +z, the ground is y = 0 (the builder also sets the final size from "height").
+Each part: {{"name": "unique_name", "shape": one of: {SHAPES}, "size": [...], "pos": [x, y, z] (centre), "rot": [deg x, deg y, deg z],
+"color": "#hex", "texture": optional one of: {TEXTURES}, "parent": optional name of an earlier part (then pos/rot are relative to it)}}.
+Cylinders, cones and capsules stand along y before "rot". Use 8-45 parts; mirror left/right pairs exactly; add the small details that
+make it recognisable (eyes, handles, rims, legs, lids, buttons, labels as plain panels). Animals: body, neck, head, eyes, ears, legs,
+feet, tail, in natural standing pose.
+Return {{"height": real height in metres, "parts": [...], "name", "desc", "tags", "colors"}}.
+{COMMON}"""
+
+PLACE_SYS = f"""You are the set designer of a cartoon studio. From the photo of a place, design a small cartoon 3D set:
+the photo itself (cartoon-painted) becomes the curved backdrop, and you add a few 3D objects in front of it so characters can
+stand among real things. Units are metres, y up, camera looks toward -z from about z = 5.
+Return {{"time": "day" | "golden" | "night" | "inside", "ground": {{"color": "#hex matching the floor in the photo",
+"texture": "sand" | "grass" | "tiles" | "stone" | "wood" | "carpet" | "asphalt"}},
+"backdropY": 0-1 (which part of the photo's height to keep when it must be cropped: 0 = bottom, 0.5 = middle, 1 = top; keep the horizon and buildings),
+"objects": [2-6 objects seen in the photo that matter (benches, palms, lamps, stalls, tables, chairs, pots, signs as plain boards),
+each {{"name", "pos": [x, 0, z] with x in -3.6..3.6 and z in -2.8..1.2, keep the middle (x -1..1) free for characters,
+"rot": degrees around y, "height": metres, "parts": [same part format as below]}}], "name", "desc", "tags", "colors"}}.
+Part format: {{"shape": one of: {SHAPES}, "size", "pos", "rot", "color", "texture": optional {TEXTURES}}}.
+{COMMON}"""
+
+
+# ---------------------------------------------------------------- library on disk and in git
+def lib():
+    L = store.load(LIB, None) or {}
+    L.setdefault('items', []); return L
+
+
+def _latest_lib():
+    """studio.json as it is on GitHub now (the app may have added items while we worked)."""
+    if os.environ.get('GITHUB_ACTIONS') != 'true': return lib()
+    try:
+        with store.FETCH_LOCK:
+            store._git('fetch', '-q', '--depth=1', 'origin', 'main')
+        txt = store._git('show', 'FETCH_HEAD:data/studio.json', check=False).stdout
+        L = json.loads(txt) if txt.strip() else {}
+        L.setdefault('items', []); return L
+    except Exception as e:
+        print('could not read the latest studio.json:', e); return lib()
+
+
+def save_item(item, extra_paths=()):
+    """Merge one item into the newest studio.json and push it with its files at once."""
+    for attempt in range(4):
+        L = _latest_lib(); items = [x for x in L['items'] if x.get('id') != item['id']]
+        items.append(item); L['items'] = items; store.save(LIB, L)
+        if os.environ.get('GITHUB_ACTIONS') != 'true': return
+        paths = ['data/studio.json'] + [p for p in extra_paths if os.path.exists(os.path.join(store.ROOT, p))]
+        store._git('add', '-A', *paths)
+        if store._git('diff', '--cached', '--quiet', check=False).returncode == 0: return
+        store._git('-c', 'user.name=rukn-bot', '-c', 'user.email=bot@users.noreply.github.com', 'commit', '-q', '-m', f"studio: {item.get('name', item['id'])}")
+        if store._git('pull', '-q', '--rebase', '--autostash', '-X', 'theirs', 'origin', 'main', check=False).returncode == 0 and \
+                store._git('push', '-q', 'origin', 'HEAD:main', check=False).returncode == 0:
+            return
+        store._git('rebase', '--abort', check=False); time.sleep(4 + 3 * attempt)
+    raise RuntimeError('ما قدرت أحفظ في الاستوديو (GitHub مشغول)، جرّب مرة ثانية')
+
+
+def get_item(iid):
+    it = next((x for x in _latest_lib()['items'] if x.get('id') == iid), None)
+    if not it: raise RuntimeError('ما لقيت هذا العنصر في الاستوديو')
+    return it
+
+
+def _set(item, **kw):
+    item.update(kw); item['updated'] = store.now_iso(); save_item(item)
+
+
+# ---------------------------------------------------------------- pictures
+def to_jpeg(src, dst, long_side=1568):
+    im = cv2.imread(src, cv2.IMREAD_UNCHANGED)
+    if im is None: raise RuntimeError('ما قدرت أفتح الصورة ' + os.path.basename(src))
+    if im.ndim == 2: im = cv2.cvtColor(im, cv2.COLOR_GRAY2BGR)
+    if im.shape[2] == 4:   # transparent sheet: put it on white
+        a = im[:, :, 3:4].astype(np.float32) / 255; im = (im[:, :, :3] * a + 255 * (1 - a)).astype(np.uint8)
+    h, w = im.shape[:2]; k = min(1.0, long_side / max(h, w))
+    if k < 1: im = cv2.resize(im, (round(w * k), round(h * k)), interpolation=cv2.INTER_AREA)
+    cv2.imwrite(dst, im, [cv2.IMWRITE_JPEG_QUALITY, 90]); return dst
+
+
+def cartoon_photo(src, dst, width=2048):
+    """Paint a photo like a cartoon background: flat colours, soft edges, warm ink lines."""
+    im = cv2.imread(src)
+    h, w = im.shape[:2]; k = width / w; im = cv2.resize(im, (width, round(h * k)), interpolation=cv2.INTER_AREA if k < 1 else cv2.INTER_CUBIC)
+    small = cv2.resize(im, None, fx=0.5, fy=0.5, interpolation=cv2.INTER_AREA)
+    for _ in range(4): small = cv2.bilateralFilter(small, 9, 40, 9)
+    Z = small.reshape(-1, 3).astype(np.float32)
+    crit = (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 12, 1.0)
+    _, lab, cen = cv2.kmeans(Z[::7].copy(), 14, None, crit, 2, cv2.KMEANS_PP_CENTERS)
+    d = ((Z[:, None, :] - cen[None, :, :]) ** 2).sum(-1); q = cen[d.argmin(1)].reshape(small.shape).astype(np.uint8)
+    q = cv2.resize(q, (im.shape[1], im.shape[0]), interpolation=cv2.INTER_LINEAR)
+    q = cv2.addWeighted(q, 0.82, cv2.bilateralFilter(im, 7, 50, 7), 0.18, 0)
+    hsv = cv2.cvtColor(q, cv2.COLOR_BGR2HSV); hsv[:, :, 1] = cv2.add(hsv[:, :, 1], 22); q = cv2.cvtColor(hsv, cv2.COLOR_HSV2BGR)
+    g = cv2.medianBlur(cv2.cvtColor(im, cv2.COLOR_BGR2GRAY), 7)
+    edges = cv2.adaptiveThreshold(g, 255, cv2.ADAPTIVE_THRESH_MEAN_C, cv2.THRESH_BINARY, 11, 6)
+    edges = cv2.morphologyEx(edges, cv2.MORPH_OPEN, np.ones((2, 2), np.uint8))
+    ink = np.full_like(q, (20, 24, 40)); m = (edges < 128)[:, :, None]
+    out = np.where(m, cv2.addWeighted(q, 0.35, ink, 0.65, 0), q)
+    cv2.imwrite(dst, out, [cv2.IMWRITE_JPEG_QUALITY, 88]); return dst
+
+
+# ---------------------------------------------------------------- the builder page (headless Chromium)
+def build_models(job):
+    """job = {kind, spec, backdrop?}; returns dict of data URLs / base64 from engine/studio3d/build.html"""
+    from .toon3d import ensure_browser, ARGS
+    ensure_browser()
+    from playwright.sync_api import sync_playwright
+    import http.server, threading, functools
+    H = functools.partial(http.server.SimpleHTTPRequestHandler, directory=WEB); H.log_message = lambda *a: None
+    srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), H); threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        with sync_playwright() as p:
+            b = p.chromium.launch(args=ARGS)
+            pg = b.new_page(viewport={'width': 800, 'height': 600})
+            errs = []; pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('console', lambda m: print('page:', m.text) if m.type == 'error' else None)
+            pg.add_init_script('window.JOB = ' + json.dumps(job, ensure_ascii=False) + ';')
+            pg.goto(f'http://127.0.0.1:{srv.server_port}/build.html')
+            pg.wait_for_function('window.RESULT || window.FAIL', timeout=240000)
+            fail = pg.evaluate('window.FAIL || null')
+            if fail: raise RuntimeError('البنّاء: ' + str(fail)[:300])
+            res = pg.evaluate('window.RESULT'); b.close()
+            return res
+    finally:
+        srv.shutdown()
+
+
+def _write_data_url(d, path):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, 'wb') as f: f.write(base64.b64decode(d.split(',', 1)[1] if d.startswith('data:') else d))
+    return path
+
+
+# ---------------------------------------------------------------- Claude
+def _settings():
+    s = dict(store.settings()); s['claude_model'] = s.get('studio_model') or VISION_MODEL; s['llm_provider'] = 'claude'
+    return s
+
+
+def _ask(system, text, images=(), max_tokens=7000):
+    if not os.environ.get('ANTHROPIC_API_KEY'):
+        raise RuntimeError('الاستوديو يحتاج مفتاح Claude (ANTHROPIC_API_KEY) في أسرار GitHub عشان يقرأ الصور')
+    r = ai.chat(system, text, _settings(), max_tokens=max_tokens, images=list(images), json_mode=True)
+    if isinstance(r, dict) and r.get('refuse'):
+        raise RuntimeError(str(r['refuse'])[:200])
+    return r
+
+
+def _hex(v, d):
+    v = str(v or '').strip()
+    return v if re.fullmatch(r'#[0-9a-fA-F]{6}', v) else d
+
+
+def clean_char(spec):
+    """Keep only known keys and options so a model mistake never breaks the builder."""
+    s = spec if isinstance(spec, dict) else {}
+    pick = lambda v, opts, d: v if v in opts else d
+    out = {}
+    b = s.get('body') or {}; num = lambda v, lo, hi, d: max(lo, min(hi, float(v))) if isinstance(v, (int, float)) else d
+    out['body'] = {'height': num(b.get('height'), 0.8, 2.0, 1.25), 'head': num(b.get('head'), 0.8, 1.25, 1.0), 'build': num(b.get('build'), 0.75, 1.45, 1.0),
+                   'legs': num(b.get('legs'), 0.8, 1.25, 1.0), 'arms': num(b.get('arms'), 0.85, 1.15, 1.0), 'belly': num(b.get('belly'), 0, 1, 0)}
+    if 'skin' in s: out['skin'] = _hex(s.get('skin'), '#C48A5C')
+    if 'ears' in s: out['ears'] = num(s.get('ears'), 0.9, 2.1, 1.4)
+    f = s.get('face') or {}
+    out['face'] = {'eyes': pick(f.get('eyes'), OPT['eyes'], 'round'), 'eye': _hex(f.get('eye'), '#140c08'), 'brows': pick(f.get('brows'), OPT['brows'], 'thick'),
+                   'nose': pick(f.get('nose'), OPT['nose'], 'button'), 'lashes': bool(f.get('lashes')), 'blush': bool(f.get('blush')), 'freckles': bool(f.get('freckles'))}
+    h = s.get('hair') or {}
+    out['hair'] = {'style': pick(h.get('style'), OPT['hair'], 'short'), 'color': _hex(h.get('color'), '#2A221C'), 'fade': h.get('fade') is not False}
+    t = s.get('top') or {}
+    out['top'] = {'type': pick(t.get('type'), OPT['top'], 'tee'), 'color': _hex(t.get('color'), '#D8C2A6'), 'color2': _hex(t.get('color2'), '#2a1d16'),
+                  'print': pick(t.get('print'), OPT['print'], 'none'), 'sleeves': pick(t.get('sleeves'), OPT['sleeves'], 'short')}
+    bt = s.get('bottom') or {}
+    out['bottom'] = {'type': pick(bt.get('type'), OPT['bottom'], 'joggers'), 'color': _hex(bt.get('color'), '#2C2825'), 'cuffs': bt.get('cuffs') is not False}
+    so = s.get('socks') or {}
+    out['socks'] = {'color': _hex(so.get('color'), '#F3F0EA'), 'stripe': _hex(so.get('stripe'), '') if so.get('stripe') else ''}
+    sh = s.get('shoes') or {}
+    out['shoes'] = {'type': pick(sh.get('type'), OPT['shoes'], 'sneakers'), 'color': _hex(sh.get('color'), '#EBE1D7'), 'trim': _hex(sh.get('trim'), '#1B1B1D'), 'sole': _hex(sh.get('sole'), '#E8DCC8')}
+    hw = s.get('headwear') or {}
+    out['headwear'] = {'type': pick(hw.get('type'), OPT['headwear'], 'none'), 'color': _hex(hw.get('color'), '#ffffff'), 'color2': _hex(hw.get('color2'), '#1a1418')}
+    ex = s.get('extras') or {}
+    out['extras'] = {k: bool(ex.get(k)) for k in ('chain', 'glasses', 'mustache', 'watch', 'backpack', 'earring')}
+    out['extras']['beard'] = pick(ex.get('beard'), OPT['beard'], 'none')
+    if out['top']['type'] in ('thobe', 'abaya', 'dress'): out['bottom']['type'] = 'none'
+    return out
+
+
+SHAPE_SET = {'box', 'rbox', 'cylinder', 'cone', 'sphere', 'ellipsoid', 'torus', 'capsule', 'lathe', 'tube'}
+
+
+def clean_parts(parts, limit=60):
+    out = []
+    for p in (parts or [])[:limit]:
+        if not isinstance(p, dict) or p.get('shape') not in SHAPE_SET: continue
+        q = {'shape': p['shape'], 'color': _hex(p.get('color'), '#999999')}
+        for k in ('name', 'parent', 'texture'):
+            if isinstance(p.get(k), str): q[k] = p[k][:40]
+        for k in ('size', 'pos', 'rot', 'scale'):
+            v = p.get(k)
+            if isinstance(v, list) and all(isinstance(x, (int, float)) for x in v): q[k] = [round(float(x), 4) for x in v[:3]]
+        for k in ('profile', 'path'):
+            v = p.get(k)
+            if isinstance(v, list): q[k] = [[float(c) for c in pt[:3]] for pt in v[:40] if isinstance(pt, list) and all(isinstance(c, (int, float)) for c in pt)]
+        for k in ('round', 'arc'):
+            if isinstance(p.get(k), (int, float)): q[k] = float(p[k])
+        out.append(q)
+    if not out: raise RuntimeError('ما طلع شكل يتبنى من الصورة، جرّب صورة أوضح')
+    return out
+
+
+def _meta(item, r):
+    for k in ('name', 'desc'):
+        if r.get(k) and not str(item.get(k) or '').strip(): item[k] = str(r[k])[:120]
+    if r.get('tags') and not item.get('tags'): item['tags'] = [str(t)[:24] for t in r['tags'][:8]]
+    if r.get('colors') and not item.get('colors'):
+        item['colors'] = [{'c': _hex(c.get('c'), '#888888'), 'n': str(c.get('n', ''))[:40]} for c in r['colors'][:8] if isinstance(c, dict)]
+
+
+# ---------------------------------------------------------------- building one item
+def _pictures(item):
+    """the item's own pictures (sheet / photo), newest first, ignoring what the builder made"""
+    made = {'thumb.jpg', 'sheet.jpg', 'preview_tall.jpg', 'preview_wide.jpg', 'backdrop.jpg'}
+    out = []
+    for f in item.get('files') or []:
+        p = os.path.join(store.ROOT, f.get('path', ''))
+        if re.search(r'\.(png|jpe?g|webp)$', f.get('name', ''), re.I) and f.get('name') not in made and os.path.exists(p): out.append(p)
+    return out
+
+
+def _text_of(item):
+    return f"Name: {item.get('name', '')}\nDescription: {item.get('desc', '')}\nTags: {', '.join(item.get('tags') or [])}\nColours given by the owner: {json.dumps(item.get('colors') or [], ensure_ascii=False)}"
+
+
+def _holy(item):
+    text = ' '.join([item.get('name', ''), item.get('desc', ''), ' '.join(item.get('tags') or [])])
+    return reverence.mentions(text) or reverence.identity(item.get('name', '')) or bool(re.search(
+        r'(?:نبي|رسول|الرسول|النبي|صحاب|صحابي|ملك من الملائكة|ملاك|جبريل|ميكائيل|عليه السلام|رضي الله)', text))
+
+
+def build(iid, quiet=False):
+    item = get_item(iid); kind = item.get('kind', 'char')
+    if kind == 'face': raise RuntimeError('التعابير تنحفظ كمرجع، ما تتحول لمجسم')
+    if kind in ('char', 'outfit') and _holy(item):
+        _set(item, status='fix', error='ما نرسم الأنبياء والرسل والصحابة والملائكة كأشخاص. في الحلقات يظهرون نور فقط.')
+        raise RuntimeError('ما نرسم الأنبياء والرسل والصحابة والملائكة كأشخاص')
+    _set(item, status='building', error='')
+    tmp = tempfile.mkdtemp(prefix='studio-'); folder = f"studio/{kind}/{iid}"; absf = os.path.join(store.ROOT, folder)
+    try:
+        pics = [to_jpeg(p, os.path.join(tmp, f'in{i}.jpg')) for i, p in enumerate(_pictures(item)[:3])]
+        hint = _text_of(item) + ('\nThe pictures show the design.' if pics else '\nThere is no picture: design it from the text, in a friendly Gulf cartoon style.')
+        job = {'kind': kind}
+        if kind == 'char':
+            r = _ask(CHAR_SYS, hint, pics); spec = clean_char(r.get('spec') or r); job['spec'] = spec
+        elif kind == 'outfit':
+            r = _ask(OUTFIT_SYS, hint, pics); spec = clean_char(r.get('spec') or r)
+            spec = {k: spec[k] for k in ('top', 'bottom', 'socks', 'shoes', 'headwear', 'extras')}; job['spec'] = spec
+        elif kind in ('prop', 'animal'):
+            r = _ask(OBJ_SYS, hint, pics); spec = {'kind': kind, 'name': item.get('name', ''), 'height': float(r.get('height') or 1), 'parts': clean_parts(r.get('parts'))}; job['spec'] = spec
+        elif kind == 'place':
+            if not pics: raise RuntimeError('المكان يحتاج صورة. ارفع صورة أو خلّه يجيبها من النت')
+            r = _ask(PLACE_SYS, hint, pics[:1])
+            os.makedirs(absf, exist_ok=True); bd = cartoon_photo(pics[0], os.path.join(absf, 'backdrop.jpg'))
+            objs = []
+            for o in (r.get('objects') or [])[:6]:
+                try: objs.append({'name': str(o.get('name', ''))[:40], 'pos': [float(x) for x in (o.get('pos') or [0, 0, 0])[:3]], 'rot': float(o.get('rot') or 0), 'height': float(o.get('height') or 1), 'parts': clean_parts(o.get('parts'), 30)})
+                except Exception as e: print('object skipped:', e)
+            spec = {'kind': 'place', 'name': item.get('name', ''), 'time': r.get('time') if r.get('time') in ('day', 'golden', 'night', 'inside') else 'day',
+                    'ground': {'color': _hex((r.get('ground') or {}).get('color'), '#d8c39a'), 'texture': (r.get('ground') or {}).get('texture') or 'sand'},
+                    'backdropY': max(0.0, min(1.0, float(r.get('backdropY') or 0.35))), 'objects': objs, 'backdrop': f'{folder}/backdrop.jpg'}
+            job['spec'] = dict(spec, backdrop='data:image/jpeg;base64,' + base64.b64encode(open(bd, 'rb').read()).decode())
+        else:
+            raise RuntimeError('نوع غير معروف: ' + kind)
+        _meta(item, r)
+        res = build_models(job)
+        os.makedirs(absf, exist_ok=True)
+        new = {}
+        for key, name in (('glb', 'model.glb'), ('sheet', 'sheet.jpg'), ('thumb', 'thumb.jpg'), ('tall', 'preview_tall.jpg'), ('wide', 'preview_wide.jpg')):
+            if res.get(key): _write_data_url(res[key], os.path.join(absf, name)); new[name] = f'{folder}/{name}'
+        if kind == 'place': new['backdrop.jpg'] = f'{folder}/backdrop.jpg'
+        with open(os.path.join(absf, 'spec.json'), 'w', encoding='utf-8') as f: json.dump(spec, f, ensure_ascii=False, indent=1)
+        new['spec.json'] = f'{folder}/spec.json'
+        files = [f for f in (item.get('files') or []) if f.get('name') not in new]
+        for name, path in new.items(): files.append({'name': name, 'path': path, 'size': os.path.getsize(os.path.join(store.ROOT, path)), 'auto': True})
+        item.update(files=files, status='ready', spec_path=f'{folder}/spec.json', thumb=new.get('thumb.jpg', ''), built=store.now_iso(), engine='studio3d', error='')
+        item['updated'] = store.now_iso()
+        save_item(item, extra_paths=[folder])
+        if not quiet: notify('صار جاهز في الاستوديو ✨', f"{KIND_AR.get(kind, '')}: {item.get('name', '')}", None, tags='art')
+        return item
+    except Exception as e:
+        try:
+            item = get_item(iid); _set(item, status='fix', error=str(e)[:240])
+        except Exception: pass
+        raise
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def build_queued():
+    """bulk import: build everything waiting, one after another; one failure doesn't stop the rest"""
+    todo = [x['id'] for x in _latest_lib()['items'] if x.get('status') == 'queued']
+    ok, bad = 0, []
+    for i, iid in enumerate(todo):
+        print(f'studio {i + 1}/{len(todo)}: {iid}', flush=True)
+        try:
+            it = get_item(iid)
+            if it.get('status') != 'queued': continue
+            (fetch if it.get('source_wanted') == 'web' and not _pictures(it) and it.get('kind') in ('prop', 'animal', 'place') else build)(iid, quiet=True); ok += 1
+        except Exception as e:
+            print('failed:', iid, e); bad.append(iid)
+    notify('خلص الاستيراد في الاستوديو', f'جاهز {ok}' + (f' · يحتاج تعديل {len(bad)}' if bad else ''), None, tags='art')
+    if todo and not ok: raise RuntimeError('ما انبنى ولا عنصر، شوف سبب الخطأ تحت كل عنصر')
+
+
+# ---------------------------------------------------------------- free pictures from the internet
+def _translate(item):
+    s = dict(store.settings()); s['llm_provider'] = 'claude' if os.environ.get('ANTHROPIC_API_KEY') else s.get('llm_provider', 'groq')
+    r = ai.chat('You prepare image searches for a cartoon studio. Answer JSON only.',
+                f"""Item kind: {item.get('kind')}. Name: {item.get('name')}. Description: {item.get('desc', '')}.
+Give {{"q": "short English search query for a clear photo of exactly this thing (single object, plain view)", "q2": "a broader English query",
+"refuse": "Arabic reason, only if it is a famous copyrighted character, a brand logo, or a real person"}}.""", s, max_tokens=300)
+    if r.get('refuse'): raise RuntimeError(str(r['refuse'])[:200])
+    return [q for q in (r.get('q'), r.get('q2'), item.get('name')) if q]
+
+
+def web_images(query, n=8):
+    """free-licensed photos: Openverse first, then Wikimedia Commons; each with its licence and author"""
+    out = []
+    try:
+        r = requests.get('https://api.openverse.org/v1/images/', params={'q': query, 'page_size': 20, 'license_type': 'all-cc', 'mature': 'false', 'size': 'medium,large'}, headers=UA, timeout=30)
+        if r.ok:
+            for it in r.json().get('results', []):
+                out.append({'url': it.get('url'), 'thumb': it.get('thumbnail') or it.get('url'), 'title': it.get('title') or '', 'creator': it.get('creator') or '',
+                            'license': ' '.join(x for x in [(it.get('license') or '').upper(), it.get('license_version') or ''] if x), 'page': it.get('foreign_landing_url') or it.get('url'), 'from': 'Openverse'})
+        else: print('openverse', r.status_code, r.text[:200])
+    except Exception as e: print('openverse failed:', e)
+    if len(out) < n:
+        try:
+            r = requests.get('https://commons.wikimedia.org/w/api.php', headers=UA, timeout=30, params={
+                'action': 'query', 'format': 'json', 'generator': 'search', 'gsrsearch': query + ' filetype:bitmap', 'gsrnamespace': 6, 'gsrlimit': 15,
+                'prop': 'imageinfo', 'iiprop': 'url|extmetadata', 'iiurlwidth': 1024})
+            for pg in (r.json().get('query', {}).get('pages', {}) or {}).values():
+                ii = (pg.get('imageinfo') or [{}])[0]; md = ii.get('extmetadata') or {}
+                strip = lambda v: re.sub('<[^>]+>', '', str((md.get(v) or {}).get('value', '')))[:120]
+                out.append({'url': ii.get('url'), 'thumb': ii.get('thumburl') or ii.get('url'), 'title': pg.get('title', '').replace('File:', ''), 'creator': strip('Artist'),
+                            'license': strip('LicenseShortName'), 'page': ii.get('descriptionurl') or '', 'from': 'Wikimedia Commons'})
+        except Exception as e: print('commons failed:', e)
+    return [x for x in out if x.get('thumb')][:n]
+
+
+def fetch(iid, quiet=False):
+    item = get_item(iid); kind = item.get('kind', 'prop')
+    if kind in ('char', 'outfit'):   # people are designed from the description, never from photos of real people
+        return build(iid, quiet)
+    _set(item, status='building', error='')
+    tmp = tempfile.mkdtemp(prefix='web-')
+    try:
+        cands = []
+        for q in _translate(item):
+            cands = web_images(q)
+            if len(cands) >= 3: break
+        if not cands: raise RuntimeError('ما لقيت صورة مجانية لهذا الشي في النت. ارفع صورة بنفسك')
+        files = []
+        for c in cands[:8]:
+            try:
+                r = requests.get(c['thumb'], headers=UA, timeout=30)
+                if not r.ok or len(r.content) < 3000: continue
+                p = os.path.join(tmp, f'c{len(files)}.img'); open(p, 'wb').write(r.content)
+                files.append((to_jpeg(p, p + '.jpg', 800), c))
+                if len(files) >= 4: break
+            except Exception as e: print('download failed:', e)
+        if not files: raise RuntimeError('الصور اللي لقيتها ما نزلت، جرّب مرة ثانية')
+        pick = _ask('You choose reference photos for a cartoon modeller. Answer JSON only.',
+                    f"These are candidate photos numbered 0..{len(files) - 1} for: {item.get('name')} ({item.get('desc', '')}). "
+                    'Pick the one that shows exactly this thing most clearly and completely (prefer a single subject, side or three-quarter view, '
+                    'no people as the subject, no logos, no text). Answer {"pick": number, "ok": true} or {"ok": false} if none fits.', [f for f, _ in files], 300)
+        if not pick.get('ok', True): raise RuntimeError('الصور اللي لقيتها ما تطابق الوصف، اكتب وصف أوضح أو ارفع صورة')
+        i = int(pick.get('pick') or 0) if str(pick.get('pick', '0')).isdigit() else 0; i = max(0, min(len(files) - 1, i))
+        src, c = files[i]
+        # keep the full-size picture for places (backdrop); objects only need the thumbnail
+        if kind == 'place' and c.get('url'):
+            try:
+                r = requests.get(c['url'], headers=UA, timeout=60)
+                if r.ok and len(r.content) > 20000: p = os.path.join(tmp, 'full.img'); open(p, 'wb').write(r.content); src = to_jpeg(p, p + '.jpg', 2400)
+            except Exception as e: print('full picture failed, using the preview:', e)
+        folder = f'studio/{kind}/{iid}'; dst = os.path.join(store.ROOT, folder, 'ref.jpg'); os.makedirs(os.path.dirname(dst), exist_ok=True); shutil.copy(src, dst)
+        item = get_item(iid)
+        item['files'] = [f for f in (item.get('files') or []) if f.get('name') != 'ref.jpg'] + [{'name': 'ref.jpg', 'path': f'{folder}/ref.jpg', 'size': os.path.getsize(dst)}]
+        item['source'] = {k: c.get(k, '') for k in ('title', 'creator', 'license', 'page', 'from')}
+        save_item(item, extra_paths=[folder])
+        return build(iid, quiet)
+    except Exception as e:
+        try: _set(get_item(iid), status='fix', error=str(e)[:240])
+        except Exception: pass
+        raise
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
