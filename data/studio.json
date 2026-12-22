@@ -6675,13 +6675,26 @@
     "جبال"
    ],
    "colors": [],
-   "files": [],
+   "files": [
+    {
+     "name": "ref.jpg",
+     "path": "studio/place/lib-pl-mountain/ref.jpg",
+     "size": 515251
+    }
+   ],
    "created": "2026-12-22T16:20:50Z",
    "updated": "2026-12-22T16:27:01Z",
    "library": "starter",
    "status": "building",
    "source_wanted": "web",
-   "error": ""
+   "error": "",
+   "source": {
+    "title": "Aurès Ghoufi.jpg",
+    "creator": "PhR61",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Aur%C3%A8s_Ghoufi.jpg",
+    "from": "Wikimedia Commons"
+   }
   }
  ],
  "names": {
