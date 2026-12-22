@@ -1,0 +1,64 @@
+{
+ "kind": "char",
+ "name": "شخصية جديدة",
+ "body": {
+  "height": 1.25,
+  "head": 1,
+  "build": 1,
+  "legs": 1,
+  "arms": 1,
+  "belly": 0
+ },
+ "skin": "#7A4E32",
+ "ears": 1.5,
+ "face": {
+  "eyes": "round",
+  "eye": "#140c08",
+  "brows": "thick",
+  "nose": "button",
+  "lashes": false,
+  "blush": false,
+  "freckles": false
+ },
+ "hair": {
+  "style": "curls",
+  "color": "#2A221C",
+  "fade": true
+ },
+ "top": {
+  "type": "tee",
+  "color": "#D8C2A6",
+  "color2": "#2a1d16",
+  "print": "xo",
+  "sleeves": "short"
+ },
+ "bottom": {
+  "type": "joggers",
+  "color": "#2C2825",
+  "cuffs": true
+ },
+ "socks": {
+  "color": "#F3F0EA",
+  "stripe": "#1B1B1D"
+ },
+ "shoes": {
+  "type": "sneakers",
+  "color": "#EBE1D7",
+  "trim": "#1B1B1D",
+  "sole": "#E8DCC8"
+ },
+ "headwear": {
+  "type": "none",
+  "color": "#ffffff",
+  "color2": "#1a1418"
+ },
+ "extras": {
+  "chain": true,
+  "glasses": false,
+  "beard": "none",
+  "mustache": false,
+  "watch": false,
+  "backpack": false,
+  "earring": false
+ }
+}
