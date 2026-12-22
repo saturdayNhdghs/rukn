@@ -90,73 +90,6 @@
    "pro_notes": []
   },
   {
-   "id": "lib-sousou",
-   "kind": "char",
-   "name": "صوصو",
-   "desc": "كتكوت أبيض بعرف أحمر ومنقار",
-   "tags": [
-    "كتكوت",
-    "فينيل",
-    "حيوان"
-   ],
-   "bio": {
-    "age": "كتكوت",
-    "type": "مدلل",
-    "personality": "فضولي وخواف، يتبع أي أحد يعطيه حب",
-    "story": "صوصو طلع من البيضة وأول شي شافه كان فهد، فقرر إنه أمه. من يومها وهو يلحقه في كل مكان.",
-    "catchphrase": "صيو صيو!",
-    "likes": "الحب، حبوب الذرة",
-    "fears": "كل شي تقريبًا",
-    "hooks": [
-     "يضيع في السوق ويلقاه أحد غريب",
-     "يحاول يطير مثل الحمام"
-    ]
-   },
-   "voice": {
-    "gender": "f",
-    "age": "child",
-    "tone": "soft cute shy",
-    "pitch": 7,
-    "speed": 1.1,
-    "line": "أنا صوصو. صيو صيو!"
-   },
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/char/lib-sousou/model.glb",
-     "size": 1048836,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/char/lib-sousou/sheet.jpg",
-     "size": 138133,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/char/lib-sousou/thumb.jpg",
-     "size": 28843,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/char/lib-sousou/spec.json",
-     "size": 2175,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:13:43Z",
-   "updated": "2026-12-22T16:13:43Z",
-   "library": "starter",
-   "spec_path": "studio/char/lib-sousou/spec.json",
-   "status": "ready",
-   "thumb": "studio/char/lib-sousou/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:13:47Z"
-  },
-  {
    "id": "lib-piku",
    "kind": "char",
    "name": "بيكو",
@@ -9105,6 +9038,81 @@
    "thumb": "studio/char/lib-zaafaran/thumb.jpg",
    "engine": "library",
    "built": "2026-12-22T16:13:43Z"
+  },
+  {
+   "id": "lib-sousou",
+   "kind": "char",
+   "name": "صوصو",
+   "desc": "كتكوت أبيض بعرف أحمر ومنقار",
+   "tags": [
+    "كتكوت",
+    "فينيل",
+    "حيوان"
+   ],
+   "bio": {
+    "age": "كتكوت",
+    "type": "مدلل",
+    "personality": "فضولي وخواف، يتبع أي أحد يعطيه حب",
+    "story": "صوصو طلع من البيضة وأول شي شافه كان فهد، فقرر إنه أمه. من يومها وهو يلحقه في كل مكان.",
+    "catchphrase": "صيو صيو!",
+    "likes": "الحب، حبوب الذرة",
+    "fears": "كل شي تقريبًا",
+    "hooks": [
+     "يضيع في السوق ويلقاه أحد غريب",
+     "يحاول يطير مثل الحمام"
+    ]
+   },
+   "voice": {
+    "gender": "f",
+    "age": "child",
+    "tone": "soft cute shy",
+    "pitch": 7,
+    "speed": 1.1,
+    "line": "أنا صوصو. صيو صيو!",
+    "voice_id": "cgSgspJ2msm6clMCkdW9",
+    "voice_name": "Jessica - Playful, Bright, Warm"
+   },
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/char/lib-sousou/model.glb",
+     "size": 1048836,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/char/lib-sousou/sheet.jpg",
+     "size": 138133,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/char/lib-sousou/thumb.jpg",
+     "size": 28843,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/char/lib-sousou/spec.json",
+     "size": 2175,
+     "auto": true
+    },
+    {
+     "name": "voice.mp3",
+     "path": "studio/char/lib-sousou/voice.mp3",
+     "size": 30554,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:13:43Z",
+   "updated": "2026-12-22T20:51:16Z",
+   "library": "starter",
+   "spec_path": "studio/char/lib-sousou/spec.json",
+   "status": "ready",
+   "thumb": "studio/char/lib-sousou/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:13:47Z"
   }
  ],
  "names": {
