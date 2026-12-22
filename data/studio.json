@@ -1,278 +1,6 @@
 {
  "items": [
   {
-   "id": "lib-a-gazelle",
-   "kind": "animal",
-   "name": "غزال",
-   "desc": "غزال بقرون",
-   "tags": [
-    "بادية",
-    "حيوان"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/animal/lib-a-gazelle/model.glb",
-     "size": 417976,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/animal/lib-a-gazelle/sheet.jpg",
-     "size": 75562,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/animal/lib-a-gazelle/thumb.jpg",
-     "size": 28714,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/animal/lib-a-gazelle/spec.json",
-     "size": 3487,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:20:31Z",
-   "updated": "2026-12-22T16:20:31Z",
-   "library": "starter",
-   "spec_path": "studio/animal/lib-a-gazelle/spec.json",
-   "status": "ready",
-   "thumb": "studio/animal/lib-a-gazelle/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:20:34Z"
-  },
-  {
-   "id": "lib-a-dog",
-   "kind": "animal",
-   "name": "كلب",
-   "desc": "كلب بني ودود",
-   "tags": [
-    "أليف",
-    "حيوان"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/animal/lib-a-dog/model.glb",
-     "size": 434836,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/animal/lib-a-dog/sheet.jpg",
-     "size": 89132,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/animal/lib-a-dog/thumb.jpg",
-     "size": 29764,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/animal/lib-a-dog/spec.json",
-     "size": 3145,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:20:34Z",
-   "updated": "2026-12-22T16:20:34Z",
-   "library": "starter",
-   "spec_path": "studio/animal/lib-a-dog/spec.json",
-   "status": "ready",
-   "thumb": "studio/animal/lib-a-dog/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:20:37Z"
-  },
-  {
-   "id": "lib-a-falcon",
-   "kind": "animal",
-   "name": "صقر",
-   "desc": "صقر بني",
-   "tags": [
-    "صقارة",
-    "طيور",
-    "حيوان"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/animal/lib-a-falcon/model.glb",
-     "size": 216528,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/animal/lib-a-falcon/sheet.jpg",
-     "size": 76417,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/animal/lib-a-falcon/thumb.jpg",
-     "size": 28336,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/animal/lib-a-falcon/spec.json",
-     "size": 2116,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:20:37Z",
-   "updated": "2026-12-22T16:20:37Z",
-   "library": "starter",
-   "spec_path": "studio/animal/lib-a-falcon/spec.json",
-   "status": "ready",
-   "thumb": "studio/animal/lib-a-falcon/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:20:39Z"
-  },
-  {
-   "id": "lib-a-chicken",
-   "kind": "animal",
-   "name": "دجاجة",
-   "desc": "دجاجة بيضا بعرف أحمر",
-   "tags": [
-    "مزرعة",
-    "طيور",
-    "حيوان"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/animal/lib-a-chicken/model.glb",
-     "size": 235996,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/animal/lib-a-chicken/sheet.jpg",
-     "size": 68840,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/animal/lib-a-chicken/thumb.jpg",
-     "size": 24932,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/animal/lib-a-chicken/spec.json",
-     "size": 2271,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:20:39Z",
-   "updated": "2026-12-22T16:20:39Z",
-   "library": "starter",
-   "spec_path": "studio/animal/lib-a-chicken/spec.json",
-   "status": "ready",
-   "thumb": "studio/animal/lib-a-chicken/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:20:42Z"
-  },
-  {
-   "id": "lib-a-parrot",
-   "kind": "animal",
-   "name": "ببغاء",
-   "desc": "ببغاء أخضر بجناح أحمر",
-   "tags": [
-    "أليف",
-    "طيور",
-    "حيوان"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/animal/lib-a-parrot/model.glb",
-     "size": 216556,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/animal/lib-a-parrot/sheet.jpg",
-     "size": 72546,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/animal/lib-a-parrot/thumb.jpg",
-     "size": 26386,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/animal/lib-a-parrot/spec.json",
-     "size": 2120,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:20:42Z",
-   "updated": "2026-12-22T16:20:42Z",
-   "library": "starter",
-   "spec_path": "studio/animal/lib-a-parrot/spec.json",
-   "status": "ready",
-   "thumb": "studio/animal/lib-a-parrot/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:20:44Z"
-  },
-  {
-   "id": "lib-a-turtle",
-   "kind": "animal",
-   "name": "سلحفاة",
-   "desc": "سلحفاة خضرا",
-   "tags": [
-    "بحر"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/animal/lib-a-turtle/model.glb",
-     "size": 282976,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/animal/lib-a-turtle/sheet.jpg",
-     "size": 82584,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/animal/lib-a-turtle/thumb.jpg",
-     "size": 30409,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/animal/lib-a-turtle/spec.json",
-     "size": 2147,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:20:44Z",
-   "updated": "2026-12-22T16:20:44Z",
-   "library": "starter",
-   "spec_path": "studio/animal/lib-a-turtle/spec.json",
-   "status": "ready",
-   "thumb": "studio/animal/lib-a-turtle/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:20:47Z"
-  },
-  {
    "id": "lib-s-keys",
    "kind": "story",
    "name": "ليلة المفاتيح",
@@ -664,440 +392,6 @@
    "engine": "studio3d",
    "mode": "quick",
    "pro_notes": []
-  },
-  {
-   "id": "lib-pl-kitchen",
-   "kind": "place",
-   "name": "مطبخ",
-   "desc": "مطبخ بجدار فيروزي وإضاءة معلّقة",
-   "tags": [
-    "مطبخ",
-    "بيت",
-    "داخلي",
-    "أكل"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "thumb.jpg",
-     "path": "studio/place/lib-pl-kitchen/thumb.jpg",
-     "size": 35944,
-     "auto": true
-    },
-    {
-     "name": "preview_tall.jpg",
-     "path": "studio/place/lib-pl-kitchen/preview_tall.jpg",
-     "size": 214464,
-     "auto": true
-    },
-    {
-     "name": "preview_wide.jpg",
-     "path": "studio/place/lib-pl-kitchen/preview_wide.jpg",
-     "size": 179233,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/place/lib-pl-kitchen/spec.json",
-     "size": 1416,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T20:44:36Z",
-   "updated": "2026-12-22T20:44:36Z",
-   "library": "places3d",
-   "spec_path": "studio/place/lib-pl-kitchen/spec.json",
-   "status": "ready",
-   "thumb": "studio/place/lib-pl-kitchen/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T20:44:58Z"
-  },
-  {
-   "id": "lib-pl-bedroom",
-   "kind": "place",
-   "name": "غرفة نوم",
-   "desc": "غرفة نوم وردية هادية بشباك وستارة",
-   "tags": [
-    "غرفة",
-    "نوم",
-    "بيت",
-    "داخلي",
-    "سرير"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "thumb.jpg",
-     "path": "studio/place/lib-pl-bedroom/thumb.jpg",
-     "size": 33784,
-     "auto": true
-    },
-    {
-     "name": "preview_tall.jpg",
-     "path": "studio/place/lib-pl-bedroom/preview_tall.jpg",
-     "size": 188946,
-     "auto": true
-    },
-    {
-     "name": "preview_wide.jpg",
-     "path": "studio/place/lib-pl-bedroom/preview_wide.jpg",
-     "size": 168121,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/place/lib-pl-bedroom/spec.json",
-     "size": 1375,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T20:44:58Z",
-   "updated": "2026-12-22T20:44:58Z",
-   "library": "places3d",
-   "spec_path": "studio/place/lib-pl-bedroom/spec.json",
-   "status": "ready",
-   "thumb": "studio/place/lib-pl-bedroom/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T20:45:06Z"
-  },
-  {
-   "id": "lib-pl-classroom",
-   "kind": "place",
-   "name": "فصل دراسي",
-   "desc": "فصل بسبورة خضراء وطاولات وشبابيك يدخل منها الشمس",
-   "tags": [
-    "مدرسة",
-    "فصل",
-    "درس",
-    "داخلي",
-    "طلاب"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "thumb.jpg",
-     "path": "studio/place/lib-pl-classroom/thumb.jpg",
-     "size": 37728,
-     "auto": true
-    },
-    {
-     "name": "preview_tall.jpg",
-     "path": "studio/place/lib-pl-classroom/preview_tall.jpg",
-     "size": 201313,
-     "auto": true
-    },
-    {
-     "name": "preview_wide.jpg",
-     "path": "studio/place/lib-pl-classroom/preview_wide.jpg",
-     "size": 183582,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/place/lib-pl-classroom/spec.json",
-     "size": 1523,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T20:45:06Z",
-   "updated": "2026-12-22T20:45:06Z",
-   "library": "places3d",
-   "spec_path": "studio/place/lib-pl-classroom/spec.json",
-   "status": "ready",
-   "thumb": "studio/place/lib-pl-classroom/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T20:45:15Z"
-  },
-  {
-   "id": "lib-pl-cafe",
-   "kind": "place",
-   "name": "كوفي",
-   "desc": "كوفي بجدار طوب ونيون ولمبات نحاسية",
-   "tags": [
-    "كوفي",
-    "قهوة",
-    "مقهى",
-    "داخلي",
-    "كافيه"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "thumb.jpg",
-     "path": "studio/place/lib-pl-cafe/thumb.jpg",
-     "size": 49471,
-     "auto": true
-    },
-    {
-     "name": "preview_tall.jpg",
-     "path": "studio/place/lib-pl-cafe/preview_tall.jpg",
-     "size": 286812,
-     "auto": true
-    },
-    {
-     "name": "preview_wide.jpg",
-     "path": "studio/place/lib-pl-cafe/preview_wide.jpg",
-     "size": 245622,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/place/lib-pl-cafe/spec.json",
-     "size": 1618,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T20:45:15Z",
-   "updated": "2026-12-22T20:45:15Z",
-   "library": "places3d",
-   "spec_path": "studio/place/lib-pl-cafe/spec.json",
-   "status": "ready",
-   "thumb": "studio/place/lib-pl-cafe/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T20:45:23Z"
-  },
-  {
-   "id": "lib-pl-majlis",
-   "kind": "place",
-   "name": "مجلس عربي",
-   "desc": "مجلس بأقواس وسدو ودلة قهوة",
-   "tags": [
-    "مجلس",
-    "ضيوف",
-    "قهوة",
-    "بيت",
-    "داخلي",
-    "عربي",
-    "تراث"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "thumb.jpg",
-     "path": "studio/place/lib-pl-majlis/thumb.jpg",
-     "size": 40759,
-     "auto": true
-    },
-    {
-     "name": "preview_tall.jpg",
-     "path": "studio/place/lib-pl-majlis/preview_tall.jpg",
-     "size": 230801,
-     "auto": true
-    },
-    {
-     "name": "preview_wide.jpg",
-     "path": "studio/place/lib-pl-majlis/preview_wide.jpg",
-     "size": 177390,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/place/lib-pl-majlis/spec.json",
-     "size": 1266,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T20:45:23Z",
-   "updated": "2026-12-22T20:45:23Z",
-   "library": "places3d",
-   "spec_path": "studio/place/lib-pl-majlis/spec.json",
-   "status": "ready",
-   "thumb": "studio/place/lib-pl-majlis/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T20:45:31Z"
-  },
-  {
-   "id": "lib-pl-hospital",
-   "kind": "place",
-   "name": "عيادة",
-   "desc": "عيادة نظيفة بلون نعناعي وسرير فحص",
-   "tags": [
-    "عيادة",
-    "مستشفى",
-    "دكتور",
-    "طبيب",
-    "داخلي"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "thumb.jpg",
-     "path": "studio/place/lib-pl-hospital/thumb.jpg",
-     "size": 24094,
-     "auto": true
-    },
-    {
-     "name": "preview_tall.jpg",
-     "path": "studio/place/lib-pl-hospital/preview_tall.jpg",
-     "size": 136973,
-     "auto": true
-    },
-    {
-     "name": "preview_wide.jpg",
-     "path": "studio/place/lib-pl-hospital/preview_wide.jpg",
-     "size": 126222,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/place/lib-pl-hospital/spec.json",
-     "size": 1163,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T20:45:31Z",
-   "updated": "2026-12-22T20:45:31Z",
-   "library": "places3d",
-   "spec_path": "studio/place/lib-pl-hospital/spec.json",
-   "status": "ready",
-   "thumb": "studio/place/lib-pl-hospital/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T20:45:39Z"
-  },
-  {
-   "id": "lib-pl-grocery",
-   "kind": "place",
-   "name": "بقالة",
-   "desc": "بقالة ملونة برفوف بضاعة وكاشير",
-   "tags": [
-    "بقالة",
-    "دكان",
-    "محل",
-    "سوبرماركت",
-    "داخلي",
-    "شراء"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "thumb.jpg",
-     "path": "studio/place/lib-pl-grocery/thumb.jpg",
-     "size": 37707,
-     "auto": true
-    },
-    {
-     "name": "preview_tall.jpg",
-     "path": "studio/place/lib-pl-grocery/preview_tall.jpg",
-     "size": 180539,
-     "auto": true
-    },
-    {
-     "name": "preview_wide.jpg",
-     "path": "studio/place/lib-pl-grocery/preview_wide.jpg",
-     "size": 198781,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/place/lib-pl-grocery/spec.json",
-     "size": 1080,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T20:45:39Z",
-   "updated": "2026-12-22T20:45:39Z",
-   "library": "places3d",
-   "spec_path": "studio/place/lib-pl-grocery/spec.json",
-   "status": "ready",
-   "thumb": "studio/place/lib-pl-grocery/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T20:45:47Z"
-  },
-  {
-   "id": "lib-pl-living",
-   "kind": "place",
-   "name": "صالة",
-   "desc": "صالة بيت بجدار أخضر هادي وكنبة وتلفزيون",
-   "tags": [
-    "صالة",
-    "بيت",
-    "داخلي",
-    "عائلة",
-    "تلفزيون"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "thumb.jpg",
-     "path": "studio/place/lib-pl-living/thumb.jpg",
-     "size": 38048,
-     "auto": true
-    },
-    {
-     "name": "preview_tall.jpg",
-     "path": "studio/place/lib-pl-living/preview_tall.jpg",
-     "size": 215225,
-     "auto": true
-    },
-    {
-     "name": "preview_wide.jpg",
-     "path": "studio/place/lib-pl-living/preview_wide.jpg",
-     "size": 171186,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/place/lib-pl-living/spec.json",
-     "size": 1192,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T20:45:47Z",
-   "updated": "2026-12-22T20:45:47Z",
-   "library": "places3d",
-   "spec_path": "studio/place/lib-pl-living/spec.json",
-   "status": "ready",
-   "thumb": "studio/place/lib-pl-living/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T20:45:56Z"
-  },
-  {
-   "id": "lib-pl-office",
-   "kind": "place",
-   "name": "مكتب",
-   "desc": "مكتب شغل كحلي بخشب ورفوف كتب",
-   "tags": [
-    "مكتب",
-    "شغل",
-    "عمل",
-    "شركة",
-    "داخلي"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "thumb.jpg",
-     "path": "studio/place/lib-pl-office/thumb.jpg",
-     "size": 38248,
-     "auto": true
-    },
-    {
-     "name": "preview_tall.jpg",
-     "path": "studio/place/lib-pl-office/preview_tall.jpg",
-     "size": 238677,
-     "auto": true
-    },
-    {
-     "name": "preview_wide.jpg",
-     "path": "studio/place/lib-pl-office/preview_wide.jpg",
-     "size": 178312,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/place/lib-pl-office/spec.json",
-     "size": 1107,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T20:45:56Z",
-   "updated": "2026-12-22T20:45:56Z",
-   "library": "places3d",
-   "spec_path": "studio/place/lib-pl-office/spec.json",
-   "status": "ready",
-   "thumb": "studio/place/lib-pl-office/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T20:46:03Z"
   },
   {
    "id": "lib-pl-playroom",
@@ -9273,6 +8567,712 @@
    "thumb": "studio/animal/lib-a-cow/thumb.jpg",
    "engine": "library",
    "built": "2026-12-22T16:20:31Z"
+  },
+  {
+   "id": "lib-a-gazelle",
+   "kind": "animal",
+   "name": "غزال",
+   "desc": "غزال بقرون",
+   "tags": [
+    "بادية",
+    "حيوان"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/animal/lib-a-gazelle/model.glb",
+     "size": 417976,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/animal/lib-a-gazelle/sheet.jpg",
+     "size": 75562,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/animal/lib-a-gazelle/thumb.jpg",
+     "size": 28714,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/animal/lib-a-gazelle/spec.json",
+     "size": 3487,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:20:31Z",
+   "updated": "2026-12-22T21:03:23Z",
+   "library": "starter",
+   "spec_path": "studio/animal/lib-a-gazelle/spec.json",
+   "status": "ready",
+   "thumb": "studio/animal/lib-a-gazelle/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:20:34Z"
+  },
+  {
+   "id": "lib-a-dog",
+   "kind": "animal",
+   "name": "كلب",
+   "desc": "كلب بني ودود",
+   "tags": [
+    "أليف",
+    "حيوان"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/animal/lib-a-dog/model.glb",
+     "size": 434836,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/animal/lib-a-dog/sheet.jpg",
+     "size": 89132,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/animal/lib-a-dog/thumb.jpg",
+     "size": 29764,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/animal/lib-a-dog/spec.json",
+     "size": 3145,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:20:34Z",
+   "updated": "2026-12-22T21:03:27Z",
+   "library": "starter",
+   "spec_path": "studio/animal/lib-a-dog/spec.json",
+   "status": "ready",
+   "thumb": "studio/animal/lib-a-dog/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:20:37Z"
+  },
+  {
+   "id": "lib-a-falcon",
+   "kind": "animal",
+   "name": "صقر",
+   "desc": "صقر بني",
+   "tags": [
+    "صقارة",
+    "طيور",
+    "حيوان"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/animal/lib-a-falcon/model.glb",
+     "size": 216528,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/animal/lib-a-falcon/sheet.jpg",
+     "size": 76417,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/animal/lib-a-falcon/thumb.jpg",
+     "size": 28336,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/animal/lib-a-falcon/spec.json",
+     "size": 2116,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:20:37Z",
+   "updated": "2026-12-22T21:03:32Z",
+   "library": "starter",
+   "spec_path": "studio/animal/lib-a-falcon/spec.json",
+   "status": "ready",
+   "thumb": "studio/animal/lib-a-falcon/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:20:39Z"
+  },
+  {
+   "id": "lib-a-chicken",
+   "kind": "animal",
+   "name": "دجاجة",
+   "desc": "دجاجة بيضا بعرف أحمر",
+   "tags": [
+    "مزرعة",
+    "طيور",
+    "حيوان"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/animal/lib-a-chicken/model.glb",
+     "size": 235996,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/animal/lib-a-chicken/sheet.jpg",
+     "size": 68840,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/animal/lib-a-chicken/thumb.jpg",
+     "size": 24932,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/animal/lib-a-chicken/spec.json",
+     "size": 2271,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:20:39Z",
+   "updated": "2026-12-22T21:03:36Z",
+   "library": "starter",
+   "spec_path": "studio/animal/lib-a-chicken/spec.json",
+   "status": "ready",
+   "thumb": "studio/animal/lib-a-chicken/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:20:42Z"
+  },
+  {
+   "id": "lib-a-parrot",
+   "kind": "animal",
+   "name": "ببغاء",
+   "desc": "ببغاء أخضر بجناح أحمر",
+   "tags": [
+    "أليف",
+    "طيور",
+    "حيوان"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/animal/lib-a-parrot/model.glb",
+     "size": 216556,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/animal/lib-a-parrot/sheet.jpg",
+     "size": 72546,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/animal/lib-a-parrot/thumb.jpg",
+     "size": 26386,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/animal/lib-a-parrot/spec.json",
+     "size": 2120,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:20:42Z",
+   "updated": "2026-12-22T21:03:41Z",
+   "library": "starter",
+   "spec_path": "studio/animal/lib-a-parrot/spec.json",
+   "status": "ready",
+   "thumb": "studio/animal/lib-a-parrot/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:20:44Z"
+  },
+  {
+   "id": "lib-a-turtle",
+   "kind": "animal",
+   "name": "سلحفاة",
+   "desc": "سلحفاة خضرا",
+   "tags": [
+    "بحر"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/animal/lib-a-turtle/model.glb",
+     "size": 282976,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/animal/lib-a-turtle/sheet.jpg",
+     "size": 82584,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/animal/lib-a-turtle/thumb.jpg",
+     "size": 30409,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/animal/lib-a-turtle/spec.json",
+     "size": 2147,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:20:44Z",
+   "updated": "2026-12-22T21:03:45Z",
+   "library": "starter",
+   "spec_path": "studio/animal/lib-a-turtle/spec.json",
+   "status": "ready",
+   "thumb": "studio/animal/lib-a-turtle/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:20:47Z"
+  },
+  {
+   "id": "lib-pl-kitchen",
+   "kind": "place",
+   "name": "مطبخ",
+   "desc": "مطبخ بجدار فيروزي وإضاءة معلّقة",
+   "tags": [
+    "مطبخ",
+    "بيت",
+    "داخلي",
+    "أكل"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "thumb.jpg",
+     "path": "studio/place/lib-pl-kitchen/thumb.jpg",
+     "size": 35944,
+     "auto": true
+    },
+    {
+     "name": "preview_tall.jpg",
+     "path": "studio/place/lib-pl-kitchen/preview_tall.jpg",
+     "size": 214464,
+     "auto": true
+    },
+    {
+     "name": "preview_wide.jpg",
+     "path": "studio/place/lib-pl-kitchen/preview_wide.jpg",
+     "size": 179233,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/place/lib-pl-kitchen/spec.json",
+     "size": 1416,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:44:36Z",
+   "updated": "2026-12-22T21:03:57Z",
+   "library": "places3d",
+   "spec_path": "studio/place/lib-pl-kitchen/spec.json",
+   "status": "ready",
+   "thumb": "studio/place/lib-pl-kitchen/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:44:58Z"
+  },
+  {
+   "id": "lib-pl-bedroom",
+   "kind": "place",
+   "name": "غرفة نوم",
+   "desc": "غرفة نوم وردية هادية بشباك وستارة",
+   "tags": [
+    "غرفة",
+    "نوم",
+    "بيت",
+    "داخلي",
+    "سرير"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "thumb.jpg",
+     "path": "studio/place/lib-pl-bedroom/thumb.jpg",
+     "size": 33784,
+     "auto": true
+    },
+    {
+     "name": "preview_tall.jpg",
+     "path": "studio/place/lib-pl-bedroom/preview_tall.jpg",
+     "size": 188946,
+     "auto": true
+    },
+    {
+     "name": "preview_wide.jpg",
+     "path": "studio/place/lib-pl-bedroom/preview_wide.jpg",
+     "size": 168121,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/place/lib-pl-bedroom/spec.json",
+     "size": 1375,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:44:58Z",
+   "updated": "2026-12-22T21:04:09Z",
+   "library": "places3d",
+   "spec_path": "studio/place/lib-pl-bedroom/spec.json",
+   "status": "ready",
+   "thumb": "studio/place/lib-pl-bedroom/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:45:06Z"
+  },
+  {
+   "id": "lib-pl-classroom",
+   "kind": "place",
+   "name": "فصل دراسي",
+   "desc": "فصل بسبورة خضراء وطاولات وشبابيك يدخل منها الشمس",
+   "tags": [
+    "مدرسة",
+    "فصل",
+    "درس",
+    "داخلي",
+    "طلاب"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "thumb.jpg",
+     "path": "studio/place/lib-pl-classroom/thumb.jpg",
+     "size": 37728,
+     "auto": true
+    },
+    {
+     "name": "preview_tall.jpg",
+     "path": "studio/place/lib-pl-classroom/preview_tall.jpg",
+     "size": 201313,
+     "auto": true
+    },
+    {
+     "name": "preview_wide.jpg",
+     "path": "studio/place/lib-pl-classroom/preview_wide.jpg",
+     "size": 183582,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/place/lib-pl-classroom/spec.json",
+     "size": 1523,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:45:06Z",
+   "updated": "2026-12-22T21:04:21Z",
+   "library": "places3d",
+   "spec_path": "studio/place/lib-pl-classroom/spec.json",
+   "status": "ready",
+   "thumb": "studio/place/lib-pl-classroom/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:45:15Z"
+  },
+  {
+   "id": "lib-pl-cafe",
+   "kind": "place",
+   "name": "كوفي",
+   "desc": "كوفي بجدار طوب ونيون ولمبات نحاسية",
+   "tags": [
+    "كوفي",
+    "قهوة",
+    "مقهى",
+    "داخلي",
+    "كافيه"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "thumb.jpg",
+     "path": "studio/place/lib-pl-cafe/thumb.jpg",
+     "size": 49471,
+     "auto": true
+    },
+    {
+     "name": "preview_tall.jpg",
+     "path": "studio/place/lib-pl-cafe/preview_tall.jpg",
+     "size": 286812,
+     "auto": true
+    },
+    {
+     "name": "preview_wide.jpg",
+     "path": "studio/place/lib-pl-cafe/preview_wide.jpg",
+     "size": 245622,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/place/lib-pl-cafe/spec.json",
+     "size": 1618,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:45:15Z",
+   "updated": "2026-12-22T21:04:33Z",
+   "library": "places3d",
+   "spec_path": "studio/place/lib-pl-cafe/spec.json",
+   "status": "ready",
+   "thumb": "studio/place/lib-pl-cafe/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:45:23Z"
+  },
+  {
+   "id": "lib-pl-majlis",
+   "kind": "place",
+   "name": "مجلس عربي",
+   "desc": "مجلس بأقواس وسدو ودلة قهوة",
+   "tags": [
+    "مجلس",
+    "ضيوف",
+    "قهوة",
+    "بيت",
+    "داخلي",
+    "عربي",
+    "تراث"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "thumb.jpg",
+     "path": "studio/place/lib-pl-majlis/thumb.jpg",
+     "size": 40759,
+     "auto": true
+    },
+    {
+     "name": "preview_tall.jpg",
+     "path": "studio/place/lib-pl-majlis/preview_tall.jpg",
+     "size": 230801,
+     "auto": true
+    },
+    {
+     "name": "preview_wide.jpg",
+     "path": "studio/place/lib-pl-majlis/preview_wide.jpg",
+     "size": 177390,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/place/lib-pl-majlis/spec.json",
+     "size": 1266,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:45:23Z",
+   "updated": "2026-12-22T21:04:45Z",
+   "library": "places3d",
+   "spec_path": "studio/place/lib-pl-majlis/spec.json",
+   "status": "ready",
+   "thumb": "studio/place/lib-pl-majlis/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:45:31Z"
+  },
+  {
+   "id": "lib-pl-hospital",
+   "kind": "place",
+   "name": "عيادة",
+   "desc": "عيادة نظيفة بلون نعناعي وسرير فحص",
+   "tags": [
+    "عيادة",
+    "مستشفى",
+    "دكتور",
+    "طبيب",
+    "داخلي"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "thumb.jpg",
+     "path": "studio/place/lib-pl-hospital/thumb.jpg",
+     "size": 24094,
+     "auto": true
+    },
+    {
+     "name": "preview_tall.jpg",
+     "path": "studio/place/lib-pl-hospital/preview_tall.jpg",
+     "size": 136973,
+     "auto": true
+    },
+    {
+     "name": "preview_wide.jpg",
+     "path": "studio/place/lib-pl-hospital/preview_wide.jpg",
+     "size": 126222,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/place/lib-pl-hospital/spec.json",
+     "size": 1163,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:45:31Z",
+   "updated": "2026-12-22T21:04:57Z",
+   "library": "places3d",
+   "spec_path": "studio/place/lib-pl-hospital/spec.json",
+   "status": "ready",
+   "thumb": "studio/place/lib-pl-hospital/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:45:39Z"
+  },
+  {
+   "id": "lib-pl-grocery",
+   "kind": "place",
+   "name": "بقالة",
+   "desc": "بقالة ملونة برفوف بضاعة وكاشير",
+   "tags": [
+    "بقالة",
+    "دكان",
+    "محل",
+    "سوبرماركت",
+    "داخلي",
+    "شراء"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "thumb.jpg",
+     "path": "studio/place/lib-pl-grocery/thumb.jpg",
+     "size": 37707,
+     "auto": true
+    },
+    {
+     "name": "preview_tall.jpg",
+     "path": "studio/place/lib-pl-grocery/preview_tall.jpg",
+     "size": 180539,
+     "auto": true
+    },
+    {
+     "name": "preview_wide.jpg",
+     "path": "studio/place/lib-pl-grocery/preview_wide.jpg",
+     "size": 198781,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/place/lib-pl-grocery/spec.json",
+     "size": 1080,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:45:39Z",
+   "updated": "2026-12-22T21:05:09Z",
+   "library": "places3d",
+   "spec_path": "studio/place/lib-pl-grocery/spec.json",
+   "status": "ready",
+   "thumb": "studio/place/lib-pl-grocery/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:45:47Z"
+  },
+  {
+   "id": "lib-pl-living",
+   "kind": "place",
+   "name": "صالة",
+   "desc": "صالة بيت بجدار أخضر هادي وكنبة وتلفزيون",
+   "tags": [
+    "صالة",
+    "بيت",
+    "داخلي",
+    "عائلة",
+    "تلفزيون"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "thumb.jpg",
+     "path": "studio/place/lib-pl-living/thumb.jpg",
+     "size": 38048,
+     "auto": true
+    },
+    {
+     "name": "preview_tall.jpg",
+     "path": "studio/place/lib-pl-living/preview_tall.jpg",
+     "size": 215225,
+     "auto": true
+    },
+    {
+     "name": "preview_wide.jpg",
+     "path": "studio/place/lib-pl-living/preview_wide.jpg",
+     "size": 171186,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/place/lib-pl-living/spec.json",
+     "size": 1192,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:45:47Z",
+   "updated": "2026-12-22T21:05:20Z",
+   "library": "places3d",
+   "spec_path": "studio/place/lib-pl-living/spec.json",
+   "status": "ready",
+   "thumb": "studio/place/lib-pl-living/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:45:56Z"
+  },
+  {
+   "id": "lib-pl-office",
+   "kind": "place",
+   "name": "مكتب",
+   "desc": "مكتب شغل كحلي بخشب ورفوف كتب",
+   "tags": [
+    "مكتب",
+    "شغل",
+    "عمل",
+    "شركة",
+    "داخلي"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "thumb.jpg",
+     "path": "studio/place/lib-pl-office/thumb.jpg",
+     "size": 38248,
+     "auto": true
+    },
+    {
+     "name": "preview_tall.jpg",
+     "path": "studio/place/lib-pl-office/preview_tall.jpg",
+     "size": 238677,
+     "auto": true
+    },
+    {
+     "name": "preview_wide.jpg",
+     "path": "studio/place/lib-pl-office/preview_wide.jpg",
+     "size": 178312,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/place/lib-pl-office/spec.json",
+     "size": 1107,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:45:56Z",
+   "updated": "2026-12-22T21:05:32Z",
+   "library": "places3d",
+   "spec_path": "studio/place/lib-pl-office/spec.json",
+   "status": "ready",
+   "thumb": "studio/place/lib-pl-office/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:46:03Z"
   }
  ],
  "names": {
