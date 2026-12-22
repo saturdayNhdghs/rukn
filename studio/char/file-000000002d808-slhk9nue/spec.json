@@ -1,17 +1,25 @@
 {
  "body": {
-  "height": 1.2,
-  "head": 1.15,
-  "build": 1.0,
-  "legs": 0.95,
-  "arms": 1.0,
-  "belly": 0.2
+  "height": 1.1,
+  "head": 1.2,
+  "build": 1.3,
+  "legs": 1.0,
+  "arms": 1.05,
+  "belly": 0.5
+ },
+ "species": "cat",
+ "animal": {
+  "muzzle": "#E8B98A",
+  "nose": "#D98A80",
+  "whiskers": true,
+  "stripes": false,
+  "stripe": "#B5651D"
  },
  "skin": "#C98A4B",
- "ears": 1.3,
+ "ears": 1.0,
  "face": {
-  "eyes": "narrow",
-  "eye": "#3B2A1A",
+  "eyes": "round",
+  "eye": "#8A6A1F",
   "brows": "none",
   "nose": "button",
   "lashes": false,
@@ -27,7 +35,7 @@
   "type": "tee",
   "color": "#141414",
   "color2": "#F28C1E",
-  "print": "none",
+  "print": "flames",
   "sleeves": "short"
  },
  "bottom": {
@@ -43,20 +51,352 @@
   "type": "barefoot",
   "color": "#C98A4B",
   "trim": "#C98A4B",
-  "sole": "#B5753F"
+  "sole": "#C98A4B"
  },
  "headwear": {
   "type": "none",
-  "color": "#000000",
-  "color2": "#000000"
+  "color": "#141414",
+  "color2": "#141414"
  },
  "extras": {
   "chain": false,
-  "glasses": true,
   "mustache": false,
   "watch": false,
   "backpack": false,
   "earring": false,
+  "glasses": "sun",
+  "glassesColor": "#A9A9A9",
   "beard": "none"
- }
+ },
+ "addons": [
+  {
+   "shape": "tube",
+   "color": "#C98A4B",
+   "texture": "fur",
+   "node": "hips",
+   "size": [
+    0.055
+   ],
+   "path": [
+    [
+     0.0,
+     0.0,
+     -0.08
+    ],
+    [
+     0.0,
+     -0.06,
+     -0.16
+    ],
+    [
+     0.0,
+     -0.16,
+     -0.21
+    ],
+    [
+     0.0,
+     -0.25,
+     -0.26
+    ],
+    [
+     0.0,
+     -0.27,
+     -0.35
+    ]
+   ]
+  },
+  {
+   "shape": "cylinder",
+   "color": "#161616",
+   "node": "hipL",
+   "size": [
+    0.09,
+    0.095,
+    0.19
+   ],
+   "pos": [
+    0.005,
+    -0.09,
+    0.0
+   ]
+  },
+  {
+   "shape": "cylinder",
+   "color": "#161616",
+   "node": "hipR",
+   "size": [
+    0.09,
+    0.095,
+    0.19
+   ],
+   "pos": [
+    -0.005,
+    -0.09,
+    0.0
+   ]
+  },
+  {
+   "shape": "cone",
+   "color": "#B5651D",
+   "node": "head",
+   "size": [
+    0.12,
+    0.9
+   ],
+   "pos": [
+    0.0,
+    1.35,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "shape": "cone",
+   "color": "#B5651D",
+   "node": "head",
+   "size": [
+    0.11,
+    0.8
+   ],
+   "pos": [
+    0.8,
+    1.15,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    -0.7
+   ]
+  },
+  {
+   "shape": "cone",
+   "color": "#B5651D",
+   "node": "head",
+   "size": [
+    0.11,
+    0.8
+   ],
+   "pos": [
+    -0.8,
+    1.15,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.7
+   ]
+  },
+  {
+   "shape": "cone",
+   "color": "#B5651D",
+   "node": "head",
+   "size": [
+    0.1,
+    0.7
+   ],
+   "pos": [
+    1.15,
+    0.67,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    -1.1
+   ]
+  },
+  {
+   "shape": "cone",
+   "color": "#B5651D",
+   "node": "head",
+   "size": [
+    0.1,
+    0.7
+   ],
+   "pos": [
+    -1.15,
+    0.67,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    1.1
+   ]
+  },
+  {
+   "shape": "cone",
+   "color": "#B5651D",
+   "node": "head",
+   "size": [
+    0.11,
+    0.7
+   ],
+   "pos": [
+    0.0,
+    1.14,
+    0.7
+   ],
+   "rot": [
+    0.6,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "shape": "cone",
+   "color": "#B5651D",
+   "node": "head",
+   "size": [
+    0.11,
+    0.7
+   ],
+   "pos": [
+    0.0,
+    1.1,
+    -0.75
+   ],
+   "rot": [
+    -0.7,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "shape": "cone",
+   "color": "#B5651D",
+   "node": "head",
+   "size": [
+    0.1,
+    0.7
+   ],
+   "pos": [
+    0.0,
+    0.63,
+    -1.23
+   ],
+   "rot": [
+    -1.2,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "shape": "cone",
+   "color": "#B5651D",
+   "node": "head",
+   "size": [
+    0.1,
+    0.75
+   ],
+   "pos": [
+    0.5,
+    1.2,
+    0.4
+   ],
+   "rot": [
+    0.5,
+    0.0,
+    -0.5
+   ]
+  },
+  {
+   "shape": "cone",
+   "color": "#B5651D",
+   "node": "head",
+   "size": [
+    0.1,
+    0.75
+   ],
+   "pos": [
+    -0.5,
+    1.2,
+    0.4
+   ],
+   "rot": [
+    0.5,
+    0.0,
+    0.5
+   ]
+  },
+  {
+   "shape": "cone",
+   "color": "#B5651D",
+   "node": "head",
+   "size": [
+    0.1,
+    0.75
+   ],
+   "pos": [
+    0.5,
+    1.2,
+    -0.4
+   ],
+   "rot": [
+    -0.5,
+    0.0,
+    -0.5
+   ]
+  },
+  {
+   "shape": "cone",
+   "color": "#B5651D",
+   "node": "head",
+   "size": [
+    0.1,
+    0.75
+   ],
+   "pos": [
+    -0.5,
+    1.2,
+    -0.4
+   ],
+   "rot": [
+    -0.5,
+    0.0,
+    0.5
+   ]
+  },
+  {
+   "shape": "ellipsoid",
+   "color": "#C98A4B",
+   "texture": "fur",
+   "node": "head",
+   "size": [
+    0.25,
+    0.25,
+    0.25
+   ],
+   "pos": [
+    0.8,
+    -0.3,
+    0.3
+   ]
+  },
+  {
+   "shape": "ellipsoid",
+   "color": "#C98A4B",
+   "texture": "fur",
+   "node": "head",
+   "size": [
+    0.25,
+    0.25,
+    0.25
+   ],
+   "pos": [
+    -0.8,
+    -0.3,
+    0.3
+   ]
+  }
+ ],
+ "hide": [
+  "tail"
+ ]
 }

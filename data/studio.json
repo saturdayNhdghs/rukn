@@ -1,93 +1,6 @@
 {
  "items": [
   {
-   "id": "file-000000002d808-slhk9nue",
-   "kind": "char",
-   "name": "file 000000002d808211b162ecf5a",
-   "desc": "قط برتقالي صغير بشعر شائك ونظارة شمسية سوداء، يرتدي قميصًا وشورتًا أسودين بأسلوب متمرد.",
-   "tags": [
-    "قط",
-    "شعر شائك",
-    "نظارة شمسية",
-    "روك",
-    "أسود"
-   ],
-   "colors": [
-    {
-     "c": "#C98A4B",
-     "n": "فرو الجسم البرتقالي"
-    },
-    {
-     "c": "#B5651D",
-     "n": "الشعر الشائك البني المحمر"
-    },
-    {
-     "c": "#141414",
-     "n": "القميص الأسود"
-    },
-    {
-     "c": "#161616",
-     "n": "الشورت الأسود"
-    },
-    {
-     "c": "#A9A9A9",
-     "n": "إطار النظارة الفضي"
-    },
-    {
-     "c": "#0A0A0A",
-     "n": "عدسات النظارة"
-    },
-    {
-     "c": "#D98A80",
-     "n": "الأنف الوردي"
-    },
-    {
-     "c": "#F28C1E",
-     "n": "لمسة برتقالية للقميص"
-    }
-   ],
-   "files": [
-    {
-     "name": "in1.jpg",
-     "path": "studio/char/file-000000002d808-slhk9nue/in1.jpg",
-     "size": 352509
-    },
-    {
-     "name": "model.glb",
-     "path": "studio/char/file-000000002d808-slhk9nue/model.glb",
-     "size": 682204,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/char/file-000000002d808-slhk9nue/sheet.jpg",
-     "size": 258609,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/char/file-000000002d808-slhk9nue/thumb.jpg",
-     "size": 34788,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/char/file-000000002d808-slhk9nue/spec.json",
-     "size": 949,
-     "auto": true
-    }
-   ],
-   "status": "building",
-   "updated": "2026-12-22T15:16:20Z",
-   "created": "2026-12-22T14:22:05.482Z",
-   "error": "",
-   "spec_path": "studio/char/file-000000002d808-slhk9nue/spec.json",
-   "thumb": "studio/char/file-000000002d808-slhk9nue/thumb.jpg",
-   "built": "2026-12-22T14:23:47Z",
-   "engine": "studio3d",
-   "pro": true
-  },
-  {
    "id": "ssh1z1q32",
    "kind": "char",
    "tags": [],
@@ -147,6 +60,99 @@
    "engine": "editor",
    "updated": "2026-12-22T15:16:45.369Z",
    "created": "2026-12-22T14:18:42.857Z"
+  },
+  {
+   "id": "file-000000002d808-slhk9nue",
+   "kind": "char",
+   "name": "file 000000002d808211b162ecf5a",
+   "desc": "قط برتقالي صغير بشعر شائك ونظارة شمسية سوداء، يرتدي قميصًا وشورتًا أسودين بأسلوب متمرد.",
+   "tags": [
+    "قط",
+    "شعر شائك",
+    "نظارة شمسية",
+    "روك",
+    "أسود"
+   ],
+   "colors": [
+    {
+     "c": "#C98A4B",
+     "n": "فرو الجسم البرتقالي"
+    },
+    {
+     "c": "#B5651D",
+     "n": "الشعر الشائك البني المحمر"
+    },
+    {
+     "c": "#141414",
+     "n": "القميص الأسود"
+    },
+    {
+     "c": "#161616",
+     "n": "الشورت الأسود"
+    },
+    {
+     "c": "#A9A9A9",
+     "n": "إطار النظارة الفضي"
+    },
+    {
+     "c": "#0A0A0A",
+     "n": "عدسات النظارة"
+    },
+    {
+     "c": "#D98A80",
+     "n": "الأنف الوردي"
+    },
+    {
+     "c": "#F28C1E",
+     "n": "لمسة برتقالية للقميص"
+    }
+   ],
+   "files": [
+    {
+     "name": "in1.jpg",
+     "path": "studio/char/file-000000002d808-slhk9nue/in1.jpg",
+     "size": 352509
+    },
+    {
+     "name": "model.glb",
+     "path": "studio/char/file-000000002d808-slhk9nue/model.glb",
+     "size": 990324,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/char/file-000000002d808-slhk9nue/sheet.jpg",
+     "size": 282582,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/char/file-000000002d808-slhk9nue/thumb.jpg",
+     "size": 43282,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/char/file-000000002d808-slhk9nue/spec.json",
+     "size": 4613,
+     "auto": true
+    }
+   ],
+   "status": "ready",
+   "updated": "2026-12-22T15:17:57Z",
+   "created": "2026-12-22T14:22:05.482Z",
+   "error": "",
+   "spec_path": "studio/char/file-000000002d808-slhk9nue/spec.json",
+   "thumb": "studio/char/file-000000002d808-slhk9nue/thumb.jpg",
+   "built": "2026-12-22T15:17:57Z",
+   "engine": "studio3d",
+   "pro": true,
+   "mode": "pro",
+   "pro_notes": [
+    "كبّرت البنية، وأضفت ذيلاً سميكاً منحنياً، وأضفت أشواكاً طويلة حادة على الرأس، وزدت وبر الخدين",
+    "ضخّمت الرأس قليلاً، وجعلت الذيل أسمك وينحني للأعلى، وأطلت الشورت إلى قرب الركبة، وكبّرت الطبعة اللهبية.",
+    "عدّلت الذيل ليتدلى للأسفل بدل أن يمتد أفقياً، وصغّرت وسادتي الخدين، وأطلت الشورت، وزدت طول الساقين والذراعين قليلاً"
+   ]
   }
  ]
 }
