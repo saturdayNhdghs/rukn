@@ -5497,24 +5497,6 @@
    "built": "2026-12-22T16:20:47Z"
   },
   {
-   "id": "lib-pl-desertcamp",
-   "kind": "place",
-   "name": "مخيم بالليل",
-   "q": "desert camp night campfire",
-   "desc": "مخيم في البر بالليل",
-   "tags": [
-    "بادية",
-    "ليل"
-   ],
-   "colors": [],
-   "files": [],
-   "created": "2026-12-22T16:20:50Z",
-   "updated": "2026-12-22T16:20:50Z",
-   "library": "starter",
-   "status": "queued",
-   "source_wanted": "web"
-  },
-  {
    "id": "lib-pl-hospital",
    "kind": "place",
    "name": "عيادة",
@@ -6843,6 +6825,25 @@
    "engine": "studio3d",
    "mode": "quick",
    "pro_notes": []
+  },
+  {
+   "id": "lib-pl-desertcamp",
+   "kind": "place",
+   "name": "مخيم بالليل",
+   "q": "desert camp night campfire",
+   "desc": "مخيم في البر بالليل",
+   "tags": [
+    "بادية",
+    "ليل"
+   ],
+   "colors": [],
+   "files": [],
+   "created": "2026-12-22T16:20:50Z",
+   "updated": "2026-12-22T16:28:22Z",
+   "library": "starter",
+   "status": "building",
+   "source_wanted": "web",
+   "error": ""
   }
  ],
  "names": {
