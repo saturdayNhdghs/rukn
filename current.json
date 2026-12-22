@@ -1,1 +1,1 @@
-{"format":"rukn-progress-1","run":"51189125309","attempt":1,"steps":[{"key":"load","at":1797979373},{"key":"script","at":1797979408}],"updated":1797979408}
+{"format":"rukn-progress-1","run":"51189125309","attempt":1,"steps":[{"key":"load","at":1797979373},{"key":"script","at":1797979408,"done":0,"total":32}],"updated":1797979408,"failed":true}
