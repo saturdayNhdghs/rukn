@@ -394,686 +394,6 @@
    "pro_notes": []
   },
   {
-   "id": "lib-prop-cactus",
-   "kind": "prop",
-   "name": "صبارة",
-   "desc": "غرض جاهز بستايل الصلصال، تحطه في أي مكان",
-   "tags": [
-    "نبات",
-    "صحراء"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/prop/lib-prop-cactus/model.glb",
-     "size": 184108,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/prop/lib-prop-cactus/sheet.jpg",
-     "size": 49608,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/prop/lib-prop-cactus/thumb.jpg",
-     "size": 19553,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/prop/lib-prop-cactus/spec.json",
-     "size": 82,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T20:48:51Z",
-   "updated": "2026-12-22T20:48:51Z",
-   "library": "places3d",
-   "spec_path": "studio/prop/lib-prop-cactus/spec.json",
-   "status": "ready",
-   "thumb": "studio/prop/lib-prop-cactus/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T20:48:54Z"
-  },
-  {
-   "id": "lib-prop-floor-lamp",
-   "kind": "prop",
-   "name": "أباجورة طويلة",
-   "desc": "غرض جاهز بستايل الصلصال، تحطه في أي مكان",
-   "tags": [
-    "إضاءة",
-    "صالة"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/prop/lib-prop-floor-lamp/model.glb",
-     "size": 47192,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/prop/lib-prop-floor-lamp/sheet.jpg",
-     "size": 29160,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/prop/lib-prop-floor-lamp/thumb.jpg",
-     "size": 15193,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/prop/lib-prop-floor-lamp/spec.json",
-     "size": 101,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T20:48:57Z",
-   "updated": "2026-12-22T20:48:57Z",
-   "library": "places3d",
-   "spec_path": "studio/prop/lib-prop-floor-lamp/spec.json",
-   "status": "ready",
-   "thumb": "studio/prop/lib-prop-floor-lamp/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T20:49:00Z"
-  },
-  {
-   "id": "lib-prop-tv",
-   "kind": "prop",
-   "name": "تلفزيون وطاولته",
-   "desc": "غرض جاهز بستايل الصلصال، تحطه في أي مكان",
-   "tags": [
-    "صالة",
-    "أجهزة"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/prop/lib-prop-tv/model.glb",
-     "size": 398720,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/prop/lib-prop-tv/sheet.jpg",
-     "size": 48985,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/prop/lib-prop-tv/thumb.jpg",
-     "size": 22500,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/prop/lib-prop-tv/spec.json",
-     "size": 97,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T20:49:00Z",
-   "updated": "2026-12-22T20:49:00Z",
-   "library": "places3d",
-   "spec_path": "studio/prop/lib-prop-tv/spec.json",
-   "status": "ready",
-   "thumb": "studio/prop/lib-prop-tv/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T20:49:03Z"
-  },
-  {
-   "id": "lib-prop-school-desk",
-   "kind": "prop",
-   "name": "طاولة طالب",
-   "desc": "غرض جاهز بستايل الصلصال، تحطه في أي مكان",
-   "tags": [
-    "مدرسة",
-    "فصل"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/prop/lib-prop-school-desk/model.glb",
-     "size": 377612,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/prop/lib-prop-school-desk/sheet.jpg",
-     "size": 56462,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/prop/lib-prop-school-desk/thumb.jpg",
-     "size": 25507,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/prop/lib-prop-school-desk/spec.json",
-     "size": 96,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T20:49:03Z",
-   "updated": "2026-12-22T20:49:03Z",
-   "library": "places3d",
-   "spec_path": "studio/prop/lib-prop-school-desk/spec.json",
-   "status": "ready",
-   "thumb": "studio/prop/lib-prop-school-desk/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T20:49:06Z"
-  },
-  {
-   "id": "lib-prop-clinic-bed",
-   "kind": "prop",
-   "name": "سرير عيادة",
-   "desc": "غرض جاهز بستايل الصلصال، تحطه في أي مكان",
-   "tags": [
-    "عيادة",
-    "مستشفى"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/prop/lib-prop-clinic-bed/model.glb",
-     "size": 381888,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/prop/lib-prop-clinic-bed/sheet.jpg",
-     "size": 43776,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/prop/lib-prop-clinic-bed/thumb.jpg",
-     "size": 18800,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/prop/lib-prop-clinic-bed/spec.json",
-     "size": 95,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T20:49:06Z",
-   "updated": "2026-12-22T20:49:06Z",
-   "library": "places3d",
-   "spec_path": "studio/prop/lib-prop-clinic-bed/spec.json",
-   "status": "ready",
-   "thumb": "studio/prop/lib-prop-clinic-bed/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T20:49:09Z"
-  },
-  {
-   "id": "lib-prop-jalsa",
-   "kind": "prop",
-   "name": "جلسة أرضية",
-   "desc": "غرض جاهز بستايل الصلصال، تحطه في أي مكان",
-   "tags": [
-    "مجلس",
-    "تراث",
-    "سدو"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/prop/lib-prop-jalsa/model.glb",
-     "size": 396520,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/prop/lib-prop-jalsa/sheet.jpg",
-     "size": 50197,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/prop/lib-prop-jalsa/thumb.jpg",
-     "size": 21949,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/prop/lib-prop-jalsa/spec.json",
-     "size": 90,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T20:49:09Z",
-   "updated": "2026-12-22T20:49:09Z",
-   "library": "places3d",
-   "spec_path": "studio/prop/lib-prop-jalsa/spec.json",
-   "status": "ready",
-   "thumb": "studio/prop/lib-prop-jalsa/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T20:49:12Z"
-  },
-  {
-   "id": "lib-prop-coffee-set",
-   "kind": "prop",
-   "name": "دلة وفناجيل",
-   "desc": "غرض جاهز بستايل الصلصال، تحطه في أي مكان",
-   "tags": [
-    "قهوة",
-    "مجلس",
-    "دلة"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/prop/lib-prop-coffee-set/model.glb",
-     "size": 400672,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/prop/lib-prop-coffee-set/sheet.jpg",
-     "size": 46020,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/prop/lib-prop-coffee-set/thumb.jpg",
-     "size": 22228,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/prop/lib-prop-coffee-set/spec.json",
-     "size": 97,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T20:49:12Z",
-   "updated": "2026-12-22T20:49:12Z",
-   "library": "places3d",
-   "spec_path": "studio/prop/lib-prop-coffee-set/spec.json",
-   "status": "ready",
-   "thumb": "studio/prop/lib-prop-coffee-set/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T20:49:16Z"
-  },
-  {
-   "id": "lib-prop-palm",
-   "kind": "prop",
-   "name": "نخلة",
-   "desc": "غرض جاهز بستايل الصلصال، تحطه في أي مكان",
-   "tags": [
-    "نخلة",
-    "صحراء",
-    "واحة"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/prop/lib-prop-palm/model.glb",
-     "size": 525980,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/prop/lib-prop-palm/sheet.jpg",
-     "size": 60956,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/prop/lib-prop-palm/thumb.jpg",
-     "size": 23520,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/prop/lib-prop-palm/spec.json",
-     "size": 78,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T20:49:16Z",
-   "updated": "2026-12-22T20:49:16Z",
-   "library": "places3d",
-   "spec_path": "studio/prop/lib-prop-palm/spec.json",
-   "status": "ready",
-   "thumb": "studio/prop/lib-prop-palm/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T20:49:19Z"
-  },
-  {
-   "id": "lib-prop-tree",
-   "kind": "prop",
-   "name": "شجرة",
-   "desc": "غرض جاهز بستايل الصلصال، تحطه في أي مكان",
-   "tags": [
-    "شجرة",
-    "حديقة"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/prop/lib-prop-tree/model.glb",
-     "size": 138348,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/prop/lib-prop-tree/sheet.jpg",
-     "size": 51231,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/prop/lib-prop-tree/thumb.jpg",
-     "size": 19913,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/prop/lib-prop-tree/spec.json",
-     "size": 78,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T20:49:19Z",
-   "updated": "2026-12-22T20:49:19Z",
-   "library": "places3d",
-   "spec_path": "studio/prop/lib-prop-tree/spec.json",
-   "status": "ready",
-   "thumb": "studio/prop/lib-prop-tree/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T20:49:22Z"
-  },
-  {
-   "id": "lib-prop-bush",
-   "kind": "prop",
-   "name": "شجيرة",
-   "desc": "غرض جاهز بستايل الصلصال، تحطه في أي مكان",
-   "tags": [
-    "حديقة",
-    "نبات"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/prop/lib-prop-bush/model.glb",
-     "size": 123596,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/prop/lib-prop-bush/sheet.jpg",
-     "size": 41624,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/prop/lib-prop-bush/thumb.jpg",
-     "size": 17384,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/prop/lib-prop-bush/spec.json",
-     "size": 80,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T20:49:22Z",
-   "updated": "2026-12-22T20:49:22Z",
-   "library": "places3d",
-   "spec_path": "studio/prop/lib-prop-bush/spec.json",
-   "status": "ready",
-   "thumb": "studio/prop/lib-prop-bush/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T20:49:25Z"
-  },
-  {
-   "id": "lib-prop-rock",
-   "kind": "prop",
-   "name": "صخرة",
-   "desc": "غرض جاهز بستايل الصلصال، تحطه في أي مكان",
-   "tags": [
-    "صحراء",
-    "طبيعة"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/prop/lib-prop-rock/model.glb",
-     "size": 64452,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/prop/lib-prop-rock/sheet.jpg",
-     "size": 29890,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/prop/lib-prop-rock/thumb.jpg",
-     "size": 13105,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/prop/lib-prop-rock/spec.json",
-     "size": 78,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T20:49:25Z",
-   "updated": "2026-12-22T20:49:25Z",
-   "library": "places3d",
-   "spec_path": "studio/prop/lib-prop-rock/spec.json",
-   "status": "ready",
-   "thumb": "studio/prop/lib-prop-rock/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T20:49:28Z"
-  },
-  {
-   "id": "lib-prop-bench",
-   "kind": "prop",
-   "name": "كرسي حديقة",
-   "desc": "غرض جاهز بستايل الصلصال، تحطه في أي مكان",
-   "tags": [
-    "حديقة",
-    "شارع"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/prop/lib-prop-bench/model.glb",
-     "size": 655656,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/prop/lib-prop-bench/sheet.jpg",
-     "size": 56325,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/prop/lib-prop-bench/thumb.jpg",
-     "size": 25557,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/prop/lib-prop-bench/spec.json",
-     "size": 90,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T20:49:28Z",
-   "updated": "2026-12-22T20:49:28Z",
-   "library": "places3d",
-   "spec_path": "studio/prop/lib-prop-bench/spec.json",
-   "status": "ready",
-   "thumb": "studio/prop/lib-prop-bench/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T20:49:31Z"
-  },
-  {
-   "id": "lib-prop-street-lamp",
-   "kind": "prop",
-   "name": "عمود إنارة",
-   "desc": "غرض جاهز بستايل الصلصال، تحطه في أي مكان",
-   "tags": [
-    "شارع",
-    "إضاءة"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/prop/lib-prop-street-lamp/model.glb",
-     "size": 88332,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/prop/lib-prop-street-lamp/sheet.jpg",
-     "size": 34079,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/prop/lib-prop-street-lamp/thumb.jpg",
-     "size": 14138,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/prop/lib-prop-street-lamp/spec.json",
-     "size": 96,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T20:49:31Z",
-   "updated": "2026-12-22T20:49:31Z",
-   "library": "places3d",
-   "spec_path": "studio/prop/lib-prop-street-lamp/spec.json",
-   "status": "ready",
-   "thumb": "studio/prop/lib-prop-street-lamp/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T20:49:34Z"
-  },
-  {
-   "id": "lib-prop-tent",
-   "kind": "prop",
-   "name": "خيمة بيت شعر",
-   "desc": "غرض جاهز بستايل الصلصال، تحطه في أي مكان",
-   "tags": [
-    "مخيم",
-    "بر",
-    "تراث"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/prop/lib-prop-tent/model.glb",
-     "size": 232068,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/prop/lib-prop-tent/sheet.jpg",
-     "size": 48427,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/prop/lib-prop-tent/thumb.jpg",
-     "size": 20299,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/prop/lib-prop-tent/spec.json",
-     "size": 92,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T20:49:34Z",
-   "updated": "2026-12-22T20:49:34Z",
-   "library": "places3d",
-   "spec_path": "studio/prop/lib-prop-tent/spec.json",
-   "status": "ready",
-   "thumb": "studio/prop/lib-prop-tent/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T20:49:38Z"
-  },
-  {
-   "id": "lib-prop-campfire",
-   "kind": "prop",
-   "name": "نار حطب",
-   "desc": "غرض جاهز بستايل الصلصال، تحطه في أي مكان",
-   "tags": [
-    "مخيم",
-    "نار",
-    "بر"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/prop/lib-prop-campfire/model.glb",
-     "size": 225940,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/prop/lib-prop-campfire/sheet.jpg",
-     "size": 40714,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/prop/lib-prop-campfire/thumb.jpg",
-     "size": 17696,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/prop/lib-prop-campfire/spec.json",
-     "size": 87,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T20:49:38Z",
-   "updated": "2026-12-22T20:49:38Z",
-   "library": "places3d",
-   "spec_path": "studio/prop/lib-prop-campfire/spec.json",
-   "status": "ready",
-   "thumb": "studio/prop/lib-prop-campfire/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T20:49:41Z"
-  },
-  {
    "id": "lib-prop-stall",
    "kind": "prop",
    "name": "بسطة سوق",
@@ -9273,6 +8593,686 @@
    "thumb": "studio/prop/lib-prop-plant/thumb.jpg",
    "engine": "library",
    "built": "2026-12-22T20:48:51Z"
+  },
+  {
+   "id": "lib-prop-cactus",
+   "kind": "prop",
+   "name": "صبارة",
+   "desc": "غرض جاهز بستايل الصلصال، تحطه في أي مكان",
+   "tags": [
+    "نبات",
+    "صحراء"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-prop-cactus/model.glb",
+     "size": 184108,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-prop-cactus/sheet.jpg",
+     "size": 49608,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-prop-cactus/thumb.jpg",
+     "size": 19553,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-prop-cactus/spec.json",
+     "size": 82,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:48:51Z",
+   "updated": "2026-12-22T21:09:49Z",
+   "library": "places3d",
+   "spec_path": "studio/prop/lib-prop-cactus/spec.json",
+   "status": "ready",
+   "thumb": "studio/prop/lib-prop-cactus/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:48:54Z"
+  },
+  {
+   "id": "lib-prop-floor-lamp",
+   "kind": "prop",
+   "name": "أباجورة طويلة",
+   "desc": "غرض جاهز بستايل الصلصال، تحطه في أي مكان",
+   "tags": [
+    "إضاءة",
+    "صالة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-prop-floor-lamp/model.glb",
+     "size": 47192,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-prop-floor-lamp/sheet.jpg",
+     "size": 29160,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-prop-floor-lamp/thumb.jpg",
+     "size": 15193,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-prop-floor-lamp/spec.json",
+     "size": 101,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:48:57Z",
+   "updated": "2026-12-22T21:09:53Z",
+   "library": "places3d",
+   "spec_path": "studio/prop/lib-prop-floor-lamp/spec.json",
+   "status": "ready",
+   "thumb": "studio/prop/lib-prop-floor-lamp/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:49:00Z"
+  },
+  {
+   "id": "lib-prop-tv",
+   "kind": "prop",
+   "name": "تلفزيون وطاولته",
+   "desc": "غرض جاهز بستايل الصلصال، تحطه في أي مكان",
+   "tags": [
+    "صالة",
+    "أجهزة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-prop-tv/model.glb",
+     "size": 398720,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-prop-tv/sheet.jpg",
+     "size": 48985,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-prop-tv/thumb.jpg",
+     "size": 22500,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-prop-tv/spec.json",
+     "size": 97,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:49:00Z",
+   "updated": "2026-12-22T21:09:57Z",
+   "library": "places3d",
+   "spec_path": "studio/prop/lib-prop-tv/spec.json",
+   "status": "ready",
+   "thumb": "studio/prop/lib-prop-tv/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:49:03Z"
+  },
+  {
+   "id": "lib-prop-school-desk",
+   "kind": "prop",
+   "name": "طاولة طالب",
+   "desc": "غرض جاهز بستايل الصلصال، تحطه في أي مكان",
+   "tags": [
+    "مدرسة",
+    "فصل"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-prop-school-desk/model.glb",
+     "size": 377612,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-prop-school-desk/sheet.jpg",
+     "size": 56462,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-prop-school-desk/thumb.jpg",
+     "size": 25507,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-prop-school-desk/spec.json",
+     "size": 96,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:49:03Z",
+   "updated": "2026-12-22T21:10:02Z",
+   "library": "places3d",
+   "spec_path": "studio/prop/lib-prop-school-desk/spec.json",
+   "status": "ready",
+   "thumb": "studio/prop/lib-prop-school-desk/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:49:06Z"
+  },
+  {
+   "id": "lib-prop-clinic-bed",
+   "kind": "prop",
+   "name": "سرير عيادة",
+   "desc": "غرض جاهز بستايل الصلصال، تحطه في أي مكان",
+   "tags": [
+    "عيادة",
+    "مستشفى"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-prop-clinic-bed/model.glb",
+     "size": 381888,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-prop-clinic-bed/sheet.jpg",
+     "size": 43776,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-prop-clinic-bed/thumb.jpg",
+     "size": 18800,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-prop-clinic-bed/spec.json",
+     "size": 95,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:49:06Z",
+   "updated": "2026-12-22T21:10:06Z",
+   "library": "places3d",
+   "spec_path": "studio/prop/lib-prop-clinic-bed/spec.json",
+   "status": "ready",
+   "thumb": "studio/prop/lib-prop-clinic-bed/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:49:09Z"
+  },
+  {
+   "id": "lib-prop-jalsa",
+   "kind": "prop",
+   "name": "جلسة أرضية",
+   "desc": "غرض جاهز بستايل الصلصال، تحطه في أي مكان",
+   "tags": [
+    "مجلس",
+    "تراث",
+    "سدو"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-prop-jalsa/model.glb",
+     "size": 396520,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-prop-jalsa/sheet.jpg",
+     "size": 50197,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-prop-jalsa/thumb.jpg",
+     "size": 21949,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-prop-jalsa/spec.json",
+     "size": 90,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:49:09Z",
+   "updated": "2026-12-22T21:10:10Z",
+   "library": "places3d",
+   "spec_path": "studio/prop/lib-prop-jalsa/spec.json",
+   "status": "ready",
+   "thumb": "studio/prop/lib-prop-jalsa/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:49:12Z"
+  },
+  {
+   "id": "lib-prop-coffee-set",
+   "kind": "prop",
+   "name": "دلة وفناجيل",
+   "desc": "غرض جاهز بستايل الصلصال، تحطه في أي مكان",
+   "tags": [
+    "قهوة",
+    "مجلس",
+    "دلة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-prop-coffee-set/model.glb",
+     "size": 400672,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-prop-coffee-set/sheet.jpg",
+     "size": 46020,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-prop-coffee-set/thumb.jpg",
+     "size": 22228,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-prop-coffee-set/spec.json",
+     "size": 97,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:49:12Z",
+   "updated": "2026-12-22T21:10:15Z",
+   "library": "places3d",
+   "spec_path": "studio/prop/lib-prop-coffee-set/spec.json",
+   "status": "ready",
+   "thumb": "studio/prop/lib-prop-coffee-set/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:49:16Z"
+  },
+  {
+   "id": "lib-prop-palm",
+   "kind": "prop",
+   "name": "نخلة",
+   "desc": "غرض جاهز بستايل الصلصال، تحطه في أي مكان",
+   "tags": [
+    "نخلة",
+    "صحراء",
+    "واحة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-prop-palm/model.glb",
+     "size": 525980,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-prop-palm/sheet.jpg",
+     "size": 60956,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-prop-palm/thumb.jpg",
+     "size": 23520,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-prop-palm/spec.json",
+     "size": 78,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:49:16Z",
+   "updated": "2026-12-22T21:10:20Z",
+   "library": "places3d",
+   "spec_path": "studio/prop/lib-prop-palm/spec.json",
+   "status": "ready",
+   "thumb": "studio/prop/lib-prop-palm/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:49:19Z"
+  },
+  {
+   "id": "lib-prop-tree",
+   "kind": "prop",
+   "name": "شجرة",
+   "desc": "غرض جاهز بستايل الصلصال، تحطه في أي مكان",
+   "tags": [
+    "شجرة",
+    "حديقة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-prop-tree/model.glb",
+     "size": 138348,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-prop-tree/sheet.jpg",
+     "size": 51231,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-prop-tree/thumb.jpg",
+     "size": 19913,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-prop-tree/spec.json",
+     "size": 78,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:49:19Z",
+   "updated": "2026-12-22T21:10:25Z",
+   "library": "places3d",
+   "spec_path": "studio/prop/lib-prop-tree/spec.json",
+   "status": "ready",
+   "thumb": "studio/prop/lib-prop-tree/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:49:22Z"
+  },
+  {
+   "id": "lib-prop-bush",
+   "kind": "prop",
+   "name": "شجيرة",
+   "desc": "غرض جاهز بستايل الصلصال، تحطه في أي مكان",
+   "tags": [
+    "حديقة",
+    "نبات"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-prop-bush/model.glb",
+     "size": 123596,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-prop-bush/sheet.jpg",
+     "size": 41624,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-prop-bush/thumb.jpg",
+     "size": 17384,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-prop-bush/spec.json",
+     "size": 80,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:49:22Z",
+   "updated": "2026-12-22T21:10:29Z",
+   "library": "places3d",
+   "spec_path": "studio/prop/lib-prop-bush/spec.json",
+   "status": "ready",
+   "thumb": "studio/prop/lib-prop-bush/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:49:25Z"
+  },
+  {
+   "id": "lib-prop-rock",
+   "kind": "prop",
+   "name": "صخرة",
+   "desc": "غرض جاهز بستايل الصلصال، تحطه في أي مكان",
+   "tags": [
+    "صحراء",
+    "طبيعة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-prop-rock/model.glb",
+     "size": 64452,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-prop-rock/sheet.jpg",
+     "size": 29890,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-prop-rock/thumb.jpg",
+     "size": 13105,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-prop-rock/spec.json",
+     "size": 78,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:49:25Z",
+   "updated": "2026-12-22T21:10:33Z",
+   "library": "places3d",
+   "spec_path": "studio/prop/lib-prop-rock/spec.json",
+   "status": "ready",
+   "thumb": "studio/prop/lib-prop-rock/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:49:28Z"
+  },
+  {
+   "id": "lib-prop-bench",
+   "kind": "prop",
+   "name": "كرسي حديقة",
+   "desc": "غرض جاهز بستايل الصلصال، تحطه في أي مكان",
+   "tags": [
+    "حديقة",
+    "شارع"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-prop-bench/model.glb",
+     "size": 655656,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-prop-bench/sheet.jpg",
+     "size": 56325,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-prop-bench/thumb.jpg",
+     "size": 25557,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-prop-bench/spec.json",
+     "size": 90,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:49:28Z",
+   "updated": "2026-12-22T21:10:38Z",
+   "library": "places3d",
+   "spec_path": "studio/prop/lib-prop-bench/spec.json",
+   "status": "ready",
+   "thumb": "studio/prop/lib-prop-bench/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:49:31Z"
+  },
+  {
+   "id": "lib-prop-street-lamp",
+   "kind": "prop",
+   "name": "عمود إنارة",
+   "desc": "غرض جاهز بستايل الصلصال، تحطه في أي مكان",
+   "tags": [
+    "شارع",
+    "إضاءة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-prop-street-lamp/model.glb",
+     "size": 88332,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-prop-street-lamp/sheet.jpg",
+     "size": 34079,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-prop-street-lamp/thumb.jpg",
+     "size": 14138,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-prop-street-lamp/spec.json",
+     "size": 96,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:49:31Z",
+   "updated": "2026-12-22T21:10:43Z",
+   "library": "places3d",
+   "spec_path": "studio/prop/lib-prop-street-lamp/spec.json",
+   "status": "ready",
+   "thumb": "studio/prop/lib-prop-street-lamp/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:49:34Z"
+  },
+  {
+   "id": "lib-prop-tent",
+   "kind": "prop",
+   "name": "خيمة بيت شعر",
+   "desc": "غرض جاهز بستايل الصلصال، تحطه في أي مكان",
+   "tags": [
+    "مخيم",
+    "بر",
+    "تراث"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-prop-tent/model.glb",
+     "size": 232068,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-prop-tent/sheet.jpg",
+     "size": 48427,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-prop-tent/thumb.jpg",
+     "size": 20299,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-prop-tent/spec.json",
+     "size": 92,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:49:34Z",
+   "updated": "2026-12-22T21:10:47Z",
+   "library": "places3d",
+   "spec_path": "studio/prop/lib-prop-tent/spec.json",
+   "status": "ready",
+   "thumb": "studio/prop/lib-prop-tent/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:49:38Z"
+  },
+  {
+   "id": "lib-prop-campfire",
+   "kind": "prop",
+   "name": "نار حطب",
+   "desc": "غرض جاهز بستايل الصلصال، تحطه في أي مكان",
+   "tags": [
+    "مخيم",
+    "نار",
+    "بر"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-prop-campfire/model.glb",
+     "size": 225940,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-prop-campfire/sheet.jpg",
+     "size": 40714,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-prop-campfire/thumb.jpg",
+     "size": 17696,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-prop-campfire/spec.json",
+     "size": 87,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:49:38Z",
+   "updated": "2026-12-22T21:10:52Z",
+   "library": "places3d",
+   "spec_path": "studio/prop/lib-prop-campfire/spec.json",
+   "status": "ready",
+   "thumb": "studio/prop/lib-prop-campfire/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:49:41Z"
   }
  ],
  "names": {
