@@ -90,73 +90,6 @@
    "pro_notes": []
   },
   {
-   "id": "lib-ghaima",
-   "kind": "char",
-   "name": "غيمة",
-   "desc": "بنت بهودي أسود وشعر طويل وعيون ناعسة",
-   "tags": [
-    "بنت",
-    "سوداوية",
-    "أسود"
-   ],
-   "bio": {
-    "age": "١٧ سنة",
-    "type": "سوداوية",
-    "personality": "صامتة، تشوف الدنيا رمادية، ساخرة بذكاء",
-    "story": "غيمة تكتب قصايد حزينة في دفتر أسود ما تخلي أحد يشوفه. الكل يحسبها باردة، لكنها أكثر وحدة تحس باللي حولها.",
-    "catchphrase": "ولا شي يفرق",
-    "likes": "المطر، الكتب القديمة",
-    "fears": "إن أحد يقرأ دفترها",
-    "hooks": [
-     "يقرأ أحد دفترها ويتغير كل شي",
-     "تكتشف إن عندها صديقة تشبهها"
-    ]
-   },
-   "voice": {
-    "gender": "f",
-    "age": "young",
-    "tone": "quiet flat dark calm",
-    "pitch": 0,
-    "speed": 0.9,
-    "line": "أنا غيمة. ولا شي يفرق"
-   },
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/char/lib-ghaima/model.glb",
-     "size": 1177820,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/char/lib-ghaima/sheet.jpg",
-     "size": 171780,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/char/lib-ghaima/thumb.jpg",
-     "size": 28089,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/char/lib-ghaima/spec.json",
-     "size": 1367,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:14:29Z",
-   "updated": "2026-12-22T16:14:29Z",
-   "library": "starter",
-   "spec_path": "studio/char/lib-ghaima/spec.json",
-   "status": "ready",
-   "thumb": "studio/char/lib-ghaima/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:14:34Z"
-  },
-  {
    "id": "lib-saeed",
    "kind": "char",
    "name": "الجار سعيد",
@@ -9185,6 +9118,81 @@
    "thumb": "studio/char/lib-mishal/thumb.jpg",
    "engine": "library",
    "built": "2026-12-22T16:14:29Z"
+  },
+  {
+   "id": "lib-ghaima",
+   "kind": "char",
+   "name": "غيمة",
+   "desc": "بنت بهودي أسود وشعر طويل وعيون ناعسة",
+   "tags": [
+    "بنت",
+    "سوداوية",
+    "أسود"
+   ],
+   "bio": {
+    "age": "١٧ سنة",
+    "type": "سوداوية",
+    "personality": "صامتة، تشوف الدنيا رمادية، ساخرة بذكاء",
+    "story": "غيمة تكتب قصايد حزينة في دفتر أسود ما تخلي أحد يشوفه. الكل يحسبها باردة، لكنها أكثر وحدة تحس باللي حولها.",
+    "catchphrase": "ولا شي يفرق",
+    "likes": "المطر، الكتب القديمة",
+    "fears": "إن أحد يقرأ دفترها",
+    "hooks": [
+     "يقرأ أحد دفترها ويتغير كل شي",
+     "تكتشف إن عندها صديقة تشبهها"
+    ]
+   },
+   "voice": {
+    "gender": "f",
+    "age": "young",
+    "tone": "quiet flat dark calm",
+    "pitch": 0,
+    "speed": 0.9,
+    "line": "أنا غيمة. ولا شي يفرق",
+    "voice_id": "cgSgspJ2msm6clMCkdW9",
+    "voice_name": "Jessica - Playful, Bright, Warm"
+   },
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/char/lib-ghaima/model.glb",
+     "size": 1177820,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/char/lib-ghaima/sheet.jpg",
+     "size": 171780,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/char/lib-ghaima/thumb.jpg",
+     "size": 28089,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/char/lib-ghaima/spec.json",
+     "size": 1367,
+     "auto": true
+    },
+    {
+     "name": "voice.mp3",
+     "path": "studio/char/lib-ghaima/voice.mp3",
+     "size": 41421,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:14:29Z",
+   "updated": "2026-12-22T20:52:02Z",
+   "library": "starter",
+   "spec_path": "studio/char/lib-ghaima/spec.json",
+   "status": "ready",
+   "thumb": "studio/char/lib-ghaima/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:14:34Z"
   }
  ],
  "names": {
