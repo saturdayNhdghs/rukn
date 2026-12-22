@@ -6504,11 +6504,11 @@
    "colors": [],
    "files": [],
    "created": "2026-12-22T16:20:50Z",
-   "updated": "2026-12-22T16:25:13Z",
+   "updated": "2026-12-22T16:25:20Z",
    "library": "starter",
-   "status": "building",
+   "status": "fix",
    "source_wanted": "web",
-   "error": ""
+   "error": "الصور اللي لقيتها ما تطابق الوصف، اكتب وصف أوضح أو ارفع صورة"
   }
  ],
  "names": {
