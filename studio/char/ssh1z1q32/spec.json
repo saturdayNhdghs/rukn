@@ -1,16 +1,24 @@
 {
  "kind": "char",
- "name": "شخصية جديدة",
+ "name": "بادر",
  "body": {
   "height": 1.25,
   "head": 1,
   "build": 1,
   "legs": 1,
   "arms": 1,
-  "belly": 0
+  "belly": 0.86
  },
+ "species": "human",
  "skin": "#7A4E32",
  "ears": 1.5,
+ "animal": {
+  "muzzle": "#F3E3CF",
+  "nose": "#E58C9A",
+  "whiskers": true,
+  "stripes": false,
+  "stripe": "#8a4b1c"
+ },
  "face": {
   "eyes": "round",
   "eye": "#140c08",
@@ -54,7 +62,8 @@
  },
  "extras": {
   "chain": true,
-  "glasses": false,
+  "glasses": "none",
+  "glassesColor": "#C9CCD1",
   "beard": "none",
   "mustache": false,
   "watch": false,
