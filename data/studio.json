@@ -6752,13 +6752,26 @@
     "حارة"
    ],
    "colors": [],
-   "files": [],
+   "files": [
+    {
+     "name": "ref.jpg",
+     "path": "studio/place/lib-pl-grocery/ref.jpg",
+     "size": 641162
+    }
+   ],
    "created": "2026-12-22T16:20:50Z",
    "updated": "2026-12-22T16:27:36Z",
    "library": "starter",
    "status": "building",
    "source_wanted": "web",
-   "error": ""
+   "error": "",
+   "source": {
+    "title": "Canadian grocer January-June 1908 (1908) (14762048686).jpg",
+    "creator": "Internet Archive Book Images",
+    "license": "No restrictions",
+    "page": "https://commons.wikimedia.org/wiki/File:Canadian_grocer_January-June_1908_(1908)_(14762048686).jpg",
+    "from": "Wikimedia Commons"
+   }
   }
  ],
  "names": {
