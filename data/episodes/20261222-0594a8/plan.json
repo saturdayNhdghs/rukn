@@ -1,0 +1,1175 @@
+{
+ "title": "ليلة عرس مشعل والكيكة المفقودة",
+ "description": "ليلة العرس كلها فخامة، لكن الكيكة اختفت والشيف بدر ترك ورقة غريبة. فماذا حدث في المطبخ؟",
+ "era": "modern",
+ "tags": [
+  "كوميديا",
+  "عرس",
+  "كيكة",
+  "مشعل",
+  "قصص خليجية"
+ ],
+ "lesson": "الفخامة بلا تخطيط قد تنتهي بمطبخ فاضي.",
+ "characters": {
+  "mishal": {
+   "name": "مشعل",
+   "type": "man",
+   "skin": "tan",
+   "top": "#f5f5f0",
+   "bottom": "#f5f5f0",
+   "pattern": "plain",
+   "head": "ghutra",
+   "head_color": "#ffffff",
+   "extras": [
+    "mustache"
+   ]
+  },
+  "badr": {
+   "name": "الشيف بدر",
+   "type": "big_man",
+   "skin": "brown",
+   "top": "#ffffff",
+   "bottom": "#333333",
+   "pattern": "plain",
+   "head": "cap",
+   "head_color": "#ffffff",
+   "extras": [
+    "mustache"
+   ]
+  },
+  "um_salem": {
+   "name": "أم سالم",
+   "type": "old_woman",
+   "skin": "light",
+   "top": "#4a2c6e",
+   "bottom": "#4a2c6e",
+   "pattern": "plain",
+   "head": "scarf",
+   "head_color": "#6b3fa0",
+   "extras": []
+  },
+  "lulua": {
+   "name": "لولوة",
+   "type": "girl",
+   "skin": "tan",
+   "top": "#e0457b",
+   "bottom": "#e0457b",
+   "pattern": "stripes",
+   "head": "scarf",
+   "head_color": "#f2a1c0",
+   "extras": []
+  },
+  "tariq": {
+   "name": "طارق",
+   "type": "old_man",
+   "skin": "dark",
+   "top": "#4b4b4b",
+   "bottom": "#2a2a2a",
+   "pattern": "plain",
+   "head": "none",
+   "head_color": "#222222",
+   "extras": [
+    "glasses",
+    "beard"
+   ]
+  },
+  "guests": {
+   "name": "الضيوف",
+   "type": "man",
+   "skin": "brown",
+   "top": "#2e7d6b",
+   "bottom": "#3b3b5c",
+   "pattern": "plain",
+   "head": "hair",
+   "head_color": "#2b1b10",
+   "extras": [
+    "mustache"
+   ]
+  }
+ },
+ "speakers": [
+  "narrator",
+  "narrator",
+  "mishal",
+  "narrator",
+  "narrator",
+  "badr",
+  "narrator",
+  "badr",
+  "narrator",
+  "um_salem",
+  "narrator",
+  "lulua",
+  "narrator",
+  "tariq"
+ ],
+ "scenes": [
+  {
+   "from": 0,
+   "bg": "room",
+   "night": true,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "guests",
+     "x": 0.7,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "lap",
+     "expr": "sleepy",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "chair",
+     "copies": 4
+    },
+    {
+     "id": "mishal",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "table",
+     "x": 0.55,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "",
+     "at": 0.5,
+     "camera": "close",
+     "focus": "mishal"
+    },
+    {
+     "id": "mishal",
+     "at": 0.55,
+     "expr": "surprised"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 1,
+   "bg": "room",
+   "night": true,
+   "dream": false,
+   "camera": "two",
+   "focus": "mishal",
+   "actors": [
+    {
+     "id": "mishal",
+     "x": 0.4,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "sparkle",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "guests",
+     "x": 0.75,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "copies": 2
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "shimmer-medium-sparkle",
+     "at": 0.2
+    }
+   ],
+   "changes": [
+    {
+     "id": "mishal",
+     "at": 0.6,
+     "expr": "happy",
+     "arms": "raise"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 2,
+   "bg": "room",
+   "night": true,
+   "dream": false,
+   "camera": "close",
+   "actors": [
+    {
+     "id": "mishal",
+     "x": 0.35,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "raise",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "guests",
+     "x": 0.7,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "copies": 2
+    }
+   ],
+   "props": [
+    {
+     "type": "question",
+     "on": "mishal",
+     "at": 0.65
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "pop-medium-bubble",
+     "at": 0.65
+    }
+   ],
+   "changes": [
+    {
+     "id": "mishal",
+     "at": 0.6,
+     "expr": "surprised",
+     "arms": "talk"
+    },
+    {
+     "id": "",
+     "at": 0.7,
+     "camera": "two",
+     "focus": "mishal"
+    }
+   ],
+   "focus": "mishal",
+   "dialogue": [
+    {
+     "who": "mishal",
+     "quote": "الفخامة أسلوب حياة… وين الكيكة؟",
+     "start": 6.421,
+     "end": 9.441
+    }
+   ],
+   "cut": true
+  },
+  {
+   "from": 3,
+   "bg": "house",
+   "night": true,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "mishal",
+     "x": [
+      0.44000000000000006,
+      0.535
+     ],
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "surprised",
+     "enter": "left",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.0,
+      0.6
+     ]
+    },
+    {
+     "id": "guests",
+     "x": [
+      0.12000000000000002,
+      0.215
+     ],
+     "pose": "stand",
+     "facing": "right",
+     "arms": "cheeks",
+     "expr": "surprised",
+     "enter": "left",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.1,
+      0.7
+     ],
+     "copies": 2
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "foley-wood-touch",
+     "at": 0.1
+    }
+   ],
+   "changes": [
+    {
+     "id": "mishal",
+     "at": 0.7,
+     "arms": "raise"
+    }
+   ],
+   "dialogue": [],
+   "cut": true
+  },
+  {
+   "from": 4,
+   "bg": "house",
+   "night": true,
+   "dream": false,
+   "camera": "pan",
+   "actors": [
+    {
+     "id": "mishal",
+     "x": [
+      0.3,
+      0.55
+     ],
+     "pose": "walk",
+     "facing": "right",
+     "arms": "point",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.4,
+      0.9
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "food",
+     "x": 0.2,
+     "at": 0.0
+    },
+    {
+     "type": "table",
+     "x": 0.7,
+     "at": 0.0
+    },
+    {
+     "type": "scroll",
+     "x": 0.7,
+     "at": 0.3,
+     "y": 0.55
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "bass-rumble-medium",
+     "at": 0.1
+    }
+   ],
+   "changes": [
+    {
+     "id": "mishal",
+     "at": 0.5,
+     "expr": "scared",
+     "arms": "think"
+    },
+    {
+     "at": 0.5,
+     "camera": "wide"
+    }
+   ],
+   "focus": "mishal",
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 5,
+   "bg": "house",
+   "night": true,
+   "dream": false,
+   "camera": "close",
+   "focus": "mishal",
+   "actors": [
+    {
+     "id": "mishal",
+     "x": 0.4,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "table",
+     "x": 0.7,
+     "at": 0.0
+    },
+    {
+     "type": "scroll",
+     "x": 0.6,
+     "at": 0.0,
+     "y": 0.5
+    },
+    {
+     "type": "exclaim",
+     "on": "mishal",
+     "at": 0.5
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "props-page-turn",
+     "at": 0.1
+    }
+   ],
+   "changes": [
+    {
+     "id": "mishal",
+     "at": 0.6,
+     "expr": "dizzy"
+    }
+   ],
+   "dialogue": [],
+   "cut": true
+  },
+  {
+   "from": 6,
+   "bg": "room",
+   "night": true,
+   "dream": false,
+   "camera": "two",
+   "actors": [
+    {
+     "id": "mishal",
+     "x": 0.25,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "cheeks",
+     "expr": "hurt",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "guests",
+     "x": 0.72,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "raise",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "chair",
+     "copies": 3
+    }
+   ],
+   "props": [
+    {
+     "type": "door",
+     "x": 0.12,
+     "at": 0.0
+    },
+    {
+     "type": "table",
+     "x": 0.55,
+     "at": 0.0
+    },
+    {
+     "type": "sweat",
+     "on": "mishal",
+     "at": 0.2,
+     "until": 0.6
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "",
+     "at": 0.5,
+     "camera": "close",
+     "focus": "guests"
+    },
+    {
+     "id": "mishal",
+     "at": 0.75,
+     "expr": "scared"
+    }
+   ],
+   "dialogue": [],
+   "cut": true
+  },
+  {
+   "from": 7,
+   "bg": "room",
+   "night": true,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "guests",
+     "x": 0.55,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "raise",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "chair",
+     "copies": 4
+    }
+   ],
+   "props": [
+    {
+     "type": "table",
+     "x": 0.4,
+     "at": 0.0
+    }
+   ],
+   "effects": [
+    {
+     "type": "shake",
+     "at": 0.2,
+     "until": 0.9
+    }
+   ],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "",
+     "at": 0.5,
+     "camera": "close",
+     "focus": "guests"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "guests",
+     "quote": "كيكة! كيكة!",
+     "start": 25.499,
+     "end": 26.84
+    }
+   ],
+   "cut": false
+  },
+  {
+   "from": 8,
+   "bg": "room",
+   "night": true,
+   "dream": false,
+   "camera": "close",
+   "focus": "um_salem",
+   "actors": [
+    {
+     "id": "um_salem",
+     "x": 0.4,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "cheeks",
+     "expr": "scared",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "guests",
+     "x": 0.8,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "raise",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "copies": 2
+    }
+   ],
+   "props": [
+    {
+     "type": "sweat",
+     "on": "um_salem",
+     "at": 0.3
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "riser-2s-soft",
+     "at": 0.1
+    }
+   ],
+   "changes": [],
+   "dialogue": [],
+   "cut": true
+  },
+  {
+   "from": 9,
+   "bg": "room",
+   "night": true,
+   "dream": false,
+   "camera": "two",
+   "focus": "um_salem",
+   "actors": [
+    {
+     "id": "um_salem",
+     "x": 0.35,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "scared",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "guests",
+     "x": 0.75,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "copies": 3
+    }
+   ],
+   "props": [
+    {
+     "type": "exclaim",
+     "on": "um_salem",
+     "at": 0.2
+    }
+   ],
+   "effects": [
+    {
+     "type": "shake",
+     "at": 0.2,
+     "until": 0.6
+    }
+   ],
+   "sfx": [
+    {
+     "id": "cinematic-drum-big",
+     "at": 0.2
+    }
+   ],
+   "changes": [
+    {
+     "id": "",
+     "at": 0.5,
+     "camera": "close",
+     "focus": "um_salem"
+    },
+    {
+     "id": "guests",
+     "at": 0.55,
+     "expr": "surprised",
+     "arms": "cheeks"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "um_salem",
+     "quote": "خطفوا الولد!",
+     "start": 28.69,
+     "end": 29.698
+    }
+   ],
+   "cut": true
+  },
+  {
+   "from": 10,
+   "bg": "room",
+   "night": true,
+   "dream": false,
+   "camera": "close",
+   "focus": "lulua",
+   "actors": [
+    {
+     "id": "lulua",
+     "x": 0.45,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "lap",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": [
+      "tear"
+     ],
+     "seat": "chair"
+    }
+   ],
+   "props": [
+    {
+     "type": "table",
+     "x": 0.65,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [],
+   "dialogue": [],
+   "cut": true
+  },
+  {
+   "from": 11,
+   "bg": "room",
+   "night": true,
+   "dream": false,
+   "camera": "two",
+   "actors": [
+    {
+     "id": "lulua",
+     "x": 0.4,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "angry",
+     "expr": "hurt",
+     "enter": "none",
+     "exit": "none",
+     "extras": [
+      "tear"
+     ],
+     "seat": "chair"
+    },
+    {
+     "id": "guests",
+     "x": 0.78,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "copies": 2
+    }
+   ],
+   "props": [
+    {
+     "type": "table",
+     "x": 0.6,
+     "at": 0.0
+    }
+   ],
+   "effects": [
+    {
+     "type": "shake",
+     "at": 0.25,
+     "until": 0.6
+    }
+   ],
+   "sfx": [
+    {
+     "id": "impact-medium-firm",
+     "at": 0.25
+    }
+   ],
+   "changes": [
+    {
+     "id": "",
+     "at": 0.2,
+     "camera": "close",
+     "focus": "lulua"
+    },
+    {
+     "id": "",
+     "at": 0.7,
+     "camera": "two"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "lulua",
+     "quote": "أبي الكيكة الحين!",
+     "start": 31.346,
+     "end": 32.846
+    }
+   ],
+   "cut": true
+  },
+  {
+   "from": 12,
+   "bg": "room",
+   "night": true,
+   "dream": false,
+   "camera": "two",
+   "actors": [
+    {
+     "id": "tariq",
+     "x": 0.3,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "lap",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "chair"
+    },
+    {
+     "id": "guests",
+     "x": 0.72,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "cheeks",
+     "expr": "scared",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "copies": 2
+    }
+   ],
+   "props": [
+    {
+     "type": "table",
+     "x": 0.5,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "",
+     "at": 0.5,
+     "camera": "close",
+     "focus": "tariq"
+    },
+    {
+     "id": "tariq",
+     "at": 0.6,
+     "expr": "hurt"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 13,
+   "bg": "room",
+   "night": true,
+   "dream": false,
+   "camera": "close",
+   "focus": "tariq",
+   "actors": [
+    {
+     "id": "tariq",
+     "x": 0.35,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "lap",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "chair"
+    },
+    {
+     "id": "mishal",
+     "x": 0.62,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "hold",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "guests",
+     "x": 0.82,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "cheeks",
+     "expr": "scared",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "copies": 2
+    }
+   ],
+   "props": [
+    {
+     "type": "table",
+     "x": 0.5,
+     "at": 0.0
+    },
+    {
+     "type": "sweat",
+     "on": "guests",
+     "at": 0.3
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "",
+     "at": 0.65,
+     "camera": "wide"
+    },
+    {
+     "id": "mishal",
+     "at": 0.7,
+     "expr": "sad"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "tariq",
+     "quote": "قلت لكم العرس بيخرب.",
+     "start": 35.449,
+     "end": 36.977
+    }
+   ],
+   "cut": true
+  }
+ ],
+ "direction": {
+  "version": 1,
+  "summary": "في ليلة عرس مشعل ينتظر الجميع الكيكة، فيدخلون المطبخ ويجدونه فارغًا. القدور تغلي، والشيف بدر مختفٍ، وعلى الطاولة ورقة تقول لا تدورون عليه. الضيوف في الخارج يصفقون بالملاعق مطالبين بالكيكة، فتظن أم سالم أن الولد خُطف، وتبكي لولوة طالبةً الكيكة، ويختم طارق بأن العرس سيخرب.",
+  "roles": {
+   "mishal": "العريس صاحب العرس، يحب الفخامة ويسأل عن الكيكة",
+   "badr": "الشيف المسؤول عن الكيكة، مختفٍ ولا يظهر، وتدل عليه الورقة فقط",
+   "um_salem": "امرأة من الحاضرين، تصرخ ظنًا منها أن الولد خُطف",
+   "lulua": "من الحاضرين، تبكي وتطلب الكيكة فورًا",
+   "tariq": "ضيف نكدي متشائم، يحزن ويذكّر بتحذيره السابق",
+   "guests": "ضيوف العرس في القاعة، يصفقون بالملاعق وينادون بالكيكة"
+  },
+  "beats": [
+   {
+    "i": 0,
+    "offscreen": false,
+    "action": "قاعة العرس مزينة والضيوف جالسون على الطاولات ينظرون بترقب إلى الباب وإلى مكان الكيكة الفارغ، والعريس مشعل بين الحاضرين.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "ليلة عرس مشعل، والكل ينتظر الكيكة."
+   },
+   {
+    "i": 1,
+    "offscreen": false,
+    "action": "يقف مشعل بثقة أمام المرايا الكبيرة بثوبه الفاخر ويعدّل هندامه، وتنعكس صورته وخلفه الضيوف.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "وقف مشعل قدام المرايا وقال:"
+   },
+   {
+    "i": 2,
+    "offscreen": false,
+    "action": "يرفع مشعل رأسه بفخر ثم يلتفت حوله بحيرة وهو يسأل عن الكيكة، ولا يجيبه أحد.",
+    "turns": [
+     {
+      "who": "mishal",
+      "quote": "الفخامة أسلوب حياة… وين الكيكة؟"
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "الفخامة أسلوب حياة… وين الكيكة؟"
+   },
+   {
+    "i": 3,
+    "offscreen": false,
+    "action": "يدخل مشعل ومن معه المطبخ، فيرون أن المكان خالٍ من أي إنسان ومن أي كيكة.",
+    "turns": [],
+    "motion": [
+     {
+      "id": "mishal",
+      "verb": "enter"
+     },
+     {
+      "id": "guests",
+      "verb": "enter"
+     }
+    ],
+    "world": "real",
+    "text": "دخلوا المطبخ، فإذا هو فاضي!"
+   },
+   {
+    "i": 4,
+    "offscreen": false,
+    "action": "القدور تغلي وبخارها يتصاعد وليس فيه أحد، ومكان الشيف بدر خالٍ. تقع عين مشعل على ورقة موضوعة على الطاولة فيقترب منها.",
+    "turns": [],
+    "motion": [
+     {
+      "id": "mishal",
+      "verb": "walk"
+     }
+    ],
+    "world": "real",
+    "text": "القدور تغلي، والشيف بدر مختفي، وعلى الطاولة ورقة:"
+   },
+   {
+    "i": 5,
+    "offscreen": false,
+    "action": "لقطة قريبة للورقة على الطاولة بخط اليد، ويد مشعل تمسكها وتقرؤها بذهول.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "لا تدورون عليه"
+   },
+   {
+    "i": 6,
+    "offscreen": false,
+    "action": "عند باب المطبخ يشم مشعل رائحة الكيك المحروق فيمسك وجهه ويتصبب عرقًا، وفي القاعة بالخارج يصفق الضيوف بالملاعق على الطاولات بإلحاح وهم لا يعلمون بما حدث.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": ". وكانت في المكان ريحة كيك محروق، والضيوف برا يصفقون بالملاعق:"
+   },
+   {
+    "i": 7,
+    "offscreen": false,
+    "action": "الضيوف يصفقون بالملاعق على الطاولات وينادون جماعة وهم ينظرون نحو باب المطبخ.",
+    "turns": [
+     {
+      "who": "guests",
+      "quote": "كيكة! كيكة!"
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "كيكة! كيكة!"
+   },
+   {
+    "i": 8,
+    "offscreen": false,
+    "action": "تلتفت أم سالم بقلق نحو المطبخ المفتوح وقد ارتسم الفزع على وجهها.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "صرخت أم سالم:"
+   },
+   {
+    "i": 9,
+    "offscreen": false,
+    "action": "تضع أم سالم يدها على صدرها وتصرخ، فيلتفت الضيوف إليها بدهشة وصمت قصير.",
+    "turns": [
+     {
+      "who": "um_salem",
+      "quote": "خطفوا الولد!"
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "خطفوا الولد!"
+   },
+   {
+    "i": 10,
+    "offscreen": false,
+    "action": "تنهمر دموع لولوة وهي جالسة أمام طاولتها الخالية من الحلوى.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "وبكت لولوة:"
+   },
+   {
+    "i": 11,
+    "offscreen": false,
+    "action": "تبكي لولوة وتدق بالملعقة على الطاولة وهي تطلب الكيكة، ويلتفت إليها من حولها بذهول.",
+    "turns": [
+     {
+      "who": "lulua",
+      "quote": "أبي الكيكة الحين!"
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "أبي الكيكة الحين!"
+   },
+   {
+    "i": 12,
+    "offscreen": false,
+    "action": "يجلس طارق في طرف القاعة وقد بدت عليه الكآبة، ويهز رأسه ببطء وهو ينظر إلى الفوضى.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "وقال طارق النكدي بحزن:"
+   },
+   {
+    "i": 13,
+    "offscreen": false,
+    "action": "يرفع طارق عينيه بحزن ثم يتنهد، وخلفه الضيوف في حيرة وتوتر، ويبقى مشعل واقفًا صامتًا والورقة في يده.",
+    "turns": [
+     {
+      "who": "tariq",
+      "quote": "قلت لكم العرس بيخرب."
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "قلت لكم العرس بيخرب."
+   }
+  ]
+ },
+ "_fresh": true,
+ "studio": {
+  "cast": {
+   "mishal": "lib-mishal",
+   "badr": "lib-majed",
+   "um_salem": "lib-um-salem",
+   "lulua": "lib-lulwa",
+   "tariq": "lib-tariq",
+   "guests": "lib-raed"
+  },
+  "places": {
+   "0": "lib-pl-bedroom",
+   "1": "lib-pl-bedroom",
+   "2": "lib-pl-bedroom",
+   "3": "lib-pl-bedroom",
+   "4": "lib-pl-bedroom",
+   "5": "lib-pl-bedroom",
+   "6": "lib-pl-bedroom",
+   "7": "lib-pl-bedroom",
+   "8": "lib-pl-bedroom",
+   "9": "lib-pl-bedroom",
+   "10": "lib-pl-bedroom",
+   "11": "lib-pl-bedroom",
+   "12": "lib-pl-bedroom",
+   "13": "lib-pl-bedroom"
+  }
+ }
+}
