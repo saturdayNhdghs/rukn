@@ -8664,6 +8664,367 @@
    "thumb": "studio/prop/lib-prop-car/thumb.jpg",
    "engine": "library",
    "built": "2026-12-22T20:50:01Z"
+  },
+  {
+   "id": "lib-prop-goal",
+   "kind": "prop",
+   "name": "مرمى كورة",
+   "desc": "غرض جاهز بستايل الصلصال، تحطه في أي مكان",
+   "tags": [
+    "ملعب",
+    "كورة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-prop-goal/model.glb",
+     "size": 68284,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-prop-goal/sheet.jpg",
+     "size": 36942,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-prop-goal/thumb.jpg",
+     "size": 13797,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-prop-goal/spec.json",
+     "size": 87,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:50:04Z",
+   "updated": "2026-12-22T20:50:04Z",
+   "library": "places3d",
+   "spec_path": "studio/prop/lib-prop-goal/spec.json",
+   "status": "ready",
+   "thumb": "studio/prop/lib-prop-goal/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:50:07Z"
+  },
+  {
+   "id": "lib-prop-espresso",
+   "kind": "prop",
+   "name": "كاونتر كوفي",
+   "desc": "غرض جاهز بستايل الصلصال، تحطه في أي مكان",
+   "tags": [
+    "كوفي",
+    "قهوة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-prop-espresso/model.glb",
+     "size": 415688,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-prop-espresso/sheet.jpg",
+     "size": 47103,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-prop-espresso/thumb.jpg",
+     "size": 19065,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-prop-espresso/spec.json",
+     "size": 95,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:50:07Z",
+   "updated": "2026-12-22T20:50:07Z",
+   "library": "places3d",
+   "spec_path": "studio/prop/lib-prop-espresso/spec.json",
+   "status": "ready",
+   "thumb": "studio/prop/lib-prop-espresso/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:50:10Z"
+  },
+  {
+   "id": "lib-prop-lantern",
+   "kind": "prop",
+   "name": "فانوس",
+   "desc": "غرض جاهز بستايل الصلصال، تحطه في أي مكان",
+   "tags": [
+    "فانوس",
+    "إضاءة",
+    "تراث"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-prop-lantern/model.glb",
+     "size": 95744,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-prop-lantern/sheet.jpg",
+     "size": 48866,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-prop-lantern/thumb.jpg",
+     "size": 18776,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-prop-lantern/spec.json",
+     "size": 83,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:50:10Z",
+   "updated": "2026-12-22T20:50:10Z",
+   "library": "places3d",
+   "spec_path": "studio/prop/lib-prop-lantern/spec.json",
+   "status": "ready",
+   "thumb": "studio/prop/lib-prop-lantern/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:50:13Z"
+  },
+  {
+   "id": "lib-prop-fence",
+   "kind": "prop",
+   "name": "سياج",
+   "desc": "غرض جاهز بستايل الصلصال، تحطه في أي مكان",
+   "tags": [
+    "حديقة",
+    "بحر"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-prop-fence/model.glb",
+     "size": 702472,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-prop-fence/sheet.jpg",
+     "size": 45398,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-prop-fence/thumb.jpg",
+     "size": 17497,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-prop-fence/spec.json",
+     "size": 79,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:50:13Z",
+   "updated": "2026-12-22T20:50:13Z",
+   "library": "places3d",
+   "spec_path": "studio/prop/lib-prop-fence/spec.json",
+   "status": "ready",
+   "thumb": "studio/prop/lib-prop-fence/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:50:16Z"
+  },
+  {
+   "id": "lib-prop-umbrella",
+   "kind": "prop",
+   "name": "شمسية بحر",
+   "desc": "غرض جاهز بستايل الصلصال، تحطه في أي مكان",
+   "tags": [
+    "بحر",
+    "شاطئ"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-prop-umbrella/model.glb",
+     "size": 64928,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-prop-umbrella/sheet.jpg",
+     "size": 34710,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-prop-umbrella/thumb.jpg",
+     "size": 13373,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-prop-umbrella/spec.json",
+     "size": 91,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:50:16Z",
+   "updated": "2026-12-22T20:50:16Z",
+   "library": "places3d",
+   "spec_path": "studio/prop/lib-prop-umbrella/spec.json",
+   "status": "ready",
+   "thumb": "studio/prop/lib-prop-umbrella/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:50:19Z"
+  },
+  {
+   "id": "lib-prop-boat",
+   "kind": "prop",
+   "name": "قارب خشبي",
+   "desc": "غرض جاهز بستايل الصلصال، تحطه في أي مكان",
+   "tags": [
+    "بحر",
+    "قارب"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-prop-boat/model.glb",
+     "size": 89924,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-prop-boat/sheet.jpg",
+     "size": 44377,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-prop-boat/thumb.jpg",
+     "size": 15368,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-prop-boat/spec.json",
+     "size": 87,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:50:19Z",
+   "updated": "2026-12-22T20:50:19Z",
+   "library": "places3d",
+   "spec_path": "studio/prop/lib-prop-boat/spec.json",
+   "status": "ready",
+   "thumb": "studio/prop/lib-prop-boat/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:50:22Z"
+  },
+  {
+   "id": "lib-prop-board",
+   "kind": "prop",
+   "name": "سبورة",
+   "desc": "غرض جاهز بستايل الصلصال، تحطه في أي مكان",
+   "tags": [
+    "مدرسة",
+    "فصل"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-prop-board/model.glb",
+     "size": 312408,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-prop-board/sheet.jpg",
+     "size": 35802,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-prop-board/thumb.jpg",
+     "size": 16593,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-prop-board/spec.json",
+     "size": 81,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:50:22Z",
+   "updated": "2026-12-22T20:50:22Z",
+   "library": "places3d",
+   "spec_path": "studio/prop/lib-prop-board/spec.json",
+   "status": "ready",
+   "thumb": "studio/prop/lib-prop-board/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:50:25Z"
+  },
+  {
+   "id": "lib-prop-tea-tray",
+   "kind": "prop",
+   "name": "صينية شاي",
+   "desc": "غرض جاهز بستايل الصلصال، تحطه في أي مكان",
+   "tags": [
+    "شاي",
+    "ضيافة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-prop-tea-tray/model.glb",
+     "size": 231432,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-prop-tea-tray/sheet.jpg",
+     "size": 33040,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-prop-tea-tray/thumb.jpg",
+     "size": 17034,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-prop-tea-tray/spec.json",
+     "size": 91,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:50:25Z",
+   "updated": "2026-12-22T20:50:25Z",
+   "library": "places3d",
+   "spec_path": "studio/prop/lib-prop-tea-tray/spec.json",
+   "status": "ready",
+   "thumb": "studio/prop/lib-prop-tea-tray/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:50:29Z"
   }
  ],
  "names": {
