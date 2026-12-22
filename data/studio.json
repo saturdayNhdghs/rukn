@@ -6256,13 +6256,26 @@
     "مزرعة"
    ],
    "colors": [],
-   "files": [],
+   "files": [
+    {
+     "name": "ref.jpg",
+     "path": "studio/place/lib-pl-oasis/ref.jpg",
+     "size": 339592
+    }
+   ],
    "created": "2026-12-22T16:20:50Z",
    "updated": "2026-12-22T16:22:30Z",
    "library": "starter",
    "status": "building",
    "source_wanted": "web",
-   "error": ""
+   "error": "",
+   "source": {
+    "title": "Date palm oasis",
+    "creator": "Sylvain Bourdos",
+    "license": "BY-NC-SA 2.0",
+    "page": "https://www.flickr.com/photos/10082179@N02/4636422605",
+    "from": "Openverse"
+   }
   }
  ],
  "names": {
