@@ -197,9 +197,11 @@ def render_ep(eid, replan=False, hint=''):
     intro = store.media_find(eid, 'intro'); outro = store.media_find(eid, 'outro')
     out = store.media_path(eid, 'video.mp4')
     use3d = (style or {}).get('engine') == '3d' or m.get('engine') == '3d'
-    usetoon = not use3d and ((style or {}).get('engine') == 'toon3d' or m.get('engine') == 'toon3d')
+    usestudio = not use3d and (style or {}).get('engine') == 'studio3d'   # the studio's own characters: only this style reads the studio
+    usetoon = not use3d and ((style or {}).get('engine') in ('toon3d', 'studio3d') or m.get('engine') == 'toon3d')
     if usetoon:
         from . import toon3d as RT
+        if usestudio: from . import studioep as RT
         style = {**(style or {}), 'budget_min': float(s.get('toon_budget_min', 30))}   # small enough that it drops to 900p/720p on slow runners
     if use3d: from . import render3d as R3
     if use3d: style = {**(style or {}), 'q3d': m.get('q3d') or s.get('quality_3d', 'high'), 'budget_min': float(s.get('render_budget_min', 110))}
@@ -259,7 +261,11 @@ def render_ep(eid, replan=False, hint=''):
                 except Exception as e: print('spend not saved:', e)
     if total is None and usetoon:
         total = RT.render(plan, tr, audio, out, **kw)
-        m = store.meta(eid); m['engine_used'] = 'toon3d'; store.save_meta(eid, m)
+        m = store.meta(eid); m['engine_used'] = 'studio3d' if usestudio else 'toon3d'
+        if usestudio: m['studio_cast'] = getattr(RT.render, 'cast_names', {})
+        store.save_meta(eid, m)
+        if usestudio and getattr(RT.render, 'studio', None):   # keep the actors and places: a later edit changes only what was asked
+            pl = store.load(plan_path) or plan; pl['studio'] = RT.render.studio; store.save(plan_path, pl)
     if total is None:
         total = (R3 if use3d else R).render(plan, tr, audio, out, **kw)
         if want_cine:
@@ -286,7 +292,7 @@ def render_ep(eid, replan=False, hint=''):
                 history[kind] = (history.get(kind, []) + [round(60 * took / seconds, 2)])[-7:]
         store.save_state(stt)
     except Exception as e: print('timing not saved:', e)
-    set_status(eid, 'rendered', video_duration=round(total, 1), rendered_at=store.now_iso(), approved=m.get('approved', False), render_minutes=round(took, 1))
+    set_status(eid, 'rendered', video_duration=round(total, 1), rendered_at=store.now_iso(), approved=m.get('approved', False), render_minutes=round(took, 1), intro_dur=round(R.duration(intro), 3) if intro else 0)
     return plan
 
 
@@ -321,7 +327,59 @@ def remix(eid):
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', video, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
                     '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', out], check=True)
     shutil.move(out, video)
-    set_status(eid, 'rendered', rendered_at=store.now_iso())
+    set_status(eid, 'rendered', rendered_at=store.now_iso(), intro_dur=round(i_d, 3))
+
+
+def voice_line(eid, arg):
+    """Record ONE line again (same narrator), fit it into the same moment, put it into the story's sound; the picture stays as it is."""
+    a = json.loads(arg or '{}'); i = int(a.get('i', -1)); new_text = (a.get('text') or '').strip()
+    s = store.settings(); m = store.meta(eid)
+    tp = store.ep_file(eid, 'transcript.json'); tr = store.load(tp)
+    segs = (tr or {}).get('segments') or []
+    if not (0 <= i < len(segs)): raise RuntimeError('ما لقيت هذا السطر')
+    checkpoints.phase('narrate')
+    seg = segs[i]; text = new_text or seg['text']
+    audio = _audio(eid); tmp = tempfile.mkdtemp()
+    spoken = text
+    if s.get('tashkeel', True):
+        try: spoken = planner.diacritize(text, s)
+        except Exception as e: print('diacritics skipped:', e)
+    pace = m.get('pace') or s.get('tts_pace', 'normal'); rate = {'slow': '-15%', 'normal': '-5%', 'fast': '+8%'}.get(pace, '-5%')
+    eleven = {'voice': s.get('eleven_voice', '').strip(), 'speed': {'slow': 0.9, 'normal': 1.0, 'fast': 1.1}.get(pace, 1.0)} \
+        if s.get('narrator') != 'edge' and os.environ.get('ELEVEN_API_KEY') else None
+    raw = os.path.join(tmp, 'line.mp3'); ltr = ai.tts(spoken, raw, s.get('tts_voice', 'ar-SA-HamedNeural'), rate=rate, eleven=eleven)
+    clean = os.path.join(tmp, 'line.wav')   # no silence at either end
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', raw, '-ac', '2', '-ar', '44100', '-af',
+                    'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse', clean], check=True)
+    d_new = max(0.2, R.duration(clean)); total = R.duration(audio)
+    t0, t1 = float(seg['start']), float(seg['end']); nxt = float(segs[i + 1]['start']) if i + 1 < len(segs) else total
+    slot = max(0.2, t1 - t0); room = max(slot, nxt - t0 - 0.06)
+    tempo = 1.0
+    if d_new > room: tempo = min(1.35, d_new / room)          # too long: a little faster (and it may use the pause after the line)
+    elif d_new < slot * 0.8: tempo = max(0.85, d_new / slot)   # much shorter: a little slower
+    fitted_len = d_new / tempo; rep = min(room, max(slot, fitted_len))
+    piece = os.path.join(tmp, 'piece.wav')
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', clean, '-af', f'atempo={tempo:.4f},apad,atrim=0:{rep:.3f},afade=t=in:d=0.02,afade=t=out:st={max(0, rep - 0.03):.3f}:d=0.03', piece], check=True)
+    before = os.path.join(tmp, 'a.wav'); after = os.path.join(tmp, 'c.wav'); out = os.path.join(tmp, 'audio.mp3')
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', audio, '-ac', '2', '-ar', '44100', '-af', f'atrim=0:{t0:.3f}', before], check=True)
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', audio, '-ac', '2', '-ar', '44100', '-af', f'atrim=start={t0 + rep:.3f},asetpts=PTS-STARTPTS', after], check=True)
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', before, '-i', piece, '-i', after, '-filter_complex', '[0:a][1:a][2:a]concat=n=3:v=0:a=1[o]', '-map', '[o]', '-b:a', '192k', out], check=True)
+    store.media_open()
+    keep = store.media_path(eid, 'audio_before_line.mp3')
+    if not os.path.exists(keep): shutil.copy(audio, keep)   # the first original stays, to undo
+    shutil.copy(out, audio)
+    # the captions and timings of that line
+    words = [w for g in (ltr or {}).get('segments', []) for w in (g.get('words') or [])]
+    lead = float(words[0]['start']) if words else 0.0
+    import re as _re
+    strip = (lambda x: _re.sub(r'[\u064B-\u0652\u0670]', '', x)) if not s.get('caption_tashkeel', False) else (lambda x: x)
+    seg['text'] = strip(text)
+    if words: seg['words'] = [{'word': strip(w['word']), 'start': round(t0 + max(0, float(w['start']) - lead) / tempo, 3), 'end': round(min(t0 + rep, t0 + max(0, float(w['end']) - lead) / tempo), 3)} for w in words]
+    seg['end'] = round(t0 + min(rep, fitted_len), 3)
+    store.save(tp, tr)
+    m = store.meta(eid); m.setdefault('line_redo', []).append({'i': i, 'text': seg['text'][:120], 'at': store.now_iso()}); store.save_meta(eid, m)
+    remix(eid)
+    notify('السطر انعاد ✨', f"سطر {i + 1}: {seg['text'][:70]}", link(eid))
 
 
 def edit(eid, arg):
@@ -334,7 +392,7 @@ def edit(eid, arg):
         return
     tr = store.load(store.ep_file(eid, 'transcript.json'))
     m = store.meta(eid)
-    style = find_style(m, s) if m.get('style') == 'toon3d' else None
+    style = find_style(m, s) if m.get('style') in ('toon3d', 'studio3d') else None
     plan = store.load(store.ep_file(eid, 'plan.json'))
     if not m.get('text_reviewed') and ((plan or {}).get('direction') or planner.story_mode(s, style)):
         from .director import protect_text
@@ -344,6 +402,14 @@ def edit(eid, arg):
         plan = planner.make_plan(tr, s, style)
     checkpoints.phase('edit')
     new = planner.edit_plan(plan or {}, tr, index, a.get('request', ''), s, style)
+    if (plan or {}).get('studio'): new['studio'] = json.loads(json.dumps(plan['studio']))   # same actors and places: only the asked scene changes
+    if m.get('style') == 'studio3d' and index >= 0:   # «خلّهم في المطبخ»: a studio place named in the request moves this scene there
+        try:
+            from . import studioep
+            req = a.get('request', '')
+            hit = next((p for p in studioep.place_pool().values() if p['name'] and p['name'] in req), None)
+            if hit: new.setdefault('studio', {}).setdefault('places', {})[str(index)] = hit['id']
+        except Exception as e: print('place from the request skipped:', e)
     store.save(store.ep_file(eid, 'plan.json'), new)
     render_ep(eid)
     notify('التعديل جاهز', f"طبّقت: {a.get('request', '')[:80]}", link(eid))
@@ -648,7 +714,7 @@ def save_usage(eid):
 
 
 AR = {'revoice': 'إعادة صوت الراوي', 'remix': 'تعديل الصوت', 'process': 'التفريغ', 'topic': 'كتابة القصة', 'prepare': 'تجهيز حلقة اليوم', 'render': 'الرسم', 'replan': 'إعادة الرسم',
-      'edit': 'التعديل', 'publish': 'النشر', 'studio_build': 'بناء مجسم في الاستوديو', 'studio_import': 'تركيب مكتبة الاستوديو', 'studio_voice': 'صوت شخصية', 'eleven_test': 'اختبار ElevenLabs', 'studio_fetch': 'جلب صورة من النت للاستوديو', 'style': 'الستايل', 'style_test': 'صورة التجربة', 'cine_demo': 'صور الستايلات', 'remind': 'التذكير', 'alert': 'التنبيه'}
+      'edit': 'التعديل', 'publish': 'النشر', 'studio_build': 'بناء مجسم في الاستوديو', 'studio_import': 'تركيب مكتبة الاستوديو', 'studio_voice': 'صوت شخصية', 'eleven_test': 'اختبار ElevenLabs', 'studio_fetch': 'جلب صورة من النت للاستوديو', 'studio_redraw': 'رسم الاستوديو من جديد', 'voice_line': 'إعادة صوت سطر', 'style': 'الستايل', 'style_test': 'صورة التجربة', 'cine_demo': 'صور الستايلات', 'remind': 'التذكير', 'alert': 'التنبيه'}
 
 
 BUILTIN_STYLES = {
@@ -749,6 +815,10 @@ def _run():
         elif action == 'studio_fetch':
             from . import studio
             studio.fetch(eid)
+        elif action == 'voice_line': voice_line(eid, arg)
+        elif action == 'studio_redraw':
+            from . import studio
+            studio.redraw(arg.split(',') if arg else None)
         else: raise SystemExit('unknown action ' + action)
     except Exception as e:
         traceback.print_exc()
@@ -757,7 +827,7 @@ def _run():
             # Never retry an uncertain YouTube upload as a render.
             set_status(target, 'check_youtube', error='تعذّر تأكيد الرفع. راجع YouTube Studio قبل أي محاولة جديدة.')
             target = None
-        if target and not store.meta(target).get('youtube_id') and action not in ('style', 'alert', 'style_test', 'cine_demo', 'studio_build', 'studio_fetch', 'studio_import', 'studio_voice', 'eleven_test'):
+        if target and not store.meta(target).get('youtube_id') and action not in ('style', 'alert', 'style_test', 'cine_demo', 'studio_build', 'studio_fetch', 'studio_import', 'studio_voice', 'eleven_test', 'studio_redraw'):
             try:
                 m = store.meta(target); set_status(target, 'failed', error=str(e)[:300], failed_action='topic' if action == 'prepare' and m.get('generated') and not m.get('story') else ('render' if action == 'prepare' else action), retries=m.get('retries', 0) + (action == 'publish'))
             except Exception: pass
@@ -778,6 +848,17 @@ BUILTIN_STYLES.update({   # flat bean-head cards in an inked, painted 3D world (
                         'inked 3D storybook world with gliding cameras and depth of field. Use many places, close-ups for reactions and punchlines, '
                         'wide shots to set each place, and show every animal and object mentioned.',
                'prefer_bgs': ['desert', 'market', 'street', 'house', 'room', 'palace', 'sea', 'garden']},
+})
+BUILTIN_STYLES.update({   # the studio's own 3D characters acting the story like a film (free: rendered on GitHub by three.js)
+    'studio3d': {'id': 'studio3d', 'name': 'استوديو 3D (شخصياتي)', 'engine': 'studio3d', 'line': 2,
+                 'notes': 'A cinematic 3D cartoon acted by our studio characters. Direct it like a real drama, never just people talking: every line carries a clear '
+                          'emotion and the faces and bodies show it at the exact moment the words say it. Shouting and quarrels: expr "angry" with arms "angry" or '
+                          '"point", a "shake" effect on the loudest line, an "exclaim" bubble, close-ups. Love and tenderness: expr "love", arms "hold", a "hearts" '
+                          'bubble, slow two-shots. Fear: expr "scared", arms "surrender" or "cheeks", "sweat" bubble. Sadness and crying: expr "sad" or "hurt" with '
+                          'extras ["tear"]. Joy: "happy" or "sparkle" with arms "raise". Calm, wise moments stay calm (expr "normal", arms "hold" or "think", wide or two '
+                          'shots). Use "changes" to switch emotions mid-scene when the mood turns, and cut to a close-up on every emotional peak and punchline. '
+                          'Keep each character the same person in every scene, give each a personality that shows in how they act, and use many places.',
+                 'prefer_bgs': ['house', 'room', 'street', 'market', 'desert', 'garden', 'palace', 'sea']},
 })
 BUILTIN_STYLES.update({   # AI-painted worlds, our own animated characters on top
     'ai3d': {'id': 'ai3d', 'name': 'عالم AI ثلاثي الأبعاد', 'engine': 'aiworld', 'look': '3d', 'line': 2, 'sky': 'sunset',

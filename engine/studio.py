@@ -133,17 +133,116 @@ Return {{"notes": "one short Arabic line: what you changed", "done": true only i
 "height": metres, "parts": [the FULL part list]}}.
 {COMMON}"""
 
-PLACE_SYS = f"""You are the set designer of a cartoon studio. From the photo of a place, design a small cartoon 3D set:
-the photo itself (cartoon-painted) becomes the curved backdrop, and you add a few 3D objects in front of it so characters can
-stand among real things. Units are metres, y up, camera looks toward -z from about z = 5.
-Return {{"time": "day" | "golden" | "night" | "inside", "ground": {{"color": "#hex matching the floor in the photo",
-"texture": "sand" | "grass" | "tiles" | "stone" | "wood" | "carpet" | "asphalt"}},
-"backdropY": 0-1 (which part of the photo's height to keep when it must be cropped: 0 = bottom, 0.5 = middle, 1 = top; keep the horizon and buildings),
-"objects": [2-6 objects seen in the photo that matter (benches, palms, lamps, stalls, tables, chairs, pots, signs as plain boards),
-each {{"name", "pos": [x, 0, z] with x in -3.6..3.6 and z in -2.8..1.2, keep the middle (x -1..1) free for characters,
-"rot": degrees around y, "height": metres, "parts": [same part format as below]}}], "name", "desc", "tags", "colors"}}.
-Part format: {{"shape": one of: {SHAPES}, "size", "pos", "rot", "color", "texture": optional {TEXTURES}}}.
+PROP_IDS = ['table', 'round_table', 'chair', 'stool', 'sofa', 'armchair', 'bed', 'nightstand', 'desk', 'bookshelf', 'counter', 'fridge', 'plant', 'cactus', 'floor_lamp', 'tv',
+            'school_desk', 'clinic_bed', 'jalsa', 'coffee_set', 'palm', 'tree', 'bush', 'rock', 'bench', 'street_lamp', 'tent', 'campfire', 'stall', 'crate', 'jar',
+            'goods_shelf', 'cashier', 'car', 'goal', 'espresso', 'lantern', 'fence', 'umbrella', 'boat', 'board', 'tea_tray']
+SET_EXAMPLE = {"kind": "place", "name": "مطبخ", "set": "room", "palette": {"wall": "#2BA8A6", "floor": "#C99B6B", "trim": "#F4EFE6", "accent": "#E0703A", "accent2": "#F2C14E"},
+  "wall": {"mat": "plaster", "color": "#2BA8A6"}, "floor": {"mat": "wood", "color": "#C99B6B", "n": 10},
+  "features": [{"type": "pool", "x": 0.3, "y": 1.8, "color": "#fff4dc", "power": 1.3}, {"type": "pendant", "x": -0.9, "z": -1.3, "len": 1.9, "color": "#5d6166"},
+    {"type": "window", "x": 2.4, "y": 1.1, "w": 1.1, "h": 1.4, "view": "garden"}, {"type": "backsplash", "x": -2.2, "w": 2.4}, {"type": "cabinets", "x": -2.2, "y": 1.8, "w": 2.4}, {"type": "shelf", "x": 0.6, "y": 1.7, "w": 1.0}],
+  "dressing": [{"prop": "counter", "x": -2.2, "z": -2.55}, {"prop": "plant", "x": -3.6, "z": -1.6, "s": 1.6}, {"prop": "round_table", "x": 0.6, "z": -1.7}, {"prop": "stool", "x": 1.25, "z": -1.5, "rot": -20}]}
+SET_SYS = f"""You are the set designer of a cartoon studio (a stylish clay / stop-motion look: soft light, harmonious saturated colours, simple shapes).
+Design ONE place as a small 3D film set. The place is only the architecture and its light; furniture and objects are separate items placed in it ("dressing").
+Units are metres, y up; actors stand around x -1.2..1.2, z -0.9..0.6; the camera looks toward -z from z = 5..8 and sees x about -2.8..2.8 at the back wall.
+Return JSON {{"spec": {{...}}, "name", "desc" (one short Arabic line), "tags" (Arabic words), "colors"}}. spec fields:
+- "set": "room" (walls, floor, ceiling; back wall at z = -2.9, side walls at x = ±5) | "sweep" (an endless curved studio backdrop in one colour) | "outdoor"
+- "time": "day" | "golden" | "night" | "inside"
+- "palette": {{"wall", "floor", "trim", "accent", "accent2"}}: 2-3 main colours that look great together (teal + terracotta + cream, powder blue tiles, mustard, sage + oak, coral + navy, purple + cyan neon...). Never grey and dull.
+- room: "wall": {{"mat": plaster|tiles|brick|stone|mud|wood|stripes|dots|arches, "color", "color2"?, "n"? (tiles per texture), "size"? (metres per texture)}}, "band"?: {{"h": 0.8-1.2, "mat", "color", "rail"}} (a lower wall band),
+  "floor": {{"mat": wood|tiles|stone|carpet|concrete|gridmat|checker via tiles kind, "color", "color2"?, "kind"?: "checker"|"subway", "gloss"?: 0-0.6}}
+- sweep: "topColor", "floorColor"
+- outdoor: "ground": {{"mat": sand|grass|stone|concrete|tiles, "color", "stripes"?}}, "near"?: {{"mat", "color", "w", "d", "z"}} (a paved or grassy strip where actors stand),
+  "horizon": [{{"type": dunes|hills|mountains (with "height"), sea, water ("x","z","r"), city, palms, trees, houses, "color", "dist": 6-45}}],
+  "buildings"?: [{{"x", "z" (-4..-6), "w", "h", "mat": plaster|mud|stone|brick, "color", "style"?: "najdi", "awning"?: colour, "sign"?: colour, "shutters"?: colour, "frame"?, "door"?, "rot"?}}],
+  "sky"?: {{"clouds": 0-10, "sun": [x 0-1024, y 250-400]}}, "field"?: true, "stands"?: {{"dist"}}
+- "features" (built into the place, on a "wall": back|left|right; back uses "x", side walls use "z"): window {{x|z, y, w, h, style?: "arch", view: sky|garden|city|sea|desert|night, frame?, curtains?: colour}},
+  door {{x, w, h, color}}, frame {{x, y, w, h}} (abstract art), poster, shelf {{x, y, w}}, clock {{x, y}}, backsplash {{x, w, h, color}}, cabinets {{x, y, w, color}}, board {{x, y, w, h, color}},
+  neon {{x, y, shape: circle|heart|star|crescent|bolt, size, color}}, arches {{n, w, h, gap, color, trim}}, columns {{n, gap, color}}, pendant {{x, z, len, color}} (hanging lamp),
+  rug {{x, z, w, d, pattern: sadu|round|stripes|border, color, color2, round?}}, pool {{x, y, color, power 0.6-1.6}} (the soft light spot on the back wall behind the actors; almost always add one)
+- "dressing": separate objects [{{"prop": one of {PROP_IDS}, "x", "z", "rot"?, "s"? (scale), "c"? (main colour), "c2"?}}]; keep x -1..1 with z > -1.5 free for the actors; 3-7 objects.
+- "light"?: {{"exposure", "hemi", "key"}} only if needed. "sunDir"?: [x, -y, z] the sunlight direction through windows.
+Make it rich but clean, like a frame from a good animated film. Example: {json.dumps(SET_EXAMPLE, ensure_ascii=False)}
 {COMMON}"""
+FEATURE_TYPES = ('window', 'door', 'frame', 'poster', 'shelf', 'clock', 'backsplash', 'cabinets', 'board', 'neon', 'arches', 'columns', 'pendant', 'rug', 'pool', 'prop')
+
+
+def clean_set(sp):
+    """keep a set spec inside what the builder understands"""
+    sp = dict(sp or {}); out = {'kind': 'place', 'name': str(sp.get('name') or '')[:40]}
+    out['set'] = sp.get('set') if sp.get('set') in ('room', 'sweep', 'outdoor') else 'room'
+    if sp.get('time') in ('day', 'golden', 'night', 'inside'): out['time'] = sp['time']
+    pal = sp.get('palette') or {}; out['palette'] = {k: _hex(pal.get(k), d) for k, d in (('wall', '#EFE3CF'), ('floor', '#C9A27A'), ('trim', '#FFFFFF'), ('accent', '#E0703A'), ('accent2', '#2F6F7A'))}
+    def surf(d, mats, dflt):
+        if not isinstance(d, dict): return None
+        o = {'mat': d.get('mat') if d.get('mat') in mats else dflt, 'color': _hex(d.get('color'), out['palette']['wall'])}
+        for k in ('color2', 'grout', 'rail'):
+            if d.get(k): o[k] = _hex(d.get(k), '#ffffff')
+        for k, lo, hi in (('n', 2, 16), ('size', 0.5, 6), ('h', 0.4, 1.6), ('gloss', 0, 0.7), ('w', 1, 60), ('d', 1, 30), ('z', -8, 4)):
+            if isinstance(d.get(k), (int, float)): o[k] = max(lo, min(hi, float(d[k])))
+        if d.get('kind') in ('checker', 'subway'): o['kind'] = d['kind']
+        if d.get('stripes'): o['stripes'] = True
+        if d.get('lines') is False: o['lines'] = False
+        return o
+    M = ('plaster', 'tiles', 'brick', 'stone', 'mud', 'wood', 'stripes', 'dots', 'arches', 'grass', 'sand', 'concrete', 'carpet', 'gridmat')
+    for k, dflt in (('wall', 'plaster'), ('floor', 'wood'), ('band', 'plaster'), ('ground', 'sand'), ('near', 'tiles')):
+        v = surf(sp.get(k), M, dflt)
+        if v: out[k] = v
+    for k in ('topColor', 'floorColor'):
+        if sp.get(k): out[k] = _hex(sp[k], '#F2B33D')
+    num = lambda v, lo, hi, d: max(lo, min(hi, float(v))) if isinstance(v, (int, float)) else d
+    feats = []
+    for f in (sp.get('features') or [])[:24]:
+        if not isinstance(f, dict) or f.get('type') not in FEATURE_TYPES: continue
+        g = {'type': f['type']}
+        for k, v in f.items():
+            if k == 'type': continue
+            if isinstance(v, (int, float)) and k in ('x', 'y', 'z', 'w', 'h', 'd', 'len', 'size', 'power', 'angle', 'n', 'gap', 'rot', 's'): g[k] = num(v, -12, 12, 0)
+            elif k in ('color', 'color2', 'frame', 'trim', 'curtains') and isinstance(v, str): g[k] = _hex(v, '#ffffff')
+            elif k == 'wall' and v in ('back', 'left', 'right'): g[k] = v
+            elif k == 'view' and v in ('sky', 'garden', 'city', 'sea', 'desert', 'night'): g[k] = v
+            elif k == 'style' and v == 'arch': g[k] = v
+            elif k == 'shape' and v in ('circle', 'heart', 'star', 'crescent', 'bolt'): g[k] = v
+            elif k == 'pattern' and v in ('sadu', 'round', 'stripes', 'border'): g[k] = v
+            elif k in ('round', 'shaft') and isinstance(v, bool): g[k] = v
+            elif k == 'prop' and v in PROP_IDS: g[k] = v
+            elif k == 'mat' and v in M: g[k] = v
+        feats.append(g)
+    out['features'] = feats
+    hz = []
+    for h in (sp.get('horizon') or [])[:6]:
+        if isinstance(h, dict) and h.get('type') in ('dunes', 'hills', 'mountains', 'sea', 'water', 'city', 'palms', 'trees', 'houses'):
+            hz.append({'type': h['type'], 'color': _hex(h.get('color'), '#8fa7c0'), **{k: num(h.get(k), -60, 60, None) for k in ('dist', 'height', 'x', 'z', 'r', 'scale') if isinstance(h.get(k), (int, float))}})
+    if hz or out['set'] == 'outdoor': out['horizon'] = hz
+    bl = []
+    for b in (sp.get('buildings') or [])[:6]:
+        if not isinstance(b, dict): continue
+        g = {k: num(b.get(k), -20, 20, 0) for k in ('x', 'z', 'w', 'h', 'rot', 'depth') if isinstance(b.get(k), (int, float))}
+        g['mat'] = b.get('mat') if b.get('mat') in ('plaster', 'mud', 'stone', 'brick') else 'plaster'; g['color'] = _hex(b.get('color'), '#E8D5B5')
+        for k in ('awning', 'sign', 'shutters', 'frame', 'door'):
+            if b.get(k): g[k] = _hex(b[k], '#ffffff')
+        if b.get('style') == 'najdi': g['style'] = 'najdi'
+        if b.get('ac'): g['ac'] = True
+        bl.append(g)
+    if bl: out['buildings'] = bl
+    if isinstance(sp.get('sky'), dict): out['sky'] = {k: v for k, v in sp['sky'].items() if k in ('clouds', 'sun', 'top', 'mid', 'bottom')}
+    if sp.get('field'): out['field'] = True
+    if isinstance(sp.get('stands'), dict): out['stands'] = {'dist': num(sp['stands'].get('dist'), 8, 30, 15), 'color': _hex(sp['stands'].get('color'), '#39404e')}
+    if isinstance(sp.get('light'), dict): out['light'] = {k: v for k, v in sp['light'].items() if k in ('exposure', 'hemi', 'key', 'hemiSky', 'keyColor', 'charRim', 'charBounce')}
+    if isinstance(sp.get('sunDir'), list) and len(sp['sunDir']) == 3: out['sunDir'] = [num(v, -2, 2, 0) for v in sp['sunDir']]
+    for k in ('w', 'd', 'h', 'back', 'shaft'):
+        if isinstance(sp.get(k), (int, float)): out[k] = float(sp[k])
+    dr = []
+    for d in (sp.get('dressing') or [])[:12]:
+        if not isinstance(d, dict): continue
+        if d.get('prop') in PROP_IDS or d.get('item'):
+            g = {('prop' if d.get('prop') in PROP_IDS else 'item'): d.get('prop') if d.get('prop') in PROP_IDS else str(d['item'])}
+            for k in ('x', 'z', 'rot', 's', 'y'):
+                if isinstance(d.get(k), (int, float)): g[k] = num(d[k], -12, 12, 0)
+            for k in ('c', 'c2', 'c3'):
+                if d.get(k): g[k] = _hex(d[k], '#ffffff')
+            dr.append(g)
+    out['dressing'] = dr
+    return out
 
 
 # ---------------------------------------------------------------- library on disk and in git
@@ -458,17 +557,9 @@ def build(iid, quiet=False, pro=None):
         elif kind in ('prop', 'animal'):
             r = _ask(OBJ_SYS, hint, pics); spec = {'kind': kind, 'name': item.get('name', ''), 'height': float(r.get('height') or 1), 'parts': clean_parts(r.get('parts'))}; job['spec'] = spec
         elif kind == 'place':
-            if not pics: raise RuntimeError('المكان يحتاج صورة. ارفع صورة أو خلّه يجيبها من النت')
-            r = _ask(PLACE_SYS, hint, pics[:1])
-            os.makedirs(absf, exist_ok=True); bd = cartoon_photo(pics[0], os.path.join(absf, 'backdrop.jpg'))
-            objs = []
-            for o in (r.get('objects') or [])[:6]:
-                try: objs.append({'name': str(o.get('name', ''))[:40], 'pos': [float(x) for x in (o.get('pos') or [0, 0, 0])[:3]], 'rot': float(o.get('rot') or 0), 'height': float(o.get('height') or 1), 'parts': clean_parts(o.get('parts'), 30)})
-                except Exception as e: print('object skipped:', e)
-            spec = {'kind': 'place', 'name': item.get('name', ''), 'time': r.get('time') if r.get('time') in ('day', 'golden', 'night', 'inside') else 'day',
-                    'ground': {'color': _hex((r.get('ground') or {}).get('color'), '#d8c39a'), 'texture': (r.get('ground') or {}).get('texture') or 'sand'},
-                    'backdropY': max(0.0, min(1.0, float(r.get('backdropY') or 0.35))), 'objects': objs, 'backdrop': f'{folder}/backdrop.jpg'}
-            job['spec'] = dict(spec, backdrop='data:image/jpeg;base64,' + base64.b64encode(open(bd, 'rb').read()).decode())
+            # a 3D film set; a photo (if any) is only the inspiration for the layout and the colours, never pasted in
+            r = _ask(SET_SYS, hint + ('\nThe photo is the inspiration: keep its kind of place, layout and colours, as a clean stylish set.' if pics else ''), pics[:1])
+            spec = clean_set(dict(r.get('spec') or r, name=item.get('name', ''))); job['spec'] = spec
         else:
             raise RuntimeError('نوع غير معروف: ' + kind)
         _meta(item, r)
@@ -482,7 +573,7 @@ def build(iid, quiet=False, pro=None):
         new = {}
         for key, name in (('glb', 'model.glb'), ('sheet', 'sheet.jpg'), ('thumb', 'thumb.jpg'), ('tall', 'preview_tall.jpg'), ('wide', 'preview_wide.jpg')):
             if res.get(key): _write_data_url(res[key], os.path.join(absf, name)); new[name] = f'{folder}/{name}'
-        if kind == 'place': new['backdrop.jpg'] = f'{folder}/backdrop.jpg'
+        if kind == 'place' and spec.get('backdrop'): new['backdrop.jpg'] = f'{folder}/backdrop.jpg'
         with open(os.path.join(absf, 'spec.json'), 'w', encoding='utf-8') as f: json.dump(spec, f, ensure_ascii=False, indent=1)
         new['spec.json'] = f'{folder}/spec.json'
         files = [f for f in (item.get('files') or []) if f.get('name') not in new]
@@ -511,7 +602,7 @@ def build_queued():
         try:
             it = get_item(iid)
             if it.get('status') != 'queued': continue
-            (fetch if it.get('source_wanted') == 'web' and not _pictures(it) and it.get('kind') in ('prop', 'animal', 'place') else build)(iid, quiet=True); ok += 1
+            (fetch if it.get('source_wanted') == 'web' and not _pictures(it) and it.get('kind') in ('prop', 'animal') else build)(iid, quiet=True); ok += 1
         except Exception as e:
             print('failed:', iid, e); bad.append(iid)
     notify('خلص الاستيراد في الاستوديو', f'جاهز {ok}' + (f' · يحتاج تعديل {len(bad)}' if bad else ''), None, tags='art')
@@ -638,22 +729,24 @@ def import_pack(path='data/library/starter.json'):
         it = {k: v for k, v in x.items() if k not in ('spec',)}
         it.setdefault('tags', []); it.setdefault('colors', []); it['files'] = []; it['created'] = it['updated'] = store.now_iso(); it['library'] = pack.get('name', 'starter')
         try:
-            if kind == 'place':
-                it['status'] = 'queued'; it['source_wanted'] = 'web'; places.append(x['id'])
+            if kind == 'place' and not (x.get('spec') or {}).get('set'):
+                it['status'] = 'queued'; places.append(x['id'])
             elif kind == 'story':
                 it['status'] = 'ready'
             else:
                 job = {'kind': kind, 'spec': x.get('spec') or {}}
                 if kind == 'char': job['spec'] = clean_char(job['spec']); job['exprs'] = faces_for(x.get('bio'))
                 elif kind == 'outfit': job['spec'] = {k: v for k, v in clean_char(job['spec']).items() if k in ('top', 'bottom', 'socks', 'shoes', 'headwear', 'extras')}
+                elif kind in ('prop', 'animal') and (x.get('spec') or {}).get('builtin'): job['spec'] = {'kind': kind, 'name': x.get('name', ''), 'builtin': x['spec']['builtin'], 'style': 'clay', **{k: x['spec'][k] for k in ('c', 'c2', 'c3') if x['spec'].get(k)}}
                 elif kind in ('prop', 'animal'): job['spec'] = {'kind': kind, 'name': x.get('name', ''), 'height': float((x.get('spec') or {}).get('height') or 1), 'parts': clean_parts((x.get('spec') or {}).get('parts'))}
+                elif kind == 'place': job['spec'] = clean_set(dict(x['spec'], name=x.get('name', '')))
                 elif kind == 'motion': job.update(move=x.get('move', 'idle'), expr=x.get('expr', 'neutral'), spec=clean_char(job['spec']) if job['spec'] else {})
                 elif kind == 'face': job.update(expr=x.get('expr', 'neutral'), spec=clean_char(job['spec']) if job['spec'] else {})
                 res = build_models(job); os.makedirs(absf, exist_ok=True)
-                for key, name in (('glb', 'model.glb'), ('sheet', 'sheet.jpg'), ('thumb', 'thumb.jpg')):
+                for key, name in (('glb', 'model.glb'), ('sheet', 'sheet.jpg'), ('thumb', 'thumb.jpg'), ('tall', 'preview_tall.jpg'), ('wide', 'preview_wide.jpg')):
                     if res.get(key):
                         _write_data_url(res[key], os.path.join(absf, name)); it['files'].append({'name': name, 'path': f'{folder}/{name}', 'size': os.path.getsize(os.path.join(absf, name)), 'auto': True})
-                if kind in ('char', 'outfit', 'prop', 'animal'):
+                if kind in ('char', 'outfit', 'prop', 'animal', 'place'):
                     with open(os.path.join(absf, 'spec.json'), 'w', encoding='utf-8') as f: json.dump(job['spec'], f, ensure_ascii=False, indent=1)
                     it['files'].append({'name': 'spec.json', 'path': f'{folder}/spec.json', 'size': os.path.getsize(os.path.join(absf, 'spec.json')), 'auto': True}); it['spec_path'] = f'{folder}/spec.json'
                 it.update(status='ready', thumb=f'{folder}/thumb.jpg' if res.get('thumb') else '', engine='library', built=store.now_iso())
@@ -669,10 +762,44 @@ def import_pack(path='data/library/starter.json'):
         except Exception as e: print('voices skipped:', e)
     notify('المكتبة انضافت للاستوديو 📚', f'انبنى {done} عنصر' + (f'، و{len(places)} مكان يجيبها من النت الحين' if places else '') + (f' · يحتاج تعديل {len(bad)}' if bad else ''), None, tags='books')
     ok = 0
-    for pid in places:   # places last: each needs a free photo from the internet and Claude to design the set
-        try: fetch(pid, quiet=True); ok += 1
+    for pid in places:   # places without a ready design last: Claude designs each set
+        try: build(pid, quiet=True); ok += 1
         except Exception as e: print('place failed:', pid, e)
     if places: notify('الأماكن جاهزة في الاستوديو 🏙️', f'جاهز {ok} من {len(places)}', None, tags='art')
+
+
+def redraw(kinds=None):
+    """draw every ready item again from its saved design (after the builder improves: hair, shoes, eyes, places); free, no AI"""
+    kinds = set(kinds or ('char', 'outfit', 'prop', 'animal', 'place', 'motion', 'face'))
+    items = [x for x in _latest_lib()['items'] if x.get('status') == 'ready' and x.get('kind') in kinds]
+    stories = {}
+    batch, paths, done, bad = [], [], 0, 0
+    for i, it in enumerate(items):
+        kind = it['kind']; folder = f"studio/{kind}/{it['id']}"; absf = os.path.join(store.ROOT, folder)
+        try:
+            spec = store.load(os.path.join(store.ROOT, it['spec_path']), None) if it.get('spec_path') else None
+            if kind in ('motion', 'face'):
+                base = next((c for c in items if c.get('kind') == 'char' and c.get('spec_path')), None)
+                bspec = store.load(os.path.join(store.ROOT, base['spec_path']), {}) if base else {}
+                job = {'kind': kind, 'spec': clean_char(bspec) if bspec else {}, 'move': it.get('move', 'idle'), 'expr': it.get('expr', 'neutral')}
+            elif not spec: continue
+            elif kind == 'place' and not spec.get('set'): continue   # photo places stay as they are
+            else:
+                job = {'kind': kind, 'spec': spec}
+                if kind == 'char': job['exprs'] = faces_for(it.get('bio'))
+            res = build_models(job); os.makedirs(absf, exist_ok=True)
+            for key, name in (('glb', 'model.glb'), ('sheet', 'sheet.jpg'), ('thumb', 'thumb.jpg'), ('tall', 'preview_tall.jpg'), ('wide', 'preview_wide.jpg')):
+                if res.get(key):
+                    _write_data_url(res[key], os.path.join(absf, name))
+                    if not any(f.get('name') == name for f in it.get('files') or []): it.setdefault('files', []).append({'name': name, 'path': f'{folder}/{name}', 'size': 0, 'auto': True})
+            if res.get('thumb'): it['thumb'] = f'{folder}/thumb.jpg'
+            it['updated'] = store.now_iso(); paths.append(folder); done += 1
+        except Exception as e:
+            print('redraw failed:', it.get('id'), e); bad += 1
+        batch.append(it)
+        if len(batch) >= 15 or i == len(items) - 1:
+            print(f'redraw: {i + 1}/{len(items)}', flush=True); save_items(batch, paths, f'studio redraw: {i + 1}/{len(items)}'); batch, paths = [], []
+    notify('رسمت الاستوديو من جديد 🎨', f'تحدّث {done} عنصر بالشكل الجديد' + (f' · ما زبط {bad}' if bad else ''), None, tags='art')
 
 
 # ---------------------------------------------------------------- character voices (ElevenLabs): matched to the personality, a sample you can play
@@ -741,7 +868,12 @@ def make_voice(iid, alt=0, quiet=False):
         tmp = tempfile.mkdtemp(prefix='voice-')
         try:
             raw = os.path.join(tmp, 'raw.mp3')
-            ai.tts_eleven(t['line'], raw, v['voice_id'], speed=1.0)
+            line = t['line']
+            try:
+                from . import planner
+                line = planner.diacritize(line, store.settings())   # vowelled, so names and dialect are said right
+            except Exception as e: print('diacritics skipped:', e)
+            ai.tts_eleven(line, raw, v['voice_id'], speed=1.0)
             folder = f"studio/{item.get('kind', 'char')}/{iid}"; os.makedirs(os.path.join(store.ROOT, folder), exist_ok=True)
             dst = os.path.join(store.ROOT, folder, 'voice.mp3'); _pitch(raw, dst, float(t.get('pitch') or 0), float(t.get('speed') or 1))
             item = get_item(iid)

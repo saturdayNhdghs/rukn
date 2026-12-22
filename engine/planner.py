@@ -1,5 +1,5 @@
 """Ask the text model to turn a transcript into a cartoon scene plan, and to edit scenes on request."""
-import re, copy, json, random, math
+import os, re, copy, json, random, math
 from . import ai, reverence
 from .draw import TYPES, ARMS, EXPRS, FLOOR, SKINS
 
@@ -324,7 +324,7 @@ def _direct_cuts(plan, tr):
 
 
 def story_mode(settings, style):
-    return settings.get('creative_scenes') is True and (style or {}).get('engine') == 'toon3d'
+    return settings.get('creative_scenes') is True and (style or {}).get('engine') in ('toon3d', 'studio3d')
 
 
 def make_plan(tr, settings, style=None, hint=''):
@@ -624,17 +624,34 @@ def write_story(topic, settings, seconds=55):
     return ai.chat(sys_, 'الموضوع: ' + topic, settings, max_tokens=2500)
 
 
-TASHKEEL_SYS = """You add full Arabic diacritics (tashkeel: fatha, damma, kasra, sukun, shadda, tanween) to a story that a text-to-speech voice will read.
-Diacritize every word so it is pronounced correctly, including case endings where they help the reading. Keep dialect words as they are, just vowel them.
-Do not change, add or remove any word or punctuation. Return JSON only: {"text": "the same text with diacritics"}"""
+TASHKEEL_SYS = """You are an expert Arabic voice editor. Add full diacritics (tashkeel: fatha, damma, kasra, sukun, shadda, tanween) to a story that an
+Arabic text-to-speech voice will read aloud, so every word is pronounced exactly right.
+- Vowel EVERY letter that needs it, with shadda wherever a letter is doubled. Mark names correctly (فَهْد، نَوَّاف، لُوْلُوَة، أُمّ سَالِم).
+- Narration in standard Arabic: correct case endings inside the sentence, sukun on the last word before a pause (. ، ! ؟).
+- Gulf / Saudi dialect (dialogue or a dialect narrator): vowel it the way people SAY it, end words with sukun, never force classical case endings
+  or tanween on dialect words (وِشْ، لَيْشْ، هَالْحِينْ، أَبِي، وَاجِدْ، زِيْنْ، مَا عَلَيْه).
+- Write numbers, dates and symbols as vowelled Arabic words (3 -> ثَلَاثْ، % -> بِالْمِيَّة).
+- Do not change, add, remove or reorder any word or punctuation (only the numbers-to-words rule may add words).
+Return JSON only: {"text": "the same text with diacritics"}"""
+
+_HARAKAT = re.compile(r'[\u064B-\u0652\u0670\u0640]')
 
 
 def diacritize(text, settings):
-    out = ai.chat(TASHKEEL_SYS, text, settings, max_tokens=4000)
+    """Vowel the story for the voice. A stronger model does this (pronunciation matters more than a few halalas); the result is used
+    only if every word is still the same word."""
+    st = dict(settings or {})
+    if os.environ.get('ANTHROPIC_API_KEY'): st.update(llm_provider='claude', claude_model=st.get('tashkeel_model') or 'claude-sonnet-5-5')
+    out = ai.chat(TASHKEEL_SYS, text, st, max_tokens=6000)
     t = str((out or {}).get('text', '')).strip()
-    plain = lambda s: re.sub(r'[\u064B-\u0652\u0670]', '', s).split()
-    if not t or abs(len(plain(t)) - len(text.split())) > max(3, len(text.split()) // 10):
-        print('diacritics skipped (text changed too much)'); return text
+    plain = lambda s: [w for w in re.sub(r'[^\w\s]', ' ', _HARAKAT.sub('', s)).split()]
+    a, b = plain(text), plain(t)
+    if not t: return text
+    if len(a) == len(b):
+        bad = sum(1 for x, y in zip(a, b) if x != y and not any(ch.isdigit() for ch in x))
+        if bad > max(1, len(a) // 25): print(f'diacritics skipped ({bad} words changed)'); return text
+    elif abs(len(a) - len(b)) > max(3, len(a) // 10) or not any(ch.isdigit() for ch in text):
+        print('diacritics skipped (word count changed)'); return text
     return t
 
 
