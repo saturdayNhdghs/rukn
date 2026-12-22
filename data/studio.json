@@ -6089,13 +6089,26 @@
     "سوق"
    ],
    "colors": [],
-   "files": [],
+   "files": [
+    {
+     "name": "ref.jpg",
+     "path": "studio/place/lib-pl-souq/ref.jpg",
+     "size": 207620
+    }
+   ],
    "created": "2026-12-22T16:20:50Z",
    "updated": "2026-12-22T16:21:07Z",
    "library": "starter",
    "status": "building",
    "source_wanted": "web",
-   "error": ""
+   "error": "",
+   "source": {
+    "title": "the souk / souq or bazaar in aleppo, syria, easter 2004",
+    "creator": "seier+seier",
+    "license": "BY 2.0",
+    "page": "https://www.flickr.com/photos/94852245@N00/1477997213",
+    "from": "Openverse"
+   }
   }
  ],
  "names": {
