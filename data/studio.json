@@ -394,735 +394,6 @@
    "pro_notes": []
   },
   {
-   "id": "lib-pl-playroom",
-   "kind": "place",
-   "name": "غرفة البلاط الأزرق",
-   "desc": "غرفة كلها بلاط أزرق وشمس داخلة من الشباك",
-   "tags": [
-    "غرفة",
-    "بلاط",
-    "حمام",
-    "مسبح",
-    "داخلي",
-    "أزرق"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "thumb.jpg",
-     "path": "studio/place/lib-pl-playroom/thumb.jpg",
-     "size": 49090,
-     "auto": true
-    },
-    {
-     "name": "preview_tall.jpg",
-     "path": "studio/place/lib-pl-playroom/preview_tall.jpg",
-     "size": 322029,
-     "auto": true
-    },
-    {
-     "name": "preview_wide.jpg",
-     "path": "studio/place/lib-pl-playroom/preview_wide.jpg",
-     "size": 273057,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/place/lib-pl-playroom/spec.json",
-     "size": 760,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T20:46:03Z",
-   "updated": "2026-12-22T20:46:03Z",
-   "library": "places3d",
-   "spec_path": "studio/place/lib-pl-playroom/spec.json",
-   "status": "ready",
-   "thumb": "studio/place/lib-pl-playroom/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T20:46:10Z"
-  },
-  {
-   "id": "lib-pl-neonroom",
-   "kind": "place",
-   "name": "غرفة النيون",
-   "desc": "غرفة بنفسجية بأضواء نيون، جو ليلي حماسي",
-   "tags": [
-    "نيون",
-    "ألعاب",
-    "قيمنق",
-    "غرفة",
-    "داخلي",
-    "ليل",
-    "حماس"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "thumb.jpg",
-     "path": "studio/place/lib-pl-neonroom/thumb.jpg",
-     "size": 35082,
-     "auto": true
-    },
-    {
-     "name": "preview_tall.jpg",
-     "path": "studio/place/lib-pl-neonroom/preview_tall.jpg",
-     "size": 219308,
-     "auto": true
-    },
-    {
-     "name": "preview_wide.jpg",
-     "path": "studio/place/lib-pl-neonroom/preview_wide.jpg",
-     "size": 172338,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/place/lib-pl-neonroom/spec.json",
-     "size": 1449,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T20:46:10Z",
-   "updated": "2026-12-22T20:46:10Z",
-   "library": "places3d",
-   "spec_path": "studio/place/lib-pl-neonroom/spec.json",
-   "status": "ready",
-   "thumb": "studio/place/lib-pl-neonroom/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T20:46:18Z"
-  },
-  {
-   "id": "lib-pl-studio",
-   "kind": "place",
-   "name": "استوديو موستردي",
-   "desc": "خلفية استوديو صفراء ناعمة، تبرز الشخصيات",
-   "tags": [
-    "استوديو",
-    "خلفية",
-    "بسيط",
-    "أصفر"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "thumb.jpg",
-     "path": "studio/place/lib-pl-studio/thumb.jpg",
-     "size": 15966,
-     "auto": true
-    },
-    {
-     "name": "preview_tall.jpg",
-     "path": "studio/place/lib-pl-studio/preview_tall.jpg",
-     "size": 117759,
-     "auto": true
-    },
-    {
-     "name": "preview_wide.jpg",
-     "path": "studio/place/lib-pl-studio/preview_wide.jpg",
-     "size": 83965,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/place/lib-pl-studio/spec.json",
-     "size": 401,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T20:46:18Z",
-   "updated": "2026-12-22T20:46:18Z",
-   "library": "places3d",
-   "spec_path": "studio/place/lib-pl-studio/spec.json",
-   "status": "ready",
-   "thumb": "studio/place/lib-pl-studio/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T20:46:23Z"
-  },
-  {
-   "id": "lib-pl-mintstudio",
-   "kind": "place",
-   "name": "استوديو نعناعي",
-   "desc": "خلفية استوديو نعناعية هادية",
-   "tags": [
-    "استوديو",
-    "خلفية",
-    "بسيط",
-    "أخضر",
-    "هادئ"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "thumb.jpg",
-     "path": "studio/place/lib-pl-mintstudio/thumb.jpg",
-     "size": 19523,
-     "auto": true
-    },
-    {
-     "name": "preview_tall.jpg",
-     "path": "studio/place/lib-pl-mintstudio/preview_tall.jpg",
-     "size": 141670,
-     "auto": true
-    },
-    {
-     "name": "preview_wide.jpg",
-     "path": "studio/place/lib-pl-mintstudio/preview_wide.jpg",
-     "size": 103758,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/place/lib-pl-mintstudio/spec.json",
-     "size": 399,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T20:46:23Z",
-   "updated": "2026-12-22T20:46:23Z",
-   "library": "places3d",
-   "spec_path": "studio/place/lib-pl-mintstudio/spec.json",
-   "status": "ready",
-   "thumb": "studio/place/lib-pl-mintstudio/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T20:46:29Z"
-  },
-  {
-   "id": "lib-pl-pinkstudio",
-   "kind": "place",
-   "name": "استوديو وردي",
-   "desc": "خلفية وردية ناعمة للمشاهد اللطيفة والحب",
-   "tags": [
-    "استوديو",
-    "خلفية",
-    "وردي",
-    "حب",
-    "بسيط"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "thumb.jpg",
-     "path": "studio/place/lib-pl-pinkstudio/thumb.jpg",
-     "size": 15744,
-     "auto": true
-    },
-    {
-     "name": "preview_tall.jpg",
-     "path": "studio/place/lib-pl-pinkstudio/preview_tall.jpg",
-     "size": 116182,
-     "auto": true
-    },
-    {
-     "name": "preview_wide.jpg",
-     "path": "studio/place/lib-pl-pinkstudio/preview_wide.jpg",
-     "size": 82352,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/place/lib-pl-pinkstudio/spec.json",
-     "size": 395,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T20:46:29Z",
-   "updated": "2026-12-22T20:46:29Z",
-   "library": "places3d",
-   "spec_path": "studio/place/lib-pl-pinkstudio/spec.json",
-   "status": "ready",
-   "thumb": "studio/place/lib-pl-pinkstudio/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T20:46:34Z"
-  },
-  {
-   "id": "lib-pl-dunes",
-   "kind": "place",
-   "name": "صحراء كثبان",
-   "desc": "كثبان رملية ذهبية وقت الغروب",
-   "tags": [
-    "صحراء",
-    "رمل",
-    "كثبان",
-    "خارجي",
-    "بر"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "thumb.jpg",
-     "path": "studio/place/lib-pl-dunes/thumb.jpg",
-     "size": 16009,
-     "auto": true
-    },
-    {
-     "name": "preview_tall.jpg",
-     "path": "studio/place/lib-pl-dunes/preview_tall.jpg",
-     "size": 117227,
-     "auto": true
-    },
-    {
-     "name": "preview_wide.jpg",
-     "path": "studio/place/lib-pl-dunes/preview_wide.jpg",
-     "size": 89622,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/place/lib-pl-dunes/spec.json",
-     "size": 770,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T20:46:34Z",
-   "updated": "2026-12-22T20:46:34Z",
-   "library": "places3d",
-   "spec_path": "studio/place/lib-pl-dunes/spec.json",
-   "status": "ready",
-   "thumb": "studio/place/lib-pl-dunes/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T20:46:41Z"
-  },
-  {
-   "id": "lib-pl-desertcamp",
-   "kind": "place",
-   "name": "مخيم بالليل",
-   "desc": "بيت شعر ونار حطب تحت النجوم",
-   "tags": [
-    "مخيم",
-    "كشتة",
-    "بر",
-    "ليل",
-    "صحراء",
-    "نار",
-    "خارجي"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "thumb.jpg",
-     "path": "studio/place/lib-pl-desertcamp/thumb.jpg",
-     "size": 30243,
-     "auto": true
-    },
-    {
-     "name": "preview_tall.jpg",
-     "path": "studio/place/lib-pl-desertcamp/preview_tall.jpg",
-     "size": 197647,
-     "auto": true
-    },
-    {
-     "name": "preview_wide.jpg",
-     "path": "studio/place/lib-pl-desertcamp/preview_wide.jpg",
-     "size": 140105,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/place/lib-pl-desertcamp/spec.json",
-     "size": 833,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T20:46:41Z",
-   "updated": "2026-12-22T20:46:41Z",
-   "library": "places3d",
-   "spec_path": "studio/place/lib-pl-desertcamp/spec.json",
-   "status": "ready",
-   "thumb": "studio/place/lib-pl-desertcamp/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T20:46:48Z"
-  },
-  {
-   "id": "lib-pl-oasis",
-   "kind": "place",
-   "name": "واحة نخيل",
-   "desc": "واحة فيها نخل وماي وعشب",
-   "tags": [
-    "واحة",
-    "نخيل",
-    "نخل",
-    "ماء",
-    "صحراء",
-    "خارجي"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "thumb.jpg",
-     "path": "studio/place/lib-pl-oasis/thumb.jpg",
-     "size": 30623,
-     "auto": true
-    },
-    {
-     "name": "preview_tall.jpg",
-     "path": "studio/place/lib-pl-oasis/preview_tall.jpg",
-     "size": 199273,
-     "auto": true
-    },
-    {
-     "name": "preview_wide.jpg",
-     "path": "studio/place/lib-pl-oasis/preview_wide.jpg",
-     "size": 158971,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/place/lib-pl-oasis/spec.json",
-     "size": 954,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T20:46:48Z",
-   "updated": "2026-12-22T20:46:48Z",
-   "library": "places3d",
-   "spec_path": "studio/place/lib-pl-oasis/spec.json",
-   "status": "ready",
-   "thumb": "studio/place/lib-pl-oasis/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T20:46:56Z"
-  },
-  {
-   "id": "lib-pl-souq",
-   "kind": "place",
-   "name": "سوق شعبي",
-   "desc": "سوق شعبي بمحلات طين ومظلات وفوانيس",
-   "tags": [
-    "سوق",
-    "شعبي",
-    "محلات",
-    "تراث",
-    "خارجي",
-    "شراء"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "thumb.jpg",
-     "path": "studio/place/lib-pl-souq/thumb.jpg",
-     "size": 40452,
-     "auto": true
-    },
-    {
-     "name": "preview_tall.jpg",
-     "path": "studio/place/lib-pl-souq/preview_tall.jpg",
-     "size": 221209,
-     "auto": true
-    },
-    {
-     "name": "preview_wide.jpg",
-     "path": "studio/place/lib-pl-souq/preview_wide.jpg",
-     "size": 192738,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/place/lib-pl-souq/spec.json",
-     "size": 1301,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T20:46:56Z",
-   "updated": "2026-12-22T20:46:56Z",
-   "library": "places3d",
-   "spec_path": "studio/place/lib-pl-souq/spec.json",
-   "status": "ready",
-   "thumb": "studio/place/lib-pl-souq/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T20:47:04Z"
-  },
-  {
-   "id": "lib-pl-mudvillage",
-   "kind": "place",
-   "name": "قرية طين",
-   "desc": "قرية بيوت طين نجدية ونخيل",
-   "tags": [
-    "قرية",
-    "طين",
-    "تراث",
-    "قديم",
-    "نجد",
-    "خارجي",
-    "زمان"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "thumb.jpg",
-     "path": "studio/place/lib-pl-mudvillage/thumb.jpg",
-     "size": 27054,
-     "auto": true
-    },
-    {
-     "name": "preview_tall.jpg",
-     "path": "studio/place/lib-pl-mudvillage/preview_tall.jpg",
-     "size": 174617,
-     "auto": true
-    },
-    {
-     "name": "preview_wide.jpg",
-     "path": "studio/place/lib-pl-mudvillage/preview_wide.jpg",
-     "size": 145758,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/place/lib-pl-mudvillage/spec.json",
-     "size": 1147,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T20:47:04Z",
-   "updated": "2026-12-22T20:47:04Z",
-   "library": "places3d",
-   "spec_path": "studio/place/lib-pl-mudvillage/spec.json",
-   "status": "ready",
-   "thumb": "studio/place/lib-pl-mudvillage/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T20:47:12Z"
-  },
-  {
-   "id": "lib-pl-corniche",
-   "kind": "place",
-   "name": "كورنيش البحر",
-   "desc": "كورنيش بحر فيه نخيل وأعمدة وأبراج بعيدة",
-   "tags": [
-    "بحر",
-    "كورنيش",
-    "شاطئ",
-    "مدينة",
-    "خارجي"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "thumb.jpg",
-     "path": "studio/place/lib-pl-corniche/thumb.jpg",
-     "size": 34630,
-     "auto": true
-    },
-    {
-     "name": "preview_tall.jpg",
-     "path": "studio/place/lib-pl-corniche/preview_tall.jpg",
-     "size": 196430,
-     "auto": true
-    },
-    {
-     "name": "preview_wide.jpg",
-     "path": "studio/place/lib-pl-corniche/preview_wide.jpg",
-     "size": 163810,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/place/lib-pl-corniche/spec.json",
-     "size": 1062,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T20:47:12Z",
-   "updated": "2026-12-22T20:47:12Z",
-   "library": "places3d",
-   "spec_path": "studio/place/lib-pl-corniche/spec.json",
-   "status": "ready",
-   "thumb": "studio/place/lib-pl-corniche/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T20:47:20Z"
-  },
-  {
-   "id": "lib-pl-beach",
-   "kind": "place",
-   "name": "شاطئ",
-   "desc": "شاطئ رملي بشمسية وقارب",
-   "tags": [
-    "شاطئ",
-    "بحر",
-    "رمل",
-    "صيف",
-    "خارجي"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "thumb.jpg",
-     "path": "studio/place/lib-pl-beach/thumb.jpg",
-     "size": 22283,
-     "auto": true
-    },
-    {
-     "name": "preview_tall.jpg",
-     "path": "studio/place/lib-pl-beach/preview_tall.jpg",
-     "size": 149392,
-     "auto": true
-    },
-    {
-     "name": "preview_wide.jpg",
-     "path": "studio/place/lib-pl-beach/preview_wide.jpg",
-     "size": 124058,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/place/lib-pl-beach/spec.json",
-     "size": 590,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T20:47:23Z",
-   "updated": "2026-12-22T20:47:23Z",
-   "library": "places3d",
-   "spec_path": "studio/place/lib-pl-beach/spec.json",
-   "status": "ready",
-   "thumb": "studio/place/lib-pl-beach/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T20:47:30Z"
-  },
-  {
-   "id": "lib-pl-citynight",
-   "kind": "place",
-   "name": "مدينة بالليل",
-   "desc": "شارع مدينة بالليل فيه أنوار المحلات والأعمدة",
-   "tags": [
-    "مدينة",
-    "شارع",
-    "ليل",
-    "سيارة",
-    "خارجي"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "thumb.jpg",
-     "path": "studio/place/lib-pl-citynight/thumb.jpg",
-     "size": 39882,
-     "auto": true
-    },
-    {
-     "name": "preview_tall.jpg",
-     "path": "studio/place/lib-pl-citynight/preview_tall.jpg",
-     "size": 221825,
-     "auto": true
-    },
-    {
-     "name": "preview_wide.jpg",
-     "path": "studio/place/lib-pl-citynight/preview_wide.jpg",
-     "size": 198211,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/place/lib-pl-citynight/spec.json",
-     "size": 1334,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T20:47:30Z",
-   "updated": "2026-12-22T20:47:30Z",
-   "library": "places3d",
-   "spec_path": "studio/place/lib-pl-citynight/spec.json",
-   "status": "ready",
-   "thumb": "studio/place/lib-pl-citynight/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T20:47:39Z"
-  },
-  {
-   "id": "lib-pl-street",
-   "kind": "place",
-   "name": "حارة",
-   "desc": "حارة نهار بمحلات ملونة وشجر",
-   "tags": [
-    "حارة",
-    "شارع",
-    "حي",
-    "محلات",
-    "خارجي",
-    "نهار"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "thumb.jpg",
-     "path": "studio/place/lib-pl-street/thumb.jpg",
-     "size": 35138,
-     "auto": true
-    },
-    {
-     "name": "preview_tall.jpg",
-     "path": "studio/place/lib-pl-street/preview_tall.jpg",
-     "size": 202594,
-     "auto": true
-    },
-    {
-     "name": "preview_wide.jpg",
-     "path": "studio/place/lib-pl-street/preview_wide.jpg",
-     "size": 165680,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/place/lib-pl-street/spec.json",
-     "size": 1250,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T20:47:39Z",
-   "updated": "2026-12-22T20:47:39Z",
-   "library": "places3d",
-   "spec_path": "studio/place/lib-pl-street/spec.json",
-   "status": "ready",
-   "thumb": "studio/place/lib-pl-street/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T20:47:47Z"
-  },
-  {
-   "id": "lib-pl-park",
-   "kind": "place",
-   "name": "حديقة",
-   "desc": "حديقة خضراء فيها شجر وكرسي وممر",
-   "tags": [
-    "حديقة",
-    "منتزه",
-    "شجر",
-    "عشب",
-    "خارجي"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "thumb.jpg",
-     "path": "studio/place/lib-pl-park/thumb.jpg",
-     "size": 29297,
-     "auto": true
-    },
-    {
-     "name": "preview_tall.jpg",
-     "path": "studio/place/lib-pl-park/preview_tall.jpg",
-     "size": 164415,
-     "auto": true
-    },
-    {
-     "name": "preview_wide.jpg",
-     "path": "studio/place/lib-pl-park/preview_wide.jpg",
-     "size": 144551,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/place/lib-pl-park/spec.json",
-     "size": 938,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T20:47:47Z",
-   "updated": "2026-12-22T20:47:47Z",
-   "library": "places3d",
-   "spec_path": "studio/place/lib-pl-park/spec.json",
-   "status": "ready",
-   "thumb": "studio/place/lib-pl-park/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T20:47:55Z"
-  },
-  {
    "id": "lib-pl-stadium",
    "kind": "place",
    "name": "ملعب",
@@ -9273,6 +8544,735 @@
    "thumb": "studio/place/lib-pl-office/thumb.jpg",
    "engine": "library",
    "built": "2026-12-22T20:46:03Z"
+  },
+  {
+   "id": "lib-pl-playroom",
+   "kind": "place",
+   "name": "غرفة البلاط الأزرق",
+   "desc": "غرفة كلها بلاط أزرق وشمس داخلة من الشباك",
+   "tags": [
+    "غرفة",
+    "بلاط",
+    "حمام",
+    "مسبح",
+    "داخلي",
+    "أزرق"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "thumb.jpg",
+     "path": "studio/place/lib-pl-playroom/thumb.jpg",
+     "size": 49090,
+     "auto": true
+    },
+    {
+     "name": "preview_tall.jpg",
+     "path": "studio/place/lib-pl-playroom/preview_tall.jpg",
+     "size": 322029,
+     "auto": true
+    },
+    {
+     "name": "preview_wide.jpg",
+     "path": "studio/place/lib-pl-playroom/preview_wide.jpg",
+     "size": 273057,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/place/lib-pl-playroom/spec.json",
+     "size": 760,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:46:03Z",
+   "updated": "2026-12-22T21:05:45Z",
+   "library": "places3d",
+   "spec_path": "studio/place/lib-pl-playroom/spec.json",
+   "status": "ready",
+   "thumb": "studio/place/lib-pl-playroom/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:46:10Z"
+  },
+  {
+   "id": "lib-pl-neonroom",
+   "kind": "place",
+   "name": "غرفة النيون",
+   "desc": "غرفة بنفسجية بأضواء نيون، جو ليلي حماسي",
+   "tags": [
+    "نيون",
+    "ألعاب",
+    "قيمنق",
+    "غرفة",
+    "داخلي",
+    "ليل",
+    "حماس"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "thumb.jpg",
+     "path": "studio/place/lib-pl-neonroom/thumb.jpg",
+     "size": 35082,
+     "auto": true
+    },
+    {
+     "name": "preview_tall.jpg",
+     "path": "studio/place/lib-pl-neonroom/preview_tall.jpg",
+     "size": 219308,
+     "auto": true
+    },
+    {
+     "name": "preview_wide.jpg",
+     "path": "studio/place/lib-pl-neonroom/preview_wide.jpg",
+     "size": 172338,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/place/lib-pl-neonroom/spec.json",
+     "size": 1449,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:46:10Z",
+   "updated": "2026-12-22T21:05:56Z",
+   "library": "places3d",
+   "spec_path": "studio/place/lib-pl-neonroom/spec.json",
+   "status": "ready",
+   "thumb": "studio/place/lib-pl-neonroom/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:46:18Z"
+  },
+  {
+   "id": "lib-pl-studio",
+   "kind": "place",
+   "name": "استوديو موستردي",
+   "desc": "خلفية استوديو صفراء ناعمة، تبرز الشخصيات",
+   "tags": [
+    "استوديو",
+    "خلفية",
+    "بسيط",
+    "أصفر"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "thumb.jpg",
+     "path": "studio/place/lib-pl-studio/thumb.jpg",
+     "size": 15966,
+     "auto": true
+    },
+    {
+     "name": "preview_tall.jpg",
+     "path": "studio/place/lib-pl-studio/preview_tall.jpg",
+     "size": 117759,
+     "auto": true
+    },
+    {
+     "name": "preview_wide.jpg",
+     "path": "studio/place/lib-pl-studio/preview_wide.jpg",
+     "size": 83965,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/place/lib-pl-studio/spec.json",
+     "size": 401,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:46:18Z",
+   "updated": "2026-12-22T21:06:05Z",
+   "library": "places3d",
+   "spec_path": "studio/place/lib-pl-studio/spec.json",
+   "status": "ready",
+   "thumb": "studio/place/lib-pl-studio/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:46:23Z"
+  },
+  {
+   "id": "lib-pl-mintstudio",
+   "kind": "place",
+   "name": "استوديو نعناعي",
+   "desc": "خلفية استوديو نعناعية هادية",
+   "tags": [
+    "استوديو",
+    "خلفية",
+    "بسيط",
+    "أخضر",
+    "هادئ"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "thumb.jpg",
+     "path": "studio/place/lib-pl-mintstudio/thumb.jpg",
+     "size": 19523,
+     "auto": true
+    },
+    {
+     "name": "preview_tall.jpg",
+     "path": "studio/place/lib-pl-mintstudio/preview_tall.jpg",
+     "size": 141670,
+     "auto": true
+    },
+    {
+     "name": "preview_wide.jpg",
+     "path": "studio/place/lib-pl-mintstudio/preview_wide.jpg",
+     "size": 103758,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/place/lib-pl-mintstudio/spec.json",
+     "size": 399,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:46:23Z",
+   "updated": "2026-12-22T21:06:14Z",
+   "library": "places3d",
+   "spec_path": "studio/place/lib-pl-mintstudio/spec.json",
+   "status": "ready",
+   "thumb": "studio/place/lib-pl-mintstudio/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:46:29Z"
+  },
+  {
+   "id": "lib-pl-pinkstudio",
+   "kind": "place",
+   "name": "استوديو وردي",
+   "desc": "خلفية وردية ناعمة للمشاهد اللطيفة والحب",
+   "tags": [
+    "استوديو",
+    "خلفية",
+    "وردي",
+    "حب",
+    "بسيط"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "thumb.jpg",
+     "path": "studio/place/lib-pl-pinkstudio/thumb.jpg",
+     "size": 15744,
+     "auto": true
+    },
+    {
+     "name": "preview_tall.jpg",
+     "path": "studio/place/lib-pl-pinkstudio/preview_tall.jpg",
+     "size": 116182,
+     "auto": true
+    },
+    {
+     "name": "preview_wide.jpg",
+     "path": "studio/place/lib-pl-pinkstudio/preview_wide.jpg",
+     "size": 82352,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/place/lib-pl-pinkstudio/spec.json",
+     "size": 395,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:46:29Z",
+   "updated": "2026-12-22T21:06:22Z",
+   "library": "places3d",
+   "spec_path": "studio/place/lib-pl-pinkstudio/spec.json",
+   "status": "ready",
+   "thumb": "studio/place/lib-pl-pinkstudio/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:46:34Z"
+  },
+  {
+   "id": "lib-pl-dunes",
+   "kind": "place",
+   "name": "صحراء كثبان",
+   "desc": "كثبان رملية ذهبية وقت الغروب",
+   "tags": [
+    "صحراء",
+    "رمل",
+    "كثبان",
+    "خارجي",
+    "بر"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "thumb.jpg",
+     "path": "studio/place/lib-pl-dunes/thumb.jpg",
+     "size": 16009,
+     "auto": true
+    },
+    {
+     "name": "preview_tall.jpg",
+     "path": "studio/place/lib-pl-dunes/preview_tall.jpg",
+     "size": 117227,
+     "auto": true
+    },
+    {
+     "name": "preview_wide.jpg",
+     "path": "studio/place/lib-pl-dunes/preview_wide.jpg",
+     "size": 89622,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/place/lib-pl-dunes/spec.json",
+     "size": 770,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:46:34Z",
+   "updated": "2026-12-22T21:06:32Z",
+   "library": "places3d",
+   "spec_path": "studio/place/lib-pl-dunes/spec.json",
+   "status": "ready",
+   "thumb": "studio/place/lib-pl-dunes/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:46:41Z"
+  },
+  {
+   "id": "lib-pl-desertcamp",
+   "kind": "place",
+   "name": "مخيم بالليل",
+   "desc": "بيت شعر ونار حطب تحت النجوم",
+   "tags": [
+    "مخيم",
+    "كشتة",
+    "بر",
+    "ليل",
+    "صحراء",
+    "نار",
+    "خارجي"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "thumb.jpg",
+     "path": "studio/place/lib-pl-desertcamp/thumb.jpg",
+     "size": 30243,
+     "auto": true
+    },
+    {
+     "name": "preview_tall.jpg",
+     "path": "studio/place/lib-pl-desertcamp/preview_tall.jpg",
+     "size": 197647,
+     "auto": true
+    },
+    {
+     "name": "preview_wide.jpg",
+     "path": "studio/place/lib-pl-desertcamp/preview_wide.jpg",
+     "size": 140105,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/place/lib-pl-desertcamp/spec.json",
+     "size": 833,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:46:41Z",
+   "updated": "2026-12-22T21:06:43Z",
+   "library": "places3d",
+   "spec_path": "studio/place/lib-pl-desertcamp/spec.json",
+   "status": "ready",
+   "thumb": "studio/place/lib-pl-desertcamp/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:46:48Z"
+  },
+  {
+   "id": "lib-pl-oasis",
+   "kind": "place",
+   "name": "واحة نخيل",
+   "desc": "واحة فيها نخل وماي وعشب",
+   "tags": [
+    "واحة",
+    "نخيل",
+    "نخل",
+    "ماء",
+    "صحراء",
+    "خارجي"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "thumb.jpg",
+     "path": "studio/place/lib-pl-oasis/thumb.jpg",
+     "size": 30623,
+     "auto": true
+    },
+    {
+     "name": "preview_tall.jpg",
+     "path": "studio/place/lib-pl-oasis/preview_tall.jpg",
+     "size": 199273,
+     "auto": true
+    },
+    {
+     "name": "preview_wide.jpg",
+     "path": "studio/place/lib-pl-oasis/preview_wide.jpg",
+     "size": 158971,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/place/lib-pl-oasis/spec.json",
+     "size": 954,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:46:48Z",
+   "updated": "2026-12-22T21:06:54Z",
+   "library": "places3d",
+   "spec_path": "studio/place/lib-pl-oasis/spec.json",
+   "status": "ready",
+   "thumb": "studio/place/lib-pl-oasis/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:46:56Z"
+  },
+  {
+   "id": "lib-pl-souq",
+   "kind": "place",
+   "name": "سوق شعبي",
+   "desc": "سوق شعبي بمحلات طين ومظلات وفوانيس",
+   "tags": [
+    "سوق",
+    "شعبي",
+    "محلات",
+    "تراث",
+    "خارجي",
+    "شراء"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "thumb.jpg",
+     "path": "studio/place/lib-pl-souq/thumb.jpg",
+     "size": 40452,
+     "auto": true
+    },
+    {
+     "name": "preview_tall.jpg",
+     "path": "studio/place/lib-pl-souq/preview_tall.jpg",
+     "size": 221209,
+     "auto": true
+    },
+    {
+     "name": "preview_wide.jpg",
+     "path": "studio/place/lib-pl-souq/preview_wide.jpg",
+     "size": 192738,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/place/lib-pl-souq/spec.json",
+     "size": 1301,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:46:56Z",
+   "updated": "2026-12-22T21:07:06Z",
+   "library": "places3d",
+   "spec_path": "studio/place/lib-pl-souq/spec.json",
+   "status": "ready",
+   "thumb": "studio/place/lib-pl-souq/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:47:04Z"
+  },
+  {
+   "id": "lib-pl-mudvillage",
+   "kind": "place",
+   "name": "قرية طين",
+   "desc": "قرية بيوت طين نجدية ونخيل",
+   "tags": [
+    "قرية",
+    "طين",
+    "تراث",
+    "قديم",
+    "نجد",
+    "خارجي",
+    "زمان"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "thumb.jpg",
+     "path": "studio/place/lib-pl-mudvillage/thumb.jpg",
+     "size": 27054,
+     "auto": true
+    },
+    {
+     "name": "preview_tall.jpg",
+     "path": "studio/place/lib-pl-mudvillage/preview_tall.jpg",
+     "size": 174617,
+     "auto": true
+    },
+    {
+     "name": "preview_wide.jpg",
+     "path": "studio/place/lib-pl-mudvillage/preview_wide.jpg",
+     "size": 145758,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/place/lib-pl-mudvillage/spec.json",
+     "size": 1147,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:47:04Z",
+   "updated": "2026-12-22T21:07:17Z",
+   "library": "places3d",
+   "spec_path": "studio/place/lib-pl-mudvillage/spec.json",
+   "status": "ready",
+   "thumb": "studio/place/lib-pl-mudvillage/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:47:12Z"
+  },
+  {
+   "id": "lib-pl-corniche",
+   "kind": "place",
+   "name": "كورنيش البحر",
+   "desc": "كورنيش بحر فيه نخيل وأعمدة وأبراج بعيدة",
+   "tags": [
+    "بحر",
+    "كورنيش",
+    "شاطئ",
+    "مدينة",
+    "خارجي"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "thumb.jpg",
+     "path": "studio/place/lib-pl-corniche/thumb.jpg",
+     "size": 34630,
+     "auto": true
+    },
+    {
+     "name": "preview_tall.jpg",
+     "path": "studio/place/lib-pl-corniche/preview_tall.jpg",
+     "size": 196430,
+     "auto": true
+    },
+    {
+     "name": "preview_wide.jpg",
+     "path": "studio/place/lib-pl-corniche/preview_wide.jpg",
+     "size": 163810,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/place/lib-pl-corniche/spec.json",
+     "size": 1062,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:47:12Z",
+   "updated": "2026-12-22T21:07:30Z",
+   "library": "places3d",
+   "spec_path": "studio/place/lib-pl-corniche/spec.json",
+   "status": "ready",
+   "thumb": "studio/place/lib-pl-corniche/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:47:20Z"
+  },
+  {
+   "id": "lib-pl-beach",
+   "kind": "place",
+   "name": "شاطئ",
+   "desc": "شاطئ رملي بشمسية وقارب",
+   "tags": [
+    "شاطئ",
+    "بحر",
+    "رمل",
+    "صيف",
+    "خارجي"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "thumb.jpg",
+     "path": "studio/place/lib-pl-beach/thumb.jpg",
+     "size": 22283,
+     "auto": true
+    },
+    {
+     "name": "preview_tall.jpg",
+     "path": "studio/place/lib-pl-beach/preview_tall.jpg",
+     "size": 149392,
+     "auto": true
+    },
+    {
+     "name": "preview_wide.jpg",
+     "path": "studio/place/lib-pl-beach/preview_wide.jpg",
+     "size": 124058,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/place/lib-pl-beach/spec.json",
+     "size": 590,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:47:23Z",
+   "updated": "2026-12-22T21:07:40Z",
+   "library": "places3d",
+   "spec_path": "studio/place/lib-pl-beach/spec.json",
+   "status": "ready",
+   "thumb": "studio/place/lib-pl-beach/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:47:30Z"
+  },
+  {
+   "id": "lib-pl-citynight",
+   "kind": "place",
+   "name": "مدينة بالليل",
+   "desc": "شارع مدينة بالليل فيه أنوار المحلات والأعمدة",
+   "tags": [
+    "مدينة",
+    "شارع",
+    "ليل",
+    "سيارة",
+    "خارجي"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "thumb.jpg",
+     "path": "studio/place/lib-pl-citynight/thumb.jpg",
+     "size": 39882,
+     "auto": true
+    },
+    {
+     "name": "preview_tall.jpg",
+     "path": "studio/place/lib-pl-citynight/preview_tall.jpg",
+     "size": 221825,
+     "auto": true
+    },
+    {
+     "name": "preview_wide.jpg",
+     "path": "studio/place/lib-pl-citynight/preview_wide.jpg",
+     "size": 198211,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/place/lib-pl-citynight/spec.json",
+     "size": 1334,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:47:30Z",
+   "updated": "2026-12-22T21:07:53Z",
+   "library": "places3d",
+   "spec_path": "studio/place/lib-pl-citynight/spec.json",
+   "status": "ready",
+   "thumb": "studio/place/lib-pl-citynight/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:47:39Z"
+  },
+  {
+   "id": "lib-pl-street",
+   "kind": "place",
+   "name": "حارة",
+   "desc": "حارة نهار بمحلات ملونة وشجر",
+   "tags": [
+    "حارة",
+    "شارع",
+    "حي",
+    "محلات",
+    "خارجي",
+    "نهار"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "thumb.jpg",
+     "path": "studio/place/lib-pl-street/thumb.jpg",
+     "size": 35138,
+     "auto": true
+    },
+    {
+     "name": "preview_tall.jpg",
+     "path": "studio/place/lib-pl-street/preview_tall.jpg",
+     "size": 202594,
+     "auto": true
+    },
+    {
+     "name": "preview_wide.jpg",
+     "path": "studio/place/lib-pl-street/preview_wide.jpg",
+     "size": 165680,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/place/lib-pl-street/spec.json",
+     "size": 1250,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:47:39Z",
+   "updated": "2026-12-22T21:08:06Z",
+   "library": "places3d",
+   "spec_path": "studio/place/lib-pl-street/spec.json",
+   "status": "ready",
+   "thumb": "studio/place/lib-pl-street/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:47:47Z"
+  },
+  {
+   "id": "lib-pl-park",
+   "kind": "place",
+   "name": "حديقة",
+   "desc": "حديقة خضراء فيها شجر وكرسي وممر",
+   "tags": [
+    "حديقة",
+    "منتزه",
+    "شجر",
+    "عشب",
+    "خارجي"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "thumb.jpg",
+     "path": "studio/place/lib-pl-park/thumb.jpg",
+     "size": 29297,
+     "auto": true
+    },
+    {
+     "name": "preview_tall.jpg",
+     "path": "studio/place/lib-pl-park/preview_tall.jpg",
+     "size": 164415,
+     "auto": true
+    },
+    {
+     "name": "preview_wide.jpg",
+     "path": "studio/place/lib-pl-park/preview_wide.jpg",
+     "size": 144551,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/place/lib-pl-park/spec.json",
+     "size": 938,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T20:47:47Z",
+   "updated": "2026-12-22T21:08:18Z",
+   "library": "places3d",
+   "spec_path": "studio/place/lib-pl-park/spec.json",
+   "status": "ready",
+   "thumb": "studio/place/lib-pl-park/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T20:47:55Z"
   }
  ],
  "names": {
