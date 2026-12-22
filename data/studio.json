@@ -6421,13 +6421,26 @@
     "بيت"
    ],
    "colors": [],
-   "files": [],
+   "files": [
+    {
+     "name": "ref.jpg",
+     "path": "studio/place/lib-pl-kitchen/ref.jpg",
+     "size": 366875
+    }
+   ],
    "created": "2026-12-22T16:20:50Z",
    "updated": "2026-12-22T16:24:26Z",
    "library": "starter",
    "status": "building",
    "source_wanted": "web",
-   "error": ""
+   "error": "",
+   "source": {
+    "title": "Exceed home group parallax kitchen.jpg",
+    "creator": "Kestutis Seskevicius",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Exceed_home_group_parallax_kitchen.jpg",
+    "from": "Wikimedia Commons"
+   }
   }
  ],
  "names": {
