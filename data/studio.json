@@ -6420,18 +6420,79 @@
    "tags": [
     "بيت"
    ],
-   "colors": [],
+   "colors": [
+    {
+     "c": "#d8d2c4",
+     "n": "أرضية الخشب الفاتح"
+    },
+    {
+     "c": "#6d6d72",
+     "n": "خزائن المطبخ السفلية"
+    },
+    {
+     "c": "#f3f3f1",
+     "n": "الخزائن العلوية والجدران"
+    },
+    {
+     "c": "#b5a998",
+     "n": "العوارض الخشبية"
+    },
+    {
+     "c": "#8c8c90",
+     "n": "كرسي الاسترخاء"
+    },
+    {
+     "c": "#b8b8bb",
+     "n": "آلة القهوة والمعدن"
+    }
+   ],
    "files": [
     {
      "name": "ref.jpg",
      "path": "studio/place/lib-pl-kitchen/ref.jpg",
      "size": 366875
+    },
+    {
+     "name": "model.glb",
+     "path": "studio/place/lib-pl-kitchen/model.glb",
+     "size": 3960188,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/place/lib-pl-kitchen/thumb.jpg",
+     "size": 47813,
+     "auto": true
+    },
+    {
+     "name": "preview_tall.jpg",
+     "path": "studio/place/lib-pl-kitchen/preview_tall.jpg",
+     "size": 172728,
+     "auto": true
+    },
+    {
+     "name": "preview_wide.jpg",
+     "path": "studio/place/lib-pl-kitchen/preview_wide.jpg",
+     "size": 199598,
+     "auto": true
+    },
+    {
+     "name": "backdrop.jpg",
+     "path": "studio/place/lib-pl-kitchen/backdrop.jpg",
+     "size": 475077,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/place/lib-pl-kitchen/spec.json",
+     "size": 7838,
+     "auto": true
     }
    ],
    "created": "2026-12-22T16:20:50Z",
-   "updated": "2026-12-22T16:24:37Z",
+   "updated": "2026-12-22T16:25:10Z",
    "library": "starter",
-   "status": "building",
+   "status": "ready",
    "source_wanted": "web",
    "error": "",
    "source": {
@@ -6440,7 +6501,13 @@
     "license": "CC BY-SA 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Exceed_home_group_parallax_kitchen.jpg",
     "from": "Wikimedia Commons"
-   }
+   },
+   "spec_path": "studio/place/lib-pl-kitchen/spec.json",
+   "thumb": "studio/place/lib-pl-kitchen/thumb.jpg",
+   "built": "2026-12-22T16:25:10Z",
+   "engine": "studio3d",
+   "mode": "quick",
+   "pro_notes": []
   }
  ],
  "names": {
