@@ -162,11 +162,12 @@
    "tags": [],
    "colors": [],
    "files": [],
-   "status": "queued",
+   "status": "building",
    "source_wanted": "web",
    "pro": false,
-   "updated": "2026-12-22T15:18:20.857Z",
-   "created": "2026-12-22T15:18:20.857Z"
+   "updated": "2026-12-22T15:19:49Z",
+   "created": "2026-12-22T15:18:20.857Z",
+   "error": ""
   }
  ]
 }
