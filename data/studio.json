@@ -394,935 +394,6 @@
    "pro_notes": []
   },
   {
-   "id": "lib-lulwa",
-   "kind": "char",
-   "name": "لولوة",
-   "desc": "بنت مدللة بفستان وردي وتاج",
-   "tags": [
-    "بنت",
-    "مدللة",
-    "وردي"
-   ],
-   "bio": {
-    "age": "٩ سنين",
-    "type": "مدللة",
-    "personality": "متعودة إن كل شي يجيها، ذكية، وتتعلم بالطريقة الصعبة",
-    "story": "لولوة بنت التاجر، عندها كل شي إلا الصبر. تعتبر الحارة مملكتها، وكل يوم يصير لها موقف يعلّمها شي جديد.",
-    "catchphrase": "أبيه الحين!",
-    "likes": "الوردي، التيجان",
-    "fears": "كلمة «لا»",
-    "hooks": [
-     "تضيع في السوق بدون أحد يخدمها",
-     "تحاول تشتغل يوم كامل عشان تشتري هدية"
-    ]
-   },
-   "voice": {
-    "gender": "f",
-    "age": "child",
-    "tone": "bratty sweet high",
-    "pitch": 5,
-    "speed": 1.05,
-    "line": "أنا لولوة. أبيه الحين!",
-    "voice_id": "cgSgspJ2msm6clMCkdW9",
-    "voice_name": "Jessica - Playful, Bright, Warm"
-   },
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/char/lib-lulwa/model.glb",
-     "size": 1152984,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/char/lib-lulwa/sheet.jpg",
-     "size": 223933,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/char/lib-lulwa/thumb.jpg",
-     "size": 39427,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/char/lib-lulwa/spec.json",
-     "size": 1051,
-     "auto": true
-    },
-    {
-     "name": "voice.mp3",
-     "path": "studio/char/lib-lulwa/voice.mp3",
-     "size": 32643,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:14:20Z",
-   "updated": "2026-12-22T20:51:52Z",
-   "library": "starter",
-   "spec_path": "studio/char/lib-lulwa/spec.json",
-   "status": "ready",
-   "thumb": "studio/char/lib-lulwa/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:14:25Z"
-  },
-  {
-   "id": "lib-mishal",
-   "kind": "char",
-   "name": "مشعل",
-   "desc": "شاب كشخة بجاكيت أسود ونظارة شمسية وسلسال",
-   "tags": [
-    "شاب",
-    "كشخة",
-    "واقعي"
-   ],
-   "bio": {
-    "age": "٢٤ سنة",
-    "type": "كشخة",
-    "personality": "واثق، يحب الفخامة، طيب بس يحب الاستعراض",
-    "story": "مشعل ما يطلع من البيت إلا وهو «كشخة». سيارته أغلى من راتبه، وقلبه أطيب من كلامه.",
-    "catchphrase": "الفخامة أسلوب حياة",
-    "likes": "السيارات، العطور",
-    "fears": "إن أحد يشوفه بالبيجامة",
-    "hooks": [
-     "تتعطل سيارته في البر",
-     "يحاول يبهر عرس ويصير العكس"
-    ]
-   },
-   "voice": {
-    "gender": "m",
-    "age": "young",
-    "tone": "confident smooth cool",
-    "pitch": 0,
-    "speed": 1,
-    "line": "أنا مشعل. الفخامة أسلوب حياة",
-    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
-    "voice_name": "Liam - Energetic, Social Media Creator"
-   },
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/char/lib-mishal/model.glb",
-     "size": 3808720,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/char/lib-mishal/sheet.jpg",
-     "size": 168640,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/char/lib-mishal/thumb.jpg",
-     "size": 30611,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/char/lib-mishal/spec.json",
-     "size": 1048,
-     "auto": true
-    },
-    {
-     "name": "voice.mp3",
-     "path": "studio/char/lib-mishal/voice.mp3",
-     "size": 59811,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:14:25Z",
-   "updated": "2026-12-22T20:51:55Z",
-   "library": "starter",
-   "spec_path": "studio/char/lib-mishal/spec.json",
-   "status": "ready",
-   "thumb": "studio/char/lib-mishal/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:14:29Z"
-  },
-  {
-   "id": "lib-ghaima",
-   "kind": "char",
-   "name": "غيمة",
-   "desc": "بنت بهودي أسود وشعر طويل وعيون ناعسة",
-   "tags": [
-    "بنت",
-    "سوداوية",
-    "أسود"
-   ],
-   "bio": {
-    "age": "١٧ سنة",
-    "type": "سوداوية",
-    "personality": "صامتة، تشوف الدنيا رمادية، ساخرة بذكاء",
-    "story": "غيمة تكتب قصايد حزينة في دفتر أسود ما تخلي أحد يشوفه. الكل يحسبها باردة، لكنها أكثر وحدة تحس باللي حولها.",
-    "catchphrase": "ولا شي يفرق",
-    "likes": "المطر، الكتب القديمة",
-    "fears": "إن أحد يقرأ دفترها",
-    "hooks": [
-     "يقرأ أحد دفترها ويتغير كل شي",
-     "تكتشف إن عندها صديقة تشبهها"
-    ]
-   },
-   "voice": {
-    "gender": "f",
-    "age": "young",
-    "tone": "quiet flat dark calm",
-    "pitch": 0,
-    "speed": 0.9,
-    "line": "أنا غيمة. ولا شي يفرق",
-    "voice_id": "cgSgspJ2msm6clMCkdW9",
-    "voice_name": "Jessica - Playful, Bright, Warm"
-   },
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/char/lib-ghaima/model.glb",
-     "size": 1177820,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/char/lib-ghaima/sheet.jpg",
-     "size": 171780,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/char/lib-ghaima/thumb.jpg",
-     "size": 28089,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/char/lib-ghaima/spec.json",
-     "size": 1367,
-     "auto": true
-    },
-    {
-     "name": "voice.mp3",
-     "path": "studio/char/lib-ghaima/voice.mp3",
-     "size": 41421,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:14:29Z",
-   "updated": "2026-12-22T20:52:02Z",
-   "library": "starter",
-   "spec_path": "studio/char/lib-ghaima/spec.json",
-   "status": "ready",
-   "thumb": "studio/char/lib-ghaima/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:14:34Z"
-  },
-  {
-   "id": "lib-saeed",
-   "kind": "char",
-   "name": "الجار سعيد",
-   "desc": "جار هادي بقميص مرتب ونظارة وابتسامة مخيفة",
-   "tags": [
-    "رجل",
-    "سيكوباتي",
-    "غامض"
-   ],
-   "bio": {
-    "age": "٤٠ سنة",
-    "type": "سيكوباتي",
-    "personality": "مبتسم دايمًا، هادي أكثر من اللازم، يعرف عن الكل أكثر مما يقول",
-    "story": "الجار سعيد يسقي زرعه كل يوم الساعة ٣ الفجر. عنده مفاتيح لكل باب في الحارة «للاحتياط»، وابتسامته ما تتغير أبد.",
-    "catchphrase": "لا تشيل هم… أنا دايم هنا",
-    "likes": "النظام، المفاتيح",
-    "fears": "ولا شي، وهذا المخيف",
-    "hooks": [
-     "تختفي مفاتيح الحارة كلها بليلة وحدة",
-     "فهد ونوّاف يقررون يراقبونه"
-    ]
-   },
-   "voice": {
-    "gender": "m",
-    "age": "middle",
-    "tone": "calm soft creepy whisper",
-    "pitch": -1,
-    "speed": 0.88,
-    "line": "أنا الجار سعيد. لا تشيل هم… أنا دايم هنا",
-    "voice_id": "nPczCjzI2devNBz1zQrb",
-    "voice_name": "Brian - Deep, Resonant and Comforting"
-   },
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/char/lib-saeed/model.glb",
-     "size": 1165180,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/char/lib-saeed/sheet.jpg",
-     "size": 185010,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/char/lib-saeed/thumb.jpg",
-     "size": 29659,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/char/lib-saeed/spec.json",
-     "size": 1049,
-     "auto": true
-    },
-    {
-     "name": "voice.mp3",
-     "path": "studio/char/lib-saeed/voice.mp3",
-     "size": 76111,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:14:34Z",
-   "updated": "2026-12-22T20:52:08Z",
-   "library": "starter",
-   "spec_path": "studio/char/lib-saeed/spec.json",
-   "status": "ready",
-   "thumb": "studio/char/lib-saeed/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:14:38Z"
-  },
-  {
-   "id": "lib-raed",
-   "kind": "char",
-   "name": "الأستاذ رائد",
-   "desc": "معلم بقميص ونظارة وشنب وكتاب",
-   "tags": [
-    "معلم",
-    "واقعي"
-   ],
-   "bio": {
-    "age": "٤٥ سنة",
-    "type": "واقعي",
-    "personality": "صارم بالمدرسة، طيب بره، يحب النكت السخيفة",
-    "story": "الأستاذ رائد يدرّس عربي من ٢٠ سنة، ويحفظ أعذار الطلاب كلها. نكته ما أحد يضحك عليها إلا هو.",
-    "catchphrase": "افتح الكتاب صفحة…",
-    "likes": "الشعر، النظام",
-    "fears": "إن الطلاب يكشفون إنه يحبهم",
-    "hooks": [
-     "يكتشف إن طالب كتب قصيدة عنه",
-     "يتبادل الأدوار مع الطلاب يوم كامل"
-    ]
-   },
-   "voice": {
-    "gender": "m",
-    "age": "middle",
-    "tone": "clear authoritative teacher",
-    "pitch": 0,
-    "speed": 0.97,
-    "line": "أنا الأستاذ رائد. افتح الكتاب صفحة…",
-    "voice_id": "nPczCjzI2devNBz1zQrb",
-    "voice_name": "Brian - Deep, Resonant and Comforting"
-   },
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/char/lib-raed/model.glb",
-     "size": 3595392,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/char/lib-raed/sheet.jpg",
-     "size": 196020,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/char/lib-raed/thumb.jpg",
-     "size": 33145,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/char/lib-raed/spec.json",
-     "size": 1424,
-     "auto": true
-    },
-    {
-     "name": "voice.mp3",
-     "path": "studio/char/lib-raed/voice.mp3",
-     "size": 59393,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:14:38Z",
-   "updated": "2026-12-22T20:52:14Z",
-   "library": "starter",
-   "spec_path": "studio/char/lib-raed/spec.json",
-   "status": "ready",
-   "thumb": "studio/char/lib-raed/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:14:43Z"
-  },
-  {
-   "id": "lib-dr-noura",
-   "kind": "char",
-   "name": "الدكتورة نورة",
-   "desc": "دكتورة بمعطف أبيض وحجاب وسماعة",
-   "tags": [
-    "دكتورة",
-    "واقعي",
-    "حجاب"
-   ],
-   "bio": {
-    "age": "٣٢ سنة",
-    "type": "واقعي",
-    "personality": "هادية، ذكية، تضحك المرضى حتى وهم تعبانين",
-    "story": "الدكتورة نورة دكتورة الأطفال اللي الكل يبي يمرض عشان يزورها. عندها ملصق لكل طفل شجاع.",
-    "catchphrase": "ما فيك إلا العافية",
-    "likes": "الأطفال، القراءة",
-    "fears": "الإبر (سر ما أحد يعرفه)",
-    "hooks": [
-     "يجيها مريض يدعي المرض عشان يهرب من المدرسة",
-     "تعالج قطو الحارة"
-    ]
-   },
-   "voice": {
-    "gender": "f",
-    "age": "young",
-    "tone": "calm kind warm",
-    "pitch": 0,
-    "speed": 1,
-    "line": "أنا الدكتورة نورة. ما فيك إلا العافية",
-    "voice_id": "cgSgspJ2msm6clMCkdW9",
-    "voice_name": "Jessica - Playful, Bright, Warm"
-   },
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/char/lib-dr-noura/model.glb",
-     "size": 1212464,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/char/lib-dr-noura/sheet.jpg",
-     "size": 197087,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/char/lib-dr-noura/thumb.jpg",
-     "size": 33783,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/char/lib-dr-noura/spec.json",
-     "size": 1584,
-     "auto": true
-    },
-    {
-     "name": "voice.mp3",
-     "path": "studio/char/lib-dr-noura/voice.mp3",
-     "size": 54377,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:14:43Z",
-   "updated": "2026-12-22T20:52:21Z",
-   "library": "starter",
-   "spec_path": "studio/char/lib-dr-noura/spec.json",
-   "status": "ready",
-   "thumb": "studio/char/lib-dr-noura/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:14:47Z"
-  },
-  {
-   "id": "lib-majed",
-   "kind": "char",
-   "name": "الشرطي ماجد",
-   "desc": "شرطي بلبس كحلي وكاب ونظارة وشارة",
-   "tags": [
-    "شرطي",
-    "واقعي"
-   ],
-   "bio": {
-    "age": "٣٥ سنة",
-    "type": "واقعي",
-    "personality": "جدي بالدوام، يحب الأطفال، يخاف من القطاوي",
-    "story": "الشرطي ماجد يحمي الحارة من كل شي، إلا من زعفران القطو. يسوي نفسه شديد، والأطفال كاشفينه.",
-    "catchphrase": "كل شي تحت السيطرة",
-    "likes": "النظام، الشاي",
-    "fears": "القطاوي",
-    "hooks": [
-     "يحقق في اختفاء المفاتيح",
-     "يطارد قطو هارب في السوق"
-    ]
-   },
-   "voice": {
-    "gender": "m",
-    "age": "middle",
-    "tone": "deep strong authoritative",
-    "pitch": -2,
-    "speed": 0.95,
-    "line": "أنا الشرطي ماجد. كل شي تحت السيطرة",
-    "voice_id": "onwK4e9ZLuTAKqWW03F9",
-    "voice_name": "Daniel - Steady Broadcaster"
-   },
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/char/lib-majed/model.glb",
-     "size": 3827056,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/char/lib-majed/sheet.jpg",
-     "size": 161349,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/char/lib-majed/thumb.jpg",
-     "size": 28575,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/char/lib-majed/spec.json",
-     "size": 1254,
-     "auto": true
-    },
-    {
-     "name": "voice.mp3",
-     "path": "studio/char/lib-majed/voice.mp3",
-     "size": 65244,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:14:53Z",
-   "updated": "2026-12-22T20:52:25Z",
-   "library": "starter",
-   "spec_path": "studio/char/lib-majed/spec.json",
-   "status": "ready",
-   "thumb": "studio/char/lib-majed/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:14:58Z"
-  },
-  {
-   "id": "lib-abu-mohammed",
-   "kind": "char",
-   "name": "عم صالح",
-   "desc": "صاحب بقالة بثوب وشماغ أحمر وكرش",
-   "tags": [
-    "بقال",
-    "واقعي",
-    "شماغ"
-   ],
-   "bio": {
-    "age": "٥٥ سنة",
-    "type": "واقعي",
-    "personality": "كريم، يحب المساومة، يعرف أسعار كل شي",
-    "story": "عم صالح صاحب البقالة من ٣٠ سنة. يعطي الأطفال حلاوة ببلاش ويساوم الكبار على ريال.",
-    "catchphrase": "لك سعر خاص!",
-    "likes": "البيع، الأطفال",
-    "fears": "السوبرماركت الجديد",
-    "hooks": [
-     "ينفتح سوبرماركت جنب بقالته",
-     "يضيع دفتر الديون"
-    ]
-   },
-   "voice": {
-    "gender": "m",
-    "age": "middle",
-    "tone": "loud cheerful friendly",
-    "pitch": -1,
-    "speed": 1,
-    "line": "أنا عم صالح. لك سعر خاص!",
-    "voice_id": "nPczCjzI2devNBz1zQrb",
-    "voice_name": "Brian - Deep, Resonant and Comforting"
-   },
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/char/lib-abu-mohammed/model.glb",
-     "size": 706188,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/char/lib-abu-mohammed/sheet.jpg",
-     "size": 224770,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/char/lib-abu-mohammed/thumb.jpg",
-     "size": 33444,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/char/lib-abu-mohammed/spec.json",
-     "size": 1052,
-     "auto": true
-    },
-    {
-     "name": "voice.mp3",
-     "path": "studio/char/lib-abu-mohammed/voice.mp3",
-     "size": 41838,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:14:58Z",
-   "updated": "2026-12-22T20:52:30Z",
-   "library": "starter",
-   "spec_path": "studio/char/lib-abu-mohammed/spec.json",
-   "status": "ready",
-   "thumb": "studio/char/lib-abu-mohammed/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:15:02Z"
-  },
-  {
-   "id": "lib-gamer-ziyad",
-   "kind": "char",
-   "name": "زياد قيمر",
-   "desc": "مراهق بهودي بنفسجي وسماعات كبيرة",
-   "tags": [
-    "ولد",
-    "قيمر",
-    "بنفسجي"
-   ],
-   "bio": {
-    "age": "١٥ سنة",
-    "type": "مرح",
-    "personality": "سهران دايم، ذكي جدًا بالتقنية، كسول بكل شي ثاني",
-    "story": "زياد ما ينام قبل الفجر، يلعب ويبث. يصلّح جوالات الحارة كلها، بس غرفته محد يقدر يدخلها.",
-    "catchphrase": "لحظة… آخر قيم",
-    "likes": "الألعاب، الشبس",
-    "fears": "انقطاع النت",
-    "hooks": [
-     "ينقطع النت عن الحارة أسبوع",
-     "يتحدى أبو سالم في لعبة"
-    ]
-   },
-   "voice": {
-    "gender": "m",
-    "age": "young",
-    "tone": "lazy casual sleepy",
-    "pitch": 1,
-    "speed": 0.95,
-    "line": "أنا زياد قيمر. لحظة… آخر قيم",
-    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
-    "voice_name": "Liam - Energetic, Social Media Creator"
-   },
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/char/lib-gamer-ziyad/model.glb",
-     "size": 3933600,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/char/lib-gamer-ziyad/sheet.jpg",
-     "size": 207881,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/char/lib-gamer-ziyad/thumb.jpg",
-     "size": 33283,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/char/lib-gamer-ziyad/spec.json",
-     "size": 1714,
-     "auto": true
-    },
-    {
-     "name": "voice.mp3",
-     "path": "studio/char/lib-gamer-ziyad/voice.mp3",
-     "size": 71514,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:15:02Z",
-   "updated": "2026-12-22T20:52:35Z",
-   "library": "starter",
-   "spec_path": "studio/char/lib-gamer-ziyad/spec.json",
-   "status": "ready",
-   "thumb": "studio/char/lib-gamer-ziyad/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:15:07Z"
-  },
-  {
-   "id": "lib-dana",
-   "kind": "char",
-   "name": "دانة",
-   "desc": "بنت ذكية بنظارة وشنطة وشعر كعكة",
-   "tags": [
-    "بنت",
-    "ذكية",
-    "علوم"
-   ],
-   "bio": {
-    "age": "١٠ سنين",
-    "type": "ذكية",
-    "personality": "فضولية، تسأل «ليش» مليون مرة، تحب العلوم",
-    "story": "دانة عالمة الحارة الصغيرة. سوت بركان في المطبخ مرتين، وتجهّز صاروخ من علب العصير.",
-    "catchphrase": "طيب ليش؟",
-    "likes": "التجارب، النجوم",
-    "fears": "الأسئلة اللي ما لها جواب",
-    "hooks": [
-     "تبني صاروخ للمعرض العلمي",
-     "تكتشف ليش الجار سعيد يصحى الفجر"
-    ]
-   },
-   "voice": {
-    "gender": "f",
-    "age": "child",
-    "tone": "curious bright energetic",
-    "pitch": 5,
-    "speed": 1.05,
-    "line": "أنا دانة. طيب ليش؟",
-    "voice_id": "cgSgspJ2msm6clMCkdW9",
-    "voice_name": "Jessica - Playful, Bright, Warm"
-   },
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/char/lib-dana/model.glb",
-     "size": 1188112,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/char/lib-dana/sheet.jpg",
-     "size": 210662,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/char/lib-dana/thumb.jpg",
-     "size": 36728,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/char/lib-dana/spec.json",
-     "size": 1046,
-     "auto": true
-    },
-    {
-     "name": "voice.mp3",
-     "path": "studio/char/lib-dana/voice.mp3",
-     "size": 30136,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:15:07Z",
-   "updated": "2026-12-22T20:52:39Z",
-   "library": "starter",
-   "spec_path": "studio/char/lib-dana/spec.json",
-   "status": "ready",
-   "thumb": "studio/char/lib-dana/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:15:12Z"
-  },
-  {
-   "id": "lib-tariq",
-   "kind": "char",
-   "name": "طارق النكدي",
-   "desc": "رجل متشائم بلبس رمادي ووجه حزين",
-   "tags": [
-    "رجل",
-    "سوداوي",
-    "كوميدي"
-   ],
-   "bio": {
-    "age": "٣٠ سنة",
-    "type": "سوداوي",
-    "personality": "متشائم بشكل مضحك، يتوقع الأسوأ دايم، وغالبًا يصير العكس",
-    "story": "طارق يطلع من البيت بمظلة حتى في الصيف. يتوقع إن كل خطة بتفشل، ويوم تنجح يزعل لأنه كان غلطان.",
-    "catchphrase": "قلت لكم بتخرب",
-    "likes": "الغيم، الأخبار السيئة",
-    "fears": "الفرح المفاجئ",
-    "hooks": [
-     "يفوز بجايزة وما يدري كيف يتصرف",
-     "يحاول يكون متفائل يوم كامل"
-    ]
-   },
-   "voice": {
-    "gender": "m",
-    "age": "young",
-    "tone": "gloomy flat tired",
-    "pitch": -1,
-    "speed": 0.9,
-    "line": "أنا طارق النكدي. قلت لكم بتخرب",
-    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
-    "voice_name": "Liam - Energetic, Social Media Creator"
-   },
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/char/lib-tariq/model.glb",
-     "size": 3522760,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/char/lib-tariq/sheet.jpg",
-     "size": 176835,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/char/lib-tariq/thumb.jpg",
-     "size": 30330,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/char/lib-tariq/spec.json",
-     "size": 1048,
-     "auto": true
-    },
-    {
-     "name": "voice.mp3",
-     "path": "studio/char/lib-tariq/voice.mp3",
-     "size": 68588,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:15:12Z",
-   "updated": "2026-12-22T20:52:43Z",
-   "library": "starter",
-   "spec_path": "studio/char/lib-tariq/spec.json",
-   "status": "ready",
-   "thumb": "studio/char/lib-tariq/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:15:17Z"
-  },
-  {
-   "id": "sv3mn35hc",
-   "kind": "char",
-   "name": "البطريق",
-   "desc": "بطريق صغير ممتلئ بوجه أبيض وريش أسود، يرتدي جاكيتًا كبيرًا أزرق رماديًا بقلنسوة فوق قميص برتقالي، وقدماه برتقاليتان. يبدو لطيفا جدا لكن لسانه سيء ومزاجه دائما غاضب .. وكلماته بذيئة",
-   "tags": [
-    "بطريق",
-    "لطيف",
-    "جاكيت بقلنسوة",
-    "طفولي",
-    "شتوي"
-   ],
-   "colors": [
-    {
-     "c": "#25272b",
-     "n": "الريش الأسود على الرأس والظهر"
-    },
-    {
-     "c": "#fdf1d6",
-     "n": "الوجه والبطن الكريمي"
-    },
-    {
-     "c": "#e8883a",
-     "n": "المنقار والقدمان البرتقاليتان"
-    },
-    {
-     "c": "#5b7a8c",
-     "n": "الجاكيت الأزرق الرمادي"
-    },
-    {
-     "c": "#d9763f",
-     "n": "القميص البرتقالي تحت الجاكيت"
-    },
-    {
-     "c": "#b0b0a0",
-     "n": "التفاصيل الرمادية والأزرار"
-    },
-    {
-     "c": "#e0b55a",
-     "n": "الخيوط الصفراء وشراشيب القلنسوة"
-    }
-   ],
-   "files": [
-    {
-     "name": "in1.jpg",
-     "path": "studio/char/sv3mn35hc/in1.jpg",
-     "size": 142389
-    },
-    {
-     "name": "model.glb",
-     "path": "studio/char/sv3mn35hc/model.glb",
-     "size": 958364,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/char/sv3mn35hc/sheet.jpg",
-     "size": 214844,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/char/sv3mn35hc/thumb.jpg",
-     "size": 43088,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/char/sv3mn35hc/spec.json",
-     "size": 5872,
-     "auto": true
-    },
-    {
-     "name": "voice.mp3",
-     "path": "studio/char/sv3mn35hc/voice.mp3",
-     "size": 19269,
-     "auto": true
-    }
-   ],
-   "status": "ready",
-   "auto_name": true,
-   "pro": true,
-   "updated": "2026-12-22T20:52:46Z",
-   "created": "2026-12-22T15:31:58.620Z",
-   "error": "",
-   "spec_path": "studio/char/sv3mn35hc/spec.json",
-   "thumb": "studio/char/sv3mn35hc/thumb.jpg",
-   "built": "2026-12-22T15:39:07Z",
-   "engine": "studio3d",
-   "mode": "pro",
-   "pro_notes": [
-    "حوّلتُه إلى بطريق: وجه كريمي ومنقار برتقالي، قلنسوة زرقاء حول الوجه، جاكيت طويل مدوّر، قميص برتقالي بالأمام مع جيوب وخيوط وأزرار، وقدمان برت",
-    "كبّرت المنقار والوجه الأبيض، ووسّعت فتحة القلنسوة، وألصقت القميص والخيوط والأزرار والجيوب بسطح الجاكيت بدل أن تطفو أمامه",
-    "وصلت القلنسوة بالجسم من الخلف، وأضفت ياقة برتقالية وبطانة كريمية للقلنسوة وشارة صغيرة على الصدر، وأبقيت بقية التفاصيل."
-   ],
-   "voice": {
-    "gender": "m",
-    "age": "child",
-    "tone": "",
-    "pitch": 4,
-    "speed": 1,
-    "line": "أنا البطريق.",
-    "voice_id": "IKne3meq5aSn9XLyUdCD",
-    "voice_name": "Charlie - Deep, Confident, Energetic"
-   }
-  },
-  {
    "id": "sum6rd8e5",
    "kind": "prop",
    "name": "صقر",
@@ -9273,6 +8344,935 @@
    "thumb": "studio/char/lib-abu-salem/thumb.jpg",
    "engine": "library",
    "built": "2026-12-22T16:14:20Z"
+  },
+  {
+   "id": "lib-lulwa",
+   "kind": "char",
+   "name": "لولوة",
+   "desc": "بنت مدللة بفستان وردي وتاج",
+   "tags": [
+    "بنت",
+    "مدللة",
+    "وردي"
+   ],
+   "bio": {
+    "age": "٩ سنين",
+    "type": "مدللة",
+    "personality": "متعودة إن كل شي يجيها، ذكية، وتتعلم بالطريقة الصعبة",
+    "story": "لولوة بنت التاجر، عندها كل شي إلا الصبر. تعتبر الحارة مملكتها، وكل يوم يصير لها موقف يعلّمها شي جديد.",
+    "catchphrase": "أبيه الحين!",
+    "likes": "الوردي، التيجان",
+    "fears": "كلمة «لا»",
+    "hooks": [
+     "تضيع في السوق بدون أحد يخدمها",
+     "تحاول تشتغل يوم كامل عشان تشتري هدية"
+    ]
+   },
+   "voice": {
+    "gender": "f",
+    "age": "child",
+    "tone": "bratty sweet high",
+    "pitch": 5,
+    "speed": 1.05,
+    "line": "أنا لولوة. أبيه الحين!",
+    "voice_id": "cgSgspJ2msm6clMCkdW9",
+    "voice_name": "Jessica - Playful, Bright, Warm"
+   },
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/char/lib-lulwa/model.glb",
+     "size": 1152984,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/char/lib-lulwa/sheet.jpg",
+     "size": 223933,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/char/lib-lulwa/thumb.jpg",
+     "size": 39427,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/char/lib-lulwa/spec.json",
+     "size": 1051,
+     "auto": true
+    },
+    {
+     "name": "voice.mp3",
+     "path": "studio/char/lib-lulwa/voice.mp3",
+     "size": 32643,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:14:20Z",
+   "updated": "2026-12-22T21:14:31Z",
+   "library": "starter",
+   "spec_path": "studio/char/lib-lulwa/spec.json",
+   "status": "ready",
+   "thumb": "studio/char/lib-lulwa/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:14:25Z"
+  },
+  {
+   "id": "lib-mishal",
+   "kind": "char",
+   "name": "مشعل",
+   "desc": "شاب كشخة بجاكيت أسود ونظارة شمسية وسلسال",
+   "tags": [
+    "شاب",
+    "كشخة",
+    "واقعي"
+   ],
+   "bio": {
+    "age": "٢٤ سنة",
+    "type": "كشخة",
+    "personality": "واثق، يحب الفخامة، طيب بس يحب الاستعراض",
+    "story": "مشعل ما يطلع من البيت إلا وهو «كشخة». سيارته أغلى من راتبه، وقلبه أطيب من كلامه.",
+    "catchphrase": "الفخامة أسلوب حياة",
+    "likes": "السيارات، العطور",
+    "fears": "إن أحد يشوفه بالبيجامة",
+    "hooks": [
+     "تتعطل سيارته في البر",
+     "يحاول يبهر عرس ويصير العكس"
+    ]
+   },
+   "voice": {
+    "gender": "m",
+    "age": "young",
+    "tone": "confident smooth cool",
+    "pitch": 0,
+    "speed": 1,
+    "line": "أنا مشعل. الفخامة أسلوب حياة",
+    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+    "voice_name": "Liam - Energetic, Social Media Creator"
+   },
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/char/lib-mishal/model.glb",
+     "size": 3808720,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/char/lib-mishal/sheet.jpg",
+     "size": 168640,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/char/lib-mishal/thumb.jpg",
+     "size": 30611,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/char/lib-mishal/spec.json",
+     "size": 1048,
+     "auto": true
+    },
+    {
+     "name": "voice.mp3",
+     "path": "studio/char/lib-mishal/voice.mp3",
+     "size": 59811,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:14:25Z",
+   "updated": "2026-12-22T21:14:39Z",
+   "library": "starter",
+   "spec_path": "studio/char/lib-mishal/spec.json",
+   "status": "ready",
+   "thumb": "studio/char/lib-mishal/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:14:29Z"
+  },
+  {
+   "id": "lib-ghaima",
+   "kind": "char",
+   "name": "غيمة",
+   "desc": "بنت بهودي أسود وشعر طويل وعيون ناعسة",
+   "tags": [
+    "بنت",
+    "سوداوية",
+    "أسود"
+   ],
+   "bio": {
+    "age": "١٧ سنة",
+    "type": "سوداوية",
+    "personality": "صامتة، تشوف الدنيا رمادية، ساخرة بذكاء",
+    "story": "غيمة تكتب قصايد حزينة في دفتر أسود ما تخلي أحد يشوفه. الكل يحسبها باردة، لكنها أكثر وحدة تحس باللي حولها.",
+    "catchphrase": "ولا شي يفرق",
+    "likes": "المطر، الكتب القديمة",
+    "fears": "إن أحد يقرأ دفترها",
+    "hooks": [
+     "يقرأ أحد دفترها ويتغير كل شي",
+     "تكتشف إن عندها صديقة تشبهها"
+    ]
+   },
+   "voice": {
+    "gender": "f",
+    "age": "young",
+    "tone": "quiet flat dark calm",
+    "pitch": 0,
+    "speed": 0.9,
+    "line": "أنا غيمة. ولا شي يفرق",
+    "voice_id": "cgSgspJ2msm6clMCkdW9",
+    "voice_name": "Jessica - Playful, Bright, Warm"
+   },
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/char/lib-ghaima/model.glb",
+     "size": 1177820,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/char/lib-ghaima/sheet.jpg",
+     "size": 171780,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/char/lib-ghaima/thumb.jpg",
+     "size": 28089,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/char/lib-ghaima/spec.json",
+     "size": 1367,
+     "auto": true
+    },
+    {
+     "name": "voice.mp3",
+     "path": "studio/char/lib-ghaima/voice.mp3",
+     "size": 41421,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:14:29Z",
+   "updated": "2026-12-22T21:14:46Z",
+   "library": "starter",
+   "spec_path": "studio/char/lib-ghaima/spec.json",
+   "status": "ready",
+   "thumb": "studio/char/lib-ghaima/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:14:34Z"
+  },
+  {
+   "id": "lib-saeed",
+   "kind": "char",
+   "name": "الجار سعيد",
+   "desc": "جار هادي بقميص مرتب ونظارة وابتسامة مخيفة",
+   "tags": [
+    "رجل",
+    "سيكوباتي",
+    "غامض"
+   ],
+   "bio": {
+    "age": "٤٠ سنة",
+    "type": "سيكوباتي",
+    "personality": "مبتسم دايمًا، هادي أكثر من اللازم، يعرف عن الكل أكثر مما يقول",
+    "story": "الجار سعيد يسقي زرعه كل يوم الساعة ٣ الفجر. عنده مفاتيح لكل باب في الحارة «للاحتياط»، وابتسامته ما تتغير أبد.",
+    "catchphrase": "لا تشيل هم… أنا دايم هنا",
+    "likes": "النظام، المفاتيح",
+    "fears": "ولا شي، وهذا المخيف",
+    "hooks": [
+     "تختفي مفاتيح الحارة كلها بليلة وحدة",
+     "فهد ونوّاف يقررون يراقبونه"
+    ]
+   },
+   "voice": {
+    "gender": "m",
+    "age": "middle",
+    "tone": "calm soft creepy whisper",
+    "pitch": -1,
+    "speed": 0.88,
+    "line": "أنا الجار سعيد. لا تشيل هم… أنا دايم هنا",
+    "voice_id": "nPczCjzI2devNBz1zQrb",
+    "voice_name": "Brian - Deep, Resonant and Comforting"
+   },
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/char/lib-saeed/model.glb",
+     "size": 1165180,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/char/lib-saeed/sheet.jpg",
+     "size": 185010,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/char/lib-saeed/thumb.jpg",
+     "size": 29659,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/char/lib-saeed/spec.json",
+     "size": 1049,
+     "auto": true
+    },
+    {
+     "name": "voice.mp3",
+     "path": "studio/char/lib-saeed/voice.mp3",
+     "size": 76111,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:14:34Z",
+   "updated": "2026-12-22T21:14:54Z",
+   "library": "starter",
+   "spec_path": "studio/char/lib-saeed/spec.json",
+   "status": "ready",
+   "thumb": "studio/char/lib-saeed/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:14:38Z"
+  },
+  {
+   "id": "lib-raed",
+   "kind": "char",
+   "name": "الأستاذ رائد",
+   "desc": "معلم بقميص ونظارة وشنب وكتاب",
+   "tags": [
+    "معلم",
+    "واقعي"
+   ],
+   "bio": {
+    "age": "٤٥ سنة",
+    "type": "واقعي",
+    "personality": "صارم بالمدرسة، طيب بره، يحب النكت السخيفة",
+    "story": "الأستاذ رائد يدرّس عربي من ٢٠ سنة، ويحفظ أعذار الطلاب كلها. نكته ما أحد يضحك عليها إلا هو.",
+    "catchphrase": "افتح الكتاب صفحة…",
+    "likes": "الشعر، النظام",
+    "fears": "إن الطلاب يكشفون إنه يحبهم",
+    "hooks": [
+     "يكتشف إن طالب كتب قصيدة عنه",
+     "يتبادل الأدوار مع الطلاب يوم كامل"
+    ]
+   },
+   "voice": {
+    "gender": "m",
+    "age": "middle",
+    "tone": "clear authoritative teacher",
+    "pitch": 0,
+    "speed": 0.97,
+    "line": "أنا الأستاذ رائد. افتح الكتاب صفحة…",
+    "voice_id": "nPczCjzI2devNBz1zQrb",
+    "voice_name": "Brian - Deep, Resonant and Comforting"
+   },
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/char/lib-raed/model.glb",
+     "size": 3595392,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/char/lib-raed/sheet.jpg",
+     "size": 196020,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/char/lib-raed/thumb.jpg",
+     "size": 33145,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/char/lib-raed/spec.json",
+     "size": 1424,
+     "auto": true
+    },
+    {
+     "name": "voice.mp3",
+     "path": "studio/char/lib-raed/voice.mp3",
+     "size": 59393,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:14:38Z",
+   "updated": "2026-12-22T21:15:02Z",
+   "library": "starter",
+   "spec_path": "studio/char/lib-raed/spec.json",
+   "status": "ready",
+   "thumb": "studio/char/lib-raed/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:14:43Z"
+  },
+  {
+   "id": "lib-dr-noura",
+   "kind": "char",
+   "name": "الدكتورة نورة",
+   "desc": "دكتورة بمعطف أبيض وحجاب وسماعة",
+   "tags": [
+    "دكتورة",
+    "واقعي",
+    "حجاب"
+   ],
+   "bio": {
+    "age": "٣٢ سنة",
+    "type": "واقعي",
+    "personality": "هادية، ذكية، تضحك المرضى حتى وهم تعبانين",
+    "story": "الدكتورة نورة دكتورة الأطفال اللي الكل يبي يمرض عشان يزورها. عندها ملصق لكل طفل شجاع.",
+    "catchphrase": "ما فيك إلا العافية",
+    "likes": "الأطفال، القراءة",
+    "fears": "الإبر (سر ما أحد يعرفه)",
+    "hooks": [
+     "يجيها مريض يدعي المرض عشان يهرب من المدرسة",
+     "تعالج قطو الحارة"
+    ]
+   },
+   "voice": {
+    "gender": "f",
+    "age": "young",
+    "tone": "calm kind warm",
+    "pitch": 0,
+    "speed": 1,
+    "line": "أنا الدكتورة نورة. ما فيك إلا العافية",
+    "voice_id": "cgSgspJ2msm6clMCkdW9",
+    "voice_name": "Jessica - Playful, Bright, Warm"
+   },
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/char/lib-dr-noura/model.glb",
+     "size": 1212464,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/char/lib-dr-noura/sheet.jpg",
+     "size": 197087,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/char/lib-dr-noura/thumb.jpg",
+     "size": 33783,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/char/lib-dr-noura/spec.json",
+     "size": 1584,
+     "auto": true
+    },
+    {
+     "name": "voice.mp3",
+     "path": "studio/char/lib-dr-noura/voice.mp3",
+     "size": 54377,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:14:43Z",
+   "updated": "2026-12-22T21:15:10Z",
+   "library": "starter",
+   "spec_path": "studio/char/lib-dr-noura/spec.json",
+   "status": "ready",
+   "thumb": "studio/char/lib-dr-noura/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:14:47Z"
+  },
+  {
+   "id": "lib-majed",
+   "kind": "char",
+   "name": "الشرطي ماجد",
+   "desc": "شرطي بلبس كحلي وكاب ونظارة وشارة",
+   "tags": [
+    "شرطي",
+    "واقعي"
+   ],
+   "bio": {
+    "age": "٣٥ سنة",
+    "type": "واقعي",
+    "personality": "جدي بالدوام، يحب الأطفال، يخاف من القطاوي",
+    "story": "الشرطي ماجد يحمي الحارة من كل شي، إلا من زعفران القطو. يسوي نفسه شديد، والأطفال كاشفينه.",
+    "catchphrase": "كل شي تحت السيطرة",
+    "likes": "النظام، الشاي",
+    "fears": "القطاوي",
+    "hooks": [
+     "يحقق في اختفاء المفاتيح",
+     "يطارد قطو هارب في السوق"
+    ]
+   },
+   "voice": {
+    "gender": "m",
+    "age": "middle",
+    "tone": "deep strong authoritative",
+    "pitch": -2,
+    "speed": 0.95,
+    "line": "أنا الشرطي ماجد. كل شي تحت السيطرة",
+    "voice_id": "onwK4e9ZLuTAKqWW03F9",
+    "voice_name": "Daniel - Steady Broadcaster"
+   },
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/char/lib-majed/model.glb",
+     "size": 3827056,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/char/lib-majed/sheet.jpg",
+     "size": 161349,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/char/lib-majed/thumb.jpg",
+     "size": 28575,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/char/lib-majed/spec.json",
+     "size": 1254,
+     "auto": true
+    },
+    {
+     "name": "voice.mp3",
+     "path": "studio/char/lib-majed/voice.mp3",
+     "size": 65244,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:14:53Z",
+   "updated": "2026-12-22T21:15:17Z",
+   "library": "starter",
+   "spec_path": "studio/char/lib-majed/spec.json",
+   "status": "ready",
+   "thumb": "studio/char/lib-majed/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:14:58Z"
+  },
+  {
+   "id": "lib-abu-mohammed",
+   "kind": "char",
+   "name": "عم صالح",
+   "desc": "صاحب بقالة بثوب وشماغ أحمر وكرش",
+   "tags": [
+    "بقال",
+    "واقعي",
+    "شماغ"
+   ],
+   "bio": {
+    "age": "٥٥ سنة",
+    "type": "واقعي",
+    "personality": "كريم، يحب المساومة، يعرف أسعار كل شي",
+    "story": "عم صالح صاحب البقالة من ٣٠ سنة. يعطي الأطفال حلاوة ببلاش ويساوم الكبار على ريال.",
+    "catchphrase": "لك سعر خاص!",
+    "likes": "البيع، الأطفال",
+    "fears": "السوبرماركت الجديد",
+    "hooks": [
+     "ينفتح سوبرماركت جنب بقالته",
+     "يضيع دفتر الديون"
+    ]
+   },
+   "voice": {
+    "gender": "m",
+    "age": "middle",
+    "tone": "loud cheerful friendly",
+    "pitch": -1,
+    "speed": 1,
+    "line": "أنا عم صالح. لك سعر خاص!",
+    "voice_id": "nPczCjzI2devNBz1zQrb",
+    "voice_name": "Brian - Deep, Resonant and Comforting"
+   },
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/char/lib-abu-mohammed/model.glb",
+     "size": 706188,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/char/lib-abu-mohammed/sheet.jpg",
+     "size": 224770,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/char/lib-abu-mohammed/thumb.jpg",
+     "size": 33444,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/char/lib-abu-mohammed/spec.json",
+     "size": 1052,
+     "auto": true
+    },
+    {
+     "name": "voice.mp3",
+     "path": "studio/char/lib-abu-mohammed/voice.mp3",
+     "size": 41838,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:14:58Z",
+   "updated": "2026-12-22T21:15:25Z",
+   "library": "starter",
+   "spec_path": "studio/char/lib-abu-mohammed/spec.json",
+   "status": "ready",
+   "thumb": "studio/char/lib-abu-mohammed/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:15:02Z"
+  },
+  {
+   "id": "lib-gamer-ziyad",
+   "kind": "char",
+   "name": "زياد قيمر",
+   "desc": "مراهق بهودي بنفسجي وسماعات كبيرة",
+   "tags": [
+    "ولد",
+    "قيمر",
+    "بنفسجي"
+   ],
+   "bio": {
+    "age": "١٥ سنة",
+    "type": "مرح",
+    "personality": "سهران دايم، ذكي جدًا بالتقنية، كسول بكل شي ثاني",
+    "story": "زياد ما ينام قبل الفجر، يلعب ويبث. يصلّح جوالات الحارة كلها، بس غرفته محد يقدر يدخلها.",
+    "catchphrase": "لحظة… آخر قيم",
+    "likes": "الألعاب، الشبس",
+    "fears": "انقطاع النت",
+    "hooks": [
+     "ينقطع النت عن الحارة أسبوع",
+     "يتحدى أبو سالم في لعبة"
+    ]
+   },
+   "voice": {
+    "gender": "m",
+    "age": "young",
+    "tone": "lazy casual sleepy",
+    "pitch": 1,
+    "speed": 0.95,
+    "line": "أنا زياد قيمر. لحظة… آخر قيم",
+    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+    "voice_name": "Liam - Energetic, Social Media Creator"
+   },
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/char/lib-gamer-ziyad/model.glb",
+     "size": 3933600,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/char/lib-gamer-ziyad/sheet.jpg",
+     "size": 207881,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/char/lib-gamer-ziyad/thumb.jpg",
+     "size": 33283,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/char/lib-gamer-ziyad/spec.json",
+     "size": 1714,
+     "auto": true
+    },
+    {
+     "name": "voice.mp3",
+     "path": "studio/char/lib-gamer-ziyad/voice.mp3",
+     "size": 71514,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:15:02Z",
+   "updated": "2026-12-22T21:15:34Z",
+   "library": "starter",
+   "spec_path": "studio/char/lib-gamer-ziyad/spec.json",
+   "status": "ready",
+   "thumb": "studio/char/lib-gamer-ziyad/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:15:07Z"
+  },
+  {
+   "id": "lib-dana",
+   "kind": "char",
+   "name": "دانة",
+   "desc": "بنت ذكية بنظارة وشنطة وشعر كعكة",
+   "tags": [
+    "بنت",
+    "ذكية",
+    "علوم"
+   ],
+   "bio": {
+    "age": "١٠ سنين",
+    "type": "ذكية",
+    "personality": "فضولية، تسأل «ليش» مليون مرة، تحب العلوم",
+    "story": "دانة عالمة الحارة الصغيرة. سوت بركان في المطبخ مرتين، وتجهّز صاروخ من علب العصير.",
+    "catchphrase": "طيب ليش؟",
+    "likes": "التجارب، النجوم",
+    "fears": "الأسئلة اللي ما لها جواب",
+    "hooks": [
+     "تبني صاروخ للمعرض العلمي",
+     "تكتشف ليش الجار سعيد يصحى الفجر"
+    ]
+   },
+   "voice": {
+    "gender": "f",
+    "age": "child",
+    "tone": "curious bright energetic",
+    "pitch": 5,
+    "speed": 1.05,
+    "line": "أنا دانة. طيب ليش؟",
+    "voice_id": "cgSgspJ2msm6clMCkdW9",
+    "voice_name": "Jessica - Playful, Bright, Warm"
+   },
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/char/lib-dana/model.glb",
+     "size": 1188112,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/char/lib-dana/sheet.jpg",
+     "size": 210662,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/char/lib-dana/thumb.jpg",
+     "size": 36728,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/char/lib-dana/spec.json",
+     "size": 1046,
+     "auto": true
+    },
+    {
+     "name": "voice.mp3",
+     "path": "studio/char/lib-dana/voice.mp3",
+     "size": 30136,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:15:07Z",
+   "updated": "2026-12-22T21:15:42Z",
+   "library": "starter",
+   "spec_path": "studio/char/lib-dana/spec.json",
+   "status": "ready",
+   "thumb": "studio/char/lib-dana/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:15:12Z"
+  },
+  {
+   "id": "lib-tariq",
+   "kind": "char",
+   "name": "طارق النكدي",
+   "desc": "رجل متشائم بلبس رمادي ووجه حزين",
+   "tags": [
+    "رجل",
+    "سوداوي",
+    "كوميدي"
+   ],
+   "bio": {
+    "age": "٣٠ سنة",
+    "type": "سوداوي",
+    "personality": "متشائم بشكل مضحك، يتوقع الأسوأ دايم، وغالبًا يصير العكس",
+    "story": "طارق يطلع من البيت بمظلة حتى في الصيف. يتوقع إن كل خطة بتفشل، ويوم تنجح يزعل لأنه كان غلطان.",
+    "catchphrase": "قلت لكم بتخرب",
+    "likes": "الغيم، الأخبار السيئة",
+    "fears": "الفرح المفاجئ",
+    "hooks": [
+     "يفوز بجايزة وما يدري كيف يتصرف",
+     "يحاول يكون متفائل يوم كامل"
+    ]
+   },
+   "voice": {
+    "gender": "m",
+    "age": "young",
+    "tone": "gloomy flat tired",
+    "pitch": -1,
+    "speed": 0.9,
+    "line": "أنا طارق النكدي. قلت لكم بتخرب",
+    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+    "voice_name": "Liam - Energetic, Social Media Creator"
+   },
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/char/lib-tariq/model.glb",
+     "size": 3522760,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/char/lib-tariq/sheet.jpg",
+     "size": 176835,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/char/lib-tariq/thumb.jpg",
+     "size": 30330,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/char/lib-tariq/spec.json",
+     "size": 1048,
+     "auto": true
+    },
+    {
+     "name": "voice.mp3",
+     "path": "studio/char/lib-tariq/voice.mp3",
+     "size": 68588,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:15:12Z",
+   "updated": "2026-12-22T21:15:50Z",
+   "library": "starter",
+   "spec_path": "studio/char/lib-tariq/spec.json",
+   "status": "ready",
+   "thumb": "studio/char/lib-tariq/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:15:17Z"
+  },
+  {
+   "id": "sv3mn35hc",
+   "kind": "char",
+   "name": "البطريق",
+   "desc": "بطريق صغير ممتلئ بوجه أبيض وريش أسود، يرتدي جاكيتًا كبيرًا أزرق رماديًا بقلنسوة فوق قميص برتقالي، وقدماه برتقاليتان. يبدو لطيفا جدا لكن لسانه سيء ومزاجه دائما غاضب .. وكلماته بذيئة",
+   "tags": [
+    "بطريق",
+    "لطيف",
+    "جاكيت بقلنسوة",
+    "طفولي",
+    "شتوي"
+   ],
+   "colors": [
+    {
+     "c": "#25272b",
+     "n": "الريش الأسود على الرأس والظهر"
+    },
+    {
+     "c": "#fdf1d6",
+     "n": "الوجه والبطن الكريمي"
+    },
+    {
+     "c": "#e8883a",
+     "n": "المنقار والقدمان البرتقاليتان"
+    },
+    {
+     "c": "#5b7a8c",
+     "n": "الجاكيت الأزرق الرمادي"
+    },
+    {
+     "c": "#d9763f",
+     "n": "القميص البرتقالي تحت الجاكيت"
+    },
+    {
+     "c": "#b0b0a0",
+     "n": "التفاصيل الرمادية والأزرار"
+    },
+    {
+     "c": "#e0b55a",
+     "n": "الخيوط الصفراء وشراشيب القلنسوة"
+    }
+   ],
+   "files": [
+    {
+     "name": "in1.jpg",
+     "path": "studio/char/sv3mn35hc/in1.jpg",
+     "size": 142389
+    },
+    {
+     "name": "model.glb",
+     "path": "studio/char/sv3mn35hc/model.glb",
+     "size": 958364,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/char/sv3mn35hc/sheet.jpg",
+     "size": 214844,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/char/sv3mn35hc/thumb.jpg",
+     "size": 43088,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/char/sv3mn35hc/spec.json",
+     "size": 5872,
+     "auto": true
+    },
+    {
+     "name": "voice.mp3",
+     "path": "studio/char/sv3mn35hc/voice.mp3",
+     "size": 19269,
+     "auto": true
+    }
+   ],
+   "status": "ready",
+   "auto_name": true,
+   "pro": true,
+   "updated": "2026-12-22T21:15:57Z",
+   "created": "2026-12-22T15:31:58.620Z",
+   "error": "",
+   "spec_path": "studio/char/sv3mn35hc/spec.json",
+   "thumb": "studio/char/sv3mn35hc/thumb.jpg",
+   "built": "2026-12-22T15:39:07Z",
+   "engine": "studio3d",
+   "mode": "pro",
+   "pro_notes": [
+    "حوّلتُه إلى بطريق: وجه كريمي ومنقار برتقالي، قلنسوة زرقاء حول الوجه، جاكيت طويل مدوّر، قميص برتقالي بالأمام مع جيوب وخيوط وأزرار، وقدمان برت",
+    "كبّرت المنقار والوجه الأبيض، ووسّعت فتحة القلنسوة، وألصقت القميص والخيوط والأزرار والجيوب بسطح الجاكيت بدل أن تطفو أمامه",
+    "وصلت القلنسوة بالجسم من الخلف، وأضفت ياقة برتقالية وبطانة كريمية للقلنسوة وشارة صغيرة على الصدر، وأبقيت بقية التفاصيل."
+   ],
+   "voice": {
+    "gender": "m",
+    "age": "child",
+    "tone": "",
+    "pitch": 4,
+    "speed": 1.0,
+    "line": "أنا البطريق.",
+    "voice_id": "IKne3meq5aSn9XLyUdCD",
+    "voice_name": "Charlie - Deep, Confident, Energetic"
+   }
   }
  ],
  "names": {
