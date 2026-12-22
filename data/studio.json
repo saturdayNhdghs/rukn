@@ -90,73 +90,6 @@
    "pro_notes": []
   },
   {
-   "id": "lib-abu-salem",
-   "kind": "char",
-   "name": "أبو سالم",
-   "desc": "جد بثوب وغترة بيضاء ولحية بيضاء وعصا",
-   "tags": [
-    "جد",
-    "واقعي",
-    "ثوب"
-   ],
-   "bio": {
-    "age": "٧٥ سنة",
-    "type": "واقعي",
-    "personality": "حكيم ومضحك، عنده قصة لكل موقف",
-    "story": "أبو سالم يقعد في المجلس من الصبح، يروي قصص أيام أول، ونص قصصه ما صارت أصلًا بس ما أحد يقدر يقول له.",
-    "catchphrase": "أيام أول كنا…",
-    "likes": "المجلس، الإبل",
-    "fears": "الجوالات الذكية",
-    "hooks": [
-     "يحاول يتعلم يستخدم الجوال",
-     "يروي قصة قديمة وتطلع حقيقية"
-    ]
-   },
-   "voice": {
-    "gender": "m",
-    "age": "old",
-    "tone": "wise raspy storyteller",
-    "pitch": 0,
-    "speed": 0.9,
-    "line": "أنا أبو سالم. أيام أول كنا…"
-   },
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/char/lib-abu-salem/model.glb",
-     "size": 704616,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/char/lib-abu-salem/sheet.jpg",
-     "size": 190243,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/char/lib-abu-salem/thumb.jpg",
-     "size": 32629,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/char/lib-abu-salem/spec.json",
-     "size": 1483,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:14:16Z",
-   "updated": "2026-12-22T16:14:16Z",
-   "library": "starter",
-   "spec_path": "studio/char/lib-abu-salem/spec.json",
-   "status": "ready",
-   "thumb": "studio/char/lib-abu-salem/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:14:20Z"
-  },
-  {
    "id": "lib-lulwa",
    "kind": "char",
    "name": "لولوة",
@@ -9161,6 +9094,81 @@
    "thumb": "studio/char/lib-um-salem/thumb.jpg",
    "engine": "library",
    "built": "2026-12-22T16:14:16Z"
+  },
+  {
+   "id": "lib-abu-salem",
+   "kind": "char",
+   "name": "أبو سالم",
+   "desc": "جد بثوب وغترة بيضاء ولحية بيضاء وعصا",
+   "tags": [
+    "جد",
+    "واقعي",
+    "ثوب"
+   ],
+   "bio": {
+    "age": "٧٥ سنة",
+    "type": "واقعي",
+    "personality": "حكيم ومضحك، عنده قصة لكل موقف",
+    "story": "أبو سالم يقعد في المجلس من الصبح، يروي قصص أيام أول، ونص قصصه ما صارت أصلًا بس ما أحد يقدر يقول له.",
+    "catchphrase": "أيام أول كنا…",
+    "likes": "المجلس، الإبل",
+    "fears": "الجوالات الذكية",
+    "hooks": [
+     "يحاول يتعلم يستخدم الجوال",
+     "يروي قصة قديمة وتطلع حقيقية"
+    ]
+   },
+   "voice": {
+    "gender": "m",
+    "age": "old",
+    "tone": "wise raspy storyteller",
+    "pitch": 0,
+    "speed": 0.9,
+    "line": "أنا أبو سالم. أيام أول كنا…",
+    "voice_id": "pqHfZKP75CvOlQylNhV4",
+    "voice_name": "Bill - Wise, Mature, Balanced"
+   },
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/char/lib-abu-salem/model.glb",
+     "size": 704616,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/char/lib-abu-salem/sheet.jpg",
+     "size": 190243,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/char/lib-abu-salem/thumb.jpg",
+     "size": 32629,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/char/lib-abu-salem/spec.json",
+     "size": 1483,
+     "auto": true
+    },
+    {
+     "name": "voice.mp3",
+     "path": "studio/char/lib-abu-salem/voice.mp3",
+     "size": 63572,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:14:16Z",
+   "updated": "2026-12-22T20:51:48Z",
+   "library": "starter",
+   "spec_path": "studio/char/lib-abu-salem/spec.json",
+   "status": "ready",
+   "thumb": "studio/char/lib-abu-salem/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:14:20Z"
   }
  ],
  "names": {
