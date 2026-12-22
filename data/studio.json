@@ -9450,12 +9450,13 @@
    ],
    "colors": [],
    "files": [],
-   "status": "queued",
+   "status": "building",
    "source_wanted": "web",
    "q": "Mirror",
    "created": "2026-12-22T23:22:47Z",
-   "updated": "2026-12-22T23:22:47Z",
-   "library": "auto"
+   "updated": "2026-12-22T23:22:50Z",
+   "library": "auto",
+   "error": ""
   }
  ],
  "names": {
