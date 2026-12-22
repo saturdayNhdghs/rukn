@@ -97,15 +97,29 @@ def voice(eid, story):
     s = store.settings(); m = store.meta(eid)
     checkpoints.phase('narrate')
     mp3 = store.media_path(eid, 'audio.mp3')
-    spoken = story
-    if s.get('tashkeel', True):
-        try: spoken = planner.diacritize(spoken, s)
-        except Exception as e: print('diacritics skipped:', e)
     rate = {'slow': '-15%', 'normal': '-5%', 'fast': '+8%'}.get(m.get('pace') or s.get('tts_pace', 'normal'), '-5%')
     pace = m.get('pace') or s.get('tts_pace', 'normal')
     # ElevenLabs whenever its key is there, unless the owner picked the free Microsoft voice
     eleven = {'voice': s.get('eleven_voice', '').strip(), 'speed': {'slow': 0.9, 'normal': 1.0, 'fast': 1.1}.get(pace, 1.0)} \
         if s.get('narrator') != 'edge' and os.environ.get('ELEVEN_API_KEY') else None
+    tr = None
+    if eleven is not None and m.get('style') == 'studio3d' and s.get('multi_voice', True):   # every studio character in its own voice
+        try:
+            from . import dialogue
+            tr = dialogue.record(story, mp3, s)
+            if tr:
+                m = store.meta(eid); m.update(narrator_used='play', narrator_error='', voice_cast=tr.get('voice_cast', {})); store.save_meta(eid, m)
+                store.save(store.ep_file(eid, 'transcript.json'), tr)
+                try: store.media_commit()
+                except Exception as e: print('early media save skipped:', e)
+                return tr
+        except Exception as e:
+            import traceback; traceback.print_exc()
+            notify('أصوات الشخصيات ما زبطت', f'قريتها بصوت الراوي بس: {str(e)[:150]}', link(eid), tags='warning')
+    spoken = story
+    if s.get('tashkeel', True):
+        try: spoken = planner.diacritize(spoken, s)
+        except Exception as e: print('diacritics skipped:', e)
     tr = ai.tts(spoken, mp3, s.get('tts_voice', 'ar-SA-HamedNeural'), rate=rate, eleven=eleven)
     m = store.meta(eid); m['narrator_used'] = ai.LAST_NARRATOR; m['narrator_error'] = ai.LAST_ELEVEN_ERR; store.save_meta(eid, m)
     if eleven is not None and ai.LAST_NARRATOR != 'eleven':
@@ -260,6 +274,9 @@ def render_ep(eid, replan=False, hint=''):
                 try: gen.save_spend(store, eid)
                 except Exception as e: print('spend not saved:', e)
     if total is None and usetoon:
+        if usestudio and tr.get('voices') == 'play':
+            from . import dialogue
+            plan = dialogue.apply_to_plan(plan, tr); store.save(plan_path, plan)
         total = RT.render(plan, tr, audio, out, **kw)
         m = store.meta(eid); m['engine_used'] = 'studio3d' if usestudio else 'toon3d'
         if usestudio: m['studio_cast'] = getattr(RT.render, 'cast_names', {})
@@ -347,10 +364,16 @@ def voice_line(eid, arg):
     pace = m.get('pace') or s.get('tts_pace', 'normal'); rate = {'slow': '-15%', 'normal': '-5%', 'fast': '+8%'}.get(pace, '-5%')
     eleven = {'voice': s.get('eleven_voice', '').strip(), 'speed': {'slow': 0.9, 'normal': 1.0, 'fast': 1.1}.get(pace, 1.0)} \
         if s.get('narrator') != 'edge' and os.environ.get('ELEVEN_API_KEY') else None
-    raw = os.path.join(tmp, 'line.mp3'); ltr = ai.tts(spoken, raw, s.get('tts_voice', 'ar-SA-HamedNeural'), rate=rate, eleven=eleven)
-    clean = os.path.join(tmp, 'line.wav')   # no silence at either end
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', raw, '-ac', '2', '-ar', '44100', '-af',
-                    'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse', clean], check=True)
+    if tr.get('voices') == 'play' and eleven is not None:   # a radio play: the same character's voice (or the narrator's), with the same feeling
+        from . import dialogue
+        nvid = (s.get('eleven_voice') or '').strip() or ai.eleven_voice_auto()
+        clean, _, lw = dialogue.line_audio(spoken, seg.get('speaker_id', ''), seg.get('emo', ''), tmp, 'redo', nvid, eleven.get('speed', 1.0))
+        ltr = {'segments': [{'words': lw}]}
+    else:
+        raw = os.path.join(tmp, 'line.mp3'); ltr = ai.tts(spoken, raw, s.get('tts_voice', 'ar-SA-HamedNeural'), rate=rate, eleven=eleven)
+        clean = os.path.join(tmp, 'line.wav')   # no silence at either end
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', raw, '-ac', '2', '-ar', '44100', '-af',
+                        'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse', clean], check=True)
     d_new = max(0.2, R.duration(clean)); total = R.duration(audio)
     t0, t1 = float(seg['start']), float(seg['end']); nxt = float(segs[i + 1]['start']) if i + 1 < len(segs) else total
     slot = max(0.2, t1 - t0); room = max(slot, nxt - t0 - 0.06)

@@ -798,7 +798,13 @@ def redraw(kinds=None):
             print('redraw failed:', it.get('id'), e); bad += 1
         batch.append(it)
         if len(batch) >= 15 or i == len(items) - 1:
-            print(f'redraw: {i + 1}/{len(items)}', flush=True); save_items(batch, paths, f'studio redraw: {i + 1}/{len(items)}'); batch, paths = [], []
+            # only the pictures change: anything the owner edited meanwhile (name, design, voice) is kept from the latest copy
+            latest = {x['id']: x for x in _latest_lib()['items']}; merged = []
+            for b in batch:
+                cur = dict(latest.get(b['id']) or b)
+                for k in ('files', 'thumb'): cur[k] = b.get(k, cur.get(k))
+                cur['updated'] = store.now_iso(); merged.append(cur)
+            print(f'redraw: {i + 1}/{len(items)}', flush=True); save_items(merged, paths, f'studio redraw: {i + 1}/{len(items)}'); batch, paths = [], []
     notify('رسمت الاستوديو من جديد 🎨', f'تحدّث {done} عنصر بالشكل الجديد' + (f' · ما زبط {bad}' if bad else ''), None, tags='art')
 
 

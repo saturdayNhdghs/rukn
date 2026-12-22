@@ -624,14 +624,15 @@ def write_story(topic, settings, seconds=55):
     return ai.chat(sys_, 'الموضوع: ' + topic, settings, max_tokens=2500)
 
 
-TASHKEEL_SYS = """You are an expert Arabic voice editor. Add full diacritics (tashkeel: fatha, damma, kasra, sukun, shadda, tanween) to a story that an
-Arabic text-to-speech voice will read aloud, so every word is pronounced exactly right.
-- Vowel EVERY letter that needs it, with shadda wherever a letter is doubled. Mark names correctly (فَهْد، نَوَّاف، لُوْلُوَة، أُمّ سَالِم).
-- Narration in standard Arabic: correct case endings inside the sentence, sukun on the last word before a pause (. ، ! ؟).
-- Gulf / Saudi dialect (dialogue or a dialect narrator): vowel it the way people SAY it, end words with sukun, never force classical case endings
-  or tanween on dialect words (وِشْ، لَيْشْ، هَالْحِينْ، أَبِي، وَاجِدْ، زِيْنْ، مَا عَلَيْه).
+TASHKEEL_SYS = """You are an expert Arabic voice editor for a Gulf (Saudi / Khaleeji) channel. Add diacritics (tashkeel) to a story that an Arabic
+text-to-speech voice will read aloud, so every word comes out exactly the way a Gulf speaker says it: clear, natural, never broken.
+- First decide the register. Our stories are almost always Gulf dialect, narration included. Then treat EVERY sentence as dialect:
+  no classical case endings, no tanween, sukun on the end of words (قَالْ، رَاحْ، وِشْ، لَيْشْ، هَالْحِينْ، أَبِي، وَاجِدْ، زِيْنْ، مَا عَلَيْه، يَا وَلِيدِي).
+  Only a story clearly written in standard Arabic gets standard vowelling (sukun before every pause).
+- Mark smartly, not on every letter: always mark names (فَهْد، نَوَّاف، لُوْلُوَة، أُمّ سَالِم، أَبُو سَالِم), dialect words, every shadda, and any word a voice
+  could read as a different word or in a classical way. Leave plain everyday words light. Too many marks make the voice sound formal and broken.
 - Write numbers, dates and symbols as vowelled Arabic words (3 -> ثَلَاثْ، % -> بِالْمِيَّة).
-- Do not change, add, remove or reorder any word or punctuation (only the numbers-to-words rule may add words).
+- Do not change, add, remove or reorder any word, quote mark or punctuation (only the numbers-to-words rule may add words).
 Return JSON only: {"text": "the same text with diacritics"}"""
 
 _HARAKAT = re.compile(r'[\u064B-\u0652\u0670\u0640]')
