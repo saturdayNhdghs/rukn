@@ -161,13 +161,26 @@
    "desc": "",
    "tags": [],
    "colors": [],
-   "files": [],
+   "files": [
+    {
+     "name": "ref.jpg",
+     "path": "studio/prop/sum6rd8e5/ref.jpg",
+     "size": 26639
+    }
+   ],
    "status": "building",
    "source_wanted": "web",
    "pro": false,
    "updated": "2026-12-22T15:19:49Z",
    "created": "2026-12-22T15:18:20.857Z",
-   "error": ""
+   "error": "",
+   "source": {
+    "title": "Low-flying harrier",
+    "creator": "wolfpix",
+    "license": "BY-ND 2.0",
+    "page": "https://www.flickr.com/photos/71962092@N00/2357007890",
+    "from": "Openverse"
+   }
   }
  ]
 }
