@@ -2421,6 +2421,596 @@
    "thumb": "studio/face/lib-face-sleepy/thumb.jpg",
    "engine": "library",
    "built": "2026-12-22T16:16:03Z"
+  },
+  {
+   "id": "lib-face-evil",
+   "kind": "face",
+   "name": "شرير",
+   "expr": "evil",
+   "desc": "تعبير: شرير",
+   "tags": [
+    "تعبير"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "thumb.jpg",
+     "path": "studio/face/lib-face-evil/thumb.jpg",
+     "size": 26116,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:16:06Z",
+   "updated": "2026-12-22T16:16:06Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/face/lib-face-evil/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:16:09Z"
+  },
+  {
+   "id": "lib-face-crazy",
+   "kind": "face",
+   "name": "مجنون",
+   "expr": "crazy",
+   "desc": "تعبير: مجنون",
+   "tags": [
+    "تعبير"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "thumb.jpg",
+     "path": "studio/face/lib-face-crazy/thumb.jpg",
+     "size": 25144,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:16:09Z",
+   "updated": "2026-12-22T16:16:09Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/face/lib-face-crazy/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:16:12Z"
+  },
+  {
+   "id": "lib-face-disgust",
+   "kind": "face",
+   "name": "مقرف",
+   "expr": "disgust",
+   "desc": "تعبير: مقرف",
+   "tags": [
+    "تعبير"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "thumb.jpg",
+     "path": "studio/face/lib-face-disgust/thumb.jpg",
+     "size": 24987,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:16:12Z",
+   "updated": "2026-12-22T16:16:12Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/face/lib-face-disgust/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:16:15Z"
+  },
+  {
+   "id": "lib-face-shy",
+   "kind": "face",
+   "name": "مستحي",
+   "expr": "shy",
+   "desc": "تعبير: مستحي",
+   "tags": [
+    "تعبير"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "thumb.jpg",
+     "path": "studio/face/lib-face-shy/thumb.jpg",
+     "size": 25559,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:16:15Z",
+   "updated": "2026-12-22T16:16:15Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/face/lib-face-shy/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:16:18Z"
+  },
+  {
+   "id": "lib-face-proud",
+   "kind": "face",
+   "name": "فخور",
+   "expr": "proud",
+   "desc": "تعبير: فخور",
+   "tags": [
+    "تعبير"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "thumb.jpg",
+     "path": "studio/face/lib-face-proud/thumb.jpg",
+     "size": 22543,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:16:18Z",
+   "updated": "2026-12-22T16:16:18Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/face/lib-face-proud/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:16:21Z"
+  },
+  {
+   "id": "lib-face-confused",
+   "kind": "face",
+   "name": "محتار",
+   "expr": "confused",
+   "desc": "تعبير: محتار",
+   "tags": [
+    "تعبير"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "thumb.jpg",
+     "path": "studio/face/lib-face-confused/thumb.jpg",
+     "size": 25136,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:16:21Z",
+   "updated": "2026-12-22T16:16:21Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/face/lib-face-confused/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:16:24Z"
+  },
+  {
+   "id": "lib-face-joytears",
+   "kind": "face",
+   "name": "يموت ضحك",
+   "expr": "joytears",
+   "desc": "تعبير: يموت ضحك",
+   "tags": [
+    "تعبير"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "thumb.jpg",
+     "path": "studio/face/lib-face-joytears/thumb.jpg",
+     "size": 24296,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:16:24Z",
+   "updated": "2026-12-22T16:16:24Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/face/lib-face-joytears/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:16:28Z"
+  },
+  {
+   "id": "lib-face-determined",
+   "kind": "face",
+   "name": "مصمم",
+   "expr": "determined",
+   "desc": "تعبير: مصمم",
+   "tags": [
+    "تعبير"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "thumb.jpg",
+     "path": "studio/face/lib-face-determined/thumb.jpg",
+     "size": 25121,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:16:28Z",
+   "updated": "2026-12-22T16:16:28Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/face/lib-face-determined/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:16:31Z"
+  },
+  {
+   "id": "lib-face-sick",
+   "kind": "face",
+   "name": "تعبان",
+   "expr": "sick",
+   "desc": "تعبير: تعبان",
+   "tags": [
+    "تعبير"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "thumb.jpg",
+     "path": "studio/face/lib-face-sick/thumb.jpg",
+     "size": 25353,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:16:31Z",
+   "updated": "2026-12-22T16:16:31Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/face/lib-face-sick/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:16:34Z"
+  },
+  {
+   "id": "lib-face-dizzy",
+   "kind": "face",
+   "name": "دايخ",
+   "expr": "dizzy",
+   "desc": "تعبير: دايخ",
+   "tags": [
+    "تعبير"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "thumb.jpg",
+     "path": "studio/face/lib-face-dizzy/thumb.jpg",
+     "size": 23655,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:16:34Z",
+   "updated": "2026-12-22T16:16:34Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/face/lib-face-dizzy/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:16:37Z"
+  },
+  {
+   "id": "lib-move-idle",
+   "kind": "motion",
+   "name": "واقف",
+   "move": "idle",
+   "expr": "happy",
+   "desc": "حركة: واقف",
+   "tags": [
+    "حركة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "sheet.jpg",
+     "path": "studio/motion/lib-move-idle/sheet.jpg",
+     "size": 65670,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/motion/lib-move-idle/thumb.jpg",
+     "size": 29788,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:16:37Z",
+   "updated": "2026-12-22T16:16:37Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/motion/lib-move-idle/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:16:40Z"
+  },
+  {
+   "id": "lib-move-walk",
+   "kind": "motion",
+   "name": "يمشي",
+   "move": "walk",
+   "expr": "happy",
+   "desc": "حركة: يمشي",
+   "tags": [
+    "حركة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "sheet.jpg",
+     "path": "studio/motion/lib-move-walk/sheet.jpg",
+     "size": 67462,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/motion/lib-move-walk/thumb.jpg",
+     "size": 30004,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:16:40Z",
+   "updated": "2026-12-22T16:16:40Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/motion/lib-move-walk/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:16:44Z"
+  },
+  {
+   "id": "lib-move-run",
+   "kind": "motion",
+   "name": "يركض",
+   "move": "run",
+   "expr": "happy",
+   "desc": "حركة: يركض",
+   "tags": [
+    "حركة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "sheet.jpg",
+     "path": "studio/motion/lib-move-run/sheet.jpg",
+     "size": 68869,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/motion/lib-move-run/thumb.jpg",
+     "size": 31379,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:16:44Z",
+   "updated": "2026-12-22T16:16:44Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/motion/lib-move-run/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:16:48Z"
+  },
+  {
+   "id": "lib-move-sneak",
+   "kind": "motion",
+   "name": "يتسلل",
+   "move": "sneak",
+   "expr": "smirk",
+   "desc": "حركة: يتسلل",
+   "tags": [
+    "حركة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "sheet.jpg",
+     "path": "studio/motion/lib-move-sneak/sheet.jpg",
+     "size": 70881,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/motion/lib-move-sneak/thumb.jpg",
+     "size": 31987,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:16:48Z",
+   "updated": "2026-12-22T16:16:48Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/motion/lib-move-sneak/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:16:51Z"
+  },
+  {
+   "id": "lib-move-wave",
+   "kind": "motion",
+   "name": "يأشر",
+   "move": "wave",
+   "expr": "happy",
+   "desc": "حركة: يأشر",
+   "tags": [
+    "حركة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "sheet.jpg",
+     "path": "studio/motion/lib-move-wave/sheet.jpg",
+     "size": 66402,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/motion/lib-move-wave/thumb.jpg",
+     "size": 30215,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:16:51Z",
+   "updated": "2026-12-22T16:16:51Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/motion/lib-move-wave/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:16:55Z"
+  },
+  {
+   "id": "lib-move-talk",
+   "kind": "motion",
+   "name": "يتكلم",
+   "move": "talk",
+   "expr": "happy",
+   "desc": "حركة: يتكلم",
+   "tags": [
+    "حركة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "sheet.jpg",
+     "path": "studio/motion/lib-move-talk/sheet.jpg",
+     "size": 67616,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/motion/lib-move-talk/thumb.jpg",
+     "size": 29861,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:16:55Z",
+   "updated": "2026-12-22T16:16:55Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/motion/lib-move-talk/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:16:58Z"
+  },
+  {
+   "id": "lib-move-think",
+   "kind": "motion",
+   "name": "يفكر",
+   "move": "think",
+   "expr": "confused",
+   "desc": "حركة: يفكر",
+   "tags": [
+    "حركة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "sheet.jpg",
+     "path": "studio/motion/lib-move-think/sheet.jpg",
+     "size": 69715,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/motion/lib-move-think/thumb.jpg",
+     "size": 31458,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:16:58Z",
+   "updated": "2026-12-22T16:16:58Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/motion/lib-move-think/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:17:02Z"
+  },
+  {
+   "id": "lib-move-laugh",
+   "kind": "motion",
+   "name": "يضحك",
+   "move": "laugh",
+   "expr": "joytears",
+   "desc": "حركة: يضحك",
+   "tags": [
+    "حركة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "sheet.jpg",
+     "path": "studio/motion/lib-move-laugh/sheet.jpg",
+     "size": 68805,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/motion/lib-move-laugh/thumb.jpg",
+     "size": 30056,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:17:02Z",
+   "updated": "2026-12-22T16:17:02Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/motion/lib-move-laugh/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:17:06Z"
+  },
+  {
+   "id": "lib-move-cheer",
+   "kind": "motion",
+   "name": "يحتفل",
+   "move": "cheer",
+   "expr": "happy",
+   "desc": "حركة: يحتفل",
+   "tags": [
+    "حركة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "sheet.jpg",
+     "path": "studio/motion/lib-move-cheer/sheet.jpg",
+     "size": 64881,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/motion/lib-move-cheer/thumb.jpg",
+     "size": 29224,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:17:06Z",
+   "updated": "2026-12-22T16:17:06Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/motion/lib-move-cheer/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:17:09Z"
+  },
+  {
+   "id": "lib-move-dance",
+   "kind": "motion",
+   "name": "يرقص",
+   "move": "dance",
+   "expr": "happy",
+   "desc": "حركة: يرقص",
+   "tags": [
+    "حركة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "sheet.jpg",
+     "path": "studio/motion/lib-move-dance/sheet.jpg",
+     "size": 69410,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/motion/lib-move-dance/thumb.jpg",
+     "size": 30408,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:17:09Z",
+   "updated": "2026-12-22T16:17:09Z",
+   "library": "starter",
+   "status": "ready",
+   "thumb": "studio/motion/lib-move-dance/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:17:13Z"
   }
  ],
  "names": {
