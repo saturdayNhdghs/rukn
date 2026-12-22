@@ -90,73 +90,6 @@
    "pro_notes": []
   },
   {
-   "id": "lib-dana",
-   "kind": "char",
-   "name": "دانة",
-   "desc": "بنت ذكية بنظارة وشنطة وشعر كعكة",
-   "tags": [
-    "بنت",
-    "ذكية",
-    "علوم"
-   ],
-   "bio": {
-    "age": "١٠ سنين",
-    "type": "ذكية",
-    "personality": "فضولية، تسأل «ليش» مليون مرة، تحب العلوم",
-    "story": "دانة عالمة الحارة الصغيرة. سوت بركان في المطبخ مرتين، وتجهّز صاروخ من علب العصير.",
-    "catchphrase": "طيب ليش؟",
-    "likes": "التجارب، النجوم",
-    "fears": "الأسئلة اللي ما لها جواب",
-    "hooks": [
-     "تبني صاروخ للمعرض العلمي",
-     "تكتشف ليش الجار سعيد يصحى الفجر"
-    ]
-   },
-   "voice": {
-    "gender": "f",
-    "age": "child",
-    "tone": "curious bright energetic",
-    "pitch": 5,
-    "speed": 1.05,
-    "line": "أنا دانة. طيب ليش؟"
-   },
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/char/lib-dana/model.glb",
-     "size": 1188112,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/char/lib-dana/sheet.jpg",
-     "size": 210662,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/char/lib-dana/thumb.jpg",
-     "size": 36728,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/char/lib-dana/spec.json",
-     "size": 1046,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:15:07Z",
-   "updated": "2026-12-22T16:15:07Z",
-   "library": "starter",
-   "spec_path": "studio/char/lib-dana/spec.json",
-   "status": "ready",
-   "thumb": "studio/char/lib-dana/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:15:12Z"
-  },
-  {
    "id": "lib-tariq",
    "kind": "char",
    "name": "طارق النكدي",
@@ -9241,6 +9174,81 @@
    "thumb": "studio/char/lib-gamer-ziyad/thumb.jpg",
    "engine": "library",
    "built": "2026-12-22T16:15:07Z"
+  },
+  {
+   "id": "lib-dana",
+   "kind": "char",
+   "name": "دانة",
+   "desc": "بنت ذكية بنظارة وشنطة وشعر كعكة",
+   "tags": [
+    "بنت",
+    "ذكية",
+    "علوم"
+   ],
+   "bio": {
+    "age": "١٠ سنين",
+    "type": "ذكية",
+    "personality": "فضولية، تسأل «ليش» مليون مرة، تحب العلوم",
+    "story": "دانة عالمة الحارة الصغيرة. سوت بركان في المطبخ مرتين، وتجهّز صاروخ من علب العصير.",
+    "catchphrase": "طيب ليش؟",
+    "likes": "التجارب، النجوم",
+    "fears": "الأسئلة اللي ما لها جواب",
+    "hooks": [
+     "تبني صاروخ للمعرض العلمي",
+     "تكتشف ليش الجار سعيد يصحى الفجر"
+    ]
+   },
+   "voice": {
+    "gender": "f",
+    "age": "child",
+    "tone": "curious bright energetic",
+    "pitch": 5,
+    "speed": 1.05,
+    "line": "أنا دانة. طيب ليش؟",
+    "voice_id": "cgSgspJ2msm6clMCkdW9",
+    "voice_name": "Jessica - Playful, Bright, Warm"
+   },
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/char/lib-dana/model.glb",
+     "size": 1188112,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/char/lib-dana/sheet.jpg",
+     "size": 210662,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/char/lib-dana/thumb.jpg",
+     "size": 36728,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/char/lib-dana/spec.json",
+     "size": 1046,
+     "auto": true
+    },
+    {
+     "name": "voice.mp3",
+     "path": "studio/char/lib-dana/voice.mp3",
+     "size": 30136,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:15:07Z",
+   "updated": "2026-12-22T20:52:39Z",
+   "library": "starter",
+   "spec_path": "studio/char/lib-dana/spec.json",
+   "status": "ready",
+   "thumb": "studio/char/lib-dana/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:15:12Z"
   }
  ],
  "names": {
