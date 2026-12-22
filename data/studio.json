@@ -6175,13 +6175,26 @@
     "بادية"
    ],
    "colors": [],
-   "files": [],
+   "files": [
+    {
+     "name": "ref.jpg",
+     "path": "studio/place/lib-pl-dunes/ref.jpg",
+     "size": 185830
+    }
+   ],
    "created": "2026-12-22T16:20:50Z",
    "updated": "2026-12-22T16:21:51Z",
    "library": "starter",
    "status": "building",
    "source_wanted": "web",
-   "error": ""
+   "error": "",
+   "source": {
+    "title": "Sunset on the dunes of the Great Indian Thar Desert",
+    "creator": "www.beontheroad.com",
+    "license": "BY 2.0",
+    "page": "https://www.flickr.com/photos/10208972@N04/3517556519",
+    "from": "Openverse"
+   }
   }
  ],
  "names": {
