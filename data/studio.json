@@ -90,73 +90,6 @@
    "pro_notes": []
   },
   {
-   "id": "lib-gamer-ziyad",
-   "kind": "char",
-   "name": "زياد قيمر",
-   "desc": "مراهق بهودي بنفسجي وسماعات كبيرة",
-   "tags": [
-    "ولد",
-    "قيمر",
-    "بنفسجي"
-   ],
-   "bio": {
-    "age": "١٥ سنة",
-    "type": "مرح",
-    "personality": "سهران دايم، ذكي جدًا بالتقنية، كسول بكل شي ثاني",
-    "story": "زياد ما ينام قبل الفجر، يلعب ويبث. يصلّح جوالات الحارة كلها، بس غرفته محد يقدر يدخلها.",
-    "catchphrase": "لحظة… آخر قيم",
-    "likes": "الألعاب، الشبس",
-    "fears": "انقطاع النت",
-    "hooks": [
-     "ينقطع النت عن الحارة أسبوع",
-     "يتحدى أبو سالم في لعبة"
-    ]
-   },
-   "voice": {
-    "gender": "m",
-    "age": "young",
-    "tone": "lazy casual sleepy",
-    "pitch": 1,
-    "speed": 0.95,
-    "line": "أنا زياد قيمر. لحظة… آخر قيم"
-   },
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/char/lib-gamer-ziyad/model.glb",
-     "size": 3933600,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/char/lib-gamer-ziyad/sheet.jpg",
-     "size": 207881,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/char/lib-gamer-ziyad/thumb.jpg",
-     "size": 33283,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/char/lib-gamer-ziyad/spec.json",
-     "size": 1714,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:15:02Z",
-   "updated": "2026-12-22T16:15:02Z",
-   "library": "starter",
-   "spec_path": "studio/char/lib-gamer-ziyad/spec.json",
-   "status": "ready",
-   "thumb": "studio/char/lib-gamer-ziyad/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:15:07Z"
-  },
-  {
    "id": "lib-dana",
    "kind": "char",
    "name": "دانة",
@@ -9233,6 +9166,81 @@
    "thumb": "studio/char/lib-abu-mohammed/thumb.jpg",
    "engine": "library",
    "built": "2026-12-22T16:15:02Z"
+  },
+  {
+   "id": "lib-gamer-ziyad",
+   "kind": "char",
+   "name": "زياد قيمر",
+   "desc": "مراهق بهودي بنفسجي وسماعات كبيرة",
+   "tags": [
+    "ولد",
+    "قيمر",
+    "بنفسجي"
+   ],
+   "bio": {
+    "age": "١٥ سنة",
+    "type": "مرح",
+    "personality": "سهران دايم، ذكي جدًا بالتقنية، كسول بكل شي ثاني",
+    "story": "زياد ما ينام قبل الفجر، يلعب ويبث. يصلّح جوالات الحارة كلها، بس غرفته محد يقدر يدخلها.",
+    "catchphrase": "لحظة… آخر قيم",
+    "likes": "الألعاب، الشبس",
+    "fears": "انقطاع النت",
+    "hooks": [
+     "ينقطع النت عن الحارة أسبوع",
+     "يتحدى أبو سالم في لعبة"
+    ]
+   },
+   "voice": {
+    "gender": "m",
+    "age": "young",
+    "tone": "lazy casual sleepy",
+    "pitch": 1,
+    "speed": 0.95,
+    "line": "أنا زياد قيمر. لحظة… آخر قيم",
+    "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+    "voice_name": "Liam - Energetic, Social Media Creator"
+   },
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/char/lib-gamer-ziyad/model.glb",
+     "size": 3933600,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/char/lib-gamer-ziyad/sheet.jpg",
+     "size": 207881,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/char/lib-gamer-ziyad/thumb.jpg",
+     "size": 33283,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/char/lib-gamer-ziyad/spec.json",
+     "size": 1714,
+     "auto": true
+    },
+    {
+     "name": "voice.mp3",
+     "path": "studio/char/lib-gamer-ziyad/voice.mp3",
+     "size": 71514,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:15:02Z",
+   "updated": "2026-12-22T20:52:35Z",
+   "library": "starter",
+   "spec_path": "studio/char/lib-gamer-ziyad/spec.json",
+   "status": "ready",
+   "thumb": "studio/char/lib-gamer-ziyad/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:15:07Z"
   }
  ],
  "names": {
