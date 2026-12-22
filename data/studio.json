@@ -6255,18 +6255,79 @@
     "بادية",
     "مزرعة"
    ],
-   "colors": [],
+   "colors": [
+    {
+     "c": "#2f78c4",
+     "n": "السماء الزرقاء"
+    },
+    {
+     "c": "#d2a679",
+     "n": "الأرض الرملية"
+    },
+    {
+     "c": "#5f9a3c",
+     "n": "سعف النخيل"
+    },
+    {
+     "c": "#8a5a34",
+     "n": "جذوع النخيل"
+    },
+    {
+     "c": "#c4631f",
+     "n": "عناقيد التمر"
+    },
+    {
+     "c": "#6b4a2e",
+     "n": "الظلال على الرمل"
+    }
+   ],
    "files": [
     {
      "name": "ref.jpg",
      "path": "studio/place/lib-pl-oasis/ref.jpg",
      "size": 339592
+    },
+    {
+     "name": "model.glb",
+     "path": "studio/place/lib-pl-oasis/model.glb",
+     "size": 6764396,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/place/lib-pl-oasis/thumb.jpg",
+     "size": 63725,
+     "auto": true
+    },
+    {
+     "name": "preview_tall.jpg",
+     "path": "studio/place/lib-pl-oasis/preview_tall.jpg",
+     "size": 258885,
+     "auto": true
+    },
+    {
+     "name": "preview_wide.jpg",
+     "path": "studio/place/lib-pl-oasis/preview_wide.jpg",
+     "size": 277938,
+     "auto": true
+    },
+    {
+     "name": "backdrop.jpg",
+     "path": "studio/place/lib-pl-oasis/backdrop.jpg",
+     "size": 858604,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/place/lib-pl-oasis/spec.json",
+     "size": 9935,
+     "auto": true
     }
    ],
    "created": "2026-12-22T16:20:50Z",
-   "updated": "2026-12-22T16:22:42Z",
+   "updated": "2026-12-22T16:23:15Z",
    "library": "starter",
-   "status": "building",
+   "status": "ready",
    "source_wanted": "web",
    "error": "",
    "source": {
@@ -6275,7 +6336,13 @@
     "license": "BY-NC-SA 2.0",
     "page": "https://www.flickr.com/photos/10082179@N02/4636422605",
     "from": "Openverse"
-   }
+   },
+   "spec_path": "studio/place/lib-pl-oasis/spec.json",
+   "thumb": "studio/place/lib-pl-oasis/thumb.jpg",
+   "built": "2026-12-22T16:23:15Z",
+   "engine": "studio3d",
+   "mode": "quick",
+   "pro_notes": []
   }
  ],
  "names": {
