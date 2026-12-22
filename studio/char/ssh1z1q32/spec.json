@@ -1,6 +1,6 @@
 {
  "kind": "char",
- "name": "بلاك مود",
+ "name": "دارك مود",
  "body": {
   "height": 1.25,
   "head": 1,
@@ -13,7 +13,7 @@
  },
  "style": "toon",
  "species": "human",
- "skin": "#7A4E32",
+ "skin": "#43291A",
  "ears": 1.5,
  "animal": {
   "muzzle": "#F3E3CF",
@@ -28,7 +28,7 @@
   "brows": "thick",
   "nose": "button",
   "lashes": false,
-  "blush": false,
+  "blush": true,
   "freckles": false
  },
  "hair": {
@@ -38,7 +38,7 @@
  },
  "top": {
   "type": "tee",
-  "color": "#D8C2A6",
+  "color": "#0000ff",
   "color2": "#2a1d16",
   "print": "xo",
   "sleeves": "short"
