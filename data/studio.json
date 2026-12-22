@@ -1,679 +1,6 @@
 {
  "items": [
   {
-   "id": "lib-p-football",
-   "kind": "prop",
-   "name": "كورة",
-   "desc": "كورة قدم",
-   "tags": [
-    "رياضة"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/prop/lib-p-football/model.glb",
-     "size": 196512,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/prop/lib-p-football/sheet.jpg",
-     "size": 61103,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/prop/lib-p-football/thumb.jpg",
-     "size": 20799,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/prop/lib-p-football/spec.json",
-     "size": 1469,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:19:49Z",
-   "updated": "2026-12-22T16:19:49Z",
-   "library": "starter",
-   "spec_path": "studio/prop/lib-p-football/spec.json",
-   "status": "ready",
-   "thumb": "studio/prop/lib-p-football/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:19:51Z"
-  },
-  {
-   "id": "lib-p-gift",
-   "kind": "prop",
-   "name": "هدية",
-   "desc": "علبة هدية حمرا بشريطة",
-   "tags": [
-    "عيد",
-    "مفاجأة"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/prop/lib-p-gift/model.glb",
-     "size": 105316,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/prop/lib-p-gift/sheet.jpg",
-     "size": 73189,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/prop/lib-p-gift/thumb.jpg",
-     "size": 28276,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/prop/lib-p-gift/spec.json",
-     "size": 888,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:19:55Z",
-   "updated": "2026-12-22T16:19:55Z",
-   "library": "starter",
-   "spec_path": "studio/prop/lib-p-gift/spec.json",
-   "status": "ready",
-   "thumb": "studio/prop/lib-p-gift/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:19:58Z"
-  },
-  {
-   "id": "lib-p-phone",
-   "kind": "prop",
-   "name": "جوال",
-   "desc": "جوال بشاشة زرقا",
-   "tags": [
-    "تقنية"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/prop/lib-p-phone/model.glb",
-     "size": 67164,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/prop/lib-p-phone/sheet.jpg",
-     "size": 28558,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/prop/lib-p-phone/thumb.jpg",
-     "size": 11805,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/prop/lib-p-phone/spec.json",
-     "size": 586,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:19:58Z",
-   "updated": "2026-12-22T16:19:58Z",
-   "library": "starter",
-   "spec_path": "studio/prop/lib-p-phone/spec.json",
-   "status": "ready",
-   "thumb": "studio/prop/lib-p-phone/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:20:00Z"
-  },
-  {
-   "id": "lib-p-lantern",
-   "kind": "prop",
-   "name": "فانوس",
-   "desc": "فانوس رمضان ذهبي",
-   "tags": [
-    "رمضان",
-    "إضاءة"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/prop/lib-p-lantern/model.glb",
-     "size": 139456,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/prop/lib-p-lantern/sheet.jpg",
-     "size": 62243,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/prop/lib-p-lantern/thumb.jpg",
-     "size": 22923,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/prop/lib-p-lantern/spec.json",
-     "size": 1294,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:20:00Z",
-   "updated": "2026-12-22T16:20:00Z",
-   "library": "starter",
-   "spec_path": "studio/prop/lib-p-lantern/spec.json",
-   "status": "ready",
-   "thumb": "studio/prop/lib-p-lantern/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:20:03Z"
-  },
-  {
-   "id": "lib-p-palm",
-   "kind": "prop",
-   "name": "نخلة",
-   "desc": "نخلة برطب",
-   "tags": [
-    "نخيل",
-    "مزرعة"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/prop/lib-p-palm/model.glb",
-     "size": 292840,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/prop/lib-p-palm/sheet.jpg",
-     "size": 74844,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/prop/lib-p-palm/thumb.jpg",
-     "size": 29810,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/prop/lib-p-palm/spec.json",
-     "size": 2565,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:20:03Z",
-   "updated": "2026-12-22T16:20:03Z",
-   "library": "starter",
-   "spec_path": "studio/prop/lib-p-palm/spec.json",
-   "status": "ready",
-   "thumb": "studio/prop/lib-p-palm/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:20:06Z"
-  },
-  {
-   "id": "lib-p-tent",
-   "kind": "prop",
-   "name": "خيمة بدوية",
-   "desc": "بيت شعر بدوي",
-   "tags": [
-    "بادية",
-    "مخيم"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/prop/lib-p-tent/model.glb",
-     "size": 25924,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/prop/lib-p-tent/sheet.jpg",
-     "size": 45920,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/prop/lib-p-tent/thumb.jpg",
-     "size": 19128,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/prop/lib-p-tent/spec.json",
-     "size": 846,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:20:06Z",
-   "updated": "2026-12-22T16:20:06Z",
-   "library": "starter",
-   "spec_path": "studio/prop/lib-p-tent/spec.json",
-   "status": "ready",
-   "thumb": "studio/prop/lib-p-tent/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:20:08Z"
-  },
-  {
-   "id": "lib-p-chest",
-   "kind": "prop",
-   "name": "صندوق كنز",
-   "desc": "صندوق كنز خشب بحواف ذهبية",
-   "tags": [
-    "كنز",
-    "مغامرة"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/prop/lib-p-chest/model.glb",
-     "size": 83716,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/prop/lib-p-chest/sheet.jpg",
-     "size": 82236,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/prop/lib-p-chest/thumb.jpg",
-     "size": 27294,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/prop/lib-p-chest/spec.json",
-     "size": 946,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:20:08Z",
-   "updated": "2026-12-22T16:20:08Z",
-   "library": "starter",
-   "spec_path": "studio/prop/lib-p-chest/spec.json",
-   "status": "ready",
-   "thumb": "studio/prop/lib-p-chest/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:20:11Z"
-  },
-  {
-   "id": "lib-p-trophy",
-   "kind": "prop",
-   "name": "كأس",
-   "desc": "كأس ذهبي",
-   "tags": [
-    "فوز"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/prop/lib-p-trophy/model.glb",
-     "size": 200896,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/prop/lib-p-trophy/sheet.jpg",
-     "size": 73846,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/prop/lib-p-trophy/thumb.jpg",
-     "size": 29240,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/prop/lib-p-trophy/spec.json",
-     "size": 1038,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:20:11Z",
-   "updated": "2026-12-22T16:20:11Z",
-   "library": "starter",
-   "spec_path": "studio/prop/lib-p-trophy/spec.json",
-   "status": "ready",
-   "thumb": "studio/prop/lib-p-trophy/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:20:13Z"
-  },
-  {
-   "id": "lib-p-oud",
-   "kind": "prop",
-   "name": "عود",
-   "desc": "عود خشب",
-   "tags": [
-    "موسيقى",
-    "تراث"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/prop/lib-p-oud/model.glb",
-     "size": 43992,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/prop/lib-p-oud/sheet.jpg",
-     "size": 51250,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/prop/lib-p-oud/thumb.jpg",
-     "size": 19875,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/prop/lib-p-oud/spec.json",
-     "size": 771,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:20:13Z",
-   "updated": "2026-12-22T16:20:13Z",
-   "library": "starter",
-   "spec_path": "studio/prop/lib-p-oud/spec.json",
-   "status": "ready",
-   "thumb": "studio/prop/lib-p-oud/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:20:16Z"
-  },
-  {
-   "id": "lib-p-car",
-   "kind": "prop",
-   "name": "سيارة",
-   "desc": "سيارة حمرا كرتونية",
-   "tags": [
-    "سيارة",
-    "شارع"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/prop/lib-p-car/model.glb",
-     "size": 197412,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/prop/lib-p-car/sheet.jpg",
-     "size": 69655,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/prop/lib-p-car/thumb.jpg",
-     "size": 27173,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/prop/lib-p-car/spec.json",
-     "size": 1759,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:20:16Z",
-   "updated": "2026-12-22T16:20:16Z",
-   "library": "starter",
-   "spec_path": "studio/prop/lib-p-car/spec.json",
-   "status": "ready",
-   "thumb": "studio/prop/lib-p-car/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:20:18Z"
-  },
-  {
-   "id": "lib-a-camel",
-   "kind": "animal",
-   "name": "جمل",
-   "desc": "جمل بني بسنام",
-   "tags": [
-    "بادية",
-    "حيوان"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/animal/lib-a-camel/model.glb",
-     "size": 423560,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/animal/lib-a-camel/sheet.jpg",
-     "size": 85950,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/animal/lib-a-camel/thumb.jpg",
-     "size": 30892,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/animal/lib-a-camel/spec.json",
-     "size": 2987,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:20:18Z",
-   "updated": "2026-12-22T16:20:18Z",
-   "library": "starter",
-   "spec_path": "studio/animal/lib-a-camel/spec.json",
-   "status": "ready",
-   "thumb": "studio/animal/lib-a-camel/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:20:21Z"
-  },
-  {
-   "id": "lib-a-horse",
-   "kind": "animal",
-   "name": "حصان عربي",
-   "desc": "حصان عربي أبيض",
-   "tags": [
-    "خيل",
-    "حيوان"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/animal/lib-a-horse/model.glb",
-     "size": 378280,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/animal/lib-a-horse/sheet.jpg",
-     "size": 80033,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/animal/lib-a-horse/thumb.jpg",
-     "size": 29182,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/animal/lib-a-horse/spec.json",
-     "size": 3103,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:20:21Z",
-   "updated": "2026-12-22T16:20:21Z",
-   "library": "starter",
-   "spec_path": "studio/animal/lib-a-horse/spec.json",
-   "status": "ready",
-   "thumb": "studio/animal/lib-a-horse/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:20:24Z"
-  },
-  {
-   "id": "lib-a-sheep",
-   "kind": "animal",
-   "name": "خروف",
-   "desc": "خروف أبيض صوفه منفوش",
-   "tags": [
-    "مزرعة",
-    "عيد",
-    "حيوان"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/animal/lib-a-sheep/model.glb",
-     "size": 570376,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/animal/lib-a-sheep/sheet.jpg",
-     "size": 87307,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/animal/lib-a-sheep/thumb.jpg",
-     "size": 30572,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/animal/lib-a-sheep/spec.json",
-     "size": 3666,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:20:24Z",
-   "updated": "2026-12-22T16:20:24Z",
-   "library": "starter",
-   "spec_path": "studio/animal/lib-a-sheep/spec.json",
-   "status": "ready",
-   "thumb": "studio/animal/lib-a-sheep/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:20:26Z"
-  },
-  {
-   "id": "lib-a-goat",
-   "kind": "animal",
-   "name": "تيس",
-   "desc": "تيس أسود بقرون",
-   "tags": [
-    "مزرعة",
-    "حيوان"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/animal/lib-a-goat/model.glb",
-     "size": 431976,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/animal/lib-a-goat/sheet.jpg",
-     "size": 66494,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/animal/lib-a-goat/thumb.jpg",
-     "size": 23430,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/animal/lib-a-goat/spec.json",
-     "size": 3544,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:20:26Z",
-   "updated": "2026-12-22T16:20:26Z",
-   "library": "starter",
-   "spec_path": "studio/animal/lib-a-goat/spec.json",
-   "status": "ready",
-   "thumb": "studio/animal/lib-a-goat/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:20:29Z"
-  },
-  {
-   "id": "lib-a-cow",
-   "kind": "animal",
-   "name": "بقرة",
-   "desc": "بقرة بيضا ببقع سودا",
-   "tags": [
-    "مزرعة",
-    "حيوان"
-   ],
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/animal/lib-a-cow/model.glb",
-     "size": 503424,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/animal/lib-a-cow/sheet.jpg",
-     "size": 95598,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/animal/lib-a-cow/thumb.jpg",
-     "size": 35718,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/animal/lib-a-cow/spec.json",
-     "size": 4011,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:20:29Z",
-   "updated": "2026-12-22T16:20:29Z",
-   "library": "starter",
-   "spec_path": "studio/animal/lib-a-cow/spec.json",
-   "status": "ready",
-   "thumb": "studio/animal/lib-a-cow/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:20:31Z"
-  },
-  {
    "id": "lib-a-gazelle",
    "kind": "animal",
    "name": "غزال",
@@ -9273,6 +8600,679 @@
    "thumb": "studio/prop/lib-p-coffee-cup/thumb.jpg",
    "engine": "library",
    "built": "2026-12-22T16:19:49Z"
+  },
+  {
+   "id": "lib-p-football",
+   "kind": "prop",
+   "name": "كورة",
+   "desc": "كورة قدم",
+   "tags": [
+    "رياضة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-p-football/model.glb",
+     "size": 196512,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-p-football/sheet.jpg",
+     "size": 61103,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-p-football/thumb.jpg",
+     "size": 20799,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-p-football/spec.json",
+     "size": 1469,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:19:49Z",
+   "updated": "2026-12-22T21:02:15Z",
+   "library": "starter",
+   "spec_path": "studio/prop/lib-p-football/spec.json",
+   "status": "ready",
+   "thumb": "studio/prop/lib-p-football/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:19:51Z"
+  },
+  {
+   "id": "lib-p-gift",
+   "kind": "prop",
+   "name": "هدية",
+   "desc": "علبة هدية حمرا بشريطة",
+   "tags": [
+    "عيد",
+    "مفاجأة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-p-gift/model.glb",
+     "size": 105316,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-p-gift/sheet.jpg",
+     "size": 73189,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-p-gift/thumb.jpg",
+     "size": 28276,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-p-gift/spec.json",
+     "size": 888,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:19:55Z",
+   "updated": "2026-12-22T21:02:19Z",
+   "library": "starter",
+   "spec_path": "studio/prop/lib-p-gift/spec.json",
+   "status": "ready",
+   "thumb": "studio/prop/lib-p-gift/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:19:58Z"
+  },
+  {
+   "id": "lib-p-phone",
+   "kind": "prop",
+   "name": "جوال",
+   "desc": "جوال بشاشة زرقا",
+   "tags": [
+    "تقنية"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-p-phone/model.glb",
+     "size": 67164,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-p-phone/sheet.jpg",
+     "size": 28558,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-p-phone/thumb.jpg",
+     "size": 11805,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-p-phone/spec.json",
+     "size": 586,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:19:58Z",
+   "updated": "2026-12-22T21:02:24Z",
+   "library": "starter",
+   "spec_path": "studio/prop/lib-p-phone/spec.json",
+   "status": "ready",
+   "thumb": "studio/prop/lib-p-phone/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:20:00Z"
+  },
+  {
+   "id": "lib-p-lantern",
+   "kind": "prop",
+   "name": "فانوس",
+   "desc": "فانوس رمضان ذهبي",
+   "tags": [
+    "رمضان",
+    "إضاءة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-p-lantern/model.glb",
+     "size": 139456,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-p-lantern/sheet.jpg",
+     "size": 62243,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-p-lantern/thumb.jpg",
+     "size": 22923,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-p-lantern/spec.json",
+     "size": 1294,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:20:00Z",
+   "updated": "2026-12-22T21:02:28Z",
+   "library": "starter",
+   "spec_path": "studio/prop/lib-p-lantern/spec.json",
+   "status": "ready",
+   "thumb": "studio/prop/lib-p-lantern/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:20:03Z"
+  },
+  {
+   "id": "lib-p-palm",
+   "kind": "prop",
+   "name": "نخلة",
+   "desc": "نخلة برطب",
+   "tags": [
+    "نخيل",
+    "مزرعة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-p-palm/model.glb",
+     "size": 292840,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-p-palm/sheet.jpg",
+     "size": 74844,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-p-palm/thumb.jpg",
+     "size": 29810,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-p-palm/spec.json",
+     "size": 2565,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:20:03Z",
+   "updated": "2026-12-22T21:02:32Z",
+   "library": "starter",
+   "spec_path": "studio/prop/lib-p-palm/spec.json",
+   "status": "ready",
+   "thumb": "studio/prop/lib-p-palm/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:20:06Z"
+  },
+  {
+   "id": "lib-p-tent",
+   "kind": "prop",
+   "name": "خيمة بدوية",
+   "desc": "بيت شعر بدوي",
+   "tags": [
+    "بادية",
+    "مخيم"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-p-tent/model.glb",
+     "size": 25924,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-p-tent/sheet.jpg",
+     "size": 45920,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-p-tent/thumb.jpg",
+     "size": 19128,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-p-tent/spec.json",
+     "size": 846,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:20:06Z",
+   "updated": "2026-12-22T21:02:37Z",
+   "library": "starter",
+   "spec_path": "studio/prop/lib-p-tent/spec.json",
+   "status": "ready",
+   "thumb": "studio/prop/lib-p-tent/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:20:08Z"
+  },
+  {
+   "id": "lib-p-chest",
+   "kind": "prop",
+   "name": "صندوق كنز",
+   "desc": "صندوق كنز خشب بحواف ذهبية",
+   "tags": [
+    "كنز",
+    "مغامرة"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-p-chest/model.glb",
+     "size": 83716,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-p-chest/sheet.jpg",
+     "size": 82236,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-p-chest/thumb.jpg",
+     "size": 27294,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-p-chest/spec.json",
+     "size": 946,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:20:08Z",
+   "updated": "2026-12-22T21:02:42Z",
+   "library": "starter",
+   "spec_path": "studio/prop/lib-p-chest/spec.json",
+   "status": "ready",
+   "thumb": "studio/prop/lib-p-chest/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:20:11Z"
+  },
+  {
+   "id": "lib-p-trophy",
+   "kind": "prop",
+   "name": "كأس",
+   "desc": "كأس ذهبي",
+   "tags": [
+    "فوز"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-p-trophy/model.glb",
+     "size": 200896,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-p-trophy/sheet.jpg",
+     "size": 73846,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-p-trophy/thumb.jpg",
+     "size": 29240,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-p-trophy/spec.json",
+     "size": 1038,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:20:11Z",
+   "updated": "2026-12-22T21:02:46Z",
+   "library": "starter",
+   "spec_path": "studio/prop/lib-p-trophy/spec.json",
+   "status": "ready",
+   "thumb": "studio/prop/lib-p-trophy/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:20:13Z"
+  },
+  {
+   "id": "lib-p-oud",
+   "kind": "prop",
+   "name": "عود",
+   "desc": "عود خشب",
+   "tags": [
+    "موسيقى",
+    "تراث"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-p-oud/model.glb",
+     "size": 43992,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-p-oud/sheet.jpg",
+     "size": 51250,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-p-oud/thumb.jpg",
+     "size": 19875,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-p-oud/spec.json",
+     "size": 771,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:20:13Z",
+   "updated": "2026-12-22T21:02:50Z",
+   "library": "starter",
+   "spec_path": "studio/prop/lib-p-oud/spec.json",
+   "status": "ready",
+   "thumb": "studio/prop/lib-p-oud/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:20:16Z"
+  },
+  {
+   "id": "lib-p-car",
+   "kind": "prop",
+   "name": "سيارة",
+   "desc": "سيارة حمرا كرتونية",
+   "tags": [
+    "سيارة",
+    "شارع"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-p-car/model.glb",
+     "size": 197412,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-p-car/sheet.jpg",
+     "size": 69655,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-p-car/thumb.jpg",
+     "size": 27173,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-p-car/spec.json",
+     "size": 1759,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:20:16Z",
+   "updated": "2026-12-22T21:02:55Z",
+   "library": "starter",
+   "spec_path": "studio/prop/lib-p-car/spec.json",
+   "status": "ready",
+   "thumb": "studio/prop/lib-p-car/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:20:18Z"
+  },
+  {
+   "id": "lib-a-camel",
+   "kind": "animal",
+   "name": "جمل",
+   "desc": "جمل بني بسنام",
+   "tags": [
+    "بادية",
+    "حيوان"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/animal/lib-a-camel/model.glb",
+     "size": 423560,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/animal/lib-a-camel/sheet.jpg",
+     "size": 85950,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/animal/lib-a-camel/thumb.jpg",
+     "size": 30892,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/animal/lib-a-camel/spec.json",
+     "size": 2987,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:20:18Z",
+   "updated": "2026-12-22T21:02:59Z",
+   "library": "starter",
+   "spec_path": "studio/animal/lib-a-camel/spec.json",
+   "status": "ready",
+   "thumb": "studio/animal/lib-a-camel/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:20:21Z"
+  },
+  {
+   "id": "lib-a-horse",
+   "kind": "animal",
+   "name": "حصان عربي",
+   "desc": "حصان عربي أبيض",
+   "tags": [
+    "خيل",
+    "حيوان"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/animal/lib-a-horse/model.glb",
+     "size": 378280,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/animal/lib-a-horse/sheet.jpg",
+     "size": 80033,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/animal/lib-a-horse/thumb.jpg",
+     "size": 29182,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/animal/lib-a-horse/spec.json",
+     "size": 3103,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:20:21Z",
+   "updated": "2026-12-22T21:03:03Z",
+   "library": "starter",
+   "spec_path": "studio/animal/lib-a-horse/spec.json",
+   "status": "ready",
+   "thumb": "studio/animal/lib-a-horse/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:20:24Z"
+  },
+  {
+   "id": "lib-a-sheep",
+   "kind": "animal",
+   "name": "خروف",
+   "desc": "خروف أبيض صوفه منفوش",
+   "tags": [
+    "مزرعة",
+    "عيد",
+    "حيوان"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/animal/lib-a-sheep/model.glb",
+     "size": 570376,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/animal/lib-a-sheep/sheet.jpg",
+     "size": 87307,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/animal/lib-a-sheep/thumb.jpg",
+     "size": 30572,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/animal/lib-a-sheep/spec.json",
+     "size": 3666,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:20:24Z",
+   "updated": "2026-12-22T21:03:08Z",
+   "library": "starter",
+   "spec_path": "studio/animal/lib-a-sheep/spec.json",
+   "status": "ready",
+   "thumb": "studio/animal/lib-a-sheep/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:20:26Z"
+  },
+  {
+   "id": "lib-a-goat",
+   "kind": "animal",
+   "name": "تيس",
+   "desc": "تيس أسود بقرون",
+   "tags": [
+    "مزرعة",
+    "حيوان"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/animal/lib-a-goat/model.glb",
+     "size": 431976,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/animal/lib-a-goat/sheet.jpg",
+     "size": 66494,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/animal/lib-a-goat/thumb.jpg",
+     "size": 23430,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/animal/lib-a-goat/spec.json",
+     "size": 3544,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:20:26Z",
+   "updated": "2026-12-22T21:03:12Z",
+   "library": "starter",
+   "spec_path": "studio/animal/lib-a-goat/spec.json",
+   "status": "ready",
+   "thumb": "studio/animal/lib-a-goat/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:20:29Z"
+  },
+  {
+   "id": "lib-a-cow",
+   "kind": "animal",
+   "name": "بقرة",
+   "desc": "بقرة بيضا ببقع سودا",
+   "tags": [
+    "مزرعة",
+    "حيوان"
+   ],
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/animal/lib-a-cow/model.glb",
+     "size": 503424,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/animal/lib-a-cow/sheet.jpg",
+     "size": 95598,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/animal/lib-a-cow/thumb.jpg",
+     "size": 35718,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/animal/lib-a-cow/spec.json",
+     "size": 4011,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:20:29Z",
+   "updated": "2026-12-22T21:03:17Z",
+   "library": "starter",
+   "spec_path": "studio/animal/lib-a-cow/spec.json",
+   "status": "ready",
+   "thumb": "studio/animal/lib-a-cow/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:20:31Z"
   }
  ],
  "names": {
