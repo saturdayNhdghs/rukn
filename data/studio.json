@@ -90,74 +90,6 @@
    "pro_notes": []
   },
   {
-   "id": "lib-fahad",
-   "kind": "char",
-   "name": "فهد",
-   "desc": "ولد شيبي بلبس أبيض كامل وكاب وكوب قهوة",
-   "tags": [
-    "ولد",
-    "فينيل",
-    "أبيض",
-    "كوفي"
-   ],
-   "bio": {
-    "age": "١٠ سنين",
-    "type": "مرح",
-    "personality": "هادي ومبتسم، يحب القهوة الباردة ويقلّد الكبار",
-    "story": "فهد يحسب نفسه رجل أعمال صغير، يمشي بكوبه في الحارة ويعطي نصايح لكل أحد حتى لو ما أحد سأله.",
-    "catchphrase": "خلها علي، أنا فاهم السالفة",
-    "likes": "القهوة الباردة، الكابات البيضاء",
-    "fears": "الكلاب الكبيرة",
-    "hooks": [
-     "يفتح «كوفي» في سطح البيت ويبيع للجيران",
-     "يضيع كوبه المفضل ويحقق في الحارة كأنه محقق"
-    ]
-   },
-   "voice": {
-    "gender": "m",
-    "age": "child",
-    "tone": "calm friendly warm",
-    "pitch": 4,
-    "speed": 1,
-    "line": "أنا فهد. خلها علي، أنا فاهم السالفة"
-   },
-   "colors": [],
-   "files": [
-    {
-     "name": "model.glb",
-     "path": "studio/char/lib-fahad/model.glb",
-     "size": 2816152,
-     "auto": true
-    },
-    {
-     "name": "sheet.jpg",
-     "path": "studio/char/lib-fahad/sheet.jpg",
-     "size": 135426,
-     "auto": true
-    },
-    {
-     "name": "thumb.jpg",
-     "path": "studio/char/lib-fahad/thumb.jpg",
-     "size": 26768,
-     "auto": true
-    },
-    {
-     "name": "spec.json",
-     "path": "studio/char/lib-fahad/spec.json",
-     "size": 1605,
-     "auto": true
-    }
-   ],
-   "created": "2026-12-22T16:12:48Z",
-   "updated": "2026-12-22T16:12:48Z",
-   "library": "starter",
-   "spec_path": "studio/char/lib-fahad/spec.json",
-   "status": "ready",
-   "thumb": "studio/char/lib-fahad/thumb.jpg",
-   "engine": "library",
-   "built": "2026-12-22T16:13:13Z"
-  },
-  {
    "id": "lib-nawaf",
    "kind": "char",
    "name": "نوّاف",
@@ -9057,6 +8989,82 @@
     "voice_id": "IKne3meq5aSn9XLyUdCD",
     "voice_name": "Charlie - Deep, Confident, Energetic"
    }
+  },
+  {
+   "id": "lib-fahad",
+   "kind": "char",
+   "name": "فهد",
+   "desc": "ولد شيبي بلبس أبيض كامل وكاب وكوب قهوة",
+   "tags": [
+    "ولد",
+    "فينيل",
+    "أبيض",
+    "كوفي"
+   ],
+   "bio": {
+    "age": "١٠ سنين",
+    "type": "مرح",
+    "personality": "هادي ومبتسم، يحب القهوة الباردة ويقلّد الكبار",
+    "story": "فهد يحسب نفسه رجل أعمال صغير، يمشي بكوبه في الحارة ويعطي نصايح لكل أحد حتى لو ما أحد سأله.",
+    "catchphrase": "خلها علي، أنا فاهم السالفة",
+    "likes": "القهوة الباردة، الكابات البيضاء",
+    "fears": "الكلاب الكبيرة",
+    "hooks": [
+     "يفتح «كوفي» في سطح البيت ويبيع للجيران",
+     "يضيع كوبه المفضل ويحقق في الحارة كأنه محقق"
+    ]
+   },
+   "voice": {
+    "gender": "m",
+    "age": "child",
+    "tone": "calm friendly warm",
+    "pitch": 4,
+    "speed": 1,
+    "line": "أنا فهد. خلها علي، أنا فاهم السالفة",
+    "voice_id": "yXEnnEln9armDCyhkXcA",
+    "voice_name": "Jeddawi Echo Arabic Saudi — الصوت الإذاعي من جدة"
+   },
+   "colors": [],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/char/lib-fahad/model.glb",
+     "size": 2816152,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/char/lib-fahad/sheet.jpg",
+     "size": 135426,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/char/lib-fahad/thumb.jpg",
+     "size": 26768,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/char/lib-fahad/spec.json",
+     "size": 1605,
+     "auto": true
+    },
+    {
+     "name": "voice.mp3",
+     "path": "studio/char/lib-fahad/voice.mp3",
+     "size": 85724,
+     "auto": true
+    }
+   ],
+   "created": "2026-12-22T16:12:48Z",
+   "updated": "2026-12-22T20:50:45Z",
+   "library": "starter",
+   "spec_path": "studio/char/lib-fahad/spec.json",
+   "status": "ready",
+   "thumb": "studio/char/lib-fahad/thumb.jpg",
+   "engine": "library",
+   "built": "2026-12-22T16:13:13Z"
   }
  ],
  "names": {
