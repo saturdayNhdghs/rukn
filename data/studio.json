@@ -183,27 +183,6 @@
    ]
   },
   {
-   "id": "cj-v14a6j1u",
-   "kind": "char",
-   "name": "cj",
-   "desc": "",
-   "tags": [],
-   "colors": [],
-   "files": [
-    {
-     "name": "in1.jpg",
-     "path": "studio/char/cj-v14a6j1u/in1.jpg",
-     "size": 119246
-    }
-   ],
-   "status": "fix",
-   "auto_name": false,
-   "pro": true,
-   "updated": "2026-12-22T15:31:19Z",
-   "created": "2026-12-22T15:30:13.653Z",
-   "error": "التصميم يمثل شخصية مشهورة محمية بحقوق النشر (سي جي من لعبة فيديو معروفة)، ولا يمكنني إنشاء نسخة منها. يمكنني إنشاء شخصية أصلية بوصف مختلف، مثل رجل يرتدي مايو أبيض وجينز أزرق واسعًا وحذاءً رياضيًا أسود"
-  },
-  {
    "id": "sv3mn35hc",
    "kind": "char",
    "name": "البطريق",
@@ -383,7 +362,7 @@
     "age": "child",
     "tone": "calm friendly warm",
     "pitch": 4,
-    "speed": 1.0,
+    "speed": 1,
     "line": "أنا فهد. خلها علي، أنا فاهم السالفة"
    },
    "colors": [],
@@ -1392,7 +1371,7 @@
     "age": "young",
     "tone": "confident smooth cool",
     "pitch": 0,
-    "speed": 1.0,
+    "speed": 1,
     "line": "أنا مشعل. الفخامة أسلوب حياة"
    },
    "colors": [],
@@ -1659,7 +1638,7 @@
     "age": "young",
     "tone": "calm kind warm",
     "pitch": 0,
-    "speed": 1.0,
+    "speed": 1,
     "line": "أنا الدكتورة نورة. ما فيك إلا العافية"
    },
    "colors": [],
@@ -1792,7 +1771,7 @@
     "age": "middle",
     "tone": "loud cheerful friendly",
     "pitch": -1,
-    "speed": 1.0,
+    "speed": 1,
     "line": "أنا عم صالح. لك سعر خاص!"
    },
    "colors": [],
