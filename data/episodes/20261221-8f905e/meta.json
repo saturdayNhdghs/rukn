@@ -1,13 +1,13 @@
 {
  "id": "20261221-8f905e",
- "status": "rendered",
+ "status": "published",
  "created": "2026-12-21T21:57:50.775Z",
  "title": "ذئاب بجوار الغنم",
  "source_name": "",
  "source_url": "",
  "style": "toon3d",
  "mascot_outro": true,
- "updated": "2026-12-23T11:31:49Z",
+ "updated": "2026-12-23T13:30:05Z",
  "duration": 118.64,
  "flagged": 0,
  "description": "مسافر يرى ما لا يصدّقه عند قطيع غنم في الصحراء. فما سرّ هذا المشهد الغريب؟",
@@ -31,5 +31,8 @@
   "free": 0,
   "cost": 0.536642
  },
- "day": "2026-12-23"
+ "day": "2026-12-23",
+ "youtube_id": "wEMcg7YTDNE",
+ "privacy": "public",
+ "published_at": "2026-12-23T13:30:05Z"
 }
