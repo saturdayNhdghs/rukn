@@ -9904,19 +9904,64 @@
     "علبة شوكولاتة",
     "تلقائي"
    ],
-   "colors": [],
+   "colors": [
+    {
+     "c": "#b3111a",
+     "n": "القاعدة الحمراء"
+    },
+    {
+     "c": "#f3eee4",
+     "n": "جدار العلبة الأبيض"
+    },
+    {
+     "c": "#c99a1e",
+     "n": "الصينية الذهبية"
+    },
+    {
+     "c": "#4a2a1a",
+     "n": "قطع الشوكولاتة البنية"
+    },
+    {
+     "c": "#2b1a12",
+     "n": "قطع الشوكولاتة الداكنة"
+    }
+   ],
    "files": [
     {
      "name": "ref.jpg",
      "path": "studio/prop/lib-auto-box-of-chocolates/ref.jpg",
      "size": 47249
+    },
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-auto-box-of-chocolates/model.glb",
+     "size": 506120,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-auto-box-of-chocolates/sheet.jpg",
+     "size": 41990,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-auto-box-of-chocolates/thumb.jpg",
+     "size": 19966,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-auto-box-of-chocolates/spec.json",
+     "size": 6023,
+     "auto": true
     }
    ],
-   "status": "building",
+   "status": "ready",
    "source_wanted": "web",
    "q": "box of chocolates",
    "created": "2026-12-23T02:11:58Z",
-   "updated": "2026-12-23T02:12:09Z",
+   "updated": "2026-12-23T02:12:43Z",
    "library": "auto",
    "error": "",
    "source": {
@@ -9925,7 +9970,13 @@
     "license": "BY 2.0",
     "page": "https://www.flickr.com/photos/27519540@N04/4358643510",
     "from": "Openverse"
-   }
+   },
+   "spec_path": "studio/prop/lib-auto-box-of-chocolates/spec.json",
+   "thumb": "studio/prop/lib-auto-box-of-chocolates/thumb.jpg",
+   "built": "2026-12-23T02:12:43Z",
+   "engine": "studio3d",
+   "mode": "quick",
+   "pro_notes": []
   }
  ],
  "names": {
