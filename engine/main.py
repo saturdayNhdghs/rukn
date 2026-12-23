@@ -316,7 +316,9 @@ def render_ep(eid, replan=False, hint=''):
         if usestudio: m['studio_cast'] = getattr(RT.render, 'cast_names', {})
         store.save_meta(eid, m)
         if usestudio and getattr(RT.render, 'studio', None):   # keep the actors and places: a later edit changes only what was asked
-            pl = store.load(plan_path) or plan; pl['studio'] = {**(pl.get('studio') or {}), **RT.render.studio}; store.save(plan_path, pl)   # the director's objects stay too
+            pl = store.load(plan_path) or plan
+            if getattr(RT.render, 'qa_plan', None): pl = RT.render.qa_plan   # the staging as corrected by the visual check
+            pl['studio'] = {**(pl.get('studio') or {}), **RT.render.studio}; store.save(plan_path, pl)   # the director's objects stay too
     if total is None:
         total = (R3 if use3d else R).render(plan, tr, audio, out, **kw)
         if want_cine:

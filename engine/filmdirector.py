@@ -85,7 +85,8 @@ expressions, cameras. Write JSON only:
    "actors": [{"id": "<role_id>", "x": 0.3, "pose": "stand|sit", "seat": "chair|cushion|", "facing": "left|right|front", "enter": "left|right|fade|", "enter_seg": <line index when he walks in, if later than the sequence start>, "act": "<act>", "expr": "<expr>"}],
    "objects": [{"en": "paper note", "ar": "ورقة", "on": "table|floor|hand", "holder": "<role_id or empty>", "near": "<role_id it stands next to>"}],
    "beats": [{"seg": <line>, "at": 0.0, "camera": "wide|two|close|pan", "focus": "<role_id>", "fx": "shake|flash|",
-              "acts": [{"id": "<role_id>", "act": "<act>", "expr": "<expr>", "x": [0.3, 0.6], "facing": "left|right", "exit": "left|right|", "on": "<role_id> | none"}]}]}]}
+              "acts": [{"id": "<role_id>", "act": "<act>", "expr": "<expr>", "x": [0.3, 0.6], "facing": "left|right", "to": "<role_id he faces / points at>", "exit": "left|right|", "on": "<role_id> | none"}]}]}]}
+"to": whoever the character talks to, accuses or points at (an accusation must point AT the accused).
 "on": a pet or a small character jumps onto that character's shoulder and rides there ("none" = gets down). Use it whenever the story says so.
 An object held by someone who is not visible yet (hidden, arrives later) appears with him: give its holder.
 Beats: at least one per line, usually 2 (the line + a reaction). Only the fields you need."""
@@ -193,7 +194,8 @@ what is missing or wrong BEFORE it is drawn. Check:
 2. Every object the story names is in that sequence's objects, with "on" (hand/table/floor), the right "holder" (the one who uses it:
    the reader holds the note, the chef holds the cake) and "near" for big things (a mirror next to the one in front of it).
    Attributes matter: a burnt cake is "burnt cake".
-3. Whoever speaks a line is an actor of that sequence and already visible on that line (enter_seg not later than the line). On the line
+3. Pointing and talking: whoever accuses or points has "to": the accused, and listeners face the speaker.
+   Whoever speaks a line is an actor of that sequence and already visible on that line (enter_seg not later than the line). On the line
    itself the camera is "close" or "two" on the speaker (a reaction shot of a listener comes AFTER the words, at ~0.7).
 4. The place matches the words (the kitchen when the text is in the kitchen), the time (night) is right, nobody walks in twice.
 5. The ending shows the payoff of the story (they eat the cake, they laugh together), not people standing still.
@@ -331,6 +333,7 @@ def build_plan(r, tr, by_id, pool):
                 if a.get('act') in ACTS and a['act'] not in ('walk', 'run') and (rid not in seated or a['act'] in SIT_OK): C['act'] = a['act']
                 if a.get('expr') in EXPRS: C['expr'] = a['expr']
                 if a.get('facing') in ('left', 'right'): C['facing'] = a['facing']
+                if rid_of(a.get('to')) and rid_of(a.get('to')) != rid: C['to'] = rid_of(a.get('to'))
                 x = a.get('x')
                 if isinstance(x, list) and len(x) == 2 and rid not in seated:
                     x1 = _num(x[1], xs[rid], 0.1, 0.9)

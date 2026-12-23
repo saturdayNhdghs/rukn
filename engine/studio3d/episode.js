@@ -186,6 +186,7 @@ function facing(shot, f, L) {
   for (const id of ids) { const s = L[id], A = s.A;
     let yaw = A.facing === 'left' ? -35 : A.facing === 'right' ? 35 : 0;
     if (s.walking && s.dir) yaw = s.dir * 80;
+    else if (A.to && L[A.to] && A.to !== id) { const dx = L[A.to].X - s.X, dz = L[A.to].Z - s.Z; yaw = clamp(Math.atan2(dx, Math.max(0.25, dz + 0.6)) * 180 / Math.PI, -75, 75); }   // faces / points at that one
     else { const other = spk.find((z) => z !== id && L[z]);
       if (other) yaw = L[other].X > s.X ? 36 : -36;
       else if (!A.facing && ids.length > 1) { const mx = ids.filter((z) => z !== id).reduce((a, z) => a + L[z].X, 0) / (ids.length - 1); yaw = mx > s.X ? 22 : -22; }

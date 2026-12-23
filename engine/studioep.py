@@ -438,21 +438,35 @@ class RendererStudio(T.RendererToon):
         web = web_dir(os.path.join(tmp, 'web'))
         budget = float((self.style or {}).get('budget_min', 40)) * 60
         workers = int(os.environ.get('TOON3D_WORKERS') or max(1, min(4, os.cpu_count() or 2)))
-        st = T.stage_plan(self, self.plan)
-        castmap, self.cast_names = cast(self.plan, store.settings())
-        st['cast'] = castmap; st.pop('chars', None)
-        texts = {}
-        for i, (t0, t1, sc) in enumerate(getattr(self, 'scenes', []) or []):
-            texts[i] = ' '.join((g.get('text') or '') for g in (self.segs or []) if g.get('start', 0) >= t0 - 0.05 and g.get('start', 0) < t1)
-        st['places'], st['objects'] = resources(st['shots'], web, texts, (self.plan or {}).get('story_summary') or (self.plan or {}).get('description', ''), ((self.plan or {}).get('studio') or {}).get('places'))
-        try: add_story_objects(st, texts, st['objects'], [x for x in studio.lib().get('items', []) if x.get('status') == 'ready'], self.cast_names, ((self.plan or {}).get('studio') or {}).get('objects'))
-        except Exception as e: print('story objects skipped:', e)
-        self.studio_picks = {'cast': {k: v['studio_id'] for k, v in self.cast_names.items() if v.get('studio_id')}, 'places': getattr(resources, 'picks', {})}
+        def staged():
+            st = T.stage_plan(self, self.plan)
+            castmap, self.cast_names = cast(self.plan, store.settings())
+            st['cast'] = castmap; st.pop('chars', None)
+            texts = {}
+            for i, (t0, t1, sc) in enumerate(getattr(self, 'scenes', []) or []):
+                texts[i] = ' '.join((g.get('text') or '') for g in (self.segs or []) if g.get('start', 0) >= t0 - 0.05 and g.get('start', 0) < t1)
+            st['places'], st['objects'] = resources(st['shots'], web, texts, (self.plan or {}).get('story_summary') or (self.plan or {}).get('description', ''), ((self.plan or {}).get('studio') or {}).get('places'))
+            try: add_story_objects(st, texts, st['objects'], [x for x in studio.lib().get('items', []) if x.get('status') == 'ready'], self.cast_names, ((self.plan or {}).get('studio') or {}).get('objects'))
+            except Exception as e: print('story objects skipped:', e)
+            self.studio_picks = {'cast': {k: v['studio_id'] for k, v in self.cast_names.items() if v.get('studio_id')}, 'places': getattr(resources, 'picks', {})}
+            return st
+        st = staged()
         total = st['total']; plan_path = os.path.join(web, 'plan.json')
         def write_stage(w, h):
             st['w'], st['h'] = w, h
             with open(plan_path, 'w', encoding='utf-8') as fh: json.dump(st, fh, ensure_ascii=False)
         write_stage(720, 1280)
+        # the director's eye: stills of every line checked against the story, the staging corrected, checked again; then the full drawing
+        if (self.plan or {}).get('film') and store.settings().get('film_visual_qa', True) is not False:
+            from . import filmqa, filmdirector
+            for rnd in range(2):
+                checkpoints.phase('check')
+                new_raw = filmqa.check(web, st, self.plan, self.segs, self.cast_names, tmp, rnd)
+                if not new_raw: break
+                p2 = dict(self.plan); p2['film_raw'] = new_raw
+                self.plan = filmdirector.rebuild(p2, {'segments': self.segs, 'duration': self.story_dur})
+                self.speakers = self.plan.get('speakers', []); self.scenes = self._timeline(self.plan.get('scenes', []))
+                st = staged(); total = st['total']; write_stage(720, 1280); self.qa_plan = self.plan
         pdir = os.path.join(tmp, 'probe')
         spf = T.probe(web, pdir, total)
         estimate = spf * total
@@ -500,6 +514,6 @@ def render(plan, transcript, main_audio, out_path, style=None, mascot=None, less
     if pr.wait() != 0: raise RuntimeError('ffmpeg failed')
     os.replace(tmp_out, out_path)
     checkpoints.phase('encode', n, n)
-    render.cast_names = getattr(rr, 'cast_names', {}); render.studio = getattr(rr, 'studio_picks', None)
+    render.cast_names = getattr(rr, 'cast_names', {}); render.studio = getattr(rr, 'studio_picks', None); render.qa_plan = getattr(rr, 'qa_plan', None)
     shutil.rmtree(tmp, ignore_errors=True)
     return rr.total
