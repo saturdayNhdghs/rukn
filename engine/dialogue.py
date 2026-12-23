@@ -99,6 +99,8 @@ def voice_of(sid):
         ranked = studio._rank_voices(t, _account_voices())
         if not ranked: return None
         vid = ranked[0]['voice_id']
+    if store.settings().get('voice_pure', True) is not False:   # the voice exactly as ElevenLabs speaks it: no pitch or speed changes of ours
+        return vid, 0.0, 1.0
     return vid, max(-2.0, min(2.0, float(t.get('pitch') or 0))), max(0.85, min(1.1, float(t.get('speed') or 1)))   # small pitch moves only: big ones sound broken
 
 
@@ -134,7 +136,12 @@ def _tts(text, out, vid, speed, emo, prev='', nxt=''):
             open(out, 'wb').write(audio); return words
         except Exception as e: print('eleven_v3 refused, using multilingual v2:', str(e)[:160])
     stab, sty, _ = EMO_SET.get(emo, EMO_SET[''])
-    body = {'text': text, 'model_id': 'eleven_multilingual_v2', 'voice_settings': {'stability': max(0.45, stab), 'similarity_boost': 0.8, 'style': min(0.5, sty), 'use_speaker_boost': True, 'speed': max(0.85, min(1.05, speed))}}
+    if st.get('voice_pure', True) is not False:   # close to ElevenLabs' own defaults: the most natural, least broken speech
+        vs = {'stability': 0.5 if emo != 'narrate' else 0.6, 'similarity_boost': 0.75, 'style': 0.0 if emo in ('', 'narrate', 'warm', 'whisper', 'sad') else 0.2, 'use_speaker_boost': True}
+        if abs(speed - 1.0) > 0.01: vs['speed'] = max(0.9, min(1.05, speed))
+    else:
+        vs = {'stability': max(0.45, stab), 'similarity_boost': 0.8, 'style': min(0.5, sty), 'use_speaker_boost': True, 'speed': max(0.85, min(1.05, speed))}
+    body = {'text': text, 'model_id': 'eleven_multilingual_v2', 'voice_settings': vs}
     if prev: body['previous_text'] = prev[-300:]
     if nxt: body['next_text'] = nxt[:300]
     try:
@@ -148,9 +155,11 @@ def _tts(text, out, vid, speed, emo, prev='', nxt=''):
 def _clean(src, dst, semis=0.0, speed=1.0, gain=0):
     """wav without silence at the ends; character voices pitched (kids higher) without changing their speed"""
     k = 2 ** (semis / 12.0); flt = []
-    if semis: flt.append(f'asetrate=44100*{k:.4f},aresample=44100,atempo={max(0.5, min(2.0, 1 / k)):.4f}')
-    if gain: flt.append(f'volume={gain}dB')
-    flt.append('silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse')
+    pure = store.settings().get('voice_pure', True) is not False
+    if semis and not pure: flt.append(f'asetrate=44100*{k:.4f},aresample=44100,atempo={max(0.5, min(2.0, 1 / k)):.4f}')
+    if gain and not pure: flt.append(f'volume={gain}dB')
+    # only the dead air at the ends goes, gently (a soft first or last sound of a word is never cut)
+    flt.append('silenceremove=start_periods=1:start_threshold=-58dB:start_silence=0.06,areverse,silenceremove=start_periods=1:start_threshold=-58dB:start_silence=0.08,areverse')
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-ac', '2', '-ar', '44100', '-af', ','.join(flt), dst], check=True)
     return duration(dst)
 
