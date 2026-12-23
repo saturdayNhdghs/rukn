@@ -9905,14 +9905,27 @@
     "تلقائي"
    ],
    "colors": [],
-   "files": [],
+   "files": [
+    {
+     "name": "ref.jpg",
+     "path": "studio/prop/lib-auto-box-of-chocolates/ref.jpg",
+     "size": 47249
+    }
+   ],
    "status": "building",
    "source_wanted": "web",
    "q": "box of chocolates",
    "created": "2026-12-23T02:11:58Z",
    "updated": "2026-12-23T02:12:00Z",
    "library": "auto",
-   "error": ""
+   "error": "",
+   "source": {
+    "title": "Box of Chocolates",
+    "creator": "Marit & Toomas Hinnosaar",
+    "license": "BY 2.0",
+    "page": "https://www.flickr.com/photos/27519540@N04/4358643510",
+    "from": "Openverse"
+   }
   }
  ],
  "names": {
