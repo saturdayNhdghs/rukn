@@ -7462,9 +7462,9 @@
     "pitch": "0.0",
     "speed": 0.88,
     "line": "أنا الجار سعيد. لا تشيل هم… أنا دايم هنا",
-    "voice_id": "5HAezIQAaoSgJypcI0NP",
-    "voice_name": "Mansour - Saudi, Natural & Expressive",
-    "accent": "saudi",
+    "voice_id": "fkqevZRU7Xj52dY1CTkq",
+    "voice_name": "Hijazi - Professional, and Expressive",
+    "accent": "modern standard",
     "arabic": true
    },
    "colors": [],
@@ -7496,12 +7496,12 @@
     {
      "name": "voice.mp3",
      "path": "studio/char/lib-saeed/voice.mp3",
-     "size": 84470,
+     "size": 58557,
      "auto": true
     }
    ],
    "created": "2026-12-22T16:14:34Z",
-   "updated": "2026-12-23T00:02:28Z",
+   "updated": "2026-12-23T00:11:23Z",
    "library": "starter",
    "spec_path": "studio/char/lib-saeed/spec.json",
    "status": "ready",
@@ -7539,9 +7539,9 @@
     "pitch": "0.0",
     "speed": 0.9,
     "line": "أنا طارق النكدي. قلت لكم بتخرب",
-    "voice_id": "fkqevZRU7Xj52dY1CTkq",
-    "voice_name": "Hijazi - Professional, and Expressive",
-    "accent": "modern standard",
+    "voice_id": "s83SAGdFTflAwJcAV81K",
+    "voice_name": "Adeeb - Neutral and Natural",
+    "accent": "saudi",
     "arabic": true
    },
    "colors": [],
@@ -7573,12 +7573,12 @@
     {
      "name": "voice.mp3",
      "path": "studio/char/lib-tariq/voice.mp3",
-     "size": 53541,
+     "size": 74439,
      "auto": true
     }
    ],
    "created": "2026-12-22T16:15:12Z",
-   "updated": "2026-12-23T00:02:29Z",
+   "updated": "2026-12-23T00:11:24Z",
    "library": "starter",
    "spec_path": "studio/char/lib-tariq/spec.json",
    "status": "ready",
@@ -7616,9 +7616,9 @@
     "pitch": "1.5",
     "speed": 1.05,
     "line": "أنا لولوة. أبيه الحين!",
-    "voice_id": "2WzaAO6YhNukAkErHINV",
-    "voice_name": "Parshmason - Monotone and Breathy",
-    "accent": "hindi",
+    "voice_id": "RjgBjNgGkuZd49zyCxIq",
+    "voice_name": "Corina Capuccina - Warm and Energetic",
+    "accent": "standard",
     "arabic": true
    },
    "colors": [],
@@ -7650,12 +7650,12 @@
     {
      "name": "voice.mp3",
      "path": "studio/char/lib-lulwa/voice.mp3",
-     "size": 30554,
+     "size": 30136,
      "auto": true
     }
    ],
    "created": "2026-12-22T16:14:20Z",
-   "updated": "2026-12-23T00:02:29Z",
+   "updated": "2026-12-23T00:11:24Z",
    "library": "starter",
    "spec_path": "studio/char/lib-lulwa/spec.json",
    "status": "ready",
@@ -7693,9 +7693,9 @@
     "pitch": "0.0",
     "speed": 0.95,
     "line": "أنا زياد قيمر. لحظة… آخر قيم",
-    "voice_id": "TfevL8tqOhb9PBTrfU9u",
-    "voice_name": "Sahl - Moderate and Clear",
-    "accent": "gulf",
+    "voice_id": "5QAN7gENd9yBd9RhMZSW",
+    "voice_name": "Tarikur Rahman - Clear, Slightly nasal",
+    "accent": "standard",
     "arabic": true
    },
    "colors": [],
@@ -7727,12 +7727,12 @@
     {
      "name": "voice.mp3",
      "path": "studio/char/lib-gamer-ziyad/voice.mp3",
-     "size": 82381,
+     "size": 39749,
      "auto": true
     }
    ],
    "created": "2026-12-22T16:15:02Z",
-   "updated": "2026-12-23T00:02:30Z",
+   "updated": "2026-12-23T00:11:25Z",
    "library": "starter",
    "spec_path": "studio/char/lib-gamer-ziyad/spec.json",
    "status": "ready",
@@ -7771,8 +7771,8 @@
     "pitch": "1.5",
     "speed": 1,
     "line": "أنا فهد. خلها علي، أنا فاهم السالفة",
-    "voice_id": "yXEnnEln9armDCyhkXcA",
-    "voice_name": "Jeddawi Echo Arabic Saudi — الصوت الإذاعي من جدة",
+    "voice_id": "YCN2uLvOoKxKJtRmeub3",
+    "voice_name": "Fahad - Saudi Professional & Warm",
     "accent": "saudi",
     "arabic": true
    },
@@ -7805,12 +7805,12 @@
     {
      "name": "voice.mp3",
      "path": "studio/char/lib-fahad/voice.mp3",
-     "size": 49362,
+     "size": 58975,
      "auto": true
     }
    ],
    "created": "2026-12-22T16:12:48Z",
-   "updated": "2026-12-23T00:02:31Z",
+   "updated": "2026-12-23T00:11:25Z",
    "library": "starter",
    "spec_path": "studio/char/lib-fahad/spec.json",
    "status": "ready",
@@ -7846,12 +7846,12 @@
     "gender": "m",
     "age": "child",
     "tone": "energetic excited cheerful",
-    "pitch": "2.0",
+    "pitch": "1.5",
     "speed": 1.08,
     "line": "أنا الشيف بدر. ذوقوا قبل لا تحكمون!",
-    "voice_id": "fkqevZRU7Xj52dY1CTkq",
-    "voice_name": "Hijazi - Professional, and Expressive",
-    "accent": "modern standard",
+    "voice_id": "H48IdiQwyf50CXpP0dy0",
+    "voice_name": "Faisal Ali - Sharp and Confident",
+    "accent": "saudi",
     "arabic": true
    },
    "colors": [],
@@ -7883,12 +7883,12 @@
     {
      "name": "voice.mp3",
      "path": "studio/char/lib-chef-badr/voice.mp3",
-     "size": 44346,
+     "size": 53959,
      "auto": true
     }
    ],
    "created": "2026-12-22T16:13:20Z",
-   "updated": "2026-12-23T00:02:31Z",
+   "updated": "2026-12-23T00:11:26Z",
    "library": "starter",
    "spec_path": "studio/char/lib-chef-badr/spec.json",
    "status": "ready",
@@ -7926,8 +7926,8 @@
     "pitch": "0.0",
     "speed": 0.92,
     "line": "أنا أم سالم. يا وليدي، أنا شفت الدنيا قبلك",
-    "voice_id": "j2SmAsUegz7ncz4AXe6D",
-    "voice_name": "Salam - Warm & Natural",
+    "voice_id": "ckaeRWMtCV0u0pUT3wX1",
+    "voice_name": "Noorah",
     "accent": "saudi",
     "arabic": true
    },
@@ -7960,12 +7960,12 @@
     {
      "name": "voice.mp3",
      "path": "studio/char/lib-um-salem/voice.mp3",
-     "size": 76529,
+     "size": 79455,
      "auto": true
     }
    ],
    "created": "2026-12-22T16:14:11Z",
-   "updated": "2026-12-23T00:02:32Z",
+   "updated": "2026-12-23T00:11:26Z",
    "library": "starter",
    "spec_path": "studio/char/lib-um-salem/spec.json",
    "status": "ready",
@@ -8002,9 +8002,9 @@
     "pitch": "0.0",
     "speed": 0.97,
     "line": "أنا الأستاذ رائد. افتح الكتاب صفحة…",
-    "voice_id": "OviI1qA8L4yZFsgWYXfC",
-    "voice_name": "Mohsen - Egyptian Arabic Narrator",
-    "accent": "egyptian",
+    "voice_id": "TfevL8tqOhb9PBTrfU9u",
+    "voice_name": "Sahl - Moderate and Clear",
+    "accent": "gulf",
     "arabic": true
    },
    "colors": [],
@@ -8036,12 +8036,12 @@
     {
      "name": "voice.mp3",
      "path": "studio/char/lib-raed/voice.mp3",
-     "size": 53123,
+     "size": 62318,
      "auto": true
     }
    ],
    "created": "2026-12-22T16:14:38Z",
-   "updated": "2026-12-23T00:02:32Z",
+   "updated": "2026-12-23T00:11:27Z",
    "library": "starter",
    "spec_path": "studio/char/lib-raed/spec.json",
    "status": "ready",
@@ -8075,7 +8075,7 @@
     "gender": "m",
     "age": "middle",
     "tone": "deep strong authoritative",
-    "pitch": "1.0",
+    "pitch": "0.0",
     "speed": 0.95,
     "line": "أنا الشرطي ماجد. كل شي تحت السيطرة",
     "voice_id": "5HAezIQAaoSgJypcI0NP",
@@ -8112,12 +8112,12 @@
     {
      "name": "voice.mp3",
      "path": "studio/char/lib-majed/voice.mp3",
-     "size": 58975,
+     "size": 64408,
      "auto": true
     }
    ],
    "created": "2026-12-22T16:14:53Z",
-   "updated": "2026-12-23T00:02:33Z",
+   "updated": "2026-12-23T00:11:28Z",
    "library": "starter",
    "spec_path": "studio/char/lib-majed/spec.json",
    "status": "ready",
@@ -8152,12 +8152,12 @@
     "gender": "f",
     "age": "young",
     "tone": "calm kind warm",
-    "pitch": "1.0",
+    "pitch": "0.0",
     "speed": 1,
     "line": "أنا الدكتورة نورة. ما فيك إلا العافية",
-    "voice_id": "2WzaAO6YhNukAkErHINV",
-    "voice_name": "Parshmason - Monotone and Breathy",
-    "accent": "hindi",
+    "voice_id": "ulJ49j1YlxrYnPoj5o12",
+    "voice_name": "Lama - Soft Emotional",
+    "accent": "gulf",
     "arabic": true
    },
    "colors": [],
@@ -8189,12 +8189,12 @@
     {
      "name": "voice.mp3",
      "path": "studio/char/lib-dr-noura/voice.mp3",
-     "size": 45600,
+     "size": 68588,
      "auto": true
     }
    ],
    "created": "2026-12-22T16:14:43Z",
-   "updated": "2026-12-23T00:02:33Z",
+   "updated": "2026-12-23T00:11:28Z",
    "library": "starter",
    "spec_path": "studio/char/lib-dr-noura/spec.json",
    "status": "ready",
@@ -8229,12 +8229,12 @@
     "gender": "f",
     "age": "child",
     "tone": "curious bright energetic",
-    "pitch": "1.5",
+    "pitch": "2.0",
     "speed": 1.05,
     "line": "أنا دانة. طيب ليش؟",
-    "voice_id": "6ZvbKYJmZfL6zVBzLwpV",
-    "voice_name": "Lina",
-    "accent": "jordanian",
+    "voice_id": "RjgBjNgGkuZd49zyCxIq",
+    "voice_name": "Corina Capuccina - Warm and Energetic",
+    "accent": "standard",
     "arabic": true
    },
    "colors": [],
@@ -8266,12 +8266,12 @@
     {
      "name": "voice.mp3",
      "path": "studio/char/lib-dana/voice.mp3",
-     "size": 22194,
+     "size": 25538,
      "auto": true
     }
    ],
    "created": "2026-12-22T16:15:07Z",
-   "updated": "2026-12-23T00:02:34Z",
+   "updated": "2026-12-23T00:11:29Z",
    "library": "starter",
    "spec_path": "studio/char/lib-dana/spec.json",
    "status": "ready",
@@ -8306,12 +8306,12 @@
     "gender": "m",
     "age": "young",
     "tone": "sly playful clever",
-    "pitch": "1.0",
+    "pitch": "0.0",
     "speed": 1.05,
     "line": "أنا بيكو. أنا؟ مستحيل!",
-    "voice_id": "TfevL8tqOhb9PBTrfU9u",
-    "voice_name": "Sahl - Moderate and Clear",
-    "accent": "gulf",
+    "voice_id": "HJ8unGw6UFYkApOU0Oea",
+    "voice_name": "Omars - Storytelling & Podcasts ",
+    "accent": "modern standard",
     "arabic": true
    },
    "colors": [],
@@ -8343,12 +8343,12 @@
     {
      "name": "voice.mp3",
      "path": "studio/char/lib-piku/voice.mp3",
-     "size": 58975,
+     "size": 42256,
      "auto": true
     }
    ],
    "created": "2026-12-22T16:13:47Z",
-   "updated": "2026-12-23T00:02:35Z",
+   "updated": "2026-12-23T00:11:29Z",
    "library": "starter",
    "spec_path": "studio/char/lib-piku/spec.json",
    "status": "ready",
@@ -8383,12 +8383,12 @@
     "gender": "m",
     "age": "young",
     "tone": "confident smooth cool",
-    "pitch": "1.0",
+    "pitch": "0.0",
     "speed": 1,
     "line": "أنا مشعل. الفخامة أسلوب حياة",
-    "voice_id": "yXEnnEln9armDCyhkXcA",
-    "voice_name": "Jeddawi Echo Arabic Saudi — الصوت الإذاعي من جدة",
-    "accent": "saudi",
+    "voice_id": "UZbXudn9g5q7bjznYXcC",
+    "voice_name": "Ahmed - Natural & Clear",
+    "accent": "gulf",
     "arabic": true
    },
    "colors": [],
@@ -8420,12 +8420,12 @@
     {
      "name": "voice.mp3",
      "path": "studio/char/lib-mishal/voice.mp3",
-     "size": 63990,
+     "size": 47690,
      "auto": true
     }
    ],
    "created": "2026-12-22T16:14:25Z",
-   "updated": "2026-12-23T00:02:35Z",
+   "updated": "2026-12-23T00:11:30Z",
    "library": "starter",
    "spec_path": "studio/char/lib-mishal/spec.json",
    "status": "ready",
@@ -8460,12 +8460,12 @@
     "gender": "f",
     "age": "young",
     "tone": "quiet flat dark calm",
-    "pitch": "-1.0",
+    "pitch": "1.0",
     "speed": 0.9,
     "line": "أنا غيمة. ولا شي يفرق",
-    "voice_id": "2WzaAO6YhNukAkErHINV",
-    "voice_name": "Parshmason - Monotone and Breathy",
-    "accent": "hindi",
+    "voice_id": "ulJ49j1YlxrYnPoj5o12",
+    "voice_name": "Lama - Soft Emotional",
+    "accent": "gulf",
     "arabic": true
    },
    "colors": [],
@@ -8497,12 +8497,12 @@
     {
      "name": "voice.mp3",
      "path": "studio/char/lib-ghaima/voice.mp3",
-     "size": 31390,
+     "size": 54377,
      "auto": true
     }
    ],
    "created": "2026-12-22T16:14:29Z",
-   "updated": "2026-12-23T00:02:36Z",
+   "updated": "2026-12-23T00:11:31Z",
    "library": "starter",
    "spec_path": "studio/char/lib-ghaima/spec.json",
    "status": "ready",
@@ -8538,12 +8538,12 @@
     "gender": "m",
     "age": "child",
     "tone": "confident energetic young",
-    "pitch": "1.5",
+    "pitch": "2.0",
     "speed": 1.05,
     "line": "أنا نوّاف. لحظة، خلني أصوّر",
-    "voice_id": "2MwRQL53xDBeGyVfcmB0",
-    "voice_name": "Ibrahim - Eloquent Arabic",
-    "accent": "modern standard",
+    "voice_id": "H48IdiQwyf50CXpP0dy0",
+    "voice_name": "Faisal Ali - Sharp and Confident",
+    "accent": "saudi",
     "arabic": true
    },
    "colors": [],
@@ -8575,12 +8575,12 @@
     {
      "name": "voice.mp3",
      "path": "studio/char/lib-nawaf/voice.mp3",
-     "size": 92830,
+     "size": 53123,
      "auto": true
     }
    ],
    "created": "2026-12-22T16:13:13Z",
-   "updated": "2026-12-23T00:02:36Z",
+   "updated": "2026-12-23T00:11:32Z",
    "library": "starter",
    "spec_path": "studio/char/lib-nawaf/spec.json",
    "status": "ready",
@@ -8618,9 +8618,9 @@
     "pitch": "1.0",
     "speed": 1,
     "line": "أنا عم صالح. لك سعر خاص!",
-    "voice_id": "OviI1qA8L4yZFsgWYXfC",
-    "voice_name": "Mohsen - Egyptian Arabic Narrator",
-    "accent": "egyptian",
+    "voice_id": "fkqevZRU7Xj52dY1CTkq",
+    "voice_name": "Hijazi - Professional, and Expressive",
+    "accent": "modern standard",
     "arabic": true
    },
    "colors": [],
@@ -8652,12 +8652,12 @@
     {
      "name": "voice.mp3",
      "path": "studio/char/lib-abu-mohammed/voice.mp3",
-     "size": 35987,
+     "size": 37241,
      "auto": true
     }
    ],
    "created": "2026-12-22T16:14:58Z",
-   "updated": "2026-12-23T00:02:37Z",
+   "updated": "2026-12-23T00:11:33Z",
    "library": "starter",
    "spec_path": "studio/char/lib-abu-mohammed/spec.json",
    "status": "ready",
@@ -8692,12 +8692,12 @@
     "gender": "m",
     "age": "young",
     "tone": "dramatic expressive playful",
-    "pitch": "-1.0",
+    "pitch": "1.0",
     "speed": 1.05,
     "line": "أنا زعفران. مياااو… يعني وين الأكل؟",
-    "voice_id": "fkqevZRU7Xj52dY1CTkq",
-    "voice_name": "Hijazi - Professional, and Expressive",
-    "accent": "modern standard",
+    "voice_id": "s83SAGdFTflAwJcAV81K",
+    "voice_name": "Adeeb - Neutral and Natural",
+    "accent": "saudi",
     "arabic": true
    },
    "colors": [],
@@ -8729,12 +8729,12 @@
     {
      "name": "voice.mp3",
      "path": "studio/char/lib-zaafaran/voice.mp3",
-     "size": 48526,
+     "size": 69006,
      "auto": true
     }
    ],
    "created": "2026-12-22T16:13:37Z",
-   "updated": "2026-12-23T00:02:37Z",
+   "updated": "2026-12-23T00:11:33Z",
    "library": "starter",
    "spec_path": "studio/char/lib-zaafaran/spec.json",
    "status": "ready",
@@ -8770,12 +8770,12 @@
     "gender": "m",
     "age": "child",
     "tone": "serious firm",
-    "pitch": "1.5",
+    "pitch": "2.0",
     "speed": 0.98,
     "line": "أنا نمّور. الحق حق",
-    "voice_id": "Jez3JdhBInQTvlAvDOWR",
-    "voice_name": "Moncellence - Clear, and Masculine",
-    "accent": "egyptian",
+    "voice_id": "YCN2uLvOoKxKJtRmeub3",
+    "voice_name": "Fahad - Saudi Professional & Warm",
+    "accent": "saudi",
     "arabic": true
    },
    "colors": [],
@@ -8807,12 +8807,12 @@
     {
      "name": "voice.mp3",
      "path": "studio/char/lib-nammour/voice.mp3",
-     "size": 45600,
+     "size": 38077,
      "auto": true
     }
    ],
    "created": "2026-12-22T16:13:56Z",
-   "updated": "2026-12-23T00:02:38Z",
+   "updated": "2026-12-23T00:11:34Z",
    "library": "starter",
    "spec_path": "studio/char/lib-nammour/spec.json",
    "status": "ready",
@@ -8847,12 +8847,12 @@
     "gender": "m",
     "age": "middle",
     "tone": "deep gentle slow warm",
-    "pitch": "-1.0",
+    "pitch": "1.0",
     "speed": 0.85,
     "line": "أنا مبروك. إن شاء الله خير",
-    "voice_id": "5HAezIQAaoSgJypcI0NP",
-    "voice_name": "Mansour - Saudi, Natural & Expressive",
-    "accent": "saudi",
+    "voice_id": "TfevL8tqOhb9PBTrfU9u",
+    "voice_name": "Sahl - Moderate and Clear",
+    "accent": "gulf",
     "arabic": true
    },
    "colors": [],
@@ -8884,12 +8884,12 @@
     {
      "name": "voice.mp3",
      "path": "studio/char/lib-mabrouk/voice.mp3",
-     "size": 47272,
+     "size": 40167,
      "auto": true
     }
    ],
    "created": "2026-12-22T16:14:01Z",
-   "updated": "2026-12-23T00:02:38Z",
+   "updated": "2026-12-23T00:11:34Z",
    "library": "starter",
    "spec_path": "studio/char/lib-mabrouk/spec.json",
    "status": "ready",
@@ -8924,12 +8924,12 @@
     "gender": "f",
     "age": "child",
     "tone": "soft cute shy",
-    "pitch": "2.0",
+    "pitch": "0.5",
     "speed": 1.1,
     "line": "أنا صوصو. صيو صيو!",
-    "voice_id": "6ZvbKYJmZfL6zVBzLwpV",
-    "voice_name": "Lina",
-    "accent": "jordanian",
+    "voice_id": "ulJ49j1YlxrYnPoj5o12",
+    "voice_name": "Lama - Soft Emotional",
+    "accent": "gulf",
     "arabic": true
    },
    "colors": [],
@@ -8961,12 +8961,12 @@
     {
      "name": "voice.mp3",
      "path": "studio/char/lib-sousou/voice.mp3",
-     "size": 23866,
+     "size": 51870,
      "auto": true
     }
    ],
    "created": "2026-12-22T16:13:43Z",
-   "updated": "2026-12-23T00:02:39Z",
+   "updated": "2026-12-23T00:11:35Z",
    "library": "starter",
    "spec_path": "studio/char/lib-sousou/spec.json",
    "status": "ready",
@@ -9001,12 +9001,12 @@
     "gender": "m",
     "age": "child",
     "tone": "bold energetic adventurous",
-    "pitch": "1.5",
+    "pitch": "2.0",
     "speed": 1.05,
     "line": "أنا سيف. يلا! المغامرة ما تنتظر",
-    "voice_id": "VMy40598IGgDeaOE8phq",
-    "voice_name": "Fathy Hammad - Strong and Deep",
-    "accent": "egyptian",
+    "voice_id": "HJ8unGw6UFYkApOU0Oea",
+    "voice_name": "Omars - Storytelling & Podcasts ",
+    "accent": "modern standard",
     "arabic": true
    },
    "colors": [],
@@ -9038,12 +9038,12 @@
     {
      "name": "voice.mp3",
      "path": "studio/char/lib-saif/voice.mp3",
-     "size": 38495,
+     "size": 63990,
      "auto": true
     }
    ],
    "created": "2026-12-22T16:13:25Z",
-   "updated": "2026-12-23T00:02:39Z",
+   "updated": "2026-12-23T00:11:36Z",
    "library": "starter",
    "spec_path": "studio/char/lib-saif/spec.json",
    "status": "ready",
@@ -9078,11 +9078,11 @@
     "gender": "m",
     "age": "child",
     "tone": "confident cocky energetic",
-    "pitch": "0.5",
+    "pitch": "2.0",
     "speed": 1.08,
     "line": "أنا حمودي. شوف شوف الحركة!",
-    "voice_id": "TfevL8tqOhb9PBTrfU9u",
-    "voice_name": "Sahl - Moderate and Clear",
+    "voice_id": "UZbXudn9g5q7bjznYXcC",
+    "voice_name": "Ahmed - Natural & Clear",
     "accent": "gulf",
     "arabic": true
    },
@@ -9115,12 +9115,12 @@
     {
      "name": "voice.mp3",
      "path": "studio/char/lib-hamoudi/voice.mp3",
-     "size": 37659,
+     "size": 33897,
      "auto": true
     }
    ],
    "created": "2026-12-22T16:13:31Z",
-   "updated": "2026-12-23T00:02:40Z",
+   "updated": "2026-12-23T00:11:36Z",
    "library": "starter",
    "spec_path": "studio/char/lib-hamoudi/spec.json",
    "status": "ready",
@@ -9156,7 +9156,7 @@
     "gender": "m",
     "age": "young",
     "tone": "deep calm quiet mysterious",
-    "pitch": "-1.0",
+    "pitch": "0.0",
     "speed": 0.92,
     "line": "أنا ذيبان. ...تمام",
     "voice_id": "yXEnnEln9armDCyhkXcA",
@@ -9193,12 +9193,12 @@
     {
      "name": "voice.mp3",
      "path": "studio/char/lib-thiban/voice.mp3",
-     "size": 50198,
+     "size": 41421,
      "auto": true
     }
    ],
    "created": "2026-12-22T16:13:52Z",
-   "updated": "2026-12-23T00:02:40Z",
+   "updated": "2026-12-23T00:11:37Z",
    "library": "starter",
    "spec_path": "studio/char/lib-thiban/spec.json",
    "status": "ready",
@@ -9233,12 +9233,12 @@
     "gender": "m",
     "age": "old",
     "tone": "wise raspy storyteller",
-    "pitch": "1.0",
+    "pitch": "0.0",
     "speed": 0.9,
     "line": "أنا أبو سالم. أيام أول كنا…",
-    "voice_id": "Jez3JdhBInQTvlAvDOWR",
-    "voice_name": "Moncellence - Clear, and Masculine",
-    "accent": "egyptian",
+    "voice_id": "IK7YYZcSpmlkjKrQxbSn",
+    "voice_name": "Raed - Distinguished and Confident",
+    "accent": "saudi",
     "arabic": true
    },
    "colors": [],
@@ -9270,12 +9270,12 @@
     {
      "name": "voice.mp3",
      "path": "studio/char/lib-abu-salem/voice.mp3",
-     "size": 67752,
+     "size": 61901,
      "auto": true
     }
    ],
    "created": "2026-12-22T16:14:16Z",
-   "updated": "2026-12-23T00:02:41Z",
+   "updated": "2026-12-23T00:11:38Z",
    "library": "starter",
    "spec_path": "studio/char/lib-abu-salem/spec.json",
    "status": "ready",
@@ -9313,9 +9313,9 @@
     "pitch": "2.0",
     "speed": 0.95,
     "line": "أنا دبدوب. تعال أحضنك",
-    "voice_id": "2MwRQL53xDBeGyVfcmB0",
-    "voice_name": "Ibrahim - Eloquent Arabic",
-    "accent": "modern standard",
+    "voice_id": "5QAN7gENd9yBd9RhMZSW",
+    "voice_name": "Tarikur Rahman - Clear, Slightly nasal",
+    "accent": "standard",
     "arabic": true
    },
    "colors": [],
@@ -9347,12 +9347,12 @@
     {
      "name": "voice.mp3",
      "path": "studio/char/lib-dabdoub/voice.mp3",
-     "size": 57303,
+     "size": 33061,
      "auto": true
     }
    ],
    "created": "2026-12-22T16:14:06Z",
-   "updated": "2026-12-23T00:02:42Z",
+   "updated": "2026-12-23T00:11:38Z",
    "library": "starter",
    "spec_path": "studio/char/lib-dabdoub/spec.json",
    "status": "ready",
@@ -9439,12 +9439,12 @@
     {
      "name": "voice.mp3",
      "path": "studio/char/file-000000002d808-slhk9nue/voice.mp3",
-     "size": 23866,
+     "size": 30554,
      "auto": true
     }
    ],
    "status": "ready",
-   "updated": "2026-12-23T00:02:42Z",
+   "updated": "2026-12-23T00:11:38Z",
    "created": "2026-12-22T14:22:05.482Z",
    "error": "",
    "spec_path": "studio/char/file-000000002d808-slhk9nue/spec.json",
@@ -9462,12 +9462,12 @@
     "gender": "m",
     "age": "child",
     "tone": "",
-    "pitch": "2.0",
+    "pitch": "0.5",
     "speed": 1.0,
     "line": "أنا اديمي القطو.",
-    "voice_id": "fkqevZRU7Xj52dY1CTkq",
-    "voice_name": "Hijazi - Professional, and Expressive",
-    "accent": "modern standard",
+    "voice_id": "s83SAGdFTflAwJcAV81K",
+    "voice_name": "Adeeb - Neutral and Natural",
+    "accent": "saudi",
     "arabic": true
    }
   },
@@ -9525,7 +9525,7 @@
     {
      "name": "voice.mp3",
      "path": "studio/char/ssh1z1q32/voice.mp3",
-     "size": 18851,
+     "size": 19687,
      "auto": true
     }
    ],
@@ -9535,18 +9535,18 @@
    "spec_path": "studio/char/ssh1z1q32/spec.json",
    "thumb": "studio/char/ssh1z1q32/thumb.jpg",
    "engine": "editor",
-   "updated": "2026-12-23T00:02:42Z",
+   "updated": "2026-12-23T00:11:39Z",
    "created": "2026-12-22T14:18:42.857Z",
    "voice": {
     "gender": "m",
     "age": "child",
     "tone": "",
-    "pitch": "2.0",
+    "pitch": "0.5",
     "speed": 1.0,
     "line": "أنا بلاك مود.",
-    "voice_id": "VMy40598IGgDeaOE8phq",
-    "voice_name": "Fathy Hammad - Strong and Deep",
-    "accent": "egyptian",
+    "voice_id": "H48IdiQwyf50CXpP0dy0",
+    "voice_name": "Faisal Ali - Sharp and Confident",
+    "accent": "saudi",
     "arabic": true
    }
   },
@@ -9625,14 +9625,14 @@
     {
      "name": "voice.mp3",
      "path": "studio/char/sv3mn35hc/voice.mp3",
-     "size": 18851,
+     "size": 19687,
      "auto": true
     }
    ],
    "status": "ready",
    "auto_name": true,
    "pro": true,
-   "updated": "2026-12-23T00:02:43Z",
+   "updated": "2026-12-23T00:11:39Z",
    "created": "2026-12-22T15:31:58.620Z",
    "error": "",
    "spec_path": "studio/char/sv3mn35hc/spec.json",
@@ -9649,12 +9649,12 @@
     "gender": "m",
     "age": "child",
     "tone": "",
-    "pitch": "2.0",
+    "pitch": "0.5",
     "speed": 1.0,
     "line": "أنا البطريق.",
-    "voice_id": "TfevL8tqOhb9PBTrfU9u",
-    "voice_name": "Sahl - Moderate and Clear",
-    "accent": "gulf",
+    "voice_id": "YCN2uLvOoKxKJtRmeub3",
+    "voice_name": "Fahad - Saudi Professional & Warm",
+    "accent": "saudi",
     "arabic": true
    }
   }
