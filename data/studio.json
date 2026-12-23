@@ -9756,15 +9756,71 @@
     "صندوق أحمر مفتوح وفاضي",
     "تلقائي"
    ],
-   "colors": [],
-   "files": [],
-   "status": "building",
+   "colors": [
+    {
+     "c": "#e53935",
+     "n": "جدران الصندوق الأمامية"
+    },
+    {
+     "c": "#d32f2f",
+     "n": "الجدران الجانبية والخلفية"
+    },
+    {
+     "c": "#ef5350",
+     "n": "الأغطية المفتوحة"
+    },
+    {
+     "c": "#8e1b1b",
+     "n": "أرضية الصندوق من الداخل"
+    },
+    {
+     "c": "#fff3d6",
+     "n": "الملصق الأمامي"
+    },
+    {
+     "c": "#7a1414",
+     "n": "فتحات المسك الجانبية"
+    }
+   ],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-auto-open-empty-red-box/model.glb",
+     "size": 420300,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-auto-open-empty-red-box/sheet.jpg",
+     "size": 46102,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-auto-open-empty-red-box/thumb.jpg",
+     "size": 22657,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-auto-open-empty-red-box/spec.json",
+     "size": 3112,
+     "auto": true
+    }
+   ],
+   "status": "ready",
    "source_wanted": "web",
    "q": "open empty red box",
    "created": "2026-12-23T02:08:43Z",
-   "updated": "2026-12-23T02:08:55Z",
+   "updated": "2026-12-23T02:09:18Z",
    "library": "auto",
-   "error": ""
+   "error": "",
+   "spec_path": "studio/prop/lib-auto-open-empty-red-box/spec.json",
+   "thumb": "studio/prop/lib-auto-open-empty-red-box/thumb.jpg",
+   "built": "2026-12-23T02:09:18Z",
+   "engine": "studio3d",
+   "mode": "quick",
+   "pro_notes": []
   }
  ],
  "names": {
