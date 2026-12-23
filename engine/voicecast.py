@@ -11,6 +11,8 @@ import requests
 from . import store, studio, ai
 
 API = 'https://api.elevenlabs.io/v1'
+ARABIC_ACCENT = ('saudi', 'gulf', 'khalee', 'khali', 'emirat', 'kuwait', 'qatar', 'bahrain', 'oman', 'najd', 'hijaz', 'arab', 'standard', 'msa', 'fusha',
+                 'egypt', 'levant', 'jordan', 'syria', 'leban', 'palestin', 'iraq', 'morocc', 'alger', 'tunis', 'sudan', 'yemen', 'libya')
 GULF = ('saudi', 'gulf', 'khaleeji', 'khaliji', 'emirati', 'kuwaiti', 'qatari', 'bahraini', 'omani', 'najdi', 'hijazi', 'jeddah', 'jeddawi', 'riyadh',
         'سعود', 'خليج', 'نجد', 'كويت', 'إمارات', 'امارات', 'قطر', 'بحرين', 'عمان', 'جدة', 'جداوي', 'الرياض')
 NOT_GULF = ('egypt', 'masri', 'levant', 'syria', 'leban', 'jordan', 'palestin', 'iraq', 'morocc', 'maghreb', 'algeri', 'tunis', 'sudan',
@@ -38,13 +40,14 @@ def library(pages=3):
             js = r.json()
             for v in js.get('voices') or []:
                 if not v.get('voice_id') or v['voice_id'] in seen or not v.get('public_owner_id'): continue
-                if v.get('rate') not in (None, 0, 1, 1.0) or v.get('notice_period'): continue   # custom-priced voices cost extra: never
+                if v.get('rate') not in (None, 0, 1, 1.0): continue   # custom-priced voices cost extra: never
                 seen.add(v['voice_id']); t = _text(v)
                 acc = str(v.get('accent') or '').lower()
                 v['_gulf'] = any(w in t for w in GULF) and not any(w in t for w in NOT_GULF)
                 v['_other'] = any(w in t for w in NOT_GULF)
-                native = str(v.get('language') or '').lower().startswith('ar') or 'arab' in acc or v['_gulf'] or v['_other']
-                if not native or any(w in acc for w in ('american', 'british', 'australian', 'english', 'indian', 'irish', 'scottish', 'canadian')): continue
+                if not any(w in acc for w in ARABIC_ACCENT): continue   # an Arabic accent only (a Hindi or English voice that "supports" Arabic still sounds foreign)
+                v['_gulf'] = v['_gulf'] or any(w in acc for w in GULF)
+                v['_msa'] = any(w in acc for w in ('standard', 'msa', 'fusha', 'arabic')) and not v['_other']
                 out.append(v)
             if not js.get('has_more'): break
     print(f'voice library: {len(out)} Arabic voices, {sum(1 for v in out if v["_gulf"])} Gulf/Saudi', flush=True)
@@ -68,7 +71,7 @@ def _score(v, g, age, tone=''):
     vg = str(v.get('gender') or '').lower(); va = str(v.get('age') or '').lower()
     if vg and vg[0] != g: return -99
     s = 0.0 if vg else -7
-    s += 8 if v.get('_gulf') else (-4 if v.get('_other') else 0)
+    s += 12 if v.get('_gulf') else 5 if v.get('_msa') else -6 if v.get('_other') else 0
     want = {'young': ('young',), 'middle': ('middle', 'middle_aged'), 'old': ('old',)}[age]
     s += 4 if any(w in va for w in want) else (1 if not va else -2)
     s += math.log10(1 + float(v.get('usage_character_count_1y') or 0)) * 0.6 + math.log10(1 + float(v.get('cloned_by_count') or 0)) * 0.8
@@ -119,7 +122,7 @@ def run(slots=None):
     used = {v['voice_id'] for v in mine}; added = []
     for p, k in sorted(want.items(), key=lambda z: -need[z[0]]):
         cands = sorted([v for v in lib if v['voice_id'] not in used and str(v.get('gender') or '')[:1].lower() == p[0] and _score(v, p[0], p[1]) > 0],
-                       key=lambda v: (not fits(v, p), -_score(v, p[0], p[1])))
+                       key=lambda v: (0 if v.get('_gulf') else 1 if v.get('_msa') else 2, not fits(v, p), -_score(v, p[0], p[1])))
         for v in cands[:k]:
             try:
                 r = requests.post(f"{API}/voices/add/{v['public_owner_id']}/{v['voice_id']}", headers={**_h(), 'content-type': 'application/json'}, timeout=60,

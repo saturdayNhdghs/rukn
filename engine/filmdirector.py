@@ -81,7 +81,9 @@ expressions, cameras. Write JSON only:
    "actors": [{"id": "<role_id>", "x": 0.3, "pose": "stand|sit", "seat": "chair|cushion|", "facing": "left|right|front", "enter": "left|right|fade|", "enter_seg": <line index when he walks in, if later than the sequence start>, "act": "<act>", "expr": "<expr>"}],
    "objects": [{"en": "paper note", "ar": "ورقة", "on": "table|floor|hand", "holder": "<role_id or empty>"}],
    "beats": [{"seg": <line>, "at": 0.0, "camera": "wide|two|close|pan", "focus": "<role_id>", "fx": "shake|flash|",
-              "acts": [{"id": "<role_id>", "act": "<act>", "expr": "<expr>", "x": [0.3, 0.6], "facing": "left|right", "exit": "left|right|"}]}]}]}
+              "acts": [{"id": "<role_id>", "act": "<act>", "expr": "<expr>", "x": [0.3, 0.6], "facing": "left|right", "exit": "left|right|", "on": "<role_id> | none"}]}]}]}
+"on": a pet or a small character jumps onto that character's shoulder and rides there ("none" = gets down). Use it whenever the story says so.
+An object held by someone who is not visible yet (hidden, arrives later) appears with him: give its holder.
 Beats: at least one per line, usually 2 (the line + a reaction). Only the fields you need."""
 
 
@@ -300,6 +302,10 @@ def build_plan(r, tr, by_id, pool):
                     if abs(x1 - xs[rid]) > 0.05:
                         C['x'] = [xs[rid], x1]; C['move'] = [at, min(1.0, at + (2.2 if a.get('act') != 'run' else 1.2) / span)]; xs[rid] = x1
                         if a.get('act') == 'run': C['pose'] = 'run'
+                if a.get('on') is not None and str(a.get('on')) != '':
+                    tgt = rid_of(a.get('on'))
+                    if tgt and tgt != rid: C['on'] = tgt
+                    elif str(a.get('on')).lower() in ('none', 'off', 'null'): C['on'] = None
                 if a.get('exit') in ('left', 'right'):
                     C['x'] = [xs[rid], -0.4 if a['exit'] == 'left' else 1.4]; C['move'] = [at, min(1.0, at + 1.8 / span)]
                 if len(C) > 2: sc['changes'].append(C)

@@ -1945,8 +1945,9 @@
       "acts": [
        {
         "id": "zaafaran",
-        "act": "jump",
-        "expr": "sparkle"
+        "act": "laugh",
+        "expr": "sparkle",
+        "on": "majed"
        },
        {
         "id": "majed",

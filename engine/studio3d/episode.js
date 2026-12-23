@@ -131,6 +131,7 @@ function objectFor(key, i) {
 
 const HELD = new Set(['crossarms', 'hips', 'behind', 'sadstand', 'holdup', 'phone', 'sneak', 'dance', 'cry', 'scared', 'think']);
 const HAND = new Set(['scroll', 'paper', 'letter', 'note', 'phone', 'book', 'key', 'cup', 'coins']);
+const flatOrSmall = (p) => HAND.has(p.type) || ['paper', 'phone', 'book', 'cup'].includes((P.objects && P.objects[p.type] || {}).builtin);
 const handable = (p) => HAND.has(p.type) || ['paper', 'phone', 'book', 'cup'].includes((P.objects && P.objects[p.type] || {}).builtin);
 // ---------------- where everybody is and what they do at frame f (pure, cheap: called for nearby frames too) ----------------
 const speaking = (shot, id, f) => shot.speakers.some((z) => z.id === id && f >= z.a && f <= z.b);
@@ -165,11 +166,13 @@ function layout(shot, f) {
   // small things in the air (a paper, a phone, a letter) are in somebody's hand: whoever the story names, else whoever stands closest
   [...shot.props3d, ...shot.props].forEach((p) => {
     if (f < p.a || f > p.b || !(p.hold || (HAND.has(p.type) && (p.y || 0) > 0.3 && (p.z === undefined || p.z > 0)))) return;
+    if (p.hold && !out[p.hold]) return;   // its owner is not in the picture yet (hidden in the fridge...): nobody else takes it
     let id = p.hold && out[p.hold] ? p.hold : null;
     if (!id) { let best = 1e9; const px = p.x !== undefined && p.x <= 1.01 && p.z === undefined ? (p.x - 0.5) * SPREAD : p.x || 0;
       for (const k in out) { const d = Math.abs(out[k].X - px); if (!out[k].walking && !out[k].floor && d < best) { best = d; id = k; } } }
     const o = id && out[id]; if (!o || o.holds || o.walking) return;
-    o.holds = p; if (!o.floor && (!o.talk || o.move === 'idle' || o.move === 'sit')) o.move = o.sit ? 'sitholdup' : 'holdup';
+    o.holds = p; const big = !flatOrSmall(p);
+    if (!o.floor && (!o.talk || o.move === 'idle' || o.move === 'sit' || big)) o.move = big ? (o.sit ? 'sit' : 'carry') : o.sit ? 'sitholdup' : 'holdup';
   });
   // whoever reads or checks something takes the paper / phone / book that is in the scene
   for (const id in out) { const o = out[id]; if (o.holds || !['holdup', 'sitholdup', 'phone'].includes(o.move)) continue;
@@ -238,15 +241,30 @@ window.renderFrame = (f) => {
     let blink = S.blinkAt(T + hash(id) * 37, hash(id));
     const turn = Math.abs((facing(shot, f, L)[id] ?? 0) - (facing(shot, Math.max(shot.a, f - 4), layout(shot, f - 4))[id] ?? 0));
     if (turn > 30) blink = Math.max(blink, 0.6);
-    a.setFace(face, mouth, blink, [Math.sin(rad(Y[id])) * 0.6, 0]);
+    a.setFace(face, mouth, blink, [Math.sin(rad(Y[id])) * 0.6, 0], !!s.talk);
+  }
+  // a pet or a small character on somebody's shoulder (the director's "on")
+  for (const id of Object.keys(L)) { const A = L[id].A, a = actors[id], t = A.on && actors[A.on];
+    if (!a || !t || !t.rig || !L[A.on] || L[id].walking) continue;
+    t.root.updateMatrixWorld(true); const sh = t.rig.shoulderL.getWorldPosition(new THREE.Vector3()), k = 0.42;
+    a.root.scale.setScalar(k); a.root.rotation.y = t.root.rotation.y;
+    a.root.position.set(sh.x, sh.y - (a.hipY * 0.55) * k + 0.03, sh.z - 0.02);
+    if (a.rig) a.pose('sit', T + 3);
   }
   // objects and animals
   [...shot.props3d, ...shot.props].forEach((p, i) => {
     if (f < p.a || f > p.b) return; const o = objectFor(p.type, i); if (!o) return;
     o.root.visible = true; live.push(o.root);
     const hid = Object.keys(L).find((id) => L[id].holds === p), ha = hid && actors[hid];
+    if (p.hold && !L[p.hold]) { o.root.visible = false; return; }   // shows up with its owner
     if (ha && ha.rig) {   // in the hand, facing whoever holds it
-      ha.root.updateMatrixWorld(true); const w = ha.rig.wristR.getWorldPosition(new THREE.Vector3()), hk = ha.hipY / 0.5;
+      ha.root.updateMatrixWorld(true); const hk = ha.hipY / 0.5, w = ha.rig.wristR.getWorldPosition(new THREE.Vector3());
+      if (!flatOrSmall(p)) {   // a cake, a box: between both hands, a little up
+        if (!o.root.userData.sz) { o.root.scale.setScalar(1); o.root.rotation.set(0, 0, 0); o.root.position.set(0, 0, 0); o.root.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(o.root); o.root.userData.sz = Math.max(0.05, b.max.x - b.min.x, b.max.y - b.min.y, b.max.z - b.min.z); }
+        const w2 = ha.rig.wristL.getWorldPosition(new THREE.Vector3()), mid = w.clone().add(w2).multiplyScalar(0.5);
+        o.root.scale.setScalar(Math.min(1, 0.42 / o.root.userData.sz) * hk); o.root.rotation.set(0, rad(Y[hid] || 0), 0);
+        o.root.position.set(mid.x, mid.y - 0.02 * hk, mid.z); return;
+      }
       if (!o.root.userData.sz) { o.root.scale.setScalar(1); o.root.rotation.set(0, 0, 0); o.root.position.set(0, 0, 0); o.root.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(o.root); o.root.userData.sz = Math.max(0.05, b.max.x - b.min.x, b.max.y - b.min.y, b.max.z - b.min.z); }
       const flat = ['scroll', 'paper', 'letter', 'note'].includes(p.type) || (P.objects[p.type] || {}).builtin === 'paper';
       o.root.scale.setScalar(Math.min(1, 0.24 / o.root.userData.sz) * hk);
