@@ -9670,12 +9670,13 @@
    ],
    "colors": [],
    "files": [],
-   "status": "queued",
+   "status": "building",
    "source_wanted": "web",
    "q": "red box",
    "created": "2026-12-23T02:07:56Z",
-   "updated": "2026-12-23T02:07:56Z",
-   "library": "auto"
+   "updated": "2026-12-23T02:07:59Z",
+   "library": "auto",
+   "error": ""
   }
  ],
  "names": {
