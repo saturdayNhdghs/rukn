@@ -9893,6 +9893,25 @@
    "engine": "studio3d",
    "mode": "quick",
    "pro_notes": []
+  },
+  {
+   "id": "lib-auto-box-of-chocolates",
+   "kind": "prop",
+   "name": "علبة شوكولاتة",
+   "desc": "box of chocolates",
+   "tags": [
+    "box of chocolates",
+    "علبة شوكولاتة",
+    "تلقائي"
+   ],
+   "colors": [],
+   "files": [],
+   "status": "queued",
+   "source_wanted": "web",
+   "q": "box of chocolates",
+   "created": "2026-12-23T02:11:58Z",
+   "updated": "2026-12-23T02:11:58Z",
+   "library": "auto"
   }
  ],
  "names": {
