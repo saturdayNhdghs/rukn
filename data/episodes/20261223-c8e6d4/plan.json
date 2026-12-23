@@ -1,0 +1,2038 @@
+{
+ "title": "صندوق أبو سالم الأحمر",
+ "description": "أبو سالم يخبي جايزة في صندوق أحمر، وبالليل يصير اللي ما أحد توقعه… والجايزة تطلع شوكولاتة للكل!",
+ "tags": [
+  "كرتون",
+  "قصص خليجية",
+  "أبو سالم",
+  "دبدوب",
+  "زعفران",
+  "شوكولاتة",
+  "كوميدي",
+  "قصص أطفال"
+ ],
+ "lesson": "",
+ "characters": {
+  "abusalem": {
+   "name": "أبو سالم",
+   "type": "man"
+  },
+  "piku": {
+   "name": "بيكو",
+   "type": "man"
+  },
+  "mishal": {
+   "name": "مشعل",
+   "type": "man"
+  },
+  "tariq": {
+   "name": "طارق النكدي",
+   "type": "man"
+  },
+  "lulwa": {
+   "name": "لولوة",
+   "type": "man"
+  },
+  "zaafaran": {
+   "name": "زعفران",
+   "type": "man"
+  },
+  "ghaima": {
+   "name": "غيمة",
+   "type": "man"
+  },
+  "dabdoub": {
+   "name": "دبدوب",
+   "type": "man"
+  },
+  "saeed": {
+   "name": "الجار سعيد",
+   "type": "man"
+  }
+ },
+ "speakers": [
+  "narrator",
+  "abusalem",
+  "narrator",
+  "narrator",
+  "narrator",
+  "piku",
+  "narrator",
+  "narrator",
+  "mishal",
+  "narrator",
+  "tariq",
+  "narrator",
+  "lulwa",
+  "narrator",
+  "zaafaran",
+  "narrator",
+  "ghaima",
+  "narrator",
+  "narrator",
+  "dabdoub",
+  "narrator",
+  "abusalem",
+  "narrator",
+  "narrator",
+  "saeed"
+ ],
+ "scenes": [
+  {
+   "from": 0,
+   "bg": "house",
+   "night": false,
+   "dream": false,
+   "actors": [
+    {
+     "id": "abusalem",
+     "x": 0.45,
+     "pose": "stand",
+     "expr": "happy",
+     "arms": "rest",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "act": "idle"
+    },
+    {
+     "id": "piku",
+     "x": 0.28,
+     "pose": "stand",
+     "expr": "sparkle",
+     "arms": "rest",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "facing": "right",
+     "act": "idle"
+    },
+    {
+     "id": "lulwa",
+     "x": 0.62,
+     "pose": "stand",
+     "expr": "surprised",
+     "arms": "rest",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "facing": "left",
+     "act": "idle"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "changes": [
+    {
+     "at": 0.0,
+     "id": "abusalem",
+     "act": "idle",
+     "expr": "happy"
+    },
+    {
+     "at": 0.273,
+     "camera": "wide",
+     "focus": "abusalem"
+    },
+    {
+     "at": 0.273,
+     "id": "abusalem",
+     "act": "behind",
+     "expr": "normal"
+    },
+    {
+     "at": 0.273,
+     "id": "piku",
+     "act": "look",
+     "expr": "sparkle",
+     "to": "abusalem"
+    },
+    {
+     "at": 0.273,
+     "id": "lulwa",
+     "act": "jump",
+     "expr": "sparkle"
+    },
+    {
+     "at": 0.631,
+     "camera": "two",
+     "focus": "abusalem"
+    },
+    {
+     "at": 0.631,
+     "id": "abusalem",
+     "act": "talk",
+     "expr": "happy",
+     "to": "lulwa"
+    },
+    {
+     "at": 0.631,
+     "id": "lulwa",
+     "act": "look",
+     "expr": "sparkle",
+     "to": "abusalem"
+    },
+    {
+     "at": 0.631,
+     "id": "piku",
+     "act": "look",
+     "expr": "sparkle",
+     "to": "abusalem"
+    },
+    {
+     "at": 0.887,
+     "camera": "two",
+     "focus": "abusalem"
+    },
+    {
+     "at": 0.887,
+     "id": "abusalem",
+     "act": "talk",
+     "expr": "happy",
+     "to": "piku"
+    },
+    {
+     "at": 0.887,
+     "id": "piku",
+     "act": "look",
+     "expr": "sparkle",
+     "to": "abusalem"
+    }
+   ],
+   "camera": "wide",
+   "focus": "abusalem"
+  },
+  {
+   "from": 2,
+   "bg": "house",
+   "night": true,
+   "dream": false,
+   "actors": [
+    {
+     "id": "piku",
+     "x": 0.2,
+     "pose": "stand",
+     "expr": "sparkle",
+     "arms": "rest",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "facing": "right",
+     "act": "sneak"
+    },
+    {
+     "id": "zaafaran",
+     "x": 0.75,
+     "pose": "stand",
+     "expr": "happy",
+     "arms": "rest",
+     "exit": "none",
+     "extras": [],
+     "facing": "left",
+     "act": "jump",
+     "hide": true
+    }
+   ],
+   "props": [],
+   "effects": [
+    {
+     "type": "flash",
+     "at": 0.598,
+     "until": 0.6675023630803447
+    },
+    {
+     "type": "shake",
+     "at": 0.92,
+     "until": 0.9895023630803448
+    }
+   ],
+   "changes": [
+    {
+     "at": 0.528,
+     "id": "zaafaran",
+     "hide": false,
+     "x": [
+      1.35,
+      0.75
+     ],
+     "move": [
+      0.528,
+      0.6670047261606895
+     ]
+    },
+    {
+     "at": 0.0,
+     "id": "piku",
+     "act": "sneak",
+     "expr": "sparkle",
+     "x": [
+      0.2,
+      0.5
+     ],
+     "move": [
+      0.0,
+      0.1529051987767584
+     ]
+    },
+    {
+     "at": 0.282,
+     "camera": "close",
+     "focus": "piku"
+    },
+    {
+     "at": 0.282,
+     "id": "piku",
+     "act": "point",
+     "expr": "sparkle"
+    },
+    {
+     "at": 0.528,
+     "camera": "wide",
+     "focus": "zaafaran"
+    },
+    {
+     "at": 0.528,
+     "id": "zaafaran",
+     "expr": "happy",
+     "x": [
+      0.75,
+      0.66
+     ],
+     "move": [
+      0.528,
+      0.6114028356964137
+     ],
+     "pose": "run"
+    },
+    {
+     "at": 0.598,
+     "camera": "two",
+     "focus": "piku"
+    },
+    {
+     "at": 0.598,
+     "id": "zaafaran",
+     "act": "jump",
+     "expr": "sparkle",
+     "on": "piku"
+    },
+    {
+     "at": 0.598,
+     "id": "piku",
+     "act": "scared",
+     "expr": "surprised"
+    },
+    {
+     "at": 0.842,
+     "camera": "two",
+     "focus": "piku"
+    },
+    {
+     "at": 0.842,
+     "id": "piku",
+     "act": "scared",
+     "expr": "scared"
+    },
+    {
+     "at": 0.842,
+     "id": "zaafaran",
+     "act": "jump",
+     "expr": "happy",
+     "on": "piku"
+    },
+    {
+     "at": 0.92,
+     "camera": "two",
+     "focus": "piku"
+    },
+    {
+     "at": 0.92,
+     "id": "piku",
+     "act": "jump",
+     "expr": "scared"
+    },
+    {
+     "at": 0.92,
+     "id": "zaafaran",
+     "act": "laugh",
+     "expr": "happy",
+     "on": "piku"
+    }
+   ],
+   "camera": "pan",
+   "focus": "piku"
+  },
+  {
+   "from": 6,
+   "bg": "house",
+   "night": false,
+   "dream": false,
+   "actors": [
+    {
+     "id": "abusalem",
+     "x": 0.1,
+     "pose": "stand",
+     "expr": "normal",
+     "arms": "rest",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "facing": "right",
+     "act": "behind"
+    },
+    {
+     "id": "mishal",
+     "x": 0.26,
+     "pose": "stand",
+     "expr": "normal",
+     "arms": "rest",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "facing": "right",
+     "act": "crossarms"
+    },
+    {
+     "id": "tariq",
+     "x": 0.42000000000000004,
+     "pose": "stand",
+     "expr": "sad",
+     "arms": "rest",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "facing": "right",
+     "act": "sadstand"
+    },
+    {
+     "id": "lulwa",
+     "x": 0.5800000000000001,
+     "pose": "stand",
+     "expr": "surprised",
+     "arms": "rest",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "act": "look"
+    },
+    {
+     "id": "dabdoub",
+     "x": 0.7400000000000001,
+     "pose": "stand",
+     "expr": "normal",
+     "arms": "rest",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "act": "behind"
+    },
+    {
+     "id": "piku",
+     "x": 0.9,
+     "pose": "stand",
+     "expr": "normal",
+     "arms": "rest",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "facing": "right",
+     "act": "behind"
+    }
+   ],
+   "props": [],
+   "effects": [
+    {
+     "type": "flash",
+     "at": 0.146,
+     "until": 0.1738373187094619
+    }
+   ],
+   "changes": [
+    {
+     "at": 0.0,
+     "id": "lulwa",
+     "act": "look",
+     "expr": "surprised"
+    },
+    {
+     "at": 0.0,
+     "id": "mishal",
+     "act": "think",
+     "expr": "normal"
+    },
+    {
+     "at": 0.0,
+     "id": "abusalem",
+     "act": "behind",
+     "expr": "normal"
+    },
+    {
+     "at": 0.0,
+     "id": "dabdoub",
+     "act": "behind",
+     "expr": "normal"
+    },
+    {
+     "at": 0.087,
+     "camera": "two",
+     "focus": "tariq"
+    },
+    {
+     "at": 0.087,
+     "id": "tariq",
+     "act": "look",
+     "expr": "sad"
+    },
+    {
+     "at": 0.087,
+     "id": "piku",
+     "act": "look",
+     "expr": "surprised"
+    },
+    {
+     "at": 0.146,
+     "camera": "close",
+     "focus": "mishal"
+    },
+    {
+     "at": 0.146,
+     "id": "mishal",
+     "act": "think",
+     "expr": "sparkle"
+    },
+    {
+     "at": 0.146,
+     "id": "lulwa",
+     "act": "look",
+     "expr": "surprised"
+    },
+    {
+     "at": 0.258,
+     "camera": "two",
+     "focus": "mishal"
+    },
+    {
+     "at": 0.258,
+     "id": "mishal",
+     "act": "talk",
+     "expr": "sparkle",
+     "to": "tariq"
+    },
+    {
+     "at": 0.258,
+     "id": "tariq",
+     "act": "crossarms",
+     "expr": "sad",
+     "to": "mishal"
+    },
+    {
+     "at": 0.352,
+     "camera": "close",
+     "focus": "tariq"
+    },
+    {
+     "at": 0.352,
+     "id": "tariq",
+     "act": "sadstand",
+     "expr": "sad"
+    },
+    {
+     "at": 0.352,
+     "id": "mishal",
+     "act": "idle",
+     "expr": "normal"
+    },
+    {
+     "at": 0.425,
+     "camera": "two",
+     "focus": "tariq"
+    },
+    {
+     "at": 0.425,
+     "id": "tariq",
+     "act": "talk",
+     "expr": "sad",
+     "to": "lulwa"
+    },
+    {
+     "at": 0.425,
+     "id": "lulwa",
+     "act": "look",
+     "expr": "sad",
+     "to": "tariq"
+    },
+    {
+     "at": 0.519,
+     "camera": "close",
+     "focus": "lulwa"
+    },
+    {
+     "at": 0.519,
+     "id": "lulwa",
+     "act": "cry",
+     "expr": "sad"
+    },
+    {
+     "at": 0.519,
+     "id": "piku",
+     "act": "scratch",
+     "expr": "sad"
+    },
+    {
+     "at": 0.561,
+     "camera": "close",
+     "focus": "lulwa"
+    },
+    {
+     "at": 0.561,
+     "id": "lulwa",
+     "act": "talk",
+     "expr": "sad"
+    },
+    {
+     "at": 0.621,
+     "camera": "two",
+     "focus": "piku"
+    },
+    {
+     "at": 0.621,
+     "id": "piku",
+     "act": "point",
+     "expr": "angry",
+     "to": "zaafaran"
+    },
+    {
+     "at": 0.669,
+     "camera": "two",
+     "focus": "zaafaran"
+    },
+    {
+     "at": 0.695,
+     "camera": "two",
+     "focus": "zaafaran"
+    },
+    {
+     "at": 0.695,
+     "id": "piku",
+     "act": "angry",
+     "expr": "angry",
+     "to": "zaafaran"
+    },
+    {
+     "at": 0.765,
+     "camera": "close",
+     "focus": "ghaima"
+    },
+    {
+     "at": 0.873,
+     "camera": "close",
+     "focus": "ghaima"
+    },
+    {
+     "at": 0.873,
+     "id": "piku",
+     "act": "look",
+     "expr": "surprised",
+     "to": "ghaima"
+    },
+    {
+     "at": 0.968,
+     "camera": "wide",
+     "focus": "dabdoub"
+    },
+    {
+     "at": 0.968,
+     "id": "lulwa",
+     "act": "think",
+     "expr": "surprised"
+    },
+    {
+     "at": 0.968,
+     "id": "tariq",
+     "act": "scratch",
+     "expr": "sad"
+    },
+    {
+     "at": 0.968,
+     "id": "mishal",
+     "act": "think",
+     "expr": "normal"
+    },
+    {
+     "at": 0.968,
+     "id": "dabdoub",
+     "act": "behind",
+     "expr": "scared"
+    }
+   ],
+   "camera": "wide",
+   "focus": "lulwa"
+  },
+  {
+   "from": 17,
+   "bg": "house",
+   "night": false,
+   "dream": false,
+   "actors": [
+    {
+     "id": "mishal",
+     "x": 0.1,
+     "pose": "stand",
+     "expr": "surprised",
+     "arms": "rest",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "facing": "right",
+     "act": "look"
+    },
+    {
+     "id": "tariq",
+     "x": 0.26,
+     "pose": "stand",
+     "expr": "sad",
+     "arms": "rest",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "facing": "right",
+     "act": "look"
+    },
+    {
+     "id": "lulwa",
+     "x": 0.42000000000000004,
+     "pose": "stand",
+     "expr": "surprised",
+     "arms": "rest",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "facing": "right",
+     "act": "look"
+    },
+    {
+     "id": "abusalem",
+     "x": 0.5800000000000001,
+     "pose": "stand",
+     "expr": "normal",
+     "arms": "rest",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "facing": "right",
+     "act": "behind"
+    },
+    {
+     "id": "dabdoub",
+     "x": 0.7400000000000001,
+     "pose": "stand",
+     "expr": "scared",
+     "arms": "rest",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "act": "behind"
+    },
+    {
+     "id": "piku",
+     "x": 0.9,
+     "pose": "stand",
+     "expr": "surprised",
+     "arms": "rest",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "facing": "left",
+     "act": "look"
+    }
+   ],
+   "props": [],
+   "effects": [
+    {
+     "type": "flash",
+     "at": 0.073,
+     "until": 0.10130407394971436
+    }
+   ],
+   "changes": [
+    {
+     "at": 0.0,
+     "id": "lulwa",
+     "act": "look",
+     "expr": "surprised",
+     "to": "dabdoub"
+    },
+    {
+     "at": 0.0,
+     "id": "piku",
+     "act": "look",
+     "expr": "surprised",
+     "to": "dabdoub"
+    },
+    {
+     "at": 0.0,
+     "id": "abusalem",
+     "act": "look",
+     "expr": "surprised",
+     "to": "dabdoub"
+    },
+    {
+     "at": 0.0,
+     "id": "mishal",
+     "act": "look",
+     "expr": "surprised",
+     "to": "dabdoub"
+    },
+    {
+     "at": 0.0,
+     "id": "tariq",
+     "act": "look",
+     "expr": "sad",
+     "to": "dabdoub"
+    },
+    {
+     "at": 0.073,
+     "camera": "close",
+     "focus": "dabdoub"
+    },
+    {
+     "at": 0.073,
+     "id": "dabdoub",
+     "act": "eat",
+     "expr": "surprised"
+    },
+    {
+     "at": 0.165,
+     "camera": "close",
+     "focus": "dabdoub"
+    },
+    {
+     "at": 0.165,
+     "id": "dabdoub",
+     "act": "scared",
+     "expr": "scared"
+    },
+    {
+     "at": 0.26,
+     "camera": "close",
+     "focus": "dabdoub"
+    },
+    {
+     "at": 0.26,
+     "id": "dabdoub",
+     "act": "talk",
+     "expr": "scared",
+     "to": "abusalem"
+    },
+    {
+     "at": 0.331,
+     "camera": "two",
+     "focus": "abusalem"
+    },
+    {
+     "at": 0.331,
+     "id": "abusalem",
+     "act": "laugh",
+     "expr": "love",
+     "to": "dabdoub"
+    },
+    {
+     "at": 0.331,
+     "id": "dabdoub",
+     "act": "look",
+     "expr": "scared",
+     "to": "abusalem"
+    },
+    {
+     "at": 0.396,
+     "camera": "two",
+     "focus": "abusalem"
+    },
+    {
+     "at": 0.396,
+     "id": "abusalem",
+     "act": "talk",
+     "expr": "love",
+     "to": "dabdoub"
+    },
+    {
+     "at": 0.396,
+     "id": "dabdoub",
+     "act": "sadstand",
+     "expr": "sad",
+     "to": "abusalem"
+    },
+    {
+     "at": 0.527,
+     "camera": "two",
+     "focus": "dabdoub"
+    },
+    {
+     "at": 0.527,
+     "id": "dabdoub",
+     "act": "holdup",
+     "expr": "happy"
+    },
+    {
+     "at": 0.595,
+     "camera": "wide",
+     "focus": "dabdoub"
+    },
+    {
+     "at": 0.595,
+     "id": "dabdoub",
+     "act": "carry",
+     "expr": "love"
+    },
+    {
+     "at": 0.595,
+     "id": "lulwa",
+     "act": "eat",
+     "expr": "sparkle"
+    },
+    {
+     "at": 0.595,
+     "id": "piku",
+     "act": "eat",
+     "expr": "happy"
+    },
+    {
+     "at": 0.595,
+     "id": "abusalem",
+     "act": "eat",
+     "expr": "love"
+    },
+    {
+     "at": 0.595,
+     "id": "mishal",
+     "act": "eat",
+     "expr": "happy"
+    },
+    {
+     "at": 0.789,
+     "camera": "wide",
+     "focus": "saeed"
+    },
+    {
+     "at": 0.789,
+     "id": "piku",
+     "act": "look",
+     "expr": "surprised",
+     "to": "saeed"
+    },
+    {
+     "at": 0.789,
+     "id": "lulwa",
+     "act": "look",
+     "expr": "surprised",
+     "to": "saeed"
+    },
+    {
+     "at": 0.93,
+     "camera": "close",
+     "focus": "saeed"
+    }
+   ],
+   "camera": "wide",
+   "focus": "dabdoub"
+  }
+ ],
+ "film": true,
+ "film_raw": {
+  "title": "صندوق أبو سالم الأحمر",
+  "description": "أبو سالم يخبي جايزة في صندوق أحمر، وبالليل يصير اللي ما أحد توقعه… والجايزة تطلع شوكولاتة للكل!",
+  "tags": [
+   "كرتون",
+   "قصص خليجية",
+   "أبو سالم",
+   "دبدوب",
+   "زعفران",
+   "شوكولاتة",
+   "كوميدي",
+   "قصص أطفال"
+  ],
+  "cast": {
+   "abusalem": {
+    "studio": "lib-abu-salem",
+    "name": "أبو سالم"
+   },
+   "piku": {
+    "studio": "lib-piku",
+    "name": "بيكو"
+   },
+   "mishal": {
+    "studio": "lib-mishal",
+    "name": "مشعل"
+   },
+   "tariq": {
+    "studio": "lib-tariq",
+    "name": "طارق النكدي"
+   },
+   "lulwa": {
+    "studio": "lib-lulwa",
+    "name": "لولوة"
+   },
+   "zaafaran": {
+    "studio": "lib-zaafaran",
+    "name": "زعفران"
+   },
+   "ghaima": {
+    "studio": "lib-ghaima",
+    "name": "غيمة"
+   },
+   "dabdoub": {
+    "studio": "lib-dabdoub",
+    "name": "دبدوب"
+   },
+   "saeed": {
+    "studio": "lib-saeed",
+    "name": "الجار سعيد"
+   }
+  },
+  "sequences": [
+   {
+    "from": 0,
+    "place": "lib-pl-majlis",
+    "time": "day",
+    "actors": [
+     {
+      "id": "abusalem",
+      "x": 0.45,
+      "pose": "stand",
+      "facing": "front",
+      "act": "idle",
+      "expr": "happy"
+     },
+     {
+      "id": "piku",
+      "x": 0.28,
+      "pose": "stand",
+      "facing": "right",
+      "act": "idle",
+      "expr": "sparkle"
+     },
+     {
+      "id": "lulwa",
+      "x": 0.62,
+      "pose": "stand",
+      "facing": "left",
+      "act": "idle",
+      "expr": "surprised"
+     }
+    ],
+    "objects": [
+     {
+      "en": "red box",
+      "ar": "صندوق أحمر",
+      "on": "table",
+      "holder": "",
+      "near": "abusalem"
+     }
+    ],
+    "beats": [
+     {
+      "seg": 0,
+      "at": 0.0,
+      "camera": "wide",
+      "focus": "abusalem",
+      "acts": [
+       {
+        "id": "abusalem",
+        "act": "idle",
+        "expr": "happy"
+       }
+      ]
+     },
+     {
+      "seg": 0,
+      "at": 0.45,
+      "camera": "wide",
+      "focus": "abusalem",
+      "acts": [
+       {
+        "id": "abusalem",
+        "act": "behind",
+        "expr": "normal"
+       },
+       {
+        "id": "piku",
+        "act": "look",
+        "expr": "sparkle",
+        "to": "abusalem"
+       },
+       {
+        "id": "lulwa",
+        "act": "jump",
+        "expr": "sparkle"
+       }
+      ]
+     },
+     {
+      "seg": 1,
+      "at": 0.0,
+      "camera": "two",
+      "focus": "abusalem",
+      "acts": [
+       {
+        "id": "abusalem",
+        "act": "talk",
+        "expr": "happy",
+        "to": "lulwa"
+       },
+       {
+        "id": "lulwa",
+        "act": "look",
+        "expr": "sparkle",
+        "to": "abusalem"
+       },
+       {
+        "id": "piku",
+        "act": "look",
+        "expr": "sparkle",
+        "to": "abusalem"
+       }
+      ]
+     },
+     {
+      "seg": 1,
+      "at": 0.75,
+      "camera": "two",
+      "focus": "abusalem",
+      "acts": [
+       {
+        "id": "abusalem",
+        "act": "talk",
+        "expr": "happy",
+        "to": "piku"
+       },
+       {
+        "id": "piku",
+        "act": "look",
+        "expr": "sparkle",
+        "to": "abusalem"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "from": 2,
+    "place": "lib-pl-majlis",
+    "time": "night",
+    "actors": [
+     {
+      "id": "piku",
+      "x": 0.2,
+      "pose": "stand",
+      "facing": "right",
+      "act": "sneak",
+      "expr": "sparkle"
+     },
+     {
+      "id": "zaafaran",
+      "x": 0.75,
+      "pose": "stand",
+      "facing": "left",
+      "enter": "right",
+      "enter_seg": 3,
+      "act": "jump",
+      "expr": "happy"
+     }
+    ],
+    "objects": [
+     {
+      "en": "red box",
+      "ar": "صندوق أحمر",
+      "on": "table",
+      "holder": "",
+      "near": "piku"
+     }
+    ],
+    "beats": [
+     {
+      "seg": 2,
+      "at": 0.0,
+      "camera": "pan",
+      "focus": "piku",
+      "acts": [
+       {
+        "id": "piku",
+        "act": "sneak",
+        "expr": "sparkle",
+        "x": [
+         0.2,
+         0.5
+        ]
+       }
+      ]
+     },
+     {
+      "seg": 2,
+      "at": 0.6,
+      "camera": "close",
+      "focus": "piku",
+      "acts": [
+       {
+        "id": "piku",
+        "act": "point",
+        "expr": "sparkle"
+       }
+      ]
+     },
+     {
+      "seg": 3,
+      "at": 0.0,
+      "camera": "wide",
+      "focus": "zaafaran",
+      "acts": [
+       {
+        "id": "zaafaran",
+        "act": "run",
+        "expr": "happy",
+        "x": [
+         0.75,
+         0.55
+        ]
+       }
+      ]
+     },
+     {
+      "seg": 3,
+      "at": 0.3,
+      "camera": "two",
+      "focus": "piku",
+      "fx": "flash",
+      "acts": [
+       {
+        "id": "zaafaran",
+        "act": "jump",
+        "expr": "sparkle",
+        "on": "piku"
+       },
+       {
+        "id": "piku",
+        "act": "scared",
+        "expr": "surprised"
+       }
+      ]
+     },
+     {
+      "seg": 4,
+      "at": 0.0,
+      "camera": "two",
+      "focus": "piku",
+      "acts": [
+       {
+        "id": "piku",
+        "act": "scared",
+        "expr": "scared"
+       },
+       {
+        "id": "zaafaran",
+        "act": "jump",
+        "expr": "happy",
+        "on": "piku"
+       }
+      ]
+     },
+     {
+      "seg": 5,
+      "at": 0.0,
+      "camera": "two",
+      "focus": "piku",
+      "fx": "shake",
+      "acts": [
+       {
+        "id": "piku",
+        "act": "jump",
+        "expr": "scared"
+       },
+       {
+        "id": "zaafaran",
+        "act": "laugh",
+        "expr": "happy",
+        "on": "piku"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "from": 6,
+    "place": "lib-pl-majlis",
+    "time": "day",
+    "actors": [
+     {
+      "id": "abusalem",
+      "x": 0.06,
+      "pose": "stand",
+      "facing": "right",
+      "act": "behind",
+      "expr": "normal"
+     },
+     {
+      "id": "mishal",
+      "x": 0.14,
+      "pose": "stand",
+      "facing": "right",
+      "act": "crossarms",
+      "expr": "normal"
+     },
+     {
+      "id": "tariq",
+      "x": 0.22,
+      "pose": "stand",
+      "facing": "right",
+      "act": "sadstand",
+      "expr": "sad"
+     },
+     {
+      "id": "lulwa",
+      "x": 0.3,
+      "pose": "stand",
+      "facing": "front",
+      "act": "look",
+      "expr": "surprised"
+     },
+     {
+      "id": "dabdoub",
+      "x": 0.39,
+      "pose": "stand",
+      "facing": "front",
+      "act": "behind",
+      "expr": "normal"
+     },
+     {
+      "id": "piku",
+      "x": 0.48,
+      "pose": "stand",
+      "facing": "right",
+      "act": "behind",
+      "expr": "normal"
+     },
+     {
+      "id": "zaafaran",
+      "x": 0.56,
+      "pose": "stand",
+      "facing": "left",
+      "act": "idle",
+      "expr": "happy"
+     },
+     {
+      "id": "ghaima",
+      "x": 0.66,
+      "pose": "stand",
+      "facing": "left",
+      "act": "crossarms",
+      "expr": "sleepy"
+     }
+    ],
+    "objects": [
+     {
+      "en": "open empty red box",
+      "ar": "صندوق أحمر مفتوح وفاضي",
+      "on": "table",
+      "holder": "",
+      "near": "lulwa"
+     },
+     {
+      "en": "glasses",
+      "ar": "نظارة",
+      "on": "hand",
+      "holder": "mishal",
+      "near": "mishal"
+     }
+    ],
+    "beats": [
+     {
+      "seg": 6,
+      "at": 0.0,
+      "camera": "wide",
+      "focus": "lulwa",
+      "acts": [
+       {
+        "id": "zaafaran",
+        "act": "idle",
+        "expr": "happy"
+       },
+       {
+        "id": "lulwa",
+        "act": "look",
+        "expr": "surprised"
+       },
+       {
+        "id": "mishal",
+        "act": "think",
+        "expr": "normal"
+       },
+       {
+        "id": "abusalem",
+        "act": "behind",
+        "expr": "normal"
+       },
+       {
+        "id": "dabdoub",
+        "act": "behind",
+        "expr": "normal"
+       }
+      ]
+     },
+     {
+      "seg": 6,
+      "at": 0.6,
+      "camera": "two",
+      "focus": "tariq",
+      "acts": [
+       {
+        "id": "tariq",
+        "act": "look",
+        "expr": "sad"
+       },
+       {
+        "id": "piku",
+        "act": "look",
+        "expr": "surprised"
+       }
+      ]
+     },
+     {
+      "seg": 7,
+      "at": 0.0,
+      "camera": "close",
+      "focus": "mishal",
+      "fx": "flash",
+      "acts": [
+       {
+        "id": "mishal",
+        "act": "think",
+        "expr": "sparkle"
+       },
+       {
+        "id": "lulwa",
+        "act": "look",
+        "expr": "surprised"
+       }
+      ]
+     },
+     {
+      "seg": 8,
+      "at": 0.0,
+      "camera": "two",
+      "focus": "mishal",
+      "acts": [
+       {
+        "id": "mishal",
+        "act": "talk",
+        "expr": "sparkle",
+        "to": "tariq"
+       },
+       {
+        "id": "tariq",
+        "act": "crossarms",
+        "expr": "sad",
+        "to": "mishal"
+       }
+      ]
+     },
+     {
+      "seg": 9,
+      "at": 0.0,
+      "camera": "close",
+      "focus": "tariq",
+      "acts": [
+       {
+        "id": "tariq",
+        "act": "sadstand",
+        "expr": "sad"
+       },
+       {
+        "id": "mishal",
+        "act": "idle",
+        "expr": "normal"
+       }
+      ]
+     },
+     {
+      "seg": 10,
+      "at": 0.0,
+      "camera": "two",
+      "focus": "tariq",
+      "acts": [
+       {
+        "id": "tariq",
+        "act": "talk",
+        "expr": "sad",
+        "to": "lulwa"
+       },
+       {
+        "id": "lulwa",
+        "act": "look",
+        "expr": "sad",
+        "to": "tariq"
+       }
+      ]
+     },
+     {
+      "seg": 11,
+      "at": 0.0,
+      "camera": "close",
+      "focus": "lulwa",
+      "acts": [
+       {
+        "id": "lulwa",
+        "act": "cry",
+        "expr": "sad"
+       },
+       {
+        "id": "piku",
+        "act": "scratch",
+        "expr": "sad"
+       }
+      ]
+     },
+     {
+      "seg": 12,
+      "at": 0.0,
+      "camera": "close",
+      "focus": "lulwa",
+      "acts": [
+       {
+        "id": "lulwa",
+        "act": "talk",
+        "expr": "sad"
+       }
+      ]
+     },
+     {
+      "seg": 13,
+      "at": 0.0,
+      "camera": "two",
+      "focus": "piku",
+      "acts": [
+       {
+        "id": "piku",
+        "act": "point",
+        "expr": "angry",
+        "to": "zaafaran"
+       },
+       {
+        "id": "zaafaran",
+        "act": "idle",
+        "expr": "surprised",
+        "to": "piku"
+       }
+      ]
+     },
+     {
+      "seg": 13,
+      "at": 0.7,
+      "camera": "two",
+      "focus": "zaafaran",
+      "acts": [
+       {
+        "id": "zaafaran",
+        "act": "scared",
+        "expr": "surprised",
+        "to": "piku"
+       }
+      ]
+     },
+     {
+      "seg": 14,
+      "at": 0.0,
+      "camera": "two",
+      "focus": "zaafaran",
+      "acts": [
+       {
+        "id": "piku",
+        "act": "angry",
+        "expr": "angry",
+        "to": "zaafaran"
+       },
+       {
+        "id": "zaafaran",
+        "act": "point",
+        "expr": "angry",
+        "to": "piku"
+       }
+      ]
+     },
+     {
+      "seg": 15,
+      "at": 0.0,
+      "camera": "close",
+      "focus": "ghaima",
+      "acts": [
+       {
+        "id": "ghaima",
+        "act": "crossarms",
+        "expr": "sleepy"
+       }
+      ]
+     },
+     {
+      "seg": 16,
+      "at": 0.0,
+      "camera": "close",
+      "focus": "ghaima",
+      "acts": [
+       {
+        "id": "ghaima",
+        "act": "think",
+        "expr": "sad"
+       },
+       {
+        "id": "piku",
+        "act": "look",
+        "expr": "surprised",
+        "to": "ghaima"
+       },
+       {
+        "id": "zaafaran",
+        "act": "look",
+        "expr": "surprised",
+        "to": "ghaima"
+       }
+      ]
+     },
+     {
+      "seg": 16,
+      "at": 0.8,
+      "camera": "wide",
+      "focus": "dabdoub",
+      "acts": [
+       {
+        "id": "lulwa",
+        "act": "think",
+        "expr": "surprised"
+       },
+       {
+        "id": "tariq",
+        "act": "scratch",
+        "expr": "sad"
+       },
+       {
+        "id": "mishal",
+        "act": "think",
+        "expr": "normal"
+       },
+       {
+        "id": "dabdoub",
+        "act": "behind",
+        "expr": "scared"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "from": 17,
+    "place": "lib-pl-majlis",
+    "time": "day",
+    "actors": [
+     {
+      "id": "mishal",
+      "x": 0.06,
+      "pose": "stand",
+      "facing": "right",
+      "act": "look",
+      "expr": "surprised"
+     },
+     {
+      "id": "tariq",
+      "x": 0.13,
+      "pose": "stand",
+      "facing": "right",
+      "act": "look",
+      "expr": "sad"
+     },
+     {
+      "id": "lulwa",
+      "x": 0.2,
+      "pose": "stand",
+      "facing": "right",
+      "act": "look",
+      "expr": "surprised"
+     },
+     {
+      "id": "abusalem",
+      "x": 0.28,
+      "pose": "stand",
+      "facing": "right",
+      "act": "behind",
+      "expr": "normal"
+     },
+     {
+      "id": "dabdoub",
+      "x": 0.37,
+      "pose": "stand",
+      "facing": "front",
+      "act": "behind",
+      "expr": "scared"
+     },
+     {
+      "id": "piku",
+      "x": 0.44,
+      "pose": "stand",
+      "facing": "left",
+      "act": "look",
+      "expr": "surprised"
+     },
+     {
+      "id": "zaafaran",
+      "x": 0.51,
+      "pose": "stand",
+      "facing": "left",
+      "act": "look",
+      "expr": "surprised"
+     },
+     {
+      "id": "ghaima",
+      "x": 0.58,
+      "pose": "stand",
+      "facing": "left",
+      "act": "crossarms",
+      "expr": "sleepy"
+     },
+     {
+      "id": "saeed",
+      "x": 0.85,
+      "pose": "stand",
+      "facing": "left",
+      "enter": "right",
+      "enter_seg": 23,
+      "act": "idle",
+      "expr": "happy"
+     }
+    ],
+    "objects": [
+     {
+      "en": "box of chocolates",
+      "ar": "علبة شوكولاتة",
+      "on": "hand",
+      "holder": "dabdoub",
+      "near": "dabdoub"
+     },
+     {
+      "en": "open empty red box",
+      "ar": "صندوق أحمر مفتوح وفاضي",
+      "on": "table",
+      "holder": "",
+      "near": "abusalem"
+     }
+    ],
+    "beats": [
+     {
+      "seg": 17,
+      "at": 0.0,
+      "camera": "wide",
+      "focus": "dabdoub",
+      "acts": [
+       {
+        "id": "zaafaran",
+        "act": "look",
+        "expr": "surprised",
+        "to": "dabdoub"
+       },
+       {
+        "id": "lulwa",
+        "act": "look",
+        "expr": "surprised",
+        "to": "dabdoub"
+       },
+       {
+        "id": "piku",
+        "act": "look",
+        "expr": "surprised",
+        "to": "dabdoub"
+       },
+       {
+        "id": "abusalem",
+        "act": "look",
+        "expr": "surprised",
+        "to": "dabdoub"
+       },
+       {
+        "id": "mishal",
+        "act": "look",
+        "expr": "surprised",
+        "to": "dabdoub"
+       },
+       {
+        "id": "tariq",
+        "act": "look",
+        "expr": "sad",
+        "to": "dabdoub"
+       },
+       {
+        "id": "ghaima",
+        "act": "look",
+        "expr": "sleepy",
+        "to": "dabdoub"
+       }
+      ]
+     },
+     {
+      "seg": 17,
+      "at": 0.55,
+      "camera": "close",
+      "focus": "dabdoub",
+      "fx": "flash",
+      "acts": [
+       {
+        "id": "dabdoub",
+        "act": "eat",
+        "expr": "surprised"
+       }
+      ]
+     },
+     {
+      "seg": 18,
+      "at": 0.0,
+      "camera": "close",
+      "focus": "dabdoub",
+      "acts": [
+       {
+        "id": "dabdoub",
+        "act": "scared",
+        "expr": "scared"
+       }
+      ]
+     },
+     {
+      "seg": 19,
+      "at": 0.0,
+      "camera": "close",
+      "focus": "dabdoub",
+      "acts": [
+       {
+        "id": "dabdoub",
+        "act": "talk",
+        "expr": "scared",
+        "to": "abusalem"
+       }
+      ]
+     },
+     {
+      "seg": 20,
+      "at": 0.0,
+      "camera": "two",
+      "focus": "abusalem",
+      "acts": [
+       {
+        "id": "abusalem",
+        "act": "laugh",
+        "expr": "love",
+        "to": "dabdoub"
+       },
+       {
+        "id": "dabdoub",
+        "act": "look",
+        "expr": "scared",
+        "to": "abusalem"
+       }
+      ]
+     },
+     {
+      "seg": 21,
+      "at": 0.0,
+      "camera": "two",
+      "focus": "abusalem",
+      "acts": [
+       {
+        "id": "abusalem",
+        "act": "talk",
+        "expr": "love",
+        "to": "dabdoub"
+       },
+       {
+        "id": "dabdoub",
+        "act": "sadstand",
+        "expr": "sad",
+        "to": "abusalem"
+       }
+      ]
+     },
+     {
+      "seg": 22,
+      "at": 0.0,
+      "camera": "two",
+      "focus": "dabdoub",
+      "acts": [
+       {
+        "id": "dabdoub",
+        "act": "holdup",
+        "expr": "happy"
+       }
+      ]
+     },
+     {
+      "seg": 22,
+      "at": 0.3,
+      "camera": "wide",
+      "focus": "dabdoub",
+      "acts": [
+       {
+        "id": "dabdoub",
+        "act": "carry",
+        "expr": "love"
+       },
+       {
+        "id": "lulwa",
+        "act": "eat",
+        "expr": "sparkle"
+       },
+       {
+        "id": "piku",
+        "act": "eat",
+        "expr": "happy"
+       },
+       {
+        "id": "zaafaran",
+        "act": "eat",
+        "expr": "happy"
+       },
+       {
+        "id": "abusalem",
+        "act": "eat",
+        "expr": "love"
+       },
+       {
+        "id": "mishal",
+        "act": "eat",
+        "expr": "happy"
+       },
+       {
+        "id": "tariq",
+        "act": "eat",
+        "expr": "happy"
+       },
+       {
+        "id": "ghaima",
+        "act": "eat",
+        "expr": "sleepy"
+       }
+      ]
+     },
+     {
+      "seg": 23,
+      "at": 0.0,
+      "camera": "wide",
+      "focus": "saeed",
+      "acts": [
+       {
+        "id": "saeed",
+        "act": "walk",
+        "expr": "happy",
+        "x": [
+         0.85,
+         0.72
+        ]
+       },
+       {
+        "id": "piku",
+        "act": "look",
+        "expr": "surprised",
+        "to": "saeed"
+       },
+       {
+        "id": "zaafaran",
+        "act": "look",
+        "expr": "surprised",
+        "to": "saeed"
+       },
+       {
+        "id": "lulwa",
+        "act": "look",
+        "expr": "surprised",
+        "to": "saeed"
+       }
+      ]
+     },
+     {
+      "seg": 24,
+      "at": 0.0,
+      "camera": "close",
+      "focus": "saeed",
+      "acts": [
+       {
+        "id": "saeed",
+        "act": "talk",
+        "expr": "sad"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "studio": {
+  "cast": {
+   "abusalem": "lib-abu-salem",
+   "piku": "lib-piku",
+   "mishal": "lib-mishal",
+   "tariq": "lib-tariq",
+   "lulwa": "lib-lulwa",
+   "zaafaran": "lib-zaafaran",
+   "ghaima": "lib-ghaima",
+   "dabdoub": "lib-dabdoub",
+   "saeed": "lib-saeed"
+  },
+  "places": {
+   "0": "lib-pl-majlis",
+   "1": "lib-pl-majlis",
+   "2": "lib-pl-majlis",
+   "3": "lib-pl-majlis"
+  },
+  "objects": [
+   {
+    "scene": 0,
+    "en": "red box",
+    "ar": "صندوق أحمر",
+    "on": "table",
+    "holder": "",
+    "near": "abusalem"
+   },
+   {
+    "scene": 1,
+    "en": "red box",
+    "ar": "صندوق أحمر",
+    "on": "table",
+    "holder": "",
+    "near": "piku"
+   },
+   {
+    "scene": 2,
+    "en": "open empty red box",
+    "ar": "صندوق أحمر مفتوح وفاضي",
+    "on": "table",
+    "holder": "",
+    "near": "lulwa"
+   },
+   {
+    "scene": 2,
+    "en": "glasses",
+    "ar": "نظارة",
+    "on": "hand",
+    "holder": "mishal",
+    "near": "mishal"
+   },
+   {
+    "scene": 3,
+    "en": "box of chocolates",
+    "ar": "علبة شوكولاتة",
+    "on": "hand",
+    "holder": "dabdoub",
+    "near": "dabdoub"
+   },
+   {
+    "scene": 3,
+    "en": "open empty red box",
+    "ar": "صندوق أحمر مفتوح وفاضي",
+    "on": "table",
+    "holder": "",
+    "near": "abusalem"
+   }
+  ]
+ }
+}
