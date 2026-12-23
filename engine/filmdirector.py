@@ -185,6 +185,39 @@ def rebuild(plan, tr):
     return new
 
 
+REVIEW_SYS = reverence.RULE + """
+You are the script supervisor of a 3D cartoon. Compare the director's staging (sequences JSON) with the transcript, line by line, and fix
+what is missing or wrong BEFORE it is drawn. Check:
+1. Every physical action the narration states is SEEN on its line: eating (act "eat" while someone holds the food), jumping onto someone's
+   shoulder ("on": that character), opening, hiding, running in or out, reading a note ("holdup" and the note is an object), crying...
+2. Every object the story names is in that sequence's objects, with "on" (hand/table/floor), the right "holder" (the one who uses it:
+   the reader holds the note, the chef holds the cake) and "near" for big things (a mirror next to the one in front of it).
+   Attributes matter: a burnt cake is "burnt cake".
+3. Whoever speaks a line is an actor of that sequence and already visible on that line (enter_seg not later than the line). On the line
+   itself the camera is "close" or "two" on the speaker (a reaction shot of a listener comes AFTER the words, at ~0.7).
+4. The place matches the words (the kitchen when the text is in the kitchen), the time (night) is right, nobody walks in twice.
+5. The ending shows the payoff of the story (they eat the cake, they laugh together), not people standing still.
+Use only the ids, acts and places that already appear or are listed. Return JSON only:
+{"patches": [{"index": <sequence index>, "sequence": {...the complete corrected sequence, same "from"...}}], "notes": ["short reason"]}
+No problems = {"patches": [], "notes": []}."""
+
+
+def review(r, user, settings):
+    """the script supervisor: missing actions, objects, speakers out of shot -> corrected sequences (the rest untouched)"""
+    try:
+        rv = ai.chat(REVIEW_SYS, user + f"\n\nThe director's staging: {json.dumps({'cast': r.get('cast'), 'sequences': r.get('sequences')}, ensure_ascii=False)}",
+                     _model(settings, 'review_model'), max_tokens=12000, json_mode=True)
+        n = 0
+        for pt in (rv.get('patches') or []) if isinstance(rv, dict) else []:
+            i = pt.get('index'); q = pt.get('sequence')
+            if isinstance(i, int) and 0 <= i < len(r['sequences']) and isinstance(q, dict) and isinstance(q.get('beats'), list):
+                q['from'] = r['sequences'][i].get('from', q.get('from')); r['sequences'][i] = q; n += 1
+        print(f"script supervisor: {n} sequences corrected; {'; '.join(str(x)[:90] for x in (rv.get('notes') or [])[:6])}", flush=True)
+    except Exception as e:
+        print('script supervisor skipped:', str(e)[:160])
+    return r
+
+
 def make_plan(tr, settings, style=None, hint=''):
     """the whole film in one pass (Claude Opus by default; settings 'film_model')"""
     if not os.environ.get('ANTHROPIC_API_KEY'): raise RuntimeError('المخرج يحتاج مفتاح Claude')
@@ -201,6 +234,8 @@ def make_plan(tr, settings, style=None, hint=''):
         try:
             r = ai.chat(DIRECT_SYS, user + (f'\n(Your previous answer failed: {last}. Return valid JSON in the schema.)' if last else ''),
                         _model(settings, 'film_model'), max_tokens=14000, json_mode=True)
+            if isinstance(r, dict) and isinstance(r.get('sequences'), list) and settings.get('film_review', True) is not False:
+                r = review(r, user, settings)
             plan = build_plan(r, tr, by_id, pool)
             print(f"film director: {len(plan['scenes'])} sequences, {sum(len(s['changes']) for s in plan['scenes'])} directed moments, "
                   f"cast {plan['studio']['cast']}", flush=True)
