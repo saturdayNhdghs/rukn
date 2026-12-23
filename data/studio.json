@@ -9668,19 +9668,68 @@
     "صندوق أحمر",
     "تلقائي"
    ],
-   "colors": [],
+   "colors": [
+    {
+     "c": "#cc1a1a",
+     "n": "الهيكل والإطارات"
+    },
+    {
+     "c": "#a9c4cc",
+     "n": "الزجاج"
+    },
+    {
+     "c": "#efe6bd",
+     "n": "لافتة الهاتف"
+    },
+    {
+     "c": "#2b2b2b",
+     "n": "القاعدة"
+    },
+    {
+     "c": "#e8c64a",
+     "n": "التاج"
+    },
+    {
+     "c": "#d8d8d8",
+     "n": "مقبض الباب"
+    }
+   ],
    "files": [
     {
      "name": "ref.jpg",
      "path": "studio/prop/lib-auto-red-box/ref.jpg",
      "size": 121721
+    },
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-auto-red-box/model.glb",
+     "size": 175792,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-auto-red-box/sheet.jpg",
+     "size": 91474,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-auto-red-box/thumb.jpg",
+     "size": 42996,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-auto-red-box/spec.json",
+     "size": 6604,
+     "auto": true
     }
    ],
-   "status": "building",
+   "status": "ready",
    "source_wanted": "web",
    "q": "red box",
    "created": "2026-12-23T02:07:56Z",
-   "updated": "2026-12-23T02:08:08Z",
+   "updated": "2026-12-23T02:08:41Z",
    "library": "auto",
    "error": "",
    "source": {
@@ -9689,7 +9738,13 @@
     "license": "BY-SA 2.0",
     "page": "https://www.flickr.com/photos/29862082@N06/4174438470",
     "from": "Openverse"
-   }
+   },
+   "spec_path": "studio/prop/lib-auto-red-box/spec.json",
+   "thumb": "studio/prop/lib-auto-red-box/thumb.jpg",
+   "built": "2026-12-23T02:08:41Z",
+   "engine": "studio3d",
+   "mode": "quick",
+   "pro_notes": []
   }
  ],
  "names": {
