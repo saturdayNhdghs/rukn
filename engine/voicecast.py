@@ -81,6 +81,20 @@ def _score(v, g, age, tone=''):
     return s
 
 
+def pick_narrator(voices):
+    """warm, calm, a storyteller or radio voice, Gulf accent, a grown man (the channel's narrator)"""
+    def ns(v):
+        t = _text(v); s = 0.0
+        s += 6 if any(w in t for w in ('narrat', 'story', 'audiobook', 'podcast', 'documentar', 'radio', 'broadcast', 'إذاع', 'راوي', 'حكا')) else 0
+        s += 4 if any(w in t for w in ('warm', 'calm', 'soft', 'sooth', 'deep', 'smooth', 'gentle', 'relax', 'velvet', 'rich', 'دافئ', 'هادئ', 'ناعم')) else 0
+        s -= 4 if any(w in t for w in ('energetic', 'sharp', 'nasal', 'fast', 'hyper', 'excited', 'loud')) else 0
+        s += 2 if 'middle' in str(v.get('age') or '') else 0
+        s += math.log10(1 + float(v.get('usage_character_count_1y') or 0)) * 0.5 + math.log10(1 + float(v.get('cloned_by_count') or 0)) * 0.5
+        return s
+    c = [v for v in voices if v.get('_gulf') and str(v.get('gender') or '')[:1].lower() == 'm']
+    return max(c, key=ns) if c else None
+
+
 def run(slots=None):
     if not os.environ.get('ELEVEN_API_KEY'): raise RuntimeError('أصوات الشخصيات تحتاج مفتاح ElevenLabs في أسرار GitHub')
     L = studio._latest_lib()
@@ -105,6 +119,15 @@ def run(slots=None):
     except Exception as e: print('account voices failed:', e)
     n_new = int(slots or store.settings().get('eleven_voice_slots', 10))   # Voice Library voices do not use custom voice slots
     print(f'account: {len(mine)} Arabic voices already ({", ".join(v["name"] + " " + str(v.get("gender") or "?") for v in mine)}), adding up to {n_new}', flush=True)
+    # the narrator: a warm, calm Gulf storyteller voice of its own (nobody in the cast shares it)
+    narr = pick_narrator(lib + mine)
+    if narr:
+        try:
+            raw = store.load(store._p('settings.json'), {}) or {}
+            raw.update(eleven_voice=narr['voice_id'], eleven_voice_name=narr.get('name', ''), narrator='eleven'); store.save(store._p('settings.json'), raw)
+            print('narrator:', narr.get('name'), narr.get('accent'), narr.get('descriptive'), flush=True)
+            mine = [v for v in mine if v['voice_id'] != narr['voice_id']]; lib = [v for v in lib if v['voice_id'] != narr['voice_id']]
+        except Exception as e: print('narrator not saved:', e)
     # how many voices each pool (gender x age) deserves: at least one where there are characters, the rest by how many characters
     need = {}
     for x, t in chars: need[_pool(t)] = need.get(_pool(t), 0) + 1
@@ -168,3 +191,13 @@ def run(slots=None):
         notify('أصوات عربية للشخصيات 🔊', f'أضفت {len(added)} صوت عربي للحساب ووزعتها على {len(items)} شخصية. اسمعها في الاستوديو', None, tags='speaker')
     except Exception as e: print('notify skipped:', e)
     return {'added': [v.get('name') for v in added], 'cast': len(items)}
+
+
+def narrator_only():
+    """just choose (or change) the narrator voice"""
+    lib = library(); narr = pick_narrator(lib)
+    if not narr: raise RuntimeError('ما لقيت صوت راوي خليجي مناسب')
+    raw = store.load(store._p('settings.json'), {}) or {}
+    raw.update(eleven_voice=narr['voice_id'], eleven_voice_name=narr.get('name', ''), narrator='eleven'); store.save(store._p('settings.json'), raw)
+    print('narrator:', narr.get('name'), narr.get('accent'), narr.get('descriptive'), narr.get('use_case'), flush=True)
+    return narr

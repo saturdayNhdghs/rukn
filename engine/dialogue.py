@@ -18,7 +18,7 @@ EMO_WORDS = [('shout', ['صرخ', 'صاح', 'زعق', 'يصرخ', 'تصرخ', '�
              ('angry', ['معصب', 'معصبة', 'غضب', 'بعصبية', 'بغضب', 'زعلان']), ('happy', ['ضحك', 'ضحكت', 'فرح', 'فرحان', 'بفرح', 'يضحك']),
              ('warm', ['بحنان', 'دافي', 'بهدوء', 'بحب', 'ابتسم', 'ابتسمت'])]
 # ElevenLabs settings per feeling: steadier for calm lines, freer and stronger for shouting
-EMO_SET = {'': (0.45, 0.25, 0), 'shout': (0.22, 0.8, 3), 'angry': (0.3, 0.65, 2), 'scared': (0.3, 0.55, 0), 'sad': (0.55, 0.45, -1),
+EMO_SET = {'': (0.45, 0.25, 0), 'narrate': (0.62, 0.12, 0), 'shout': (0.22, 0.8, 3), 'angry': (0.3, 0.65, 2), 'scared': (0.3, 0.55, 0), 'sad': (0.55, 0.45, -1),
            'whisper': (0.7, 0.15, -7), 'happy': (0.35, 0.6, 1), 'excited': (0.35, 0.6, 1), 'warm': (0.6, 0.35, 0)}
 
 
@@ -160,7 +160,7 @@ def line_audio(text, sid, emo, tmp, tag, narrator_vid, narrator_speed=1.0, prev=
     v = voice_of(sid) if sid else None
     vid, semis, speed = v if v else (narrator_vid, 0.0, narrator_speed)
     raw, wav = os.path.join(tmp, f'{tag}.mp3'), os.path.join(tmp, f'{tag}.wav')
-    words = _tts(text, raw, vid, speed, emo if sid else '', prev, nxt)
+    words = _tts(text, raw, vid, speed, emo if sid else 'narrate', prev, nxt)   # the narrator: steady, warm, unhurried
     lead = 0.0
     try:   # where the speech starts in the raw file, to move the word times with the trimmed silence
         out = subprocess.run(['ffmpeg', '-i', raw, '-af', 'silencedetect=n=-45dB:d=0.05', '-f', 'null', '-'], capture_output=True, text=True).stderr
@@ -185,7 +185,7 @@ def record(story, out_mp3, settings):
             sp_parts = split(d, ros) if d else []
             if len(sp_parts) == len(parts): spoken = [p['text'] for p in sp_parts]
         except Exception as e: print('diacritics skipped:', e)
-    pace = settings.get('tts_pace', 'normal'); nspeed = {'slow': 0.92, 'normal': 1.0, 'fast': 1.04}.get(pace, 1.0)
+    pace = settings.get('tts_pace', 'normal'); nspeed = {'slow': 0.9, 'normal': 0.95, 'fast': 0.99}.get(pace, 0.95)   # a calm storyteller pace
     nvid = (settings.get('eleven_voice') or '').strip() or ai.eleven_voice_auto()
     tmp = tempfile.mkdtemp(prefix='play-'); pieces, segs, t = [], [], 0.0
     try:

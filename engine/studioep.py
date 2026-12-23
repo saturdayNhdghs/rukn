@@ -368,9 +368,9 @@ def add_story_objects(st, texts, objects, items, names=None, given=None):
         if on == 'hand' and ids: P.update(x=0.0, y=1.0, z=0.5, hold=holder or ids[0])
         elif has_table or on == 'table':
             if not has_table:   # "a paper on the table": then there is a table
-                objects.setdefault('table', {'builtin': 'table', 'style': 'clay'}); sh['props3d'].append({'type': 'table', 'x': 0.0, 'y': 0, 'z': -0.95, 's': 1.0, 'a': sh['a'], 'b': sh['b']})
-            tx = next((p['x'] for p in sh['props3d'] if p.get('type') == 'table'), 0.0)
-            P.update(x=tx + 0.25 * (len(sh['props3d']) % 3 - 1), y=0.77, z=-0.95)
+                objects.setdefault('table', {'builtin': 'table', 'style': 'clay'}); sh['props3d'].append({'type': 'table', 'x': 0.0, 'y': 0, 'z': -1.45, 's': 1.0, 'a': sh['a'], 'b': sh['b']})   # behind everybody: nobody stands inside it
+            tb = next((p for p in sh['props3d'] if p.get('type') == 'table'), {'x': 0.0, 'z': -1.45})
+            P.update(x=tb.get('x', 0.0) + 0.25 * (len(sh['props3d']) % 3 - 1), y=0.77, z=tb.get('z', -1.45))
         else:   # on the floor next to the one it belongs to (a mirror by the one in front of it), else at the side behind the actors
             near = o.get('near') if o.get('near') in ids else None
             P.update(x=(0.75 if len(sh['props3d']) % 2 else -0.75), y=0.0, z=-1.0, **({'near': near} if near else {}))

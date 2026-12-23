@@ -880,7 +880,7 @@ def _run():
         elif action == 'voice_line': voice_line(eid, arg)
         elif action == 'arabic_voices':   # native Saudi / Gulf voices from the ElevenLabs library for the whole cast
             from . import voicecast
-            voicecast.run(int(arg) if str(arg or '').isdigit() else None)
+            voicecast.narrator_only() if arg == 'narrator' else voicecast.run(int(arg) if str(arg or '').isdigit() else None)
         elif action == 'studio_redraw':
             from . import studio
             studio.redraw(arg.split(',') if arg else None)

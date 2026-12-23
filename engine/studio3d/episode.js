@@ -145,7 +145,7 @@ function layout(shot, f) {
     const A = actorState(shot, A0, f); if (A.hide) return;
     let x = A.x, walking = false;
     if (Array.isArray(A.x)) { const m = A.move || [0, 1], k = clamp((u - m[0]) / Math.max(0.01, m[1] - m[0]), 0, 1); x = lerp(A.x[0], A.x[1], ease(k)); walking = k > 0 && k < 1; }
-    let X = (x - 0.5) * SPREAD, Z = acts.length <= 1 ? 0 : [0.25, -0.45, 0.55, -0.85, 0.05][i % 5], alpha = 1, dir = Array.isArray(A.x) ? Math.sign(A.x[1] - A.x[0]) : 0;
+    let X = (x - 0.5) * SPREAD, Z = acts.length <= 1 ? 0 : [0.2, -0.3, 0.45, -0.5, 0.0, -0.15][i % 6], alpha = 1, dir = Array.isArray(A.x) ? Math.sign(A.x[1] - A.x[0]) : 0;
     const fin = f - shot.a, fout = shot.b - f;
     if (A.enter && fin < 18) { const k = ease(fin / 18); if (A.enter === 'left') { X = lerp(-4.5, X, k); dir = 1; } else if (A.enter === 'right') { X = lerp(4.5, X, k); dir = -1; } else alpha = k; walking = walking || (A.enter !== 'fade' && k < 1); }
     if (A.exit && fout < 18) { const k = ease(1 - fout / 18); if (A.exit === 'left') { X = lerp(X, -4.5, k); dir = -1; } else if (A.exit === 'right') { X = lerp(X, 4.5, k); dir = 1; } else alpha = 1 - k; walking = walking || (A.exit !== 'fade' && k > 0); }
@@ -252,10 +252,12 @@ window.renderFrame = (f) => {
     if (a.rig) a.pose('sit', T + 3);
   }
   // objects and animals
+  const heldBy = {};
   [...shot.props3d, ...shot.props].forEach((p, i) => {
     if (f < p.a || f > p.b) return; const o = objectFor(p.type, i); if (!o) return;
     o.root.visible = true; live.push(o.root);
-    const hid = Object.keys(L).find((id) => L[id].holds === p), ha = hid && actors[hid];
+    const hid = Object.keys(L).find((id) => L[id].holds === p), ha = hid && actors[hid]; o.root.userData.holder = hid || (p.near && L[p.near] ? null : null);
+    if (hid) (heldBy[hid] = heldBy[hid] || []).push(o.root);
     if (p.hold && !L[p.hold]) { o.root.visible = false; return; }   // shows up with its owner
     if (ha && ha.rig) {   // in the hand, facing whoever holds it
       ha.root.updateMatrixWorld(true); const hk = ha.hipY / 0.5, w = ha.rig.wristR.getWorldPosition(new THREE.Vector3());
@@ -305,6 +307,19 @@ window.renderFrame = (f) => {
   if (speaking(shot, fa, f) && emoNow === 'angry') shake = Math.max(shake, 0.012);
   stg.target.copy(tgt); stg.dist = dist; stg.yaw = yawC; stg.pitch = pitch; stg.place();
   if (shake) { camera.position.x += Math.sin(f * 2.1) * shake; camera.position.y += Math.cos(f * 2.9) * shake; }
+  if ((cam === 'close' || cam === 'two') && fa && actors[fa]) {
+    const cp = camera.position.clone(), subj = actors[fa].rig ? actors[fa].rig.head.getWorldPosition(new THREE.Vector3()) : tgt.clone();
+    const keep = new Set([fa]); if (cam === 'two') { const other = ids.find((z) => z !== fa); if (other) keep.add(other); }
+    for (const id of ids) {
+      if (keep.has(id)) continue; const a = actors[id]; if (!a.root.visible) continue;
+      const p = a.root.position.clone(); p.y = (a.height || 1.5) * 0.6 * a.root.scale.y;
+      const d = subj.clone().sub(cp), t = p.clone().sub(cp).dot(d) / d.lengthSq();
+      if (t <= 0 || t >= 0.97) continue;   // behind the camera, or behind the subject
+      const near = cp.clone().add(d.multiplyScalar(t)).distanceTo(p);
+      if (near < 0.42 * a.root.scale.x + 0.12) { a.root.visible = false; if (a.seat) a.seat.visible = false; if (a.cushion) a.cushion.visible = false; for (const r of heldBy[id] || []) r.visible = false;
+        for (const id2 of ids) if (L[id2].A.on === id) actors[id2].root.visible = false; }
+    }
+  }
   // bubbles (drawn sharp over the film look)
   shot.bubbles.forEach((bb, i) => {
     if (f < bb.a || f > bb.b || !actors[bb.on] || !actors[bb.on].root.visible) return;
