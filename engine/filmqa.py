@@ -20,7 +20,8 @@ For every still check, strictly:
 2. People face and POINT at the right person ("he did it" -> pointing at that person; a listener looks at the speaker).
 3. OBJECTS: the thing the line is about is visible and in the right hands (the reader holds the paper, the chef holds the cake).
 4. Nobody stands inside furniture or another person, nobody floats.
-5. The ACTION of the line is visible (eating, jumping on a shoulder, running in, crying...).
+5. The ACTION of the line is visible (eating, jumping on a shoulder, running in, crying...). A group action ("they all ate") needs a
+   "wide" or "two" camera on that line so the group is seen doing it, with the act on every one of them.
 Ignore drawing style and small details. Then fix the staging by patching sequences (same schema as given; "to" on an act = the character
 he faces/points at; "on" = rides on that character's shoulder; objects with "holder"/"near"; beats with "camera"/"focus").
 Return JSON only: {"problems": [{"line": n, "issue": "short"}], "patches": [{"index": <sequence index>, "sequence": {...complete corrected sequence...}}]}
@@ -37,7 +38,7 @@ def keyframes(st, segs, fps):
     """one still in the middle of every line (a little after its start for very short lines): {line index: frame}"""
     out = {}
     for i, g in enumerate(segs):
-        f = int(round((g['start'] + min(0.9, (g['end'] - g['start']) * 0.55)) * fps))
+        f = int(round((g['start'] + min(1.6, (g['end'] - g['start']) * 0.72)) * fps))   # late in the line: the action of the line has happened
         if 0 <= f < st['total']: out[i] = f
     return out
 

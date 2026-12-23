@@ -459,7 +459,7 @@ class RendererStudio(T.RendererToon):
         # the director's eye: stills of every line checked against the story, the staging corrected, checked again; then the full drawing
         if (self.plan or {}).get('film') and store.settings().get('film_visual_qa', True) is not False:
             from . import filmqa, filmdirector
-            for rnd in range(2):
+            for rnd in range(int(store.settings().get('film_qa_rounds', 3))):
                 checkpoints.phase('check')
                 new_raw = filmqa.check(web, st, self.plan, self.segs, self.cast_names, tmp, rnd)
                 if not new_raw: break
