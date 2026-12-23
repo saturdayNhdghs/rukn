@@ -40,8 +40,11 @@ def library(pages=3):
                 if not v.get('voice_id') or v['voice_id'] in seen or not v.get('public_owner_id'): continue
                 if v.get('rate') not in (None, 0, 1, 1.0) or v.get('notice_period'): continue   # custom-priced voices cost extra: never
                 seen.add(v['voice_id']); t = _text(v)
+                acc = str(v.get('accent') or '').lower()
                 v['_gulf'] = any(w in t for w in GULF) and not any(w in t for w in NOT_GULF)
                 v['_other'] = any(w in t for w in NOT_GULF)
+                native = str(v.get('language') or '').lower().startswith('ar') or 'arab' in acc or v['_gulf'] or v['_other']
+                if not native or any(w in acc for w in ('american', 'british', 'australian', 'english', 'indian', 'irish', 'scottish', 'canadian')): continue
                 out.append(v)
             if not js.get('has_more'): break
     print(f'voice library: {len(out)} Arabic voices, {sum(1 for v in out if v["_gulf"])} Gulf/Saudi', flush=True)
@@ -64,7 +67,7 @@ def _pool(t):
 def _score(v, g, age, tone=''):
     vg = str(v.get('gender') or '').lower(); va = str(v.get('age') or '').lower()
     if vg and vg[0] != g: return -99
-    s = 0.0
+    s = 0.0 if vg else -7
     s += 8 if v.get('_gulf') else (-4 if v.get('_other') else 0)
     want = {'young': ('young',), 'middle': ('middle', 'middle_aged'), 'old': ('old',)}[age]
     s += 4 if any(w in va for w in want) else (1 if not va else -2)
@@ -97,15 +100,14 @@ def run(slots=None):
             t = _text(vv); vv['_gulf'] = any(w in t for w in GULF) and not any(w in t for w in NOT_GULF); vv['_other'] = any(w in t for w in NOT_GULF)
             if 'arab' in t or vv['_gulf'] or str(v.get('name', '')).startswith('ركن'): mine.append(vv)
     except Exception as e: print('account voices failed:', e)
-    free, sub = free_slots()
-    n_new = min(free, int(slots or store.settings().get('eleven_voice_slots', 9)))
-    print(f'account: {len(mine)} Arabic voices already, {free} free voice slots (plan {sub.get("tier", "?")}), adding up to {n_new}', flush=True)
+    n_new = int(slots or store.settings().get('eleven_voice_slots', 10))   # Voice Library voices do not use custom voice slots
+    print(f'account: {len(mine)} Arabic voices already ({", ".join(v["name"] + " " + str(v.get("gender") or "?") for v in mine)}), adding up to {n_new}', flush=True)
     # how many voices each pool (gender x age) deserves: at least one where there are characters, the rest by how many characters
     need = {}
     for x, t in chars: need[_pool(t)] = need.get(_pool(t), 0) + 1
     def fits(v, p):   # right gender and an age that suits the pool (unknown age counts as young)
         va = str(v.get('age') or '').lower()
-        return _score(v, p[0], p[1]) > -50 and (('old' in va) if p[1] == 'old' else ('middle' in va) if p[1] == 'middle' else ('old' not in va and 'middle' not in va))
+        return str(v.get('gender') or '')[:1].lower() == p[0] and (('old' in va) if p[1] == 'old' else ('middle' in va) if p[1] == 'middle' else ('old' not in va and 'middle' not in va))
     have = {p: [v for v in mine if v.get('_gulf') and fits(v, p)] for p in need}
     budget = n_new; want = {p: 0 for p in need}
     for p in sorted(need, key=lambda p: -need[p]):
@@ -116,13 +118,20 @@ def run(slots=None):
         want[p] += 1; budget -= 1
     used = {v['voice_id'] for v in mine}; added = []
     for p, k in sorted(want.items(), key=lambda z: -need[z[0]]):
-        cands = sorted([v for v in lib if v['voice_id'] not in used and _score(v, p[0], p[1]) > 0], key=lambda v: (not fits(v, p), -_score(v, p[0], p[1])))
+        cands = sorted([v for v in lib if v['voice_id'] not in used and str(v.get('gender') or '')[:1].lower() == p[0] and _score(v, p[0], p[1]) > 0],
+                       key=lambda v: (not fits(v, p), -_score(v, p[0], p[1])))
         for v in cands[:k]:
             try:
                 r = requests.post(f"{API}/voices/add/{v['public_owner_id']}/{v['voice_id']}", headers={**_h(), 'content-type': 'application/json'}, timeout=60,
                                   json={'new_name': f"ركن {v.get('name', '')}"[:40]})
-                if not r.ok: print('could not add voice:', v.get('name'), r.status_code, r.text[:200]); continue
-                nv = dict(v, voice_id=r.json().get('voice_id') or v['voice_id'], owned=True); used.add(v['voice_id'])
+                if r.ok: nv = dict(v, voice_id=r.json().get('voice_id') or v['voice_id'], owned=True)
+                else:   # no permission to add (or no room): use the library voice straight by its id if the plan allows it
+                    print('could not add voice, trying it directly:', v.get('name'), r.status_code, r.text[:120])
+                    tmp = tempfile.mkdtemp(prefix='vtest-')
+                    try: ai.tts_eleven('هلا والله', os.path.join(tmp, 't.mp3'), v['voice_id']); nv = dict(v, direct=True)
+                    except Exception as e: print('not usable directly either:', str(e)[:160]); continue
+                    finally: shutil.rmtree(tmp, ignore_errors=True)
+                used.add(v['voice_id'])
                 have[p].append(nv); added.append(nv)
                 print('added voice:', v.get('name'), v.get('accent'), v.get('gender'), v.get('age'), 'gulf' if v.get('_gulf') else '', flush=True)
             except Exception as e: print('add voice failed:', v.get('name'), e)
@@ -130,8 +139,8 @@ def run(slots=None):
     count = {}; items, paths = [], []
     order = sorted(chars, key=lambda c: -(len(str((c[0].get('bio') or {}).get('personality', ''))) + (30 if (c[0].get('bio') or {}).get('catchphrase') else 0)))
     for x, t in order:
-        p = _pool(t); pool = have.get(p) or [v for q in have for v in have[q] if q[0] == p[0]] or [v for q in have for v in have[q]]
-        if not pool: continue
+        p = _pool(t); pool = [v for v in (have.get(p) or [v for q in have for v in have[q] if q[0] == p[0]]) if str(v.get('gender') or '')[:1].lower() == p[0]]
+        if not pool: print('no Arabic voice of the right gender for', x.get('name'), '- keeps the old one'); continue
         v = max(pool, key=lambda v: _score(v, p[0], p[1], t.get('tone', '')) - 6 * count.get(v['voice_id'], 0))
         count[v['voice_id']] = count.get(v['voice_id'], 0) + 1
         k = count[v['voice_id']] - 1   # a second / third character on the same voice: a little higher or lower so they still differ
