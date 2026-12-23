@@ -9832,19 +9832,52 @@
     "نظارة",
     "تلقائي"
    ],
-   "colors": [],
+   "colors": [
+    {
+     "c": "#141414",
+     "n": "الإطار والذراعان"
+    },
+    {
+     "c": "#8d9193",
+     "n": "العدسات"
+    }
+   ],
    "files": [
     {
      "name": "ref.jpg",
      "path": "studio/prop/lib-auto-glasses/ref.jpg",
      "size": 46927
+    },
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-auto-glasses/model.glb",
+     "size": 161188,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-auto-glasses/sheet.jpg",
+     "size": 36685,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-auto-glasses/thumb.jpg",
+     "size": 18019,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-auto-glasses/spec.json",
+     "size": 3897,
+     "auto": true
     }
    ],
-   "status": "building",
+   "status": "ready",
    "source_wanted": "web",
    "q": "glasses",
    "created": "2026-12-23T02:09:20Z",
-   "updated": "2026-12-23T02:09:30Z",
+   "updated": "2026-12-23T02:09:58Z",
    "library": "auto",
    "error": "",
    "source": {
@@ -9853,7 +9886,13 @@
     "license": "BY-NC 2.0",
     "page": "https://www.flickr.com/photos/85429509@N00/7340911996",
     "from": "Openverse"
-   }
+   },
+   "spec_path": "studio/prop/lib-auto-glasses/spec.json",
+   "thumb": "studio/prop/lib-auto-glasses/thumb.jpg",
+   "built": "2026-12-23T02:09:58Z",
+   "engine": "studio3d",
+   "mode": "quick",
+   "pro_notes": []
   }
  ],
  "names": {
