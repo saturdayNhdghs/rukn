@@ -108,7 +108,7 @@
  },
  "video_duration": 110.2,
  "rendered_at": "2026-12-23T01:41:11Z",
- "approved": false,
+ "approved": true,
  "render_minutes": 32.3,
  "intro_dur": 0,
  "usage": {
@@ -116,5 +116,6 @@
   "out": 34553,
   "free": 0,
   "cost": 0.544188
- }
+ },
+ "ai_disclosure": false
 }
