@@ -1460,7 +1460,8 @@
       "en": "standing mirror",
       "ar": "مرايا",
       "on": "floor",
-      "holder": ""
+      "holder": "",
+      "near": "mishal"
      }
     ],
     "beats": [
@@ -2572,23 +2573,28 @@
       "acts": [
        {
         "id": "mishal",
-        "act": "dance",
-        "expr": "sparkle"
+        "act": "eat",
+        "expr": "happy"
        },
        {
         "id": "saeed",
-        "act": "clap",
+        "act": "eat",
         "expr": "happy"
        },
        {
         "id": "abu_salem",
-        "act": "laugh",
+        "act": "eat",
         "expr": "happy"
        },
        {
         "id": "badr",
-        "act": "cheer",
+        "act": "eat",
         "expr": "happy"
+       },
+       {
+        "id": "ghaima",
+        "act": "eat",
+        "expr": "normal"
        }
       ]
      },
@@ -2631,13 +2637,18 @@
        },
        {
         "id": "mishal",
-        "act": "laugh",
+        "act": "eat",
         "expr": "happy"
        },
        {
         "id": "badr",
         "act": "victory",
         "expr": "sparkle"
+       },
+       {
+        "id": "abu_salem",
+        "act": "eat",
+        "expr": "happy"
        }
       ]
      }

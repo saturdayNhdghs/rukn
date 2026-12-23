@@ -15,8 +15,9 @@ ACTS = {'idle': 'stands naturally (fidgets by itself)', 'talk': 'talks with hand
         'hips': 'hands on hips (bossy, proud)', 'scratch': 'scratches head (confused)', 'scared': 'trembles with fear', 'cry': 'cries', 'sadstand': 'stands sad, head down',
         'look': 'looks around', 'watch': 'checks his watch (impatient)', 'behind': 'hands behind back (calm, old, sly)', 'bow': 'bows', 'salute': 'salutes',
         'kick': 'kicks', 'phone': 'talks on the phone', 'holdup': 'reads something held in the hand', 'yawn': 'yawns, stretches', 'sneak': 'sneaks',
+        'eat': 'eats (hand to mouth, chewing)', 'carry': 'carries something big with both hands',
         'walk': '(automatic when x moves)', 'run': 'runs (with x moving)'}
-SIT_OK = {'sit', 'sittalk', 'sitholdup', 'idle', 'talk', 'holdup'}
+SIT_OK = {'sit', 'sittalk', 'sitholdup', 'idle', 'talk', 'holdup', 'eat'}
 EXPRS = ['normal', 'happy', 'sad', 'angry', 'scared', 'surprised', 'sparkle', 'love', 'sleepy', 'dizzy', 'hurt']
 CAMS = ['wide', 'two', 'close', 'pan']
 BG_OF = {'majlis': 'house', 'souq': 'market', 'dunes': 'desert', 'desertcamp': 'desert', 'oasis': 'desert', 'corniche': 'sea', 'beach': 'sea',
@@ -65,7 +66,10 @@ What you control (and must use):
    back-and-forth; "close" for punchlines, reveals, big emotions and REACTION SHOTS (cut to the listener's face right after a joke or a
    shock); "pan" to follow someone walking. Change the camera about every 2-4 seconds, never faster than 1.2 s, and not the same
    framing 3 times in a row. focus = the character the camera is about.
-5. OBJECTS the story needs to be understood (the note, the cake, the phone...): where they are (table / floor / hand) and who holds them.
+5. OBJECTS the story needs to be understood (the note, the cake, the phone, the mirror...): where they are (table / floor / hand), who holds
+   them, and who they stand next to ("near": the mirror next to the one standing in front of it). Someone who reads a note holds it.
+   EVERY physical action the narration states must be SEEN: eating (act "eat" while someone holds the food), jumping on a shoulder ("on"),
+   opening, hiding, running. The ending must show the payoff (they eat the cake, they laugh together).
 6. EFFECTS: "shake" on a scream or a crash, "flash" on a big reveal. Sparingly.
 7. TIME: night if the story says ليل / ليلة / بالظلام.
 
@@ -79,7 +83,7 @@ expressions, cameras. Write JSON only:
  "cast": {"<role_id ascii>": {"studio": "<studio id>", "name": "<Arabic name>"}},
  "sequences": [{"from": <first line index>, "place": "<place id>", "time": "day|night",
    "actors": [{"id": "<role_id>", "x": 0.3, "pose": "stand|sit", "seat": "chair|cushion|", "facing": "left|right|front", "enter": "left|right|fade|", "enter_seg": <line index when he walks in, if later than the sequence start>, "act": "<act>", "expr": "<expr>"}],
-   "objects": [{"en": "paper note", "ar": "ورقة", "on": "table|floor|hand", "holder": "<role_id or empty>"}],
+   "objects": [{"en": "paper note", "ar": "ورقة", "on": "table|floor|hand", "holder": "<role_id or empty>", "near": "<role_id it stands next to>"}],
    "beats": [{"seg": <line>, "at": 0.0, "camera": "wide|two|close|pan", "focus": "<role_id>", "fx": "shake|flash|",
               "acts": [{"id": "<role_id>", "act": "<act>", "expr": "<expr>", "x": [0.3, 0.6], "facing": "left|right", "exit": "left|right|", "on": "<role_id> | none"}]}]}]}
 "on": a pet or a small character jumps onto that character's shoulder and rides there ("none" = gets down). Use it whenever the story says so.
@@ -313,7 +317,7 @@ def build_plan(r, tr, by_id, pool):
         for o in (q.get('objects') or [])[:3]:
             if isinstance(o, dict) and o.get('en'):
                 objects.append({'scene': k, 'en': str(o['en'])[:40], 'ar': str(o.get('ar', ''))[:30], 'on': o.get('on') if o.get('on') in ('hand', 'table', 'floor') else 'floor',
-                                'holder': rid_of(o.get('holder')) or ''})
+                                'holder': rid_of(o.get('holder')) or '', 'near': rid_of(o.get('near')) or rid_of(o.get('holder')) or ''})
         scenes.append(sc)
     chars = {k: {'name': v['name'], 'type': 'man'} for k, v in roles.items()}
     return {'title': str(r.get('title', ''))[:80], 'description': str(r.get('description', ''))[:300], 'tags': [str(t)[:30] for t in (r.get('tags') or [])][:12],

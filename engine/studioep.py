@@ -328,7 +328,7 @@ def auto_object(en, ar, ctx=''):
         if it and it.get('status') == 'ready' and it.get('spec_path'): return store.load(os.path.join(store.ROOT, it['spec_path']), None)
         if it and it.get('status') == 'fix': return None   # failed before: don't pay for it again every episode
         now = store.now_iso()
-        studio.save_item({'id': iid, 'kind': 'prop', 'name': (ar or en)[:60], 'desc': f'{en}. {ctx}'[:200], 'tags': [en, ar, 'تلقائي'], 'colors': [], 'files': [],
+        studio.save_item({'id': iid, 'kind': 'prop', 'name': (ar or en)[:60], 'desc': en[:80], 'tags': [en, ar, 'تلقائي'], 'colors': [], 'files': [],
                           'status': 'queued', 'source_wanted': 'web', 'q': en, 'created': now, 'updated': now, 'library': 'auto'})
         print('studio3d: drawing a new object for the library:', en, ar, flush=True)
         try: built = studio.fetch(iid, quiet=True)
@@ -350,7 +350,8 @@ def add_story_objects(st, texts, objects, items, names=None, given=None):
         if not (0 <= i < len(st['shots'])): continue
         sh = st['shots'][i]; key = 'obj_' + _slug(o['en'])
         if key not in objects:
-            x = _match([w for w in (o.get('ar'), o.get('en')) if w and len(w) > 2], objs)
+            want_w = {w.strip().lower() for w in (o.get('ar'), o.get('en')) if w and len(w.strip()) > 1}
+            x = next((it for it in objs if (it.get('name') or '').strip().lower() in want_w or want_w & {str(t).strip().lower() for t in (it.get('tags') or [])}), None)
             sp = store.load(os.path.join(store.ROOT, x['spec_path']), None) if x else None
             if not sp:
                 b = next((v for k, v in OBJ_BUILTIN.items() if k in str(o['en']).lower().split()), None)
@@ -370,7 +371,9 @@ def add_story_objects(st, texts, objects, items, names=None, given=None):
                 objects.setdefault('table', {'builtin': 'table', 'style': 'clay'}); sh['props3d'].append({'type': 'table', 'x': 0.0, 'y': 0, 'z': -0.95, 's': 1.0, 'a': sh['a'], 'b': sh['b']})
             tx = next((p['x'] for p in sh['props3d'] if p.get('type') == 'table'), 0.0)
             P.update(x=tx + 0.25 * (len(sh['props3d']) % 3 - 1), y=0.77, z=-0.95)
-        else: P.update(x=(1.3 if len(sh['props3d']) % 2 else -1.3), y=0.0, z=-1.4)   # on the floor at the side, behind the actors: never between them and the camera
+        else:   # on the floor next to the one it belongs to (a mirror by the one in front of it), else at the side behind the actors
+            near = o.get('near') if o.get('near') in ids else None
+            P.update(x=(0.75 if len(sh['props3d']) % 2 else -0.75), y=0.0, z=-1.0, **({'near': near} if near else {}))
         sh['props3d'].append(P)
     if found: print('studio3d: story objects', [(o['scene'], o['en'], o.get('holder', '')) for o in found], flush=True)
 

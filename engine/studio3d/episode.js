@@ -129,7 +129,7 @@ function objectFor(key, i) {
   const o = S.buildObject(spec); if (spec.style !== 'clay') S.addInk(o.root, 0.005); o.root.traverse((m) => { if (m.isMesh) m.castShadow = true; }); o.root.visible = false; scene.add(o.root); return (objCache[k] = o);
 }
 
-const HELD = new Set(['crossarms', 'hips', 'behind', 'sadstand', 'holdup', 'phone', 'sneak', 'dance', 'cry', 'scared', 'think']);
+const HELD = new Set(['crossarms', 'hips', 'behind', 'sadstand', 'holdup', 'phone', 'sneak', 'dance', 'cry', 'scared', 'think', 'eat', 'carry']);
 const HAND = new Set(['scroll', 'paper', 'letter', 'note', 'phone', 'book', 'key', 'cup', 'coins']);
 const flatOrSmall = (p) => HAND.has(p.type) || ['paper', 'phone', 'book', 'cup'].includes((P.objects && P.objects[p.type] || {}).builtin);
 const handable = (p) => HAND.has(p.type) || ['paper', 'phone', 'book', 'cup'].includes((P.objects && P.objects[p.type] || {}).builtin);
@@ -157,7 +157,7 @@ function layout(shot, f) {
     // the director's act for this moment: a gesture lasts ~3 s, a held posture (arms crossed, hands on hips...) until the next act
     if (A.act && !walking && !floor && !['walk', 'run'].includes(A.act)) {   // walking comes from x moving, never on the spot
       const act = A.act, held = HELD.has(act), fresh = f - A._actF < 95;
-      if (sit) move = act === 'talk' || act === 'sittalk' ? (talk ? 'sittalk' : 'sit') : act === 'holdup' || act === 'sitholdup' ? 'sitholdup' : move;
+      if (sit) move = act === 'talk' || act === 'sittalk' ? (talk ? 'sittalk' : 'sit') : act === 'holdup' || act === 'sitholdup' ? 'sitholdup' : act === 'eat' ? 'siteat' : move;
       else if (act === 'talk' || act === 'idle') move = talk ? (am && !['crossarms', 'scared', 'cry'].includes(am) ? am : emo[2]) : emo[1];
       else if (held || fresh) move = act;
     }
@@ -271,8 +271,9 @@ window.renderFrame = (f) => {
       o.root.rotation.set(flat ? -1.2 : 0, rad(Y[hid] || 0), 0, 'YXZ'); o.root.position.set(w.x, w.y - (flat ? 0.03 : 0.06) * hk, w.z + 0.02);
       return;
     }
-    const x = p.x !== undefined && p.x <= 1.01 && p.z === undefined ? (p.x - 0.5) * SPREAD : p.x || 0;
-    o.root.position.set(x, p.y && p.z !== undefined ? p.y : 0, p.z !== undefined ? p.z : -0.9 - (i % 3) * 0.5);
+    let x = p.x !== undefined && p.x <= 1.01 && p.z === undefined ? (p.x - 0.5) * SPREAD : p.x || 0, z = p.z !== undefined ? p.z : -0.9 - (i % 3) * 0.5;
+    if (p.near && L[p.near]) { const n = L[p.near]; x = n.X + (n.X > 0 ? -0.6 : 0.6); z = n.Z - 0.15; }   // the mirror stands by the one in front of it
+    o.root.position.set(x, p.y && p.z !== undefined ? p.y : 0, z);
     o.root.rotation.y = rad(-15 + (i % 3) * 15); o.root.scale.setScalar(p.s || 1);
   });
   // camera: framing by shot type, moved by the emotion of the moment (low angle for anger, high for fear, push-in for love)
@@ -282,16 +283,20 @@ window.renderFrame = (f) => {
   const emoNow = As ? As.expr || 'normal' : 'normal';
   const k = ease(clamp((f - since) / Math.max(1, shot.b - since), 0, 1));
   const xs = ids.map((id) => actors[id].root.position.x);
-  const cx = xs.length ? (Math.min(...xs) + Math.max(...xs)) / 2 : 0, wide = xs.length ? Math.max(...xs) - Math.min(...xs) : 0;
+  let cx = xs.length ? (Math.min(...xs) + Math.max(...xs)) / 2 : 0; const wide = xs.length ? Math.max(...xs) - Math.min(...xs) : 0;
+  if (wide > 2.6 && fa && actors[fa]) cx = clamp(actors[fa].root.position.x, Math.min(...xs) + 1.3, Math.max(...xs) - 1.3);   // a crowd wider than the frame: stay with the one it is about
   const tall = Math.max(1.2, ...ids.map((id) => actors[id].height || 1.6));
   const vf = rad(camera.fov) / 2, hf = Math.atan(Math.tan(vf) * camera.aspect);
-  let tgt = new THREE.Vector3(cx, tall * 0.48, 0), dist = Math.max((wide / 2 + 0.55) / Math.tan(hf), (tall * 1.25) / 2 / Math.tan(vf)) + 0.6, yawC = rad(lerp(-6, 6, hash(shot.a)) + lerp(-3, 3, k)), pitch = rad(6), aper = 5;
+  let tgt = new THREE.Vector3(cx, tall * 0.48, 0), dist = Math.max((Math.min(wide, 2.6) / 2 + 0.55) / Math.tan(hf), (tall * 1.25) / 2 / Math.tan(vf)) + 0.6, yawC = rad(lerp(-6, 6, hash(shot.a)) + lerp(-3, 3, k)), pitch = rad(6), aper = 5;
   if ((cam === 'close' || cam === 'two') && fa && actors[fa] && actors[fa].rig) {
     const ch = actors[fa], hp = ch.rig.head.getWorldPosition(new THREE.Vector3()), r = ch.headR || 0.17;
     if (cam === 'close') { tgt.copy(hp).add(new THREE.Vector3(0, -r * 0.9, 0)); dist = (r * 7.5) / 2 / Math.tan(vf) * (1 - 0.1 * k) + r; yawC = ch.root.rotation.y * 0.45; aper = 13; }
     else { const other = ids.find((z) => z !== fa); const op = other ? actors[other].root.position : ch.root.position;
       tgt.set((hp.x + op.x) / 2, hp.y - r * 2.2, 0); dist = Math.max((Math.abs(hp.x - op.x) / 2 + 0.45) / Math.tan(hf), (r * 12) / 2 / Math.tan(vf)) * (1 - 0.06 * k); yawC = rad(hp.x < op.x ? -12 : 12); aper = 9; }
-  } else if (cam === 'pan') { tgt.x = lerp(cx - 1.4, cx + 1.4, k); yawC = rad(lerp(-12, 12, k)); }
+  } else if (cam === 'pan') {
+    const kp = ease(clamp((f - since) / (3.5 * P.fps), 0, 1)), fx0 = fa && actors[fa] ? actors[fa].root.position.x : cx;
+    tgt.x = lerp(fx0 - 0.35, fx0 + 0.15, kp); yawC = rad(lerp(-10, 6, kp));
+    dist = Math.max((tall * 1.25) / 2 / Math.tan(vf), (1.4 / 2 + 0.4) / Math.tan(hf)) + 0.4; }
   else dist *= 1 - 0.07 * k;   // slow dolly in on every wide shot
   if (emoNow === 'angry') pitch = rad(-4); else if (emoNow === 'scared' || emoNow === 'sad') pitch = rad(16); else if (emoNow === 'love') dist *= 1 - 0.05 * k;
   let shake = 0;
