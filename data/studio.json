@@ -9833,14 +9833,27 @@
     "تلقائي"
    ],
    "colors": [],
-   "files": [],
+   "files": [
+    {
+     "name": "ref.jpg",
+     "path": "studio/prop/lib-auto-glasses/ref.jpg",
+     "size": 46927
+    }
+   ],
    "status": "building",
    "source_wanted": "web",
    "q": "glasses",
    "created": "2026-12-23T02:09:20Z",
    "updated": "2026-12-23T02:09:22Z",
    "library": "auto",
-   "error": ""
+   "error": "",
+   "source": {
+    "title": "3D glasses of disapproval",
+    "creator": "Roo Reynolds",
+    "license": "BY-NC 2.0",
+    "page": "https://www.flickr.com/photos/85429509@N00/7340911996",
+    "from": "Openverse"
+   }
   }
  ],
  "names": {
