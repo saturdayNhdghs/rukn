@@ -756,6 +756,20 @@ def alert():
     notify('القائمة قربت تخلص', f'باقي {left} مقاطع و{len(q["ideas"])} أفكار. أضف مقاطع جديدة.', link(), tags='warning')
 
 
+def save_eleven_quota():
+    """how many ElevenLabs characters are left this month (shown in the app, next to the Claude balance)"""
+    if not os.environ.get('ELEVEN_API_KEY'): return
+    try:
+        import requests
+        r = requests.get('https://api.elevenlabs.io/v1/user/subscription', headers={'xi-api-key': os.environ['ELEVEN_API_KEY']}, timeout=20)
+        if not r.ok: print('eleven quota:', r.status_code, r.text[:120]); return
+        sub = r.json(); used, limit = int(sub.get('character_count') or 0), int(sub.get('character_limit') or 0)
+        st = store.state(); st['eleven'] = {'plan': sub.get('tier', ''), 'used': used, 'limit': limit, 'left': max(0, limit - used),
+                                            'reset': sub.get('next_character_count_reset_unix'), 'at': store.now_iso()}
+        store.save_state(st); print(f'ElevenLabs: {used}/{limit} characters used this month')
+    except Exception as e: print('eleven quota not saved:', e)
+
+
 def save_usage(eid):
     """Add this run's token use to the episode and to the monthly totals (shown in the app)."""
     if not ai.USAGE: return
@@ -904,6 +918,7 @@ def _run():
         if sys.exc_info()[0] is None:
             checkpoints.phase('save')
         save_usage(CUR if action == 'prepare' else eid)
+        if action not in ('tick', 'check', 'remind', 'alert'): save_eleven_quota()
         if os.path.isdir(store.MEDIA):
             store.media_commit()
 
