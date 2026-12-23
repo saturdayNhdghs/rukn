@@ -14,7 +14,7 @@
  "subscribe_line": true,
  "credit_usd": 5,
  "credit_base": 4.565704,
- "default_style": "studio3d",
+ "default_style": "toon3d",
  "tts_pace": "fast",
  "order": "seq",
  "sfx_level": "light",
