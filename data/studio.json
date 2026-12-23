@@ -9669,14 +9669,27 @@
     "تلقائي"
    ],
    "colors": [],
-   "files": [],
+   "files": [
+    {
+     "name": "ref.jpg",
+     "path": "studio/prop/lib-auto-red-box/ref.jpg",
+     "size": 121721
+    }
+   ],
    "status": "building",
    "source_wanted": "web",
    "q": "red box",
    "created": "2026-12-23T02:07:56Z",
    "updated": "2026-12-23T02:07:59Z",
    "library": "auto",
-   "error": ""
+   "error": "",
+   "source": {
+    "title": "Big Red Box",
+    "creator": "Adrián Pérez",
+    "license": "BY-SA 2.0",
+    "page": "https://www.flickr.com/photos/29862082@N06/4174438470",
+    "from": "Openverse"
+   }
   }
  ],
  "names": {
