@@ -355,7 +355,7 @@ def add_story_objects(st, texts, objects, items, names=None, given=None):
             sp = store.load(os.path.join(store.ROOT, x['spec_path']), None) if x else None
             if not sp:
                 b = next((v for k, v in OBJ_BUILTIN.items() if k in str(o['en']).lower().split()), None)
-                if b: sp = {'builtin': b, 'style': 'clay'}
+                if b: sp = {'builtin': b, 'style': 'clay', **({'burnt': True} if re.search(r'burn|char|محروق', f"{o['en']} {o.get('ar', '')}".lower()) else {})}
             if not sp and made < AUTO_MAX:
                 sp = auto_object(o['en'], o.get('ar', ''), texts.get(i, '')[:160]); made += 1
             if not sp: continue
