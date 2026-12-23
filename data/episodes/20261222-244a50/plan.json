@@ -174,77 +174,77 @@
      "expr": "angry"
     },
     {
-     "at": 0.164,
+     "at": 0.159,
      "camera": "wide",
      "focus": "mishal"
     },
     {
-     "at": 0.164,
+     "at": 0.159,
      "id": "nawaf",
      "act": "phone",
      "expr": "happy"
     },
     {
-     "at": 0.164,
+     "at": 0.159,
      "id": "abu_salem",
      "expr": "happy"
     },
     {
-     "at": 0.164,
+     "at": 0.159,
      "id": "um_salem",
      "expr": "normal"
     },
     {
-     "at": 0.414,
+     "at": 0.378,
      "camera": "pan",
      "focus": "mishal"
     },
     {
-     "at": 0.414,
+     "at": 0.378,
      "id": "mishal",
      "expr": "sparkle"
     },
     {
-     "at": 0.588,
+     "at": 0.543,
      "camera": "close",
      "focus": "mishal"
     },
     {
-     "at": 0.588,
+     "at": 0.543,
      "id": "mishal",
      "act": "crossarms",
      "expr": "sparkle"
     },
     {
-     "at": 0.724,
+     "at": 0.671,
      "camera": "close",
      "focus": "mishal"
     },
     {
-     "at": 0.724,
+     "at": 0.671,
      "id": "mishal",
      "act": "hips",
      "expr": "sparkle"
     },
     {
-     "at": 0.873,
+     "at": 0.853,
      "camera": "two",
      "focus": "mishal"
     },
     {
-     "at": 0.873,
+     "at": 0.853,
      "id": "mishal",
      "act": "look",
      "expr": "surprised"
     },
     {
-     "at": 0.873,
+     "at": 0.853,
      "id": "nawaf",
      "act": "shrug",
      "expr": "surprised"
     },
     {
-     "at": 0.873,
+     "at": 0.853,
      "id": "lulwa",
      "act": "angry",
      "expr": "angry"
@@ -336,22 +336,22 @@
     {
      "type": "flash",
      "at": 0.0,
-     "until": 0.020987680231703987
+     "until": 0.02102121040129491
     },
     {
      "type": "shake",
-     "at": 0.271,
-     "until": 0.291987680231704
+     "at": 0.287,
+     "until": 0.3080212104012949
     },
     {
      "type": "shake",
-     "at": 0.674,
-     "until": 0.694987680231704
+     "at": 0.727,
+     "until": 0.7480212104012949
     }
    ],
    "changes": [
     {
-     "at": 0.496,
+     "at": 0.522,
      "id": "majed",
      "hide": false,
      "x": [
@@ -359,12 +359,12 @@
       0.8200000000000001
      ],
      "move": [
-      0.496,
-      0.537975360463408
+      0.522,
+      0.5640424208025898
      ]
     },
     {
-     "at": 0.577,
+     "at": 0.621,
      "id": "zaafaran",
      "hide": false,
      "x": [
@@ -372,8 +372,8 @@
       0.9
      ],
      "move": [
-      0.577,
-      0.618975360463408
+      0.621,
+      0.6630424208025898
      ]
     },
     {
@@ -405,107 +405,107 @@
      "expr": "sad"
     },
     {
-     "at": 0.132,
+     "at": 0.138,
      "camera": "close",
      "focus": "um_salem"
     },
     {
-     "at": 0.132,
+     "at": 0.138,
      "id": "um_salem",
      "act": "holdup",
      "expr": "surprised"
     },
     {
-     "at": 0.189,
+     "at": 0.199,
      "camera": "two",
      "focus": "lulwa"
     },
     {
-     "at": 0.189,
+     "at": 0.199,
      "id": "lulwa",
      "act": "scared",
      "expr": "scared"
     },
     {
-     "at": 0.189,
+     "at": 0.199,
      "id": "ghaima",
      "act": "crossarms",
      "expr": "normal"
     },
     {
-     "at": 0.241,
+     "at": 0.242,
      "camera": "close",
      "focus": "um_salem"
     },
     {
-     "at": 0.241,
+     "at": 0.242,
      "id": "um_salem",
      "act": "scared",
      "expr": "scared"
     },
     {
-     "at": 0.271,
+     "at": 0.287,
      "camera": "close",
      "focus": "um_salem"
     },
     {
-     "at": 0.271,
+     "at": 0.287,
      "id": "um_salem",
      "act": "angry",
      "expr": "angry"
     },
     {
-     "at": 0.296,
+     "at": 0.313,
      "camera": "wide",
      "focus": "um_salem"
     },
     {
-     "at": 0.296,
+     "at": 0.313,
      "id": "tariq",
      "act": "facepalm",
      "expr": "sad"
     },
     {
-     "at": 0.296,
+     "at": 0.313,
      "id": "lulwa",
      "act": "scared",
      "expr": "scared"
     },
     {
-     "at": 0.296,
+     "at": 0.313,
      "id": "ghaima",
      "act": "idle",
      "expr": "normal"
     },
     {
-     "at": 0.313,
+     "at": 0.331,
      "camera": "close",
      "focus": "lulwa"
     },
     {
-     "at": 0.313,
+     "at": 0.331,
      "id": "lulwa",
      "act": "cry",
      "expr": "sad"
     },
     {
-     "at": 0.34,
+     "at": 0.36,
      "camera": "close",
      "focus": "lulwa"
     },
     {
-     "at": 0.34,
+     "at": 0.36,
      "id": "lulwa",
      "act": "angry",
      "expr": "hurt"
     },
     {
-     "at": 0.359,
+     "at": 0.381,
      "camera": "two",
      "focus": "lulwa"
     },
     {
-     "at": 0.359,
+     "at": 0.381,
      "id": "lulwa",
      "act": "cry",
      "expr": "sad",
@@ -514,62 +514,62 @@
       1.4
      ],
      "move": [
-      0.359,
-      0.39677782441706716
+      0.381,
+      0.41883817872233087
      ]
     },
     {
-     "at": 0.359,
+     "at": 0.381,
      "id": "um_salem",
      "act": "facepalm",
      "expr": "sad"
     },
     {
-     "at": 0.373,
+     "at": 0.397,
      "camera": "two",
      "focus": "tariq"
     },
     {
-     "at": 0.373,
+     "at": 0.397,
      "id": "tariq",
      "act": "sadstand",
      "expr": "sad"
     },
     {
-     "at": 0.373,
+     "at": 0.397,
      "id": "ghaima",
      "act": "crossarms",
      "expr": "normal"
     },
     {
-     "at": 0.428,
+     "at": 0.459,
      "camera": "close",
      "focus": "tariq"
     },
     {
-     "at": 0.428,
+     "at": 0.459,
      "id": "tariq",
      "act": "shrug",
      "expr": "sad"
     },
     {
-     "at": 0.477,
+     "at": 0.503,
      "camera": "close",
      "focus": "um_salem"
     },
     {
-     "at": 0.477,
+     "at": 0.503,
      "id": "um_salem",
      "act": "angry",
      "expr": "angry"
     },
     {
-     "at": 0.496,
+     "at": 0.522,
      "camera": "pan",
      "focus": "majed"
     },
     {
-     "at": 0.496,
+     "at": 0.522,
      "id": "majed",
      "expr": "happy",
      "facing": "left",
@@ -578,56 +578,56 @@
       0.66
      ],
      "move": [
-      0.496,
-      0.5421728965097488
+      0.522,
+      0.5682466628828489
      ]
     },
     {
-     "at": 0.527,
+     "at": 0.557,
      "camera": "wide",
      "focus": "majed"
     },
     {
-     "at": 0.527,
+     "at": 0.557,
      "id": "majed",
      "act": "salute",
      "expr": "happy"
     },
     {
-     "at": 0.527,
+     "at": 0.557,
      "id": "um_salem",
      "act": "cheer",
      "expr": "happy"
     },
     {
-     "at": 0.545,
+     "at": 0.576,
      "camera": "close",
      "focus": "majed"
     },
     {
-     "at": 0.545,
+     "at": 0.576,
      "id": "majed",
      "act": "hips",
      "expr": "sparkle"
     },
     {
-     "at": 0.565,
+     "at": 0.607,
      "camera": "close",
      "focus": "ghaima"
     },
     {
-     "at": 0.565,
+     "at": 0.607,
      "id": "ghaima",
      "act": "crossarms",
      "expr": "normal"
     },
     {
-     "at": 0.577,
+     "at": 0.621,
      "camera": "wide",
      "focus": "zaafaran"
     },
     {
-     "at": 0.577,
+     "at": 0.621,
      "id": "zaafaran",
      "expr": "happy",
      "facing": "left",
@@ -636,149 +636,149 @@
       0.74
      ],
      "move": [
-      0.577,
-      0.6021852162780448
+      0.621,
+      0.6462254524815538
      ],
      "pose": "run"
     },
     {
-     "at": 0.614,
+     "at": 0.661,
      "camera": "two",
      "focus": "majed"
     },
     {
-     "at": 0.614,
+     "at": 0.661,
      "id": "zaafaran",
      "act": "laugh",
      "expr": "sparkle",
      "on": "majed"
     },
     {
-     "at": 0.614,
+     "at": 0.661,
      "id": "majed",
      "act": "idle",
      "expr": "surprised"
     },
     {
-     "at": 0.647,
+     "at": 0.697,
      "camera": "close",
      "focus": "majed"
     },
     {
-     "at": 0.647,
+     "at": 0.697,
      "id": "majed",
      "act": "scared",
      "expr": "scared"
     },
     {
-     "at": 0.674,
+     "at": 0.727,
      "camera": "close",
      "focus": "majed"
     },
     {
-     "at": 0.674,
+     "at": 0.727,
      "id": "majed",
      "act": "scared",
      "expr": "scared"
     },
     {
-     "at": 0.674,
+     "at": 0.727,
      "id": "zaafaran",
      "act": "laugh",
      "expr": "happy"
     },
     {
-     "at": 0.704,
+     "at": 0.747,
      "camera": "wide",
      "focus": "majed"
     },
     {
-     "at": 0.704,
+     "at": 0.747,
      "id": "majed",
      "expr": "scared"
     },
     {
-     "at": 0.704,
+     "at": 0.747,
      "id": "zaafaran",
      "act": "dance",
      "expr": "sparkle"
     },
     {
-     "at": 0.704,
+     "at": 0.747,
      "id": "tariq",
      "act": "facepalm",
      "expr": "sad"
     },
     {
-     "at": 0.704,
+     "at": 0.747,
      "id": "um_salem",
      "act": "laugh",
      "expr": "happy"
     },
     {
-     "at": 0.723,
+     "at": 0.764,
      "camera": "pan",
      "focus": "ghaima"
     },
     {
-     "at": 0.723,
+     "at": 0.764,
      "id": "ghaima",
      "act": "idle",
      "expr": "normal"
     },
     {
-     "at": 0.782,
+     "at": 0.823,
      "camera": "close",
      "focus": "ghaima"
     },
     {
-     "at": 0.782,
+     "at": 0.823,
      "id": "ghaima",
      "act": "crossarms",
      "expr": "normal"
     },
     {
-     "at": 0.827,
+     "at": 0.867,
      "camera": "close",
      "focus": "ghaima"
     },
     {
-     "at": 0.827,
+     "at": 0.867,
      "id": "ghaima",
      "act": "think",
      "expr": "sad"
     },
     {
-     "at": 0.91,
+     "at": 0.93,
      "camera": "wide",
      "focus": "ghaima"
     },
     {
-     "at": 0.91,
+     "at": 0.93,
      "id": "ghaima",
      "act": "point",
      "expr": "normal"
     },
     {
-     "at": 0.91,
+     "at": 0.93,
      "id": "um_salem",
      "act": "look",
      "expr": "surprised"
     },
     {
-     "at": 0.91,
+     "at": 0.93,
      "id": "majed",
      "act": "think",
      "expr": "normal"
     },
     {
-     "at": 0.91,
+     "at": 0.93,
      "id": "zaafaran",
      "act": "look",
      "expr": "happy"
     },
     {
-     "at": 0.91,
+     "at": 0.93,
      "id": "tariq",
      "act": "scared",
      "expr": "scared"
@@ -858,8 +858,8 @@
    "effects": [
     {
      "type": "flash",
-     "at": 0.146,
-     "until": 0.20667961165048543
+     "at": 0.154,
+     "until": 0.21305628063544554
     }
    ],
    "changes": [
@@ -887,113 +887,113 @@
      "expr": "normal"
     },
     {
-     "at": 0.146,
+     "at": 0.154,
      "camera": "close",
      "focus": "saeed"
     },
     {
-     "at": 0.146,
+     "at": 0.154,
      "id": "saeed",
      "act": "behind",
      "expr": "happy"
     },
     {
-     "at": 0.279,
+     "at": 0.282,
      "camera": "two",
      "focus": "lulwa"
     },
     {
-     "at": 0.279,
+     "at": 0.282,
      "id": "lulwa",
      "act": "scared",
      "expr": "scared"
     },
     {
-     "at": 0.279,
+     "at": 0.282,
      "id": "majed",
      "act": "scared",
      "expr": "scared"
     },
     {
-     "at": 0.394,
+     "at": 0.393,
      "camera": "close",
      "focus": "saif"
     },
     {
-     "at": 0.394,
+     "at": 0.393,
      "id": "saif",
      "act": "sneak",
      "expr": "normal"
     },
     {
-     "at": 0.455,
+     "at": 0.457,
      "camera": "close",
      "focus": "saif"
     },
     {
-     "at": 0.455,
+     "at": 0.457,
      "id": "saif",
      "act": "point",
      "expr": "angry"
     },
     {
-     "at": 0.517,
+     "at": 0.536,
      "camera": "wide",
      "focus": "saeed"
     },
     {
-     "at": 0.517,
+     "at": 0.536,
      "id": "saeed",
      "act": "wave",
      "expr": "happy"
     },
     {
-     "at": 0.517,
+     "at": 0.536,
      "id": "ghaima",
      "act": "crossarms",
      "expr": "normal"
     },
     {
-     "at": 0.563,
+     "at": 0.589,
      "camera": "two",
      "focus": "saeed"
     },
     {
-     "at": 0.563,
+     "at": 0.589,
      "id": "saeed",
      "act": "behind",
      "expr": "happy"
     },
     {
-     "at": 0.563,
+     "at": 0.589,
      "id": "lulwa",
      "act": "scared",
      "expr": "scared"
     },
     {
-     "at": 0.782,
+     "at": 0.809,
      "camera": "close",
      "focus": "saeed"
     },
     {
-     "at": 0.782,
+     "at": 0.809,
      "id": "saeed",
      "act": "talk",
      "expr": "happy"
     },
     {
-     "at": 0.931,
+     "at": 0.935,
      "camera": "close",
      "focus": "majed"
     },
     {
-     "at": 0.931,
+     "at": 0.935,
      "id": "majed",
      "act": "facepalm",
      "expr": "surprised"
     },
     {
-     "at": 0.931,
+     "at": 0.935,
      "id": "saif",
      "act": "scratch",
      "expr": "surprised"
@@ -1072,13 +1072,13 @@
    "effects": [
     {
      "type": "flash",
-     "at": 0.244,
-     "until": 0.27598362438431523
+     "at": 0.238,
+     "until": 0.26935385966012415
     }
    ],
    "changes": [
     {
-     "at": 0.565,
+     "at": 0.569,
      "id": "abu_salem",
      "hide": false,
      "x": [
@@ -1086,12 +1086,12 @@
       0.12
      ],
      "move": [
-      0.565,
-      0.6289672487686304
+      0.569,
+      0.6317077193202483
      ]
     },
     {
-     "at": 0.144,
+     "at": 0.131,
      "id": "badr",
      "hide": false,
      "x": [
@@ -1099,8 +1099,8 @@
       0.66
      ],
      "move": [
-      0.144,
-      0.20796724876863049
+      0.131,
+      0.19370771932024833
      ]
     },
     {
@@ -1116,203 +1116,203 @@
      "expr": "surprised"
     },
     {
-     "at": 0.078,
+     "at": 0.073,
      "camera": "close",
      "focus": "mishal"
     },
     {
-     "at": 0.078,
+     "at": 0.073,
      "id": "mishal",
      "act": "think",
      "expr": "normal"
     },
     {
-     "at": 0.144,
+     "at": 0.131,
      "camera": "two",
      "focus": "mishal"
     },
     {
-     "at": 0.144,
+     "at": 0.131,
      "id": "mishal",
      "expr": "normal"
     },
     {
-     "at": 0.144,
+     "at": 0.131,
      "id": "ghaima",
      "act": "look",
      "expr": "normal"
     },
     {
-     "at": 0.244,
+     "at": 0.238,
      "camera": "close",
      "focus": "badr"
     },
     {
-     "at": 0.244,
+     "at": 0.238,
      "id": "badr",
      "expr": "scared"
     },
     {
-     "at": 0.322,
+     "at": 0.321,
      "camera": "wide",
      "focus": "badr"
     },
     {
-     "at": 0.322,
+     "at": 0.321,
      "id": "mishal",
      "act": "facepalm",
      "expr": "surprised"
     },
     {
-     "at": 0.322,
+     "at": 0.321,
      "id": "saeed",
      "act": "behind",
      "expr": "happy"
     },
     {
-     "at": 0.381,
+     "at": 0.38,
      "camera": "close",
      "focus": "badr"
     },
     {
-     "at": 0.381,
+     "at": 0.38,
      "id": "badr",
      "expr": "sad"
     },
     {
-     "at": 0.431,
+     "at": 0.435,
      "camera": "close",
      "focus": "badr"
     },
     {
-     "at": 0.431,
+     "at": 0.435,
      "id": "badr",
      "expr": "hurt"
     },
     {
-     "at": 0.517,
+     "at": 0.521,
      "camera": "two",
      "focus": "mishal"
     },
     {
-     "at": 0.517,
+     "at": 0.521,
      "id": "mishal",
      "act": "scratch",
      "expr": "sad"
     },
     {
-     "at": 0.517,
+     "at": 0.521,
      "id": "ghaima",
      "act": "crossarms",
      "expr": "normal"
     },
     {
-     "at": 0.565,
+     "at": 0.569,
      "camera": "pan",
      "focus": "abu_salem"
     },
     {
-     "at": 0.565,
+     "at": 0.569,
      "id": "abu_salem",
      "expr": "happy",
      "facing": "right"
     },
     {
-     "at": 0.619,
+     "at": 0.621,
      "camera": "close",
      "focus": "abu_salem"
     },
     {
-     "at": 0.619,
+     "at": 0.621,
      "id": "abu_salem",
      "act": "laugh",
      "expr": "happy"
     },
     {
-     "at": 0.649,
+     "at": 0.65,
      "camera": "two",
      "focus": "abu_salem"
     },
     {
-     "at": 0.649,
+     "at": 0.65,
      "id": "abu_salem",
      "act": "talk",
      "expr": "love"
     },
     {
-     "at": 0.649,
+     "at": 0.65,
      "id": "badr",
      "expr": "sad"
     },
     {
-     "at": 0.737,
+     "at": 0.744,
      "camera": "close",
      "focus": "badr"
     },
     {
-     "at": 0.737,
+     "at": 0.744,
      "id": "badr",
      "expr": "sparkle"
     },
     {
-     "at": 0.737,
+     "at": 0.744,
      "id": "mishal",
      "act": "clap",
      "expr": "happy"
     },
     {
-     "at": 0.795,
+     "at": 0.807,
      "camera": "wide",
      "focus": "badr"
     },
     {
-     "at": 0.795,
+     "at": 0.807,
      "id": "mishal",
      "act": "eat",
      "expr": "happy"
     },
     {
-     "at": 0.795,
+     "at": 0.807,
      "id": "saeed",
      "act": "eat",
      "expr": "happy"
     },
     {
-     "at": 0.795,
+     "at": 0.807,
      "id": "abu_salem",
      "act": "eat",
      "expr": "happy"
     },
     {
-     "at": 0.795,
+     "at": 0.807,
      "id": "badr",
      "act": "eat",
      "expr": "happy"
     },
     {
-     "at": 0.795,
+     "at": 0.807,
      "id": "ghaima",
      "act": "eat",
      "expr": "normal"
     },
     {
-     "at": 0.864,
+     "at": 0.866,
      "camera": "close",
      "focus": "ghaima"
     },
     {
-     "at": 0.864,
+     "at": 0.866,
      "id": "ghaima",
      "act": "idle",
      "expr": "happy"
     },
     {
-     "at": 0.908,
+     "at": 0.905,
      "camera": "close",
      "focus": "ghaima"
     },
     {
-     "at": 0.908,
+     "at": 0.905,
      "id": "ghaima",
      "act": "shrug",
      "expr": "happy"
