@@ -9906,12 +9906,13 @@
    ],
    "colors": [],
    "files": [],
-   "status": "queued",
+   "status": "building",
    "source_wanted": "web",
    "q": "box of chocolates",
    "created": "2026-12-23T02:11:58Z",
-   "updated": "2026-12-23T02:11:58Z",
-   "library": "auto"
+   "updated": "2026-12-23T02:12:00Z",
+   "library": "auto",
+   "error": ""
   }
  ],
  "names": {
