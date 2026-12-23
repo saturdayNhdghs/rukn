@@ -9657,6 +9657,25 @@
     "accent": "saudi",
     "arabic": true
    }
+  },
+  {
+   "id": "lib-auto-red-box",
+   "kind": "prop",
+   "name": "صندوق أحمر",
+   "desc": "red box",
+   "tags": [
+    "red box",
+    "صندوق أحمر",
+    "تلقائي"
+   ],
+   "colors": [],
+   "files": [],
+   "status": "queued",
+   "source_wanted": "web",
+   "q": "red box",
+   "created": "2026-12-23T02:07:56Z",
+   "updated": "2026-12-23T02:07:56Z",
+   "library": "auto"
   }
  ],
  "names": {
