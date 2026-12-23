@@ -1,1 +1,1 @@
-{"format":"rukn-progress-1","run":"51339114960","attempt":1,"steps":[{"key":"publish","at":1798031137},{"key":"save","at":1798031142},{"key":"sync","at":1798031145}],"updated":1798031145,"failed":false}
+{"format":"rukn-progress-1","run":"51341274472","attempt":1,"steps":[{"key":"wait","at":1798031808}],"updated":1798031808}
