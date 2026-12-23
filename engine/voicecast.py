@@ -195,7 +195,8 @@ def run(slots=None):
 
 def narrator_only():
     """just choose (or change) the narrator voice"""
-    lib = library(); narr = pick_narrator(lib)
+    used = {(x.get('voice') or {}).get('voice_id') for x in studio._latest_lib()['items'] if x.get('kind') == 'char'}
+    lib = [v for v in library() if v['voice_id'] not in used]; narr = pick_narrator(lib)   # a voice of its own: never a character's
     if not narr: raise RuntimeError('ما لقيت صوت راوي خليجي مناسب')
     raw = store.load(store._p('settings.json'), {}) or {}
     raw.update(eleven_voice=narr['voice_id'], eleven_voice_name=narr.get('name', ''), narrator='eleven'); store.save(store._p('settings.json'), raw)
