@@ -1,0 +1,2401 @@
+{
+ "title": "أخوان في البادية",
+ "description": "حكاية شعبية بسيطة عن أخوين نشأا في البادية، وعن رابط أقوى مما تتخيل.",
+ "era": "old",
+ "tags": [
+  "قصص عربية",
+  "الأخوة",
+  "البادية",
+  "حكايات شعبية",
+  "قصص قديمة"
+ ],
+ "lesson": "الأخوة سند وعضد وقت الحاجة.",
+ "characters": {
+  "elder": {
+   "name": "الأخ الأكبر",
+   "type": "man",
+   "skin": "tan",
+   "top": "#f2efe6",
+   "bottom": "#2f2f3a",
+   "pattern": "plain",
+   "head": "ghutra",
+   "head_color": "#ffffff",
+   "extras": [
+    "mustache"
+   ]
+  },
+  "younger": {
+   "name": "الأخ الأصغر",
+   "type": "boy",
+   "skin": "brown",
+   "top": "#b5651d",
+   "bottom": "#5a3d2b",
+   "pattern": "stripes",
+   "head": "turban",
+   "head_color": "#2e7d6b",
+   "extras": []
+  },
+  "mother": {
+   "name": "الأم",
+   "type": "old_woman",
+   "skin": "light",
+   "top": "#4a2c6b",
+   "bottom": "#2f2f3a",
+   "pattern": "plain",
+   "head": "scarf",
+   "head_color": "#2b1b3d",
+   "extras": []
+  },
+  "wife": {
+   "name": "الزوجة",
+   "type": "woman",
+   "skin": "light",
+   "top": "#c2185b",
+   "bottom": "#2f2f3a",
+   "pattern": "plain",
+   "head": "scarf",
+   "head_color": "#f4c542",
+   "extras": []
+  }
+ },
+ "speakers": [
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "mother",
+  "elder",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "younger",
+  "elder",
+  "elder",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator"
+ ],
+ "scenes": [
+  {
+   "from": 0,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "two",
+   "actors": [
+    {
+     "id": "elder",
+     "x": 0.33999999999999997,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "cushion"
+    },
+    {
+     "id": "younger",
+     "x": 0.66,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "love",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "cushion"
+    }
+   ],
+   "props": [
+    {
+     "type": "hearts",
+     "on": "younger",
+     "at": 0.4
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "elder",
+     "at": 0.5,
+     "arms": "give"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 1,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "pan",
+   "actors": [
+    {
+     "id": "elder",
+     "x": [
+      0.3,
+      0.4
+     ],
+     "pose": "walk",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "id": "younger",
+     "x": [
+      0.6,
+      0.7
+     ],
+     "pose": "walk",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.0,
+      1.0
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "camel",
+     "x": 0.85,
+     "at": 0.0
+    },
+    {
+     "type": "palm",
+     "x": 0.12,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [],
+   "focus": "elder",
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 2,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "elder",
+     "x": [
+      0.35,
+      0.4
+     ],
+     "pose": "stand",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "scared",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.0,
+      0.4
+     ]
+    },
+    {
+     "id": "younger",
+     "x": 0.62,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "give",
+     "expr": "normal",
+     "enter": "right",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "sack",
+     "x": 0.3,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "elder",
+     "at": 0.5,
+     "expr": "happy",
+     "arms": "rest"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 3,
+   "bg": "desert",
+   "night": true,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "elder",
+     "x": 0.3,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "lap",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "cushion",
+     "copies": 2
+    },
+    {
+     "id": "younger",
+     "x": 0.7,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "lap",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "cushion"
+    }
+   ],
+   "props": [
+    {
+     "type": "lamp",
+     "x": 0.5,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "younger",
+     "at": 0.6,
+     "expr": "happy"
+    },
+    {
+     "id": "elder",
+     "at": 0.6,
+     "expr": "happy"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 4,
+   "bg": "house",
+   "night": true,
+   "dream": false,
+   "camera": "close",
+   "focus": "younger",
+   "actors": [
+    {
+     "id": "younger",
+     "x": 0.5,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "think",
+     "expr": "sparkle",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "cushion"
+    }
+   ],
+   "props": [
+    {
+     "type": "lamp",
+     "x": 0.2,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [],
+   "dialogue": [],
+   "cut": true
+  },
+  {
+   "from": 5,
+   "bg": "house",
+   "night": false,
+   "dream": true,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "elder",
+     "x": 0.4,
+     "pose": "lie",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "sleepy",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "scale": 0.7
+    },
+    {
+     "id": "younger",
+     "x": 0.55,
+     "pose": "lie",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "sleepy",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "scale": 0.6
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": [],
+   "dialogue": [],
+   "cut": true
+  },
+  {
+   "from": 6,
+   "bg": "house",
+   "night": false,
+   "dream": true,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "elder",
+     "x": 0.4,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "point",
+     "expr": "angry",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "scale": 0.75
+    },
+    {
+     "id": "younger",
+     "x": [
+      0.7,
+      0.5
+     ],
+     "pose": "run",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.0,
+      0.8
+     ],
+     "scale": 0.7
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": [],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 7,
+   "bg": "house",
+   "night": false,
+   "dream": true,
+   "camera": "two",
+   "actors": [
+    {
+     "id": "elder",
+     "x": 0.33999999999999997,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "angry",
+     "expr": "angry",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "scale": 0.75
+    },
+    {
+     "id": "younger",
+     "x": 0.66,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "angry",
+     "expr": "angry",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "scale": 0.7
+    }
+   ],
+   "props": [],
+   "effects": [
+    {
+     "type": "fight",
+     "at": 0.1,
+     "until": 0.6,
+     "x": 0.5,
+     "ids": [
+      "elder",
+      "younger"
+     ]
+    }
+   ],
+   "sfx": [],
+   "changes": [
+    {
+     "at": 0.5,
+     "camera": "close",
+     "focus": "elder"
+    },
+    {
+     "id": "elder",
+     "at": 0.75,
+     "expr": "happy",
+     "arms": "rest"
+    },
+    {
+     "id": "younger",
+     "at": 0.75,
+     "expr": "happy",
+     "arms": "rest"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 8,
+   "bg": "garden",
+   "night": false,
+   "dream": true,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "elder",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "give",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "scale": 0.85
+    },
+    {
+     "id": "younger",
+     "x": 0.7,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "raise",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "scale": 0.8
+    }
+   ],
+   "props": [
+    {
+     "type": "flock",
+     "x": 0.5,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "at": 0.5,
+     "camera": "close",
+     "focus": "elder"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 9,
+   "bg": "desert",
+   "night": false,
+   "dream": true,
+   "camera": "pan",
+   "focus": "elder",
+   "actors": [
+    {
+     "id": "elder",
+     "x": [
+      0.215,
+      0.4149999999999999
+     ],
+     "pose": "walk",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.0,
+      1.0
+     ],
+     "scale": 0.9
+    },
+    {
+     "id": "younger",
+     "x": [
+      0.535,
+      0.735
+     ],
+     "pose": "walk",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.0,
+      1.0
+     ],
+     "scale": 0.85
+    }
+   ],
+   "props": [
+    {
+     "type": "camel",
+     "x": 0.8,
+     "at": 0.0
+    },
+    {
+     "type": "camel",
+     "x": 0.15,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 10,
+   "bg": "desert",
+   "night": false,
+   "dream": true,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "elder",
+     "x": [
+      0.25,
+      0.4
+     ],
+     "pose": "walk",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.0,
+      0.7
+     ],
+     "scale": 0.9
+    },
+    {
+     "id": "younger",
+     "x": [
+      0.75,
+      0.6
+     ],
+     "pose": "walk",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.0,
+      0.7
+     ],
+     "scale": 0.85
+    }
+   ],
+   "props": [
+    {
+     "type": "heart",
+     "x": 0.5,
+     "at": 0.7
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "at": 0.5,
+     "camera": "pan",
+     "focus": "elder"
+    },
+    {
+     "id": "elder",
+     "at": 0.7,
+     "expr": "love",
+     "arms": "raise"
+    },
+    {
+     "id": "younger",
+     "at": 0.7,
+     "expr": "love",
+     "arms": "raise"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 11,
+   "bg": "house",
+   "night": false,
+   "dream": true,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "mother",
+     "x": 0.25,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "cushion"
+    },
+    {
+     "id": "elder",
+     "x": 0.55,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "think",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "younger",
+     "x": 0.8,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "scale": 0.9
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "at": 0.5,
+     "camera": "close",
+     "focus": "mother"
+    },
+    {
+     "id": "elder",
+     "at": 0.6,
+     "expr": "happy",
+     "arms": "rest"
+    },
+    {
+     "id": "younger",
+     "at": 0.6,
+     "expr": "sad"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 12,
+   "bg": "house",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "mother",
+     "x": 0.3,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "talk",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "cushion"
+    },
+    {
+     "id": "elder",
+     "x": 0.65,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": [],
+   "dialogue": [
+    {
+     "who": "mother",
+     "quote": "حنا والله لقينا لك فلانة ونبي نزوجك",
+     "start": 50.56,
+     "end": 54.0
+    }
+   ],
+   "cut": true,
+   "earth_only": true
+  },
+  {
+   "from": 13,
+   "bg": "house",
+   "night": false,
+   "dream": true,
+   "camera": "close",
+   "focus": "elder",
+   "actors": [
+    {
+     "id": "elder",
+     "x": 0.62,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "mother",
+     "x": 0.3,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "lap",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "cushion"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "shimmer-medium-sparkle",
+     "at": 0.6
+    }
+   ],
+   "changes": [
+    {
+     "id": "mother",
+     "at": 0.5,
+     "expr": "happy",
+     "arms": "raise"
+    },
+    {
+     "id": "",
+     "at": 0.5,
+     "camera": "two"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "elder",
+     "quote": "بالتأكيد، تزوج",
+     "start": 55.3462,
+     "end": 57.5
+    }
+   ],
+   "cut": true
+  },
+  {
+   "from": 14,
+   "bg": "desert",
+   "night": true,
+   "dream": true,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "elder",
+     "x": [
+      0.2,
+      0.7
+     ],
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "happy",
+     "enter": "left",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.2,
+      0.8
+     ]
+    },
+    {
+     "id": "mother",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "raise",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "copies": 3
+    },
+    {
+     "id": "wife",
+     "x": 0.8,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "lap",
+     "expr": "normal",
+     "enter": "fade",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "door",
+     "x": 0.85,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "celebration-popper",
+     "at": 0.1
+    }
+   ],
+   "changes": [
+    {
+     "id": "elder",
+     "at": 0.8,
+     "hide": true
+    }
+   ],
+   "dialogue": [],
+   "cut": true
+  },
+  {
+   "from": 15,
+   "bg": "desert",
+   "night": true,
+   "dream": true,
+   "camera": "pan",
+   "focus": "younger",
+   "actors": [
+    {
+     "id": "younger",
+     "x": [
+      0.2,
+      0.6
+     ],
+     "pose": "walk",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.0,
+      0.6
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "camel",
+     "x": 0.7,
+     "at": 0.0
+    },
+    {
+     "type": "camel",
+     "x": 0.85,
+     "at": 0.0,
+     "scale": 0.9
+    },
+    {
+     "type": "star",
+     "x": 0.3,
+     "at": 0.0,
+     "y": 0.3
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "younger",
+     "at": 0.6,
+     "expr": "sad",
+     "arms": "lap",
+     "pose": "sit",
+     "seat": "none"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 16,
+   "bg": "house",
+   "night": false,
+   "dream": true,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "elder",
+     "x": 0.5,
+     "pose": "lie",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "sleepy",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "elder",
+     "at": 0.5,
+     "expr": "happy",
+     "arms": "raise",
+     "pose": "sit",
+     "seat": "cushion"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 17,
+   "bg": "house",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "elder",
+     "x": 0.35,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "cushion"
+    },
+    {
+     "id": "wife",
+     "x": 0.75,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "give",
+     "expr": "happy",
+     "enter": "right",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "food",
+     "x": 0.5,
+     "at": 0.3
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "elder",
+     "at": 0.6,
+     "expr": "sparkle"
+    }
+   ],
+   "dialogue": [],
+   "cut": true,
+   "earth_only": true
+  },
+  {
+   "from": 18,
+   "bg": "house",
+   "night": false,
+   "dream": true,
+   "camera": "close",
+   "focus": "elder",
+   "actors": [
+    {
+     "id": "elder",
+     "x": 0.4,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "love",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "cushion"
+    },
+    {
+     "id": "wife",
+     "x": 0.8,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "table",
+     "x": 0.55,
+     "at": 0.0
+    },
+    {
+     "type": "food",
+     "x": 0.55,
+     "at": 0.0
+    },
+    {
+     "type": "tea",
+     "x": 0.65,
+     "at": 0.0
+    },
+    {
+     "type": "hearts",
+     "on": "elder",
+     "at": 0.3
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [],
+   "dialogue": [],
+   "cut": true
+  },
+  {
+   "from": 19,
+   "bg": "house",
+   "night": false,
+   "dream": true,
+   "camera": "two",
+   "actors": [
+    {
+     "id": "elder",
+     "x": 0.4,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "wife",
+     "x": 0.75,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "raise",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "table",
+     "x": 0.55,
+     "at": 0.0
+    },
+    {
+     "type": "exclaim",
+     "on": "wife",
+     "at": 0.3
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "swish-medium",
+     "at": 0.1
+    }
+   ],
+   "changes": [],
+   "dialogue": [],
+   "cut": true
+  },
+  {
+   "from": 20,
+   "bg": "house",
+   "night": false,
+   "dream": true,
+   "camera": "close",
+   "focus": "elder",
+   "actors": [
+    {
+     "id": "elder",
+     "x": 0.5,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "food",
+     "x": 0.5,
+     "at": 0.0,
+     "y": 0.55
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [],
+   "dialogue": [],
+   "cut": true
+  },
+  {
+   "from": 21,
+   "bg": "desert",
+   "night": false,
+   "dream": true,
+   "camera": "pan",
+   "focus": "elder",
+   "actors": [
+    {
+     "id": "elder",
+     "x": [
+      0.3,
+      0.75
+     ],
+     "pose": "stand",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "normal",
+     "enter": "left",
+     "exit": "right",
+     "extras": [],
+     "move": [
+      0.0,
+      1.0
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "palm",
+     "x": 0.85,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [],
+   "dialogue": [],
+   "cut": true
+  },
+  {
+   "from": 22,
+   "bg": "desert",
+   "night": false,
+   "dream": true,
+   "camera": "close",
+   "focus": "wife",
+   "actors": [
+    {
+     "id": "wife",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "door",
+     "x": 0.2,
+     "at": 0.0
+    },
+    {
+     "type": "question",
+     "on": "wife",
+     "at": 0.3
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [],
+   "dialogue": [],
+   "cut": true
+  },
+  {
+   "from": 23,
+   "bg": "desert",
+   "night": false,
+   "dream": true,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "wife",
+     "x": 0.2,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "elder",
+     "x": [
+      0.5,
+      0.85
+     ],
+     "pose": "walk",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.0,
+      1.0
+     ],
+     "scale": 0.7
+    }
+   ],
+   "props": [
+    {
+     "type": "door",
+     "x": 0.12,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "wife",
+     "at": 0.6,
+     "expr": "surprised",
+     "arms": "cheeks"
+    }
+   ],
+   "dialogue": [],
+   "cut": true
+  },
+  {
+   "from": 24,
+   "bg": "desert",
+   "night": false,
+   "dream": true,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "wife",
+     "x": 0.2,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "cheeks",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "elder",
+     "x": [
+      0.65,
+      0.85
+     ],
+     "pose": "walk",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.0,
+      1.0
+     ],
+     "scale": 0.6
+    }
+   ],
+   "props": [
+    {
+     "type": "door",
+     "x": 0.12,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "wife",
+     "at": 0.7,
+     "expr": "sad",
+     "arms": "lap"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 25,
+   "bg": "desert",
+   "night": false,
+   "dream": true,
+   "camera": "pan",
+   "focus": "elder",
+   "actors": [
+    {
+     "id": "elder",
+     "x": [
+      0.2,
+      0.45
+     ],
+     "pose": "walk",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "id": "younger",
+     "x": [
+      0.85,
+      0.65
+     ],
+     "pose": "walk",
+     "facing": "left",
+     "arms": "hold",
+     "expr": "normal",
+     "enter": "right",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.0,
+      1.0
+     ],
+     "scale": 0.8
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "at": 0.5,
+     "camera": "wide"
+    },
+    {
+     "id": "elder",
+     "at": 0.7,
+     "expr": "surprised"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 26,
+   "bg": "desert",
+   "night": false,
+   "dream": true,
+   "camera": "two",
+   "actors": [
+    {
+     "id": "elder",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "younger",
+     "x": 0.7,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "talk",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "",
+     "at": 0.1,
+     "camera": "close",
+     "focus": "younger"
+    },
+    {
+     "id": "",
+     "at": 0.7,
+     "camera": "two"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "younger",
+     "quote": "ها، وش جابك يا العريس انت؟ يعني وش جابك الآن؟",
+     "start": 89.9275,
+     "end": 93.0
+    }
+   ],
+   "cut": false
+  },
+  {
+   "from": 27,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "elder",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "younger",
+     "x": 0.7,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "hold",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "food",
+     "x": 0.35,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "elder",
+     "at": 0.5,
+     "expr": "normal",
+     "arms": "talk"
+    },
+    {
+     "id": "younger",
+     "at": 0.8,
+     "expr": "surprised"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "elder",
+     "quote": "والله أنا يوم شفت الفطور هذا حز بخاطري إني آكل النعمة هذي الزينة وانت هناك",
+     "start": 93.3684,
+     "end": 100.0
+    }
+   ],
+   "cut": true,
+   "earth_only": true
+  },
+  {
+   "from": 28,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "elder",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "talk",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "younger",
+     "x": 0.7,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "hold",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "food",
+     "x": 0.2,
+     "at": 0.0,
+     "scale": 0.8
+    },
+    {
+     "type": "camel",
+     "x": 0.9,
+     "at": 0.4,
+     "scale": 0.7
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "elder",
+     "at": 0.4,
+     "expr": "normal",
+     "arms": "rest"
+    },
+    {
+     "id": "younger",
+     "at": 0.45,
+     "expr": "happy",
+     "arms": "raise"
+    },
+    {
+     "id": "elder",
+     "at": 0.75,
+     "expr": "happy",
+     "arms": "hold"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "elder",
+     "quote": "فقلت إني أجي وأفطر معك، بس انت وش جابك؟",
+     "start": 100.0,
+     "end": 102.4522
+    },
+    {
+     "who": "younger",
+     "quote": "والله أنا ناقل اللي تحبه، انت تحب حليب، حلبتها وجايبها",
+     "start": 102.713,
+     "end": 106.0
+    }
+   ],
+   "cut": true,
+   "earth_only": true
+  },
+  {
+   "from": 29,
+   "bg": "desert",
+   "night": false,
+   "dream": true,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "elder",
+     "x": [
+      0.35,
+      0.5
+     ],
+     "pose": "walk",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.45,
+      1.0
+     ]
+    },
+    {
+     "id": "younger",
+     "x": [
+      0.65,
+      0.8
+     ],
+     "pose": "walk",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.45,
+      1.0
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "exclaim",
+     "on": "elder",
+     "at": 0.0,
+     "until": 0.4
+    },
+    {
+     "type": "exclaim",
+     "on": "younger",
+     "at": 0.0,
+     "until": 0.4
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "elder",
+     "at": 0.45,
+     "expr": "happy",
+     "facing": "right"
+    },
+    {
+     "id": "younger",
+     "at": 0.45,
+     "expr": "happy",
+     "facing": "right"
+    }
+   ],
+   "dialogue": [],
+   "cut": true
+  },
+  {
+   "from": 30,
+   "bg": "desert",
+   "night": false,
+   "dream": true,
+   "camera": "pan",
+   "focus": "elder",
+   "actors": [
+    {
+     "id": "elder",
+     "x": [
+      0.29000000000000004,
+      0.5399999999999999
+     ],
+     "pose": "walk",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "id": "younger",
+     "x": [
+      0.61,
+      0.86
+     ],
+     "pose": "walk",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.0,
+      1.0
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "palm",
+     "x": 0.88,
+     "at": 0.2,
+     "scale": 0.9
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 31,
+   "bg": "desert",
+   "night": false,
+   "dream": true,
+   "camera": "two",
+   "actors": [
+    {
+     "id": "elder",
+     "x": 0.35,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "none"
+    },
+    {
+     "id": "younger",
+     "x": 0.65,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "give",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "none"
+    }
+   ],
+   "props": [
+    {
+     "type": "food",
+     "x": 0.5,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "younger",
+     "at": 0.6,
+     "arms": "hold"
+    },
+    {
+     "id": "elder",
+     "at": 0.6,
+     "expr": "love"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 32,
+   "bg": "desert",
+   "night": false,
+   "dream": true,
+   "camera": "close",
+   "actors": [
+    {
+     "id": "elder",
+     "x": 0.35,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "give",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "none"
+    },
+    {
+     "id": "younger",
+     "x": 0.65,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "hold",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "none"
+    }
+   ],
+   "props": [
+    {
+     "type": "food",
+     "x": 0.5,
+     "at": 0.0
+    },
+    {
+     "type": "hearts",
+     "on": "younger",
+     "at": 0.5
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "",
+     "at": 0.5,
+     "camera": "close",
+     "focus": "younger"
+    },
+    {
+     "id": "younger",
+     "at": 0.5,
+     "expr": "love"
+    },
+    {
+     "id": "",
+     "at": 0.8,
+     "camera": "wide"
+    },
+    {
+     "id": "elder",
+     "at": 0.8,
+     "expr": "love",
+     "arms": "hold"
+    }
+   ],
+   "focus": "elder",
+   "dialogue": [],
+   "cut": true
+  }
+ ],
+ "direction": {
+  "version": 1,
+  "summary": "نشأ أخوان في البادية، وتحولت مشاكسة الطفولة بينهما إلى ألفة ثم شوق وأخوّة. قررت الأم تزويج الكبير فوافق وزُفّ إلى زوجته، وبقي الصغير عند الإبل. في الصباح رأى العريس الفطور الشهي فحمله ومشى به وتركته زوجته تنظر. هذه النقطة تمهّد لما بعدها: الأخوّة أقوى من الراحة والمتعة.",
+  "roles": {
+   "elder": "الأخ الأكبر، العريس الجديد، يحمل فطوره ويمشي به إلى أخيه، وهو زوج العروس",
+   "younger": "الأخ الأصغر، يأتي من بعيد حاملًا الحليب الذي يحبه أخوه، ويلتقي به في منتصف الطريق",
+   "mother": "الأم، قررت تزويج ابنها الكبير، ولا تظهر في هذا المقطع",
+   "wife": "الزوجة الجديدة، تبقى عند بيتها تنظر إلى أثر زوجها وهو يبتعد"
+  },
+  "beats": [
+   {
+    "i": 0,
+    "offscreen": false,
+    "action": "مضرب خيام في البادية عند الغروب. أخوان يجلسان متجاورين على الرمل، وأحدهما يضع يده على كتف الآخر، وتظهر بينهما رابطة قوية.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "علاقة الأخ بأخيه لا سيما عند العرب"
+   },
+   {
+    "i": 1,
+    "offscreen": false,
+    "action": "لقطة واسعة لحياة العرب الأوائل: بيوت الشعر والنار والقوافل البعيدة، وفي وسطها رجلان يعملان معا.",
+    "turns": [],
+    "motion": [
+     {
+      "id": "elder",
+      "verb": "walk"
+     },
+     {
+      "id": "younger",
+      "verb": "walk"
+     }
+    ],
+    "world": "real",
+    "text": "وإذا أخذنا الأوائل بالذات"
+   },
+   {
+    "i": 2,
+    "offscreen": false,
+    "action": "رجل يتعثر وهو يحمل حملا ثقيلا من الحطب، فيمسكه أخوه من ذراعه ويسنده حتى يستقيم. هذا هو السند والعضد وقت الحاجة.",
+    "turns": [],
+    "motion": [
+     {
+      "id": "younger",
+      "verb": "enter"
+     }
+    ],
+    "world": "real",
+    "text": "وقت الحاجة، السند والعضد"
+   },
+   {
+    "i": 3,
+    "offscreen": false,
+    "action": "مجلس سمر حول نار هادئة، ووجوه رجال يصغون في ضوء اللهب كأنهم يستمعون إلى قصة تتناقلها الألسن.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "في قصة يذكرونها شعبية"
+   },
+   {
+    "i": 4,
+    "offscreen": false,
+    "action": "يقترب المشهد من جمرات النار ثم ينتقل إلى بيت شعر بسيط في الصحراء، قصة متواضعة تحمل معنى كبيرا عن الرابط بين الأخوين.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "وإن كانت بسيطة بس توضح لك شي من هذا الرابط"
+   },
+   {
+    "i": 5,
+    "offscreen": false,
+    "action": "داخل بيت شعر في البادية يظهر طفلان صغيران من أسرة واحدة، أحدهما قريب من الآخر في السن، ينامان ويلعبان متلاصقين.",
+    "turns": [],
+    "motion": [],
+    "world": "memory",
+    "text": "إخوان اثنين نشأوا في بيئة بادية"
+   },
+   {
+    "i": 6,
+    "offscreen": false,
+    "action": "الصبيان يكبران قليلا وهما ملتصقان دائما: أحدهما يلحق بالآخر ويزاحمه على المكان نفسه، ولا يكاد يفترقان.",
+    "turns": [],
+    "motion": [
+     {
+      "id": "younger",
+      "verb": "run"
+     }
+    ],
+    "world": "memory",
+    "text": "أول وقتهم يعني واحد على رأس الثاني، يعني مباشرة جوه"
+   },
+   {
+    "i": 7,
+    "offscreen": false,
+    "action": "يتخاصمان ويتدافعان ويتشاجران كما يفعل الأطفال، ثم يعودان إلى اللعب. تنتهي الخصومة سريعا ويبقى الودّ.",
+    "turns": [],
+    "motion": [],
+    "world": "memory",
+    "text": "هواش بينهم، وتعرفون الأطفال اللي كذا، ومشاكل، وأخو يعني بينهم"
+   },
+   {
+    "i": 8,
+    "offscreen": false,
+    "action": "يرعيان الغنم في سهل عشبي، ويتقاذفان الحصى والعيدان مازحين، وهما يضحكان وسط القطيع.",
+    "turns": [],
+    "motion": [],
+    "world": "memory",
+    "text": "كبروا مع الغنم فصاروا يتحاذفون أحياناً ويلعبون وكذا وهذا"
+   },
+   {
+    "i": 9,
+    "offscreen": false,
+    "action": "يكبران قليلا وينتقلان من الغنم إلى الإبل. يسيران جنبا إلى جنب بين النوق، ويقل العراك ويتعاونان في السقاية والرعي.",
+    "turns": [],
+    "motion": [
+     {
+      "id": "elder",
+      "verb": "walk"
+     },
+     {
+      "id": "younger",
+      "verb": "walk"
+     }
+    ],
+    "world": "memory",
+    "text": "كبروا شوي، صاروا مع الإبل، فتجد أنهم تألفوا مع بعض"
+   },
+   {
+    "i": 10,
+    "offscreen": false,
+    "action": "إذا ابتعد أحدهما قليلا التفت إلى الجهة التي ذهب إليها الآخر، ثم يلتقيان وتظهر الفرحة على وجهيهما. صار بينهما شوق وأخوّة.",
+    "turns": [],
+    "motion": [
+     {
+      "id": "elder",
+      "verb": "walk"
+     },
+     {
+      "id": "younger",
+      "verb": "walk"
+     }
+    ],
+    "world": "memory",
+    "text": "بدوا يعني يشتاقون لبعض، وأصبحت أخوّة مع الأخوة يعني"
+   },
+   {
+    "i": 11,
+    "offscreen": false,
+    "action": "داخل بيت الشعر تجلس الأم مع أهلها، ويقف الابن الكبير أمامها وهو شاب، ويبدو أنهم يتشاورون في أمر زواجه. الأخ الأصغر يقف قريبا ويستمع.",
+    "turns": [],
+    "motion": [],
+    "world": "memory",
+    "text": "فنشأوا في هذا، يوم من الأيام قررت الوالدة وهذا أنهم يزوجون واحد منهم، الكبير"
+   },
+   {
+    "i": 12,
+    "offscreen": false,
+    "action": "تتقدم الأم إلى ابنها الكبير وتخبره أنهم وجدوا له عروسا. ينظر إليها بانتباه وهو يصغي.",
+    "turns": [
+     {
+      "who": "mother",
+      "quote": "حنا والله لقينا لك فلانة ونبي نزوجك"
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "قالوا حنا والله لقينا لك فلانة ونبي نزوجك"
+   },
+   {
+    "i": 13,
+    "offscreen": false,
+    "action": "يبتسم الابن الكبير ويومئ برأسه موافقا، فتظهر الفرحة على وجه أمه.",
+    "turns": [
+     {
+      "who": "elder",
+      "quote": "بالتأكيد، تزوج"
+     }
+    ],
+    "motion": [],
+    "world": "memory",
+    "text": "قال لها بالتأكيد، تزوج"
+   },
+   {
+    "i": 14,
+    "offscreen": false,
+    "action": "ليلة الزفاف: أهل الحي يحتفلون حول بيت الشعر ويزفّون العريس، ثم يدخل على زوجته وتُغلق خلفه الستارة.",
+    "turns": [],
+    "motion": [
+     {
+      "id": "elder",
+      "verb": "enter"
+     }
+    ],
+    "world": "memory",
+    "text": "زفوه ودخل على زوجته"
+   },
+   {
+    "i": 15,
+    "offscreen": false,
+    "action": "في الجهة الأخرى من المشهد يذهب الأخ الأصغر وحده إلى الإبل، ويجلس بين النوق تحت النجوم. ثم تعود الكاميرا إلى بيت العريس حيث الزوجة.",
+    "turns": [],
+    "motion": [
+     {
+      "id": "younger",
+      "verb": "walk"
+     }
+    ],
+    "world": "memory",
+    "text": "هذاك راح عند الإبل وهذا نحن عند زوجته"
+   },
+   {
+    "i": 16,
+    "offscreen": false,
+    "action": "في الصباح تدخل الشمس من فتحة البيت، فيستيقظ العريس من نومه وهو يتمطى.",
+    "turns": [],
+    "motion": [],
+    "world": "memory",
+    "text": "الصباح يوم صحا من النوم"
+   },
+   {
+    "i": 17,
+    "offscreen": false,
+    "action": "تضع الزوجة أمامه سفرة الفطور الفاخرة، ويبدو العريس مسرورا بما يرى.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "الفطور ما شاء الله"
+   },
+   {
+    "i": 18,
+    "offscreen": false,
+    "action": "على السفرة صحون التمر والخبز واللبن والسمن والقهوة، ما لذ وطاب من الطعام، والبخار يتصاعد منها.",
+    "turns": [],
+    "motion": [],
+    "world": "memory",
+    "text": "كل ما لذ وطاب"
+   },
+   {
+    "i": 19,
+    "offscreen": false,
+    "action": "فجأة يمد العريس يديه ويرفع الطعام عن السفرة، وتتجمد الزوجة مستغربة.",
+    "turns": [],
+    "motion": [],
+    "world": "memory",
+    "text": "فجأة ويشيل"
+   },
+   {
+    "i": 20,
+    "offscreen": false,
+    "action": "لقطة قريبة ليديه وهما تحملان صحن الفطور وتضمّانه إلى صدره.",
+    "turns": [],
+    "motion": [],
+    "world": "memory",
+    "text": "فطوره"
+   },
+   {
+    "i": 21,
+    "offscreen": false,
+    "action": "يخرج من البيت وفطوره بين يديه ويمضي ماشيا في الرمال، من غير أن يلتفت وراءه.",
+    "turns": [],
+    "motion": [
+     {
+      "id": "elder",
+      "verb": "leave"
+     }
+    ],
+    "world": "memory",
+    "text": "فطوره وهو يمشي"
+   },
+   {
+    "i": 22,
+    "offscreen": false,
+    "action": "تقف الزوجة عند باب البيت تتابعه بعينين حائرتين، وتمسك طرف الستارة بيدها.",
+    "turns": [],
+    "motion": [],
+    "world": "memory",
+    "text": "وزوجته تناظر"
+   },
+   {
+    "i": 23,
+    "offscreen": false,
+    "action": "يصغر العريس في الأفق وهو يمشي بعيدا، وتبقى الزوجة واقفة في مكانها تنظر إلى أثره على الرمل.",
+    "turns": [],
+    "motion": [
+     {
+      "id": "elder",
+      "verb": "walk"
+     }
+    ],
+    "world": "memory",
+    "text": "هذا مشى"
+   },
+   {
+    "i": 24,
+    "offscreen": false,
+    "action": "يبتعد العريس حاملًا فطوره فوق الرمل حتى يصغر ويكاد يختفي. تبقى الزوجة عند الباب صغيرة في آخر المشهد، لا تكاد ترى زوجها، وتسكت لحظة قبل أن يتغير المشهد.",
+    "turns": [],
+    "motion": [
+     {
+      "id": "elder",
+      "verb": "walk"
+     }
+    ],
+    "world": "memory",
+    "text": "ابعد ابعد ابعد، ياما كانت ما تشوفه"
+   },
+   {
+    "i": 25,
+    "offscreen": false,
+    "action": "يمشي العريس وحده في الصحراء، ثم تظهر من الأفق البعيد هيئة رجل يقترب. يقتربان شيئًا فشيئًا، فيتبين أن القادم هو أخوه الصغير.",
+    "turns": [],
+    "motion": [
+     {
+      "id": "elder",
+      "verb": "walk"
+     },
+     {
+      "id": "younger",
+      "verb": "walk"
+     }
+    ],
+    "world": "memory",
+    "text": "شوية وهو يمشي كذا، في واحد جاي من بعيد يمشي، يوم أقبل عليه وإذا هو أخوه"
+   },
+   {
+    "i": 26,
+    "offscreen": false,
+    "action": "يقف الأخ الصغير أمام العريس ويسأله بدهشة وهو ينظر إلى الفطور الذي بيديه. يتوقف العريس مفاجأً.",
+    "turns": [
+     {
+      "who": "younger",
+      "quote": "ها، وش جابك يا العريس انت؟ يعني وش جابك الآن؟"
+     }
+    ],
+    "motion": [],
+    "world": "memory",
+    "text": "اللي جاء قال: ها، وش جابك يا العريس انت؟ يعني وش جابك الآن؟"
+   },
+   {
+    "i": 27,
+    "offscreen": false,
+    "action": "ينظر العريس إلى الطعام الذي يحمله ثم إلى أخيه، ويجيبه بصدق وبشيء من الحياء. يخفض بصره إلى الفطور ثم يرفعه إلى أخيه.",
+    "turns": [
+     {
+      "who": "elder",
+      "quote": "والله أنا يوم شفت الفطور هذا حز بخاطري إني آكل النعمة هذي الزينة وانت هناك"
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "قال: والله أنا يوم شفت الفطور هذا حز بخاطري إني آكل النعمة هذي الزينة وانت هناك"
+   },
+   {
+    "i": 28,
+    "offscreen": false,
+    "action": "يكمل العريس كلامه ثم يسأل أخاه عن سبب مجيئه. يرفع الأخ الصغير وعاء الحليب الذي كان يحمله ويجيبه. يبتسم العريس حين يرى الحليب الذي يحبه.",
+    "turns": [
+     {
+      "who": "elder",
+      "quote": "فقلت إني أجي وأفطر معك، بس انت وش جابك؟"
+     },
+     {
+      "who": "younger",
+      "quote": "والله أنا ناقل اللي تحبه، انت تحب حليب، حلبتها وجايبها"
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "فقلت إني أجي وأفطر معك، بس انت وش جابك؟ قال: والله أنا ناقل اللي تحبه، انت تحب حليب، حلبتها وجايبها"
+   },
+   {
+    "i": 29,
+    "offscreen": false,
+    "action": "ينظر الأخوان كل منهما إلى ما يحمله الآخر، ويدركان أنهما فعلا الشيء نفسه. يتحركان معًا، وتظهر آثار أقدامهما على الرمل في الطريق نفسه.",
+    "turns": [],
+    "motion": [
+     {
+      "id": "elder",
+      "verb": "walk"
+     },
+     {
+      "id": "younger",
+      "verb": "walk"
+     }
+    ],
+    "world": "memory",
+    "text": "فكلامهم جاء موافقاً، قاموا بنفس الطريق"
+   },
+   {
+    "i": 30,
+    "offscreen": false,
+    "action": "يمشي الأخوان جنبًا إلى جنب نحو المكان نفسه، وتمتد خطواتهما المتقاربة على الرمل أمامهما.",
+    "turns": [],
+    "motion": [
+     {
+      "id": "elder",
+      "verb": "walk"
+     },
+     {
+      "id": "younger",
+      "verb": "walk"
+     }
+    ],
+    "world": "memory",
+    "text": "لنفس الغاية"
+   },
+   {
+    "i": 31,
+    "offscreen": false,
+    "action": "يجلس الأخوان معًا على الأرض ويفتحان الفطور بينهما. يضع الأخ الصغير الحليب أمام أخيه الذي كان يحبه.",
+    "turns": [],
+    "motion": [],
+    "world": "memory",
+    "text": "وجلسوا يفطرون جميعاً، هذا جايب له ما أحب"
+   },
+   {
+    "i": 32,
+    "offscreen": false,
+    "action": "يضع العريس أمام أخيه الطعام الذي يحبه، ويأكل كل منهما مما أحضره الآخر. تثبت الكاميرا على جلستهما الهادئة وعلى الطعام الذي جمعهما.",
+    "turns": [],
+    "motion": [],
+    "world": "memory",
+    "text": "وهذا جايب له ما أحب"
+   }
+  ]
+ }
+}

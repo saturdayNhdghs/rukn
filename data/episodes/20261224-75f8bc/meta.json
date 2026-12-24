@@ -1,10 +1,35 @@
 {
  "id": "20261224-75f8bc",
- "status": "new",
+ "status": "rendered",
  "created": "2026-12-24T21:38:26.105Z",
- "title": "",
+ "title": "أخوان في البادية",
  "source_name": "",
  "source_url": "",
  "style": "toon3d",
- "mascot_outro": true
+ "mascot_outro": true,
+ "updated": "2026-12-24T22:09:09Z",
+ "duration": 117.18,
+ "flagged": 0,
+ "description": "حكاية شعبية بسيطة عن أخوين نشأا في البادية، وعن رابط أقوى مما تتخيل.",
+ "lesson": "الأخوة سند وعضد وقت الحاجة.",
+ "tags": [
+  "قصص عربية",
+  "الأخوة",
+  "البادية",
+  "حكايات شعبية",
+  "قصص قديمة"
+ ],
+ "style_used": "toon3d",
+ "engine_used": "toon3d",
+ "video_duration": 122.3,
+ "rendered_at": "2026-12-24T22:09:08Z",
+ "approved": false,
+ "render_minutes": 12.8,
+ "intro_dur": 0,
+ "usage": {
+  "in": 64227,
+  "out": 23595,
+  "free": 0,
+  "cost": 0.364404
+ }
 }
