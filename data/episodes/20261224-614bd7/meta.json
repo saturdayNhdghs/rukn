@@ -1,6 +1,6 @@
 {
  "id": "20261224-614bd7",
- "status": "new",
+ "status": "failed",
  "created": "2026-12-24T21:34:07.188Z",
  "title": "",
  "source_name": "",
@@ -8,5 +8,9 @@
  "style": "toon3d",
  "mascot_outro": true,
  "lesson": "",
- "q3d": "high"
+ "q3d": "high",
+ "error": "ملف الصوت مفقود. لو المقطع مرفوع منك، ارفعه مرة ثانية.",
+ "failed_action": "replan",
+ "retries": 0,
+ "updated": "2026-12-24T22:15:26Z"
 }
