@@ -1,0 +1,1569 @@
+{
+ "title": "لماذا قدّم المأمون العباس بن الأحنف؟",
+ "description": "ثلاثة رحلوا في يوم واحد، فمن قدّم المأمون للصلاة عليه ولماذا؟ سرٌّ في بيت شعر.",
+ "era": "old",
+ "tags": [
+  "العباس بن الأحنف",
+  "المأمون",
+  "هارون الرشيد",
+  "الشعر العربي",
+  "إسحاق الموصلي"
+ ],
+ "lesson": "الشعر الصادق يرفع صاحبه ويخلّد ذكره.",
+ "characters": {
+  "rashid": {
+   "name": "الرشيد",
+   "type": "big_man",
+   "skin": "tan",
+   "top": "#6a1b9a",
+   "bottom": "#2f2f3a",
+   "pattern": "plain",
+   "head": "turban",
+   "head_color": "#f2f2f2",
+   "extras": [
+    "beard",
+    "crown"
+   ]
+  },
+  "mamun": {
+   "name": "المأمون",
+   "type": "man",
+   "skin": "light",
+   "top": "#1b7a4b",
+   "bottom": "#2f2f3a",
+   "pattern": "plain",
+   "head": "turban",
+   "head_color": "#14532d",
+   "extras": [
+    "mustache"
+   ]
+  },
+  "attendants": {
+   "name": "الحاضرون",
+   "type": "man",
+   "skin": "brown",
+   "top": "#b5651d",
+   "bottom": "#2f2f3a",
+   "pattern": "plain",
+   "head": "ghutra",
+   "head_color": "#e8dcc0",
+   "extras": [
+    "beard"
+   ]
+  },
+  "witness": {
+   "name": "السائل",
+   "type": "old_man",
+   "skin": "dark",
+   "top": "#2c5f8a",
+   "bottom": "#2f2f3a",
+   "pattern": "stripes",
+   "head": "scarf",
+   "head_color": "#c0392b",
+   "extras": [
+    "beard"
+   ]
+  },
+  "poet_lover": {
+   "name": "المحب",
+   "type": "boy",
+   "skin": "tan",
+   "top": "#d9a441",
+   "bottom": "#5b4636",
+   "pattern": "plain",
+   "head": "hair",
+   "head_color": "#2b1b12",
+   "extras": []
+  },
+  "beloved": {
+   "name": "المحبوبة",
+   "type": "woman",
+   "skin": "light",
+   "top": "#c2185b",
+   "bottom": "#2f2f3a",
+   "pattern": "plain",
+   "head": "scarf",
+   "head_color": "#7b1fa2",
+   "extras": []
+  }
+ },
+ "speakers": [
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "mamun",
+  "mamun",
+  "witness",
+  "mamun",
+  "mamun",
+  "mamun",
+  "mamun",
+  "mamun",
+  "mamun",
+  "mamun",
+  "mamun",
+  "mamun",
+  "mamun"
+ ],
+ "scenes": [
+  {
+   "from": 0,
+   "bg": "street",
+   "night": true,
+   "dream": false,
+   "camera": "pan",
+   "actors": [],
+   "props": [
+    {
+     "type": "palm",
+     "x": 0.2,
+     "at": 0.0
+    },
+    {
+     "type": "palm",
+     "x": 0.8,
+     "at": 0.0
+    },
+    {
+     "type": "birds",
+     "x": 0.5,
+     "at": 0.0,
+     "y": 0.3
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 1,
+   "bg": "street",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "attendants",
+     "x": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "lap",
+     "expr": "sad",
+     "enter": "fade",
+     "exit": "none",
+     "extras": [],
+     "copies": 3
+    }
+   ],
+   "props": [
+    {
+     "type": "table",
+     "x": 0.25,
+     "at": 0.0,
+     "scale": 0.7
+    },
+    {
+     "type": "table",
+     "x": 0.45,
+     "at": 0.0,
+     "scale": 0.7
+    },
+    {
+     "type": "table",
+     "x": 0.65,
+     "at": 0.0,
+     "scale": 0.7
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "attendants",
+     "at": 0.5,
+     "expr": "surprised"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 2,
+   "bg": "palace",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "rashid",
+     "x": 0.72,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "point",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "none"
+    },
+    {
+     "id": "mamun",
+     "x": [
+      0.3,
+      0.15
+     ],
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "left",
+     "extras": [],
+     "move": [
+      0.55,
+      1.0
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "throne",
+     "x": 0.78,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "mamun",
+     "at": 0.4,
+     "expr": "sad",
+     "arms": "cross"
+    },
+    {
+     "id": "mamun",
+     "at": 0.55,
+     "facing": "left"
+    },
+    {
+     "id": "rashid",
+     "at": 0.6,
+     "arms": "rest"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 3,
+   "bg": "street",
+   "night": false,
+   "dream": false,
+   "camera": "pan",
+   "focus": "mamun",
+   "actors": [
+    {
+     "id": "mamun",
+     "x": [
+      0.15,
+      0.4
+     ],
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "left",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.0,
+      0.6
+     ]
+    },
+    {
+     "id": "attendants",
+     "x": 0.75,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "copies": 3
+    }
+   ],
+   "props": [
+    {
+     "type": "table",
+     "x": 0.55,
+     "at": 0.0,
+     "scale": 0.7
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "mamun",
+     "at": 0.7,
+     "arms": "think"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 4,
+   "bg": "street",
+   "night": false,
+   "dream": false,
+   "camera": "two",
+   "actors": [
+    {
+     "id": "mamun",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "point",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "attendants",
+     "x": 0.7,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "copies": 2
+    }
+   ],
+   "props": [
+    {
+     "type": "table",
+     "x": 0.42,
+     "at": 0.0,
+     "scale": 0.6
+    },
+    {
+     "type": "table",
+     "x": 0.5,
+     "at": 0.0,
+     "scale": 0.6
+    },
+    {
+     "type": "table",
+     "x": 0.58,
+     "at": 0.0,
+     "scale": 0.6
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "attendants",
+     "at": 0.45,
+     "arms": "point"
+    },
+    {
+     "id": "mamun",
+     "at": 0.45,
+     "arms": "think"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "mamun",
+     "quote": "من هذا الأول؟",
+     "start": 12.52,
+     "end": 13.5867
+    },
+    {
+     "who": "attendants",
+     "quote": "إسحاق الموصلي",
+     "start": 14.0533,
+     "end": 15.12
+    }
+   ],
+   "cut": false
+  },
+  {
+   "from": 5,
+   "bg": "street",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "mamun",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "point",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "attendants",
+     "x": [
+      0.72,
+      0.6
+     ],
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.4,
+      1.0
+     ],
+     "copies": 2
+    }
+   ],
+   "props": [
+    {
+     "type": "table",
+     "x": 0.42,
+     "at": 0.0,
+     "scale": 0.6
+    },
+    {
+     "type": "table",
+     "x": 0.5,
+     "at": 0.0,
+     "scale": 0.6
+    },
+    {
+     "type": "table",
+     "x": 0.58,
+     "at": 0.0,
+     "scale": 0.6
+    },
+    {
+     "type": "exclaim",
+     "on": "attendants",
+     "at": 0.4,
+     "until": 0.9
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "swish-medium",
+     "at": 0.3
+    }
+   ],
+   "changes": [
+    {
+     "id": "attendants",
+     "at": 0.45,
+     "expr": "surprised",
+     "arms": "raise"
+    },
+    {
+     "id": "mamun",
+     "at": 0.6,
+     "arms": "rest"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "mamun",
+     "quote": "أخّروه، قدّموا العباس بن الأحنف",
+     "start": 15.3738,
+     "end": 17.1
+    }
+   ],
+   "cut": false
+  },
+  {
+   "from": 6,
+   "bg": "street",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "mamun",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "witness",
+     "x": [
+      0.85,
+      0.68
+     ],
+     "pose": "stand",
+     "facing": "left",
+     "arms": "talk",
+     "expr": "surprised",
+     "enter": "right",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.0,
+      0.5
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "question",
+     "on": "witness",
+     "at": 0.3,
+     "until": 1.0
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "",
+     "at": 0.6,
+     "camera": "wide"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "witness",
+     "quote": "لماذا؟",
+     "start": 19.1587,
+     "end": 20.96
+    }
+   ],
+   "cut": false
+  },
+  {
+   "from": 7,
+   "bg": "street",
+   "night": false,
+   "dream": false,
+   "camera": "two",
+   "actors": [
+    {
+     "id": "mamun",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "talk",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "witness",
+     "x": 0.7,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "table",
+     "x": 0.5,
+     "at": 0.0,
+     "scale": 0.7
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "",
+     "at": 0.3,
+     "camera": "close",
+     "focus": "mamun"
+    },
+    {
+     "id": "witness",
+     "at": 0.8,
+     "expr": "normal",
+     "arms": "think"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "mamun",
+     "quote": "أما تعرف قوله؟",
+     "start": 21.4464,
+     "end": 23.1
+    }
+   ],
+   "cut": false
+  },
+  {
+   "from": 8,
+   "bg": "street",
+   "night": true,
+   "dream": true,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "poet_lover",
+     "x": [
+      0.3,
+      0.5
+     ],
+     "pose": "walk",
+     "facing": "right",
+     "arms": "lap",
+     "expr": "hurt",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.2,
+      0.8
+     ]
+    },
+    {
+     "id": "mamun",
+     "x": 0.15,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "talk",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "scale": 0.7
+    }
+   ],
+   "props": [
+    {
+     "type": "door",
+     "x": 0.75,
+     "at": 0.0
+    },
+    {
+     "type": "sweat",
+     "on": "poet_lover",
+     "at": 0.4,
+     "until": 1.0
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "whoosh-slow-medium",
+     "at": 0.0
+    }
+   ],
+   "changes": [
+    {
+     "id": "",
+     "at": 0.7,
+     "camera": "close",
+     "focus": "mamun"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "mamun",
+     "quote": "وهي صحيحة وأنا المريض العائد",
+     "start": 23.7769,
+     "end": 28.38
+    }
+   ],
+   "cut": true
+  },
+  {
+   "from": 9,
+   "bg": "house",
+   "night": true,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "poet_lover",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "lap",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "beloved",
+     "x": 0.68,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "cross",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "mamun",
+     "x": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "enter": "none",
+     "exit": "none",
+     "expr": "normal",
+     "arms": "rest",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "door",
+     "x": 0.88,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [],
+   "dialogue": [
+    {
+     "who": "mamun",
+     "quote": "والله لو أن القلوب كقلبها ما رق للولد الصغير الوالد",
+     "start": 28.38,
+     "end": 32.08
+    }
+   ],
+   "cut": true,
+   "earth_only": true
+  },
+  {
+   "from": 10,
+   "bg": "street",
+   "night": true,
+   "dream": true,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "poet_lover",
+     "x": [
+      0.5,
+      0.2
+     ],
+     "pose": "stand",
+     "facing": "left",
+     "arms": "hold",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "left",
+     "extras": [],
+     "move": [
+      0.45,
+      1.0
+     ]
+    },
+    {
+     "id": "mamun",
+     "x": 0.15,
+     "pose": "stand",
+     "facing": "right",
+     "enter": "none",
+     "exit": "none",
+     "expr": "normal",
+     "arms": "rest",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "scroll",
+     "x": 0.55,
+     "at": 0.0,
+     "until": 0.4
+    },
+    {
+     "type": "door",
+     "x": 0.8,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "props-page-turn",
+     "at": 0.1
+    }
+   ],
+   "changes": [
+    {
+     "id": "poet_lover",
+     "at": 0.4,
+     "arms": "lap"
+    },
+    {
+     "id": "poet_lover",
+     "at": 0.8,
+     "expr": "normal",
+     "facing": "right"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "mamun",
+     "quote": "كتبت بألا تأتني فهجرتها لتذوق طعم الهجر ثم أعاود",
+     "start": 32.08,
+     "end": 35.84
+    }
+   ],
+   "cut": false
+  },
+  {
+   "from": 11,
+   "bg": "street",
+   "night": true,
+   "dream": true,
+   "camera": "pan",
+   "focus": "poet_lover",
+   "actors": [
+    {
+     "id": "poet_lover",
+     "x": [
+      0.2,
+      0.62
+     ],
+     "pose": "walk",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.0,
+      0.8
+     ]
+    },
+    {
+     "id": "mamun",
+     "x": 0.85,
+     "pose": "stand",
+     "facing": "left",
+     "enter": "none",
+     "exit": "none",
+     "expr": "normal",
+     "arms": "rest",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "door",
+     "x": 0.78,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "poet_lover",
+     "at": 0.85,
+     "expr": "love",
+     "arms": "lap"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "mamun",
+     "quote": "ثم أعاود",
+     "start": 36.26,
+     "end": 37.04
+    }
+   ],
+   "cut": false
+  },
+  {
+   "from": 12,
+   "bg": "street",
+   "night": true,
+   "dream": true,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "poet_lover",
+     "x": 0.45,
+     "pose": "lie",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "sleepy",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "beloved",
+     "x": 0.85,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "cross",
+     "expr": "normal",
+     "enter": "fade",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "mamun",
+     "x": 0.15,
+     "pose": "stand",
+     "facing": "right",
+     "enter": "none",
+     "exit": "none",
+     "expr": "normal",
+     "arms": "rest",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "door",
+     "x": 0.72,
+     "at": 0.0
+    },
+    {
+     "type": "question",
+     "on": "beloved",
+     "at": 0.6
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "",
+     "at": 0.5,
+     "camera": "close",
+     "focus": "mamun"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "mamun",
+     "quote": "ماذا عليها أن ينام ببابها ذو حاجة بسلامها متعاهد",
+     "start": 37.06,
+     "end": 41.08
+    }
+   ],
+   "cut": false
+  },
+  {
+   "from": 13,
+   "bg": "street",
+   "night": false,
+   "dream": true,
+   "camera": "pan",
+   "focus": "poet_lover",
+   "actors": [
+    {
+     "id": "poet_lover",
+     "x": [
+      0.2,
+      0.6
+     ],
+     "pose": "walk",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.0,
+      0.85
+     ]
+    },
+    {
+     "id": "beloved",
+     "x": 0.85,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "cross",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "mamun",
+     "x": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "enter": "none",
+     "exit": "none",
+     "expr": "normal",
+     "arms": "rest",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "door",
+     "x": 0.75,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "poet_lover",
+     "at": 0.6,
+     "expr": "happy",
+     "arms": "raise"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "mamun",
+     "quote": "إن كان ذنبي في الزيارة فاعلمي أني على كسب الذنوب لجاهد",
+     "start": 41.08,
+     "end": 44.66
+    }
+   ],
+   "cut": false
+  },
+  {
+   "from": 14,
+   "bg": "market",
+   "night": false,
+   "dream": true,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "poet_lover",
+     "x": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "lap",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "attendants",
+     "x": 0.2,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "point",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "copies": 2
+    },
+    {
+     "id": "beloved",
+     "x": 0.82,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "point",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "mamun",
+     "x": 0.7,
+     "pose": "stand",
+     "facing": "left",
+     "enter": "none",
+     "exit": "none",
+     "expr": "normal",
+     "arms": "rest",
+     "extras": []
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "poet_lover",
+     "at": 0.5,
+     "expr": "surprised",
+     "arms": "cheeks"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "mamun",
+     "quote": "سموك لي قوم وقالوا إنها لهي التي تشقى بها وتكابد",
+     "start": 44.66,
+     "end": 48.82
+    }
+   ],
+   "cut": false
+  },
+  {
+   "from": 15,
+   "bg": "market",
+   "night": false,
+   "dream": true,
+   "camera": "close",
+   "actors": [
+    {
+     "id": "poet_lover",
+     "x": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "attendants",
+     "x": 0.2,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "point",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "copies": 2
+    },
+    {
+     "id": "beloved",
+     "x": 0.82,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "mamun",
+     "x": 0.7,
+     "pose": "stand",
+     "facing": "left",
+     "enter": "none",
+     "exit": "none",
+     "expr": "normal",
+     "arms": "rest",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "question",
+     "on": "attendants",
+     "at": 0.55
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "",
+     "at": 0.2,
+     "camera": "close",
+     "focus": "mamun"
+    },
+    {
+     "id": "poet_lover",
+     "at": 0.35,
+     "expr": "angry",
+     "arms": "raise"
+    },
+    {
+     "id": "attendants",
+     "at": 0.6,
+     "expr": "surprised",
+     "arms": "think"
+    },
+    {
+     "id": "",
+     "at": 0.75,
+     "camera": "wide"
+    }
+   ],
+   "focus": "mamun",
+   "dialogue": [
+    {
+     "who": "mamun",
+     "quote": "فجحدتهم ليكون غيرك ظنهم",
+     "start": 48.82,
+     "end": 51.96
+    }
+   ],
+   "cut": true
+  },
+  {
+   "from": 16,
+   "bg": "street",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "mamun",
+     "x": 0.35,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "talk",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "witness",
+     "x": 0.7,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "think",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "attendants",
+     "x": 0.85,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "copies": 2
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "",
+     "at": 0.35,
+     "camera": "close",
+     "focus": "mamun"
+    },
+    {
+     "id": "",
+     "at": 0.75,
+     "camera": "close",
+     "focus": "mamun"
+    },
+    {
+     "id": "witness",
+     "at": 0.78,
+     "expr": "sad",
+     "arms": "lap"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "mamun",
+     "quote": "إني لا يعجبني المحب الجاحد",
+     "start": 51.96,
+     "end": 53.64
+    }
+   ],
+   "cut": true
+  }
+ ],
+ "direction": {
+  "version": 1,
+  "summary": "مات ثلاثة في يوم واحد: العباس بن الأحنف والزجاجي وإسحاق الموصلي، فأمر الرشيد المأمون أن يصلي على العباس. سأل المأمون عن أول الجنائز فقيل له إسحاق الموصلي، فأمر بتأخيره وتقديم العباس. وعندما سُئل عن السبب أنشد أبياتًا للعباس عن محب يُصَدّ فيعود، وكان ذلك سبب تقديمه.",
+  "roles": {
+   "rashid": "الخليفة الرشيد، يأمر ابنه المأمون بالصلاة على الميت",
+   "mamun": "المأمون، ابن الرشيد، يأتي للصلاة ويقدّم العباس ويُنشد شعره",
+   "attendants": "حاضرو الجنازة، يجيبون المأمون عن اسم صاحب الجنازة الأولى",
+   "witness": "رجل من الحاضرين قريب من المأمون، يسأله عن سبب التقديم",
+   "poet_lover": "صورة متخيلة للمحب في أبيات العباس، يُصَدّ فيعود إلى بابها",
+   "beloved": "صورة متخيلة للمحبوبة في الأبيات، تُرى وراء بابها المغلق ولا تلين"
+  },
+  "beats": [
+   {
+    "i": 0,
+    "offscreen": false,
+    "action": "مشهد افتتاحي هادئ لمدينة عباسية عند الفجر، وأسطح بغداد القديمة وساحة واسعة يعمّها الصمت، كأنها تُمهّد لخبر موت.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "مروية موت العباس بن الأحنف"
+   },
+   {
+    "i": 1,
+    "offscreen": false,
+    "action": "في ساحة الجنائز ثلاثة نعوش مغطاة بأقمشة بسيطة، متجاورة. يلتفت الحاضرون إليها واحدًا بعد آخر ليظهر أن الثلاثة ماتوا في يوم واحد.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "أنه مات هو والزجاجي وإسحاق الموصلي في يوم واحد"
+   },
+   {
+    "i": 2,
+    "offscreen": false,
+    "action": "في قاعة القصر يشير الرشيد بيده إلى ابنه المأمون بأمر حازم. ينحني المأمون برأسه قبولًا ويتجه إلى الباب.",
+    "turns": [],
+    "motion": [
+     {
+      "id": "mamun",
+      "verb": "leave"
+     }
+    ],
+    "world": "real",
+    "text": "فأمر الرشيد المأمون يصلي عليه"
+   },
+   {
+    "i": 3,
+    "offscreen": false,
+    "action": "يدخل المأمون ساحة الجنازة فيفسح الحاضرون له الطريق ويقفون باحترام. يتوقف أمام النعوش الثلاثة وينظر إليها.",
+    "turns": [],
+    "motion": [
+     {
+      "id": "mamun",
+      "verb": "enter"
+     }
+    ],
+    "world": "real",
+    "text": "فلما جاء المأمون"
+   },
+   {
+    "i": 4,
+    "offscreen": false,
+    "action": "يشير المأمون إلى أول النعوش ويسأل عنه، فيتقدم أحد الحاضرين ويجيبه ويده ممدودة نحو النعش الأول.",
+    "turns": [
+     {
+      "who": "mamun",
+      "quote": "من هذا الأول؟"
+     },
+     {
+      "who": "attendants",
+      "quote": "إسحاق الموصلي"
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "فقال: من هذا الأول؟ قالوا: إسحاق الموصلي"
+   },
+   {
+    "i": 5,
+    "offscreen": false,
+    "action": "يهزّ المأمون رأسه ثم يشير بحزم إلى النعش الأول أن يُنقل إلى الخلف وإلى نعش العباس أن يُوضع في المقدمة. يتحرك الحاضرون وهم متفاجئون وتعلو وجوههم الدهشة.",
+    "turns": [
+     {
+      "who": "mamun",
+      "quote": "أخّروه، قدّموا العباس بن الأحنف"
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "قال: أخّروه، قدّموا العباس بن الأحنف"
+   },
+   {
+    "i": 6,
+    "offscreen": false,
+    "action": "بعد إعادة ترتيب النعوش يقترب رجل من المأمون بحيرة واضحة ويسأله بصوت منخفض.",
+    "turns": [
+     {
+      "who": "witness",
+      "quote": "لماذا؟"
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "فسألته: لماذا؟"
+   },
+   {
+    "i": 7,
+    "offscreen": false,
+    "action": "ينظر المأمون إلى السائل ثم إلى نعش العباس، ويسود صمت قصير ينتظر فيه الجميع جوابه.",
+    "turns": [
+     {
+      "who": "mamun",
+      "quote": "أما تعرف قوله؟"
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "قال: أما تعرف قوله؟"
+   },
+   {
+    "i": 8,
+    "offscreen": false,
+    "action": "ينتقل المشهد إلى صورة متخيلة من الشعر: رجل متعب شاحب الوجه يقف عند باب بيت محبوبته كالمريض العائد إلى بيتها، وفي الخلفية يبدو المأمون يُنشد.",
+    "turns": [
+     {
+      "who": "mamun",
+      "quote": "وهي صحيحة وأنا المريض العائد"
+     }
+    ],
+    "motion": [
+     {
+      "id": "poet_lover",
+      "verb": "walk"
+     }
+    ],
+    "world": "imagined",
+    "text": "قال: وهي صحيحة وأنا المريض العائد"
+   },
+   {
+    "i": 9,
+    "offscreen": false,
+    "action": "تظهر المحبوبة خلف نافذة مغلقة وملامحها جامدة لا تلين، وإلى جانبها صورة مقارنة لأب حنون يرق لطفله الصغير، لتبدو قسوتها أشد.",
+    "turns": [
+     {
+      "who": "mamun",
+      "quote": "والله لو أن القلوب كقلبها ما رق للولد الصغير الوالد"
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "والله لو أن القلوب كقلبها ما رق للولد الصغير الوالد"
+   },
+   {
+    "i": 10,
+    "offscreen": false,
+    "action": "تصل إلى المحب رسالة مكتوبة تنهاه عن الإتيان، فيقرؤها ثم يبتعد عن بابها هاجرًا. يمرّ الوقت في وجهه الحزين وهو يلتفت إلى الوراء مترددًا.",
+    "turns": [
+     {
+      "who": "mamun",
+      "quote": "كتبت بألا تأتني فهجرتها لتذوق طعم الهجر ثم أعاود"
+     }
+    ],
+    "motion": [
+     {
+      "id": "poet_lover",
+      "verb": "leave"
+     }
+    ],
+    "world": "imagined",
+    "text": "كتبت بألا تأتني فهجرتها لتذوق طعم الهجر ثم أعاود"
+   },
+   {
+    "i": 11,
+    "offscreen": false,
+    "action": "يعود المحب بخطى بطيئة إلى الطريق نفسه ويقف أمام الباب مرة أخرى، فتتضح كلمة العودة بمعناها.",
+    "turns": [
+     {
+      "who": "mamun",
+      "quote": "ثم أعاود"
+     }
+    ],
+    "motion": [
+     {
+      "id": "poet_lover",
+      "verb": "walk"
+     }
+    ],
+    "world": "imagined",
+    "text": "ثم أعاود"
+   },
+   {
+    "i": 12,
+    "offscreen": false,
+    "action": "ينام المحب مرهقًا عند عتبة بابها بهدوء، ثم يظهر طرف الباب ولا أحد يخرج، فيتساءل المشهد عن ضرر نومه هناك وهو لا يطلب إلا السلام.",
+    "turns": [
+     {
+      "who": "mamun",
+      "quote": "ماذا عليها أن ينام ببابها ذو حاجة بسلامها متعاهد"
+     }
+    ],
+    "motion": [],
+    "world": "imagined",
+    "text": "ماذا عليها أن ينام ببابها ذو حاجة بسلامها متعاهد"
+   },
+   {
+    "i": 13,
+    "offscreen": false,
+    "action": "في الفجر يمرّ المحب في الطريق نفسه وعلى وجهه إصرار رغم التعب، وتبقى المحبوبة خلف الستار تراقب بصمت.",
+    "turns": [
+     {
+      "who": "mamun",
+      "quote": "إن كان ذنبي في الزيارة فاعلمي أني على كسب الذنوب لجاهد"
+     }
+    ],
+    "motion": [
+     {
+      "id": "poet_lover",
+      "verb": "walk"
+     }
+    ],
+    "world": "imagined",
+    "text": "إن كان ذنبي في الزيارة فاعلمي أني على كسب الذنوب لجاهد"
+   },
+   {
+    "i": 14,
+    "offscreen": false,
+    "action": "في سوق قديم يتهامس رجال ونساء ويشيرون إلى المحب باسم محبوبة بعينها، بينما يقف هو بينهم متعبًا وقد انتبه إلى كلامهم.",
+    "turns": [
+     {
+      "who": "mamun",
+      "quote": "سموك لي قوم وقالوا إنها لهي التي تشقى بها وتكابد"
+     }
+    ],
+    "motion": [],
+    "world": "imagined",
+    "text": "سموك لي قوم وقالوا إنها لهي التي تشقى بها وتكابد"
+   },
+   {
+    "i": 15,
+    "offscreen": false,
+    "action": "يهزّ المحب رأسه نافيًا أمام الناس، فتتبادل الجموع نظرات الشك والحيرة، وتبتعد أصابع الاتهام عن المحبوبة الواقفة جانبًا.",
+    "turns": [
+     {
+      "who": "mamun",
+      "quote": "فجحدتهم ليكون غيرك ظنهم"
+     }
+    ],
+    "motion": [],
+    "world": "imagined",
+    "text": "فجحدتهم ليكون غيرك ظنهم"
+   },
+   {
+    "i": 16,
+    "offscreen": false,
+    "action": "يعود المشهد إلى ساحة الجنازة: المأمون يختم إنشاده، ثم يطرق السائل رأسه وقد فهم سبب تقديم العباس، ويستعد الحاضرون للصلاة.",
+    "turns": [
+     {
+      "who": "mamun",
+      "quote": "إني لا يعجبني المحب الجاحد"
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "إني لا يعجبني المحب الجاحد"
+   }
+  ]
+ }
+}

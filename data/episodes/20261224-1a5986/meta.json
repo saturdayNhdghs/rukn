@@ -1,10 +1,35 @@
 {
  "id": "20261224-1a5986",
- "status": "new",
+ "status": "rendered",
  "created": "2026-12-24T21:26:42.062Z",
- "title": "",
+ "title": "لماذا قدّم المأمون العباس بن الأحنف؟",
  "source_name": "",
  "source_url": "",
  "style": "toon3d",
- "mascot_outro": true
+ "mascot_outro": true,
+ "updated": "2026-12-24T21:51:45Z",
+ "duration": 53.64,
+ "flagged": 0,
+ "description": "ثلاثة رحلوا في يوم واحد، فمن قدّم المأمون للصلاة عليه ولماذا؟ سرٌّ في بيت شعر.",
+ "lesson": "الشعر الصادق يرفع صاحبه ويخلّد ذكره.",
+ "tags": [
+  "العباس بن الأحنف",
+  "المأمون",
+  "هارون الرشيد",
+  "الشعر العربي",
+  "إسحاق الموصلي"
+ ],
+ "style_used": "toon3d",
+ "engine_used": "toon3d",
+ "video_duration": 59.4,
+ "rendered_at": "2026-12-24T21:51:45Z",
+ "approved": false,
+ "render_minutes": 21.0,
+ "intro_dur": 0,
+ "usage": {
+  "in": 37867,
+  "out": 20947,
+  "free": 0,
+  "cost": 0.285204
+ }
 }
