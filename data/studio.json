@@ -9977,6 +9977,25 @@
    "engine": "studio3d",
    "mode": "quick",
    "pro_notes": []
+  },
+  {
+   "id": "lib-auto-donkey",
+   "kind": "prop",
+   "name": "حمار",
+   "desc": "donkey",
+   "tags": [
+    "donkey",
+    "حمار",
+    "تلقائي"
+   ],
+   "colors": [],
+   "files": [],
+   "status": "queued",
+   "source_wanted": "web",
+   "q": "donkey",
+   "created": "2026-12-27T13:51:38Z",
+   "updated": "2026-12-27T13:51:38Z",
+   "library": "auto"
   }
  ],
  "names": {
