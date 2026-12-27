@@ -9988,19 +9988,68 @@
     "حمار",
     "تلقائي"
    ],
-   "colors": [],
+   "colors": [
+    {
+     "c": "#c8c6c1",
+     "n": "رمادي فاتح: الجسم والرقبة والأرجل"
+    },
+    {
+     "c": "#ebe8e1",
+     "n": "أبيض مائل للرمادي: البطن"
+    },
+    {
+     "c": "#6e6560",
+     "n": "رمادي داكن: الأنف"
+    },
+    {
+     "c": "#8f8a84",
+     "n": "رمادي أغمق: العرف والذيل"
+    },
+    {
+     "c": "#e8c9c3",
+     "n": "وردي: داخل الأذنين"
+    },
+    {
+     "c": "#4a423d",
+     "n": "بني داكن: الحوافر"
+    }
+   ],
    "files": [
     {
      "name": "ref.jpg",
      "path": "studio/prop/lib-auto-donkey/ref.jpg",
      "size": 134362
+    },
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-auto-donkey/model.glb",
+     "size": 519828,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-auto-donkey/sheet.jpg",
+     "size": 58206,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-auto-donkey/thumb.jpg",
+     "size": 23912,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-auto-donkey/spec.json",
+     "size": 5650,
+     "auto": true
     }
    ],
-   "status": "building",
+   "status": "ready",
    "source_wanted": "web",
    "q": "donkey",
    "created": "2026-12-27T13:51:38Z",
-   "updated": "2026-12-27T13:51:53Z",
+   "updated": "2026-12-27T13:52:23Z",
    "library": "auto",
    "error": "",
    "source": {
@@ -10009,7 +10058,13 @@
     "license": "CC0 1.0",
     "page": "https://www.flickr.com/photos/89918055@N05/51578147148",
     "from": "Openverse"
-   }
+   },
+   "spec_path": "studio/prop/lib-auto-donkey/spec.json",
+   "thumb": "studio/prop/lib-auto-donkey/thumb.jpg",
+   "built": "2026-12-27T13:52:23Z",
+   "engine": "studio3d",
+   "mode": "quick",
+   "pro_notes": []
   }
  ],
  "names": {

@@ -1,0 +1,509 @@
+{
+ "kind": "prop",
+ "name": "حمار",
+ "height": 1.25,
+ "parts": [
+  {
+   "shape": "ellipsoid",
+   "color": "#c8c6c1",
+   "name": "body",
+   "texture": "fur",
+   "size": [
+    0.27,
+    0.28,
+    0.55
+   ],
+   "pos": [
+    0.0,
+    0.76,
+    0.0
+   ]
+  },
+  {
+   "shape": "ellipsoid",
+   "color": "#ebe8e1",
+   "name": "belly",
+   "size": [
+    0.24,
+    0.16,
+    0.48
+   ],
+   "pos": [
+    0.0,
+    0.58,
+    0.0
+   ]
+  },
+  {
+   "shape": "sphere",
+   "color": "#c8c6c1",
+   "name": "chest",
+   "texture": "fur",
+   "size": [
+    0.22
+   ],
+   "pos": [
+    0.0,
+    0.82,
+    0.32
+   ]
+  },
+  {
+   "shape": "tube",
+   "color": "#c8c6c1",
+   "name": "neck",
+   "texture": "fur",
+   "size": [
+    0.1
+   ],
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "path": [
+    [
+     0.0,
+     0.85,
+     0.3
+    ],
+    [
+     0.0,
+     1.0,
+     0.45
+    ],
+    [
+     0.0,
+     1.1,
+     0.55
+    ]
+   ]
+  },
+  {
+   "shape": "ellipsoid",
+   "color": "#d2d0cb",
+   "name": "head",
+   "texture": "fur",
+   "size": [
+    0.12,
+    0.14,
+    0.24
+   ],
+   "pos": [
+    0.0,
+    1.1,
+    0.66
+   ],
+   "rot": [
+    25.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "shape": "ellipsoid",
+   "color": "#b9b2aa",
+   "name": "muzzle",
+   "size": [
+    0.09,
+    0.09,
+    0.1
+   ],
+   "pos": [
+    0.0,
+    1.02,
+    0.85
+   ],
+   "rot": [
+    25.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "shape": "ellipsoid",
+   "color": "#6e6560",
+   "name": "nose",
+   "size": [
+    0.075,
+    0.065,
+    0.04
+   ],
+   "pos": [
+    0.0,
+    1.0,
+    0.93
+   ],
+   "rot": [
+    25.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "shape": "sphere",
+   "color": "#2a2523",
+   "name": "nostril_l",
+   "size": [
+    0.012
+   ],
+   "pos": [
+    0.03,
+    1.0,
+    0.965
+   ]
+  },
+  {
+   "shape": "sphere",
+   "color": "#2a2523",
+   "name": "nostril_r",
+   "size": [
+    0.012
+   ],
+   "pos": [
+    -0.03,
+    1.0,
+    0.965
+   ]
+  },
+  {
+   "shape": "sphere",
+   "color": "#1e1a18",
+   "name": "eye_l",
+   "size": [
+    0.022
+   ],
+   "pos": [
+    0.105,
+    1.15,
+    0.7
+   ]
+  },
+  {
+   "shape": "sphere",
+   "color": "#1e1a18",
+   "name": "eye_r",
+   "size": [
+    0.022
+   ],
+   "pos": [
+    -0.105,
+    1.15,
+    0.7
+   ]
+  },
+  {
+   "shape": "ellipsoid",
+   "color": "#b5b0a8",
+   "name": "ear_l",
+   "size": [
+    0.04,
+    0.16,
+    0.02
+   ],
+   "pos": [
+    0.09,
+    1.32,
+    0.58
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    -25.0
+   ]
+  },
+  {
+   "shape": "ellipsoid",
+   "color": "#b5b0a8",
+   "name": "ear_r",
+   "size": [
+    0.04,
+    0.16,
+    0.02
+   ],
+   "pos": [
+    -0.09,
+    1.32,
+    0.58
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    25.0
+   ]
+  },
+  {
+   "shape": "ellipsoid",
+   "color": "#e8c9c3",
+   "name": "ear_in_l",
+   "size": [
+    0.026,
+    0.13,
+    0.015
+   ],
+   "pos": [
+    0.09,
+    1.32,
+    0.595
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    -25.0
+   ]
+  },
+  {
+   "shape": "ellipsoid",
+   "color": "#e8c9c3",
+   "name": "ear_in_r",
+   "size": [
+    0.026,
+    0.13,
+    0.015
+   ],
+   "pos": [
+    -0.09,
+    1.32,
+    0.595
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    25.0
+   ]
+  },
+  {
+   "shape": "cone",
+   "color": "#8f8a84",
+   "name": "forelock",
+   "size": [
+    0.04,
+    0.1
+   ],
+   "pos": [
+    0.0,
+    1.27,
+    0.62
+   ],
+   "rot": [
+    10.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "shape": "tube",
+   "color": "#8f8a84",
+   "name": "mane",
+   "size": [
+    0.025
+   ],
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "path": [
+    [
+     0.0,
+     0.97,
+     0.3
+    ],
+    [
+     0.0,
+     1.12,
+     0.43
+    ],
+    [
+     0.0,
+     1.24,
+     0.53
+    ]
+   ]
+  },
+  {
+   "shape": "cylinder",
+   "color": "#c8c6c1",
+   "name": "leg_fl",
+   "texture": "fur",
+   "size": [
+    0.045,
+    0.04,
+    0.5
+   ],
+   "pos": [
+    0.12,
+    0.31,
+    0.3
+   ]
+  },
+  {
+   "shape": "cylinder",
+   "color": "#c8c6c1",
+   "name": "leg_fr",
+   "texture": "fur",
+   "size": [
+    0.045,
+    0.04,
+    0.5
+   ],
+   "pos": [
+    -0.12,
+    0.31,
+    0.3
+   ]
+  },
+  {
+   "shape": "cylinder",
+   "color": "#c8c6c1",
+   "name": "leg_bl",
+   "texture": "fur",
+   "size": [
+    0.05,
+    0.04,
+    0.5
+   ],
+   "pos": [
+    0.13,
+    0.31,
+    -0.3
+   ]
+  },
+  {
+   "shape": "cylinder",
+   "color": "#c8c6c1",
+   "name": "leg_br",
+   "texture": "fur",
+   "size": [
+    0.05,
+    0.04,
+    0.5
+   ],
+   "pos": [
+    -0.13,
+    0.31,
+    -0.3
+   ]
+  },
+  {
+   "shape": "cylinder",
+   "color": "#4a423d",
+   "name": "hoof_fl",
+   "size": [
+    0.05,
+    0.052,
+    0.06
+   ],
+   "pos": [
+    0.12,
+    0.03,
+    0.3
+   ]
+  },
+  {
+   "shape": "cylinder",
+   "color": "#4a423d",
+   "name": "hoof_fr",
+   "size": [
+    0.05,
+    0.052,
+    0.06
+   ],
+   "pos": [
+    -0.12,
+    0.03,
+    0.3
+   ]
+  },
+  {
+   "shape": "cylinder",
+   "color": "#4a423d",
+   "name": "hoof_bl",
+   "size": [
+    0.05,
+    0.052,
+    0.06
+   ],
+   "pos": [
+    0.13,
+    0.03,
+    -0.3
+   ]
+  },
+  {
+   "shape": "cylinder",
+   "color": "#4a423d",
+   "name": "hoof_br",
+   "size": [
+    0.05,
+    0.052,
+    0.06
+   ],
+   "pos": [
+    -0.13,
+    0.03,
+    -0.3
+   ]
+  },
+  {
+   "shape": "tube",
+   "color": "#a09b94",
+   "name": "tail",
+   "size": [
+    0.02
+   ],
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "path": [
+    [
+     0.0,
+     0.88,
+     -0.5
+    ],
+    [
+     0.0,
+     0.75,
+     -0.58
+    ],
+    [
+     0.0,
+     0.55,
+     -0.6
+    ]
+   ]
+  },
+  {
+   "shape": "ellipsoid",
+   "color": "#8f8a84",
+   "name": "tail_tuft",
+   "size": [
+    0.04,
+    0.09,
+    0.04
+   ],
+   "pos": [
+    0.0,
+    0.48,
+    -0.6
+   ]
+  },
+  {
+   "shape": "ellipsoid",
+   "color": "#a8a39c",
+   "name": "back_stripe",
+   "size": [
+    0.04,
+    0.03,
+    0.4
+   ],
+   "pos": [
+    0.0,
+    1.02,
+    0.0
+   ]
+  }
+ ]
+}
