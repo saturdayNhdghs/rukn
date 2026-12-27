@@ -23,7 +23,7 @@
  "engine_used": "toon3d",
  "video_duration": 32.7,
  "rendered_at": "2026-12-27T14:25:38Z",
- "approved": false,
+ "approved": true,
  "render_minutes": 6.3,
  "intro_dur": 0,
  "usage": {
@@ -31,5 +31,6 @@
   "out": 6026,
   "free": 0,
   "cost": 0.090192
- }
+ },
+ "ai_disclosure": false
 }
