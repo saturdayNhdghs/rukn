@@ -1,6 +1,6 @@
 {
  "id": "20261227-648374",
- "status": "rendered",
+ "status": "published",
  "created": "2026-12-27T13:46:41.160Z",
  "topic": "قصة جحا والحمار بطريقة وتويست غير متوقع",
  "title": "الحمار المستأجر",
@@ -11,7 +11,7 @@
  "length": 60,
  "pace": "fast",
  "mascot_outro": true,
- "updated": "2026-12-27T14:16:14Z",
+ "updated": "2026-12-27T14:27:57Z",
  "narrator_used": "play",
  "narrator_error": "",
  "voice_cast": {
@@ -86,5 +86,9 @@
   "out": 49158,
   "free": 0,
   "cost": 0.831532
- }
+ },
+ "day": "2026-12-27",
+ "youtube_id": "OzDmAHA6zng",
+ "privacy": "public",
+ "published_at": "2026-12-27T14:27:57Z"
 }
