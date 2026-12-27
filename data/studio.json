@@ -9989,14 +9989,27 @@
     "تلقائي"
    ],
    "colors": [],
-   "files": [],
+   "files": [
+    {
+     "name": "ref.jpg",
+     "path": "studio/prop/lib-auto-donkey/ref.jpg",
+     "size": 134362
+    }
+   ],
    "status": "building",
    "source_wanted": "web",
    "q": "donkey",
    "created": "2026-12-27T13:51:38Z",
    "updated": "2026-12-27T13:51:40Z",
    "library": "auto",
-   "error": ""
+   "error": "",
+   "source": {
+    "title": "George The Donkey",
+    "creator": "JOHN K THORNE",
+    "license": "CC0 1.0",
+    "page": "https://www.flickr.com/photos/89918055@N05/51578147148",
+    "from": "Openverse"
+   }
   }
  ],
  "names": {
