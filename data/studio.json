@@ -10078,12 +10078,13 @@
    ],
    "colors": [],
    "files": [],
-   "status": "queued",
+   "status": "building",
    "source_wanted": "web",
    "q": "donkey carried on shoulders",
    "created": "2026-12-27T13:52:25Z",
-   "updated": "2026-12-27T13:52:25Z",
-   "library": "auto"
+   "updated": "2026-12-27T13:52:26Z",
+   "library": "auto",
+   "error": ""
   }
  ],
  "names": {
