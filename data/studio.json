@@ -10152,15 +10152,79 @@
     "حمار نايم",
     "تلقائي"
    ],
-   "colors": [],
-   "files": [],
-   "status": "building",
+   "colors": [
+    {
+     "c": "#f4f1ea",
+     "n": "ثوب الرجل"
+    },
+    {
+     "c": "#ffffff",
+     "n": "الغترة"
+    },
+    {
+     "c": "#1c1c1c",
+     "n": "العقال"
+    },
+    {
+     "c": "#d9a273",
+     "n": "بشرة الرجل"
+    },
+    {
+     "c": "#8c8c94",
+     "n": "جسم الحمار"
+    },
+    {
+     "c": "#e6e0d4",
+     "n": "خطم وبطن الحمار"
+    },
+    {
+     "c": "#4b4b52",
+     "n": "عرف وذيل الحمار"
+    },
+    {
+     "c": "#2e2a28",
+     "n": "الحوافر"
+    }
+   ],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-auto-sleeping-donkey-carried-on-shoul/model.glb",
+     "size": 760200,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-auto-sleeping-donkey-carried-on-shoul/sheet.jpg",
+     "size": 65283,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-auto-sleeping-donkey-carried-on-shoul/thumb.jpg",
+     "size": 27027,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-auto-sleeping-donkey-carried-on-shoul/spec.json",
+     "size": 8256,
+     "auto": true
+    }
+   ],
+   "status": "ready",
    "source_wanted": "web",
    "q": "sleeping donkey carried on shoulders",
    "created": "2026-12-27T13:53:18Z",
-   "updated": "2026-12-27T13:53:34Z",
+   "updated": "2026-12-27T13:54:13Z",
    "library": "auto",
-   "error": ""
+   "error": "",
+   "spec_path": "studio/prop/lib-auto-sleeping-donkey-carried-on-shoul/spec.json",
+   "thumb": "studio/prop/lib-auto-sleeping-donkey-carried-on-shoul/thumb.jpg",
+   "built": "2026-12-27T13:54:13Z",
+   "engine": "studio3d",
+   "mode": "quick",
+   "pro_notes": []
   }
  ],
  "names": {
