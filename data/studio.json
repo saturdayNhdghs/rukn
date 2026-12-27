@@ -10141,6 +10141,25 @@
    "engine": "studio3d",
    "mode": "quick",
    "pro_notes": []
+  },
+  {
+   "id": "lib-auto-sleeping-donkey-carried-on-shoul",
+   "kind": "prop",
+   "name": "حمار نايم",
+   "desc": "sleeping donkey carried on shoulders",
+   "tags": [
+    "sleeping donkey carried on shoulders",
+    "حمار نايم",
+    "تلقائي"
+   ],
+   "colors": [],
+   "files": [],
+   "status": "queued",
+   "source_wanted": "web",
+   "q": "sleeping donkey carried on shoulders",
+   "created": "2026-12-27T13:53:18Z",
+   "updated": "2026-12-27T13:53:18Z",
+   "library": "auto"
   }
  ],
  "names": {
