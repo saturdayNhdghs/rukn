@@ -1,13 +1,13 @@
 {
  "id": "20261227-2cb8ab",
- "status": "rendered",
+ "status": "published",
  "created": "2026-12-27T13:48:06.936Z",
  "title": "موضعان يبكيان على المؤمن",
  "source_name": "",
  "source_url": "",
  "style": "toon3d",
  "mascot_outro": true,
- "updated": "2026-12-27T14:25:38Z",
+ "updated": "2026-12-27T14:30:12Z",
  "duration": 27.24,
  "flagged": 0,
  "description": "مكانان يشتاقان إلى مؤمن رحل. أين هما، وماذا فقدا؟",
@@ -32,5 +32,8 @@
   "free": 0,
   "cost": 0.090192
  },
- "ai_disclosure": false
+ "ai_disclosure": false,
+ "youtube_id": "dnuOHviDPSU",
+ "privacy": "public",
+ "published_at": "2026-12-27T14:30:12Z"
 }
