@@ -9990,12 +9990,13 @@
    ],
    "colors": [],
    "files": [],
-   "status": "queued",
+   "status": "building",
    "source_wanted": "web",
    "q": "donkey",
    "created": "2026-12-27T13:51:38Z",
-   "updated": "2026-12-27T13:51:38Z",
-   "library": "auto"
+   "updated": "2026-12-27T13:51:40Z",
+   "library": "auto",
+   "error": ""
   }
  ],
  "names": {
