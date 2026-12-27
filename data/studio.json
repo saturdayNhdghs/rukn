@@ -10076,15 +10076,71 @@
     "حمار",
     "تلقائي"
    ],
-   "colors": [],
-   "files": [],
-   "status": "building",
+   "colors": [
+    {
+     "c": "#f4f1ea",
+     "n": "الثوب والغترة"
+    },
+    {
+     "c": "#8d8a85",
+     "n": "جسم الحمار"
+    },
+    {
+     "c": "#d9d2c4",
+     "n": "خطم الحمار وبطنه"
+    },
+    {
+     "c": "#b23a3a",
+     "n": "سرج الحمار"
+    },
+    {
+     "c": "#e0b48a",
+     "n": "بشرة الرجل"
+    },
+    {
+     "c": "#222222",
+     "n": "العقال والعيون والحوافر"
+    }
+   ],
+   "files": [
+    {
+     "name": "model.glb",
+     "path": "studio/prop/lib-auto-donkey-carried-on-shoulders/model.glb",
+     "size": 806944,
+     "auto": true
+    },
+    {
+     "name": "sheet.jpg",
+     "path": "studio/prop/lib-auto-donkey-carried-on-shoulders/sheet.jpg",
+     "size": 72045,
+     "auto": true
+    },
+    {
+     "name": "thumb.jpg",
+     "path": "studio/prop/lib-auto-donkey-carried-on-shoulders/thumb.jpg",
+     "size": 29349,
+     "auto": true
+    },
+    {
+     "name": "spec.json",
+     "path": "studio/prop/lib-auto-donkey-carried-on-shoulders/spec.json",
+     "size": 7123,
+     "auto": true
+    }
+   ],
+   "status": "ready",
    "source_wanted": "web",
    "q": "donkey carried on shoulders",
    "created": "2026-12-27T13:52:25Z",
-   "updated": "2026-12-27T13:52:41Z",
+   "updated": "2026-12-27T13:53:16Z",
    "library": "auto",
-   "error": ""
+   "error": "",
+   "spec_path": "studio/prop/lib-auto-donkey-carried-on-shoulders/spec.json",
+   "thumb": "studio/prop/lib-auto-donkey-carried-on-shoulders/thumb.jpg",
+   "built": "2026-12-27T13:53:16Z",
+   "engine": "studio3d",
+   "mode": "quick",
+   "pro_notes": []
   }
  ],
  "names": {
