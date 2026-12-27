@@ -10154,12 +10154,13 @@
    ],
    "colors": [],
    "files": [],
-   "status": "queued",
+   "status": "building",
    "source_wanted": "web",
    "q": "sleeping donkey carried on shoulders",
    "created": "2026-12-27T13:53:18Z",
-   "updated": "2026-12-27T13:53:18Z",
-   "library": "auto"
+   "updated": "2026-12-27T13:53:20Z",
+   "library": "auto",
+   "error": ""
   }
  ],
  "names": {
