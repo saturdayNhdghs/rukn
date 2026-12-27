@@ -1,0 +1,1929 @@
+{
+ "title": "أبو سالم والحمار والناس",
+ "description": "أبو سالم وفهد يحاولون يرضون كل الناس في السوق، وبالأخير يشيلون الحمار على أكتافهم، والحمار هو الوحيد اللي فاهم السالفة!",
+ "tags": [
+  "كرتون",
+  "قصة",
+  "حمار",
+  "أبو سالم",
+  "فهد",
+  "رضا الناس",
+  "كوميدي",
+  "خليجي",
+  "شورتس"
+ ],
+ "lesson": "",
+ "characters": {
+  "abu_salem": {
+   "name": "أبو سالم",
+   "type": "man"
+  },
+  "fahad": {
+   "name": "فهد",
+   "type": "man"
+  },
+  "um_salem": {
+   "name": "أم سالم",
+   "type": "man"
+  },
+  "mishal": {
+   "name": "مشعل",
+   "type": "man"
+  },
+  "tariq": {
+   "name": "طارق النكدي",
+   "type": "man"
+  },
+  "saleh": {
+   "name": "عم صالح",
+   "type": "man"
+  },
+  "saeed": {
+   "name": "الجار سعيد",
+   "type": "man"
+  }
+ },
+ "speakers": [
+  "narrator",
+  "narrator",
+  "um_salem",
+  "narrator",
+  "narrator",
+  "mishal",
+  "narrator",
+  "narrator",
+  "tariq",
+  "narrator",
+  "narrator",
+  "fahad",
+  "narrator",
+  "narrator",
+  "saleh",
+  "narrator",
+  "abu_salem",
+  "narrator",
+  "saeed",
+  "narrator",
+  "narrator",
+  "fahad"
+ ],
+ "scenes": [
+  {
+   "from": 0,
+   "bg": "market",
+   "night": false,
+   "dream": false,
+   "actors": [
+    {
+     "id": "abu_salem",
+     "x": 0.33999999999999997,
+     "pose": "stand",
+     "expr": "happy",
+     "arms": "rest",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "facing": "right",
+     "act": "behind"
+    },
+    {
+     "id": "fahad",
+     "x": 0.8,
+     "pose": "stand",
+     "expr": "happy",
+     "arms": "rest",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "facing": "left",
+     "act": "eat"
+    },
+    {
+     "id": "um_salem",
+     "x": 0.9,
+     "pose": "stand",
+     "expr": "angry",
+     "arms": "rest",
+     "exit": "none",
+     "extras": [],
+     "facing": "left",
+     "act": "hips",
+     "hide": true
+    },
+    {
+     "id": "mishal",
+     "x": 0.18,
+     "pose": "stand",
+     "expr": "normal",
+     "arms": "rest",
+     "exit": "none",
+     "extras": [],
+     "facing": "right",
+     "act": "crossarms",
+     "hide": true
+    },
+    {
+     "id": "tariq",
+     "x": 0.9,
+     "pose": "stand",
+     "expr": "scared",
+     "arms": "rest",
+     "exit": "none",
+     "extras": [],
+     "facing": "left",
+     "act": "scared",
+     "hide": true
+    }
+   ],
+   "props": [],
+   "effects": [
+    {
+     "type": "shake",
+     "at": 0.333,
+     "until": 0.3653143540360628
+    },
+    {
+     "type": "shake",
+     "at": 0.88,
+     "until": 0.9123143540360629
+    }
+   ],
+   "changes": [
+    {
+     "at": 0.259,
+     "id": "um_salem",
+     "hide": false,
+     "x": [
+      1.35,
+      0.9
+     ],
+     "move": [
+      0.259,
+      0.3236287080721256
+     ]
+    },
+    {
+     "at": 0.548,
+     "id": "mishal",
+     "hide": false,
+     "x": [
+      -0.35,
+      0.18
+     ],
+     "move": [
+      0.548,
+      0.6126287080721257
+     ]
+    },
+    {
+     "at": 0.793,
+     "id": "tariq",
+     "hide": false,
+     "x": [
+      1.35,
+      0.9
+     ],
+     "move": [
+      0.793,
+      0.8576287080721257
+     ]
+    },
+    {
+     "at": 0.0,
+     "id": "fahad",
+     "act": "eat",
+     "expr": "happy",
+     "x": [
+      0.8,
+      0.74
+     ],
+     "move": [
+      0.0,
+      0.0710915788793382
+     ]
+    },
+    {
+     "at": 0.096,
+     "camera": "wide",
+     "focus": "fahad"
+    },
+    {
+     "at": 0.096,
+     "id": "abu_salem",
+     "act": "behind",
+     "expr": "happy"
+    },
+    {
+     "at": 0.179,
+     "camera": "wide",
+     "focus": "abu_salem"
+    },
+    {
+     "at": 0.179,
+     "id": "fahad",
+     "act": "eat",
+     "expr": "happy",
+     "facing": "left",
+     "to": "abu_salem"
+    },
+    {
+     "at": 0.259,
+     "camera": "wide",
+     "focus": "um_salem"
+    },
+    {
+     "at": 0.259,
+     "id": "um_salem",
+     "act": "angry",
+     "expr": "angry",
+     "facing": "left"
+    },
+    {
+     "at": 0.333,
+     "camera": "close",
+     "focus": "um_salem"
+    },
+    {
+     "at": 0.333,
+     "id": "um_salem",
+     "act": "point",
+     "expr": "angry",
+     "to": "abu_salem"
+    },
+    {
+     "at": 0.406,
+     "camera": "close",
+     "focus": "abu_salem"
+    },
+    {
+     "at": 0.406,
+     "id": "abu_salem",
+     "act": "facepalm",
+     "expr": "surprised",
+     "facing": "right",
+     "to": "um_salem"
+    },
+    {
+     "at": 0.406,
+     "id": "fahad",
+     "act": "shrug",
+     "expr": "normal"
+    },
+    {
+     "at": 0.465,
+     "camera": "wide",
+     "focus": "fahad"
+    },
+    {
+     "at": 0.465,
+     "id": "abu_salem",
+     "expr": "sad"
+    },
+    {
+     "at": 0.465,
+     "id": "fahad",
+     "act": "jump",
+     "expr": "sparkle",
+     "x": [
+      0.74,
+      0.55
+     ],
+     "move": [
+      0.465,
+      0.5360915788793382
+     ]
+    },
+    {
+     "at": 0.515,
+     "camera": "wide",
+     "focus": "fahad"
+    },
+    {
+     "at": 0.515,
+     "id": "fahad",
+     "act": "eat",
+     "expr": "happy"
+    },
+    {
+     "at": 0.548,
+     "camera": "pan",
+     "focus": "mishal"
+    },
+    {
+     "at": 0.548,
+     "id": "mishal",
+     "expr": "normal",
+     "facing": "right"
+    },
+    {
+     "at": 0.602,
+     "camera": "two",
+     "focus": "mishal"
+    },
+    {
+     "at": 0.602,
+     "id": "abu_salem",
+     "act": "behind",
+     "expr": "sad",
+     "x": [
+      0.33999999999999997,
+      0.4
+     ],
+     "move": [
+      0.602,
+      0.6730915788793381
+     ]
+    },
+    {
+     "at": 0.602,
+     "id": "mishal",
+     "act": "hips",
+     "expr": "sparkle",
+     "to": "fahad"
+    },
+    {
+     "at": 0.667,
+     "camera": "two",
+     "focus": "fahad"
+    },
+    {
+     "at": 0.667,
+     "id": "mishal",
+     "act": "point",
+     "expr": "normal",
+     "to": "fahad"
+    },
+    {
+     "at": 0.667,
+     "id": "fahad",
+     "act": "scratch",
+     "expr": "surprised",
+     "facing": "left",
+     "to": "mishal"
+    },
+    {
+     "at": 0.667,
+     "id": "um_salem",
+     "act": "crossarms",
+     "expr": "angry"
+    },
+    {
+     "at": 0.714,
+     "camera": "wide",
+     "focus": "abu_salem"
+    },
+    {
+     "at": 0.714,
+     "id": "abu_salem",
+     "act": "jump",
+     "expr": "happy"
+    },
+    {
+     "at": 0.714,
+     "id": "fahad",
+     "act": "cheer",
+     "expr": "happy"
+    },
+    {
+     "at": 0.76,
+     "camera": "wide",
+     "focus": "abu_salem"
+    },
+    {
+     "at": 0.76,
+     "id": "mishal",
+     "act": "clap",
+     "expr": "sparkle"
+    },
+    {
+     "at": 0.793,
+     "camera": "wide",
+     "focus": "tariq"
+    },
+    {
+     "at": 0.793,
+     "id": "tariq",
+     "expr": "scared",
+     "facing": "left"
+    },
+    {
+     "at": 0.88,
+     "camera": "two",
+     "focus": "tariq"
+    },
+    {
+     "at": 0.88,
+     "id": "um_salem",
+     "act": "think",
+     "expr": "surprised",
+     "x": [
+      0.9,
+      0.74
+     ],
+     "move": [
+      0.88,
+      0.9510915788793382
+     ]
+    },
+    {
+     "at": 0.88,
+     "id": "tariq",
+     "act": "point",
+     "expr": "scared",
+     "to": "abu_salem"
+    },
+    {
+     "at": 0.946,
+     "camera": "wide",
+     "focus": "abu_salem"
+    },
+    {
+     "at": 0.946,
+     "id": "abu_salem",
+     "act": "scared",
+     "expr": "scared",
+     "facing": "right",
+     "to": "tariq"
+    },
+    {
+     "at": 0.946,
+     "id": "fahad",
+     "act": "scared",
+     "expr": "scared"
+    },
+    {
+     "at": 0.946,
+     "id": "mishal",
+     "act": "facepalm",
+     "expr": "surprised"
+    },
+    {
+     "at": 0.946,
+     "id": "um_salem",
+     "act": "think",
+     "expr": "surprised"
+    }
+   ],
+   "camera": "wide",
+   "focus": "abu_salem"
+  },
+  {
+   "from": 9,
+   "bg": "street",
+   "night": false,
+   "dream": false,
+   "actors": [
+    {
+     "id": "abu_salem",
+     "x": 0.4,
+     "pose": "stand",
+     "expr": "hurt",
+     "arms": "rest",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "facing": "right",
+     "act": "carry"
+    },
+    {
+     "id": "fahad",
+     "x": 0.56,
+     "pose": "stand",
+     "expr": "hurt",
+     "arms": "rest",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "facing": "right",
+     "act": "carry"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "changes": [
+    {
+     "at": 0.0,
+     "id": "abu_salem",
+     "act": "carry",
+     "expr": "hurt"
+    },
+    {
+     "at": 0.0,
+     "id": "fahad",
+     "act": "carry",
+     "expr": "hurt"
+    },
+    {
+     "at": 0.176,
+     "camera": "pan",
+     "focus": "fahad"
+    },
+    {
+     "at": 0.176,
+     "id": "abu_salem",
+     "act": "carry",
+     "expr": "dizzy"
+    },
+    {
+     "at": 0.176,
+     "id": "fahad",
+     "act": "carry",
+     "expr": "hurt"
+    },
+    {
+     "at": 0.352,
+     "camera": "two",
+     "focus": "abu_salem"
+    },
+    {
+     "at": 0.352,
+     "id": "abu_salem",
+     "act": "carry",
+     "expr": "hurt"
+    },
+    {
+     "at": 0.483,
+     "camera": "two",
+     "focus": "fahad"
+    },
+    {
+     "at": 0.483,
+     "id": "fahad",
+     "act": "carry",
+     "expr": "dizzy"
+    },
+    {
+     "at": 0.731,
+     "camera": "two",
+     "focus": "fahad"
+    },
+    {
+     "at": 0.731,
+     "id": "fahad",
+     "act": "carry",
+     "expr": "sparkle",
+     "facing": "left",
+     "to": "abu_salem"
+    },
+    {
+     "at": 0.897,
+     "camera": "close",
+     "focus": "abu_salem"
+    },
+    {
+     "at": 0.897,
+     "id": "abu_salem",
+     "act": "carry",
+     "expr": "dizzy",
+     "facing": "right",
+     "to": "fahad"
+    }
+   ],
+   "camera": "wide",
+   "focus": "abu_salem"
+  },
+  {
+   "from": 12,
+   "bg": "room",
+   "night": false,
+   "dream": false,
+   "actors": [
+    {
+     "id": "abu_salem",
+     "x": 0.28,
+     "pose": "stand",
+     "expr": "hurt",
+     "arms": "rest",
+     "enter": "left",
+     "exit": "none",
+     "extras": [],
+     "facing": "right",
+     "act": "carry"
+    },
+    {
+     "id": "fahad",
+     "x": 0.45,
+     "pose": "stand",
+     "expr": "hurt",
+     "arms": "rest",
+     "enter": "left",
+     "exit": "none",
+     "extras": [],
+     "facing": "right",
+     "act": "carry"
+    },
+    {
+     "id": "saleh",
+     "x": 0.75,
+     "pose": "stand",
+     "expr": "normal",
+     "arms": "rest",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "facing": "left",
+     "act": "behind"
+    },
+    {
+     "id": "saeed",
+     "x": 0.12,
+     "pose": "stand",
+     "expr": "happy",
+     "arms": "rest",
+     "exit": "none",
+     "extras": [],
+     "facing": "right",
+     "act": "sneak",
+     "hide": true
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "changes": [
+    {
+     "at": 0.52,
+     "id": "saeed",
+     "hide": false,
+     "x": [
+      -0.35,
+      0.12
+     ],
+     "move": [
+      0.52,
+      0.584586034038713
+     ]
+    },
+    {
+     "at": 0.0,
+     "id": "abu_salem",
+     "act": "carry",
+     "expr": "hurt"
+    },
+    {
+     "at": 0.0,
+     "id": "fahad",
+     "act": "carry",
+     "expr": "hurt"
+    },
+    {
+     "at": 0.078,
+     "camera": "wide",
+     "focus": "saleh"
+    },
+    {
+     "at": 0.078,
+     "id": "abu_salem",
+     "act": "carry",
+     "expr": "dizzy"
+    },
+    {
+     "at": 0.078,
+     "id": "fahad",
+     "act": "carry",
+     "expr": "dizzy"
+    },
+    {
+     "at": 0.078,
+     "id": "saleh",
+     "act": "look",
+     "expr": "surprised"
+    },
+    {
+     "at": 0.152,
+     "camera": "close",
+     "focus": "saleh"
+    },
+    {
+     "at": 0.152,
+     "id": "saleh",
+     "act": "laugh",
+     "expr": "happy"
+    },
+    {
+     "at": 0.212,
+     "camera": "close",
+     "focus": "saleh"
+    },
+    {
+     "at": 0.212,
+     "id": "saleh",
+     "act": "point",
+     "expr": "happy",
+     "to": "abu_salem"
+    },
+    {
+     "at": 0.282,
+     "camera": "two",
+     "focus": "abu_salem"
+    },
+    {
+     "at": 0.282,
+     "id": "saleh",
+     "act": "hips",
+     "expr": "sparkle",
+     "to": "abu_salem"
+    },
+    {
+     "at": 0.282,
+     "id": "abu_salem",
+     "act": "carry",
+     "expr": "surprised",
+     "facing": "right",
+     "to": "saleh"
+    },
+    {
+     "at": 0.282,
+     "id": "fahad",
+     "act": "carry",
+     "expr": "surprised",
+     "facing": "right",
+     "to": "saleh"
+    },
+    {
+     "at": 0.323,
+     "camera": "close",
+     "focus": "abu_salem"
+    },
+    {
+     "at": 0.323,
+     "id": "abu_salem",
+     "act": "carry",
+     "expr": "sad",
+     "facing": "right",
+     "to": "saleh"
+    },
+    {
+     "at": 0.414,
+     "camera": "close",
+     "focus": "abu_salem"
+    },
+    {
+     "at": 0.414,
+     "id": "abu_salem",
+     "act": "carry",
+     "expr": "sad",
+     "facing": "right",
+     "to": "saleh"
+    },
+    {
+     "at": 0.481,
+     "camera": "two",
+     "focus": "saleh"
+    },
+    {
+     "at": 0.481,
+     "id": "saleh",
+     "act": "shrug",
+     "expr": "happy",
+     "to": "abu_salem"
+    },
+    {
+     "at": 0.481,
+     "id": "fahad",
+     "act": "carry",
+     "expr": "sad"
+    },
+    {
+     "at": 0.52,
+     "camera": "pan",
+     "focus": "saeed"
+    },
+    {
+     "at": 0.52,
+     "id": "saeed",
+     "act": "sneak",
+     "expr": "happy"
+    },
+    {
+     "at": 0.604,
+     "camera": "close",
+     "focus": "saeed"
+    },
+    {
+     "at": 0.604,
+     "id": "saeed",
+     "act": "behind",
+     "expr": "happy",
+     "to": "abu_salem"
+    },
+    {
+     "at": 0.708,
+     "camera": "two",
+     "focus": "abu_salem"
+    },
+    {
+     "at": 0.708,
+     "id": "abu_salem",
+     "act": "carry",
+     "expr": "scared",
+     "facing": "left",
+     "to": "saeed"
+    },
+    {
+     "at": 0.708,
+     "id": "fahad",
+     "act": "carry",
+     "expr": "surprised",
+     "facing": "left",
+     "to": "saeed"
+    },
+    {
+     "at": 0.708,
+     "id": "saeed",
+     "act": "wave",
+     "expr": "happy"
+    },
+    {
+     "at": 0.763,
+     "camera": "close",
+     "focus": "abu_salem"
+    },
+    {
+     "at": 0.763,
+     "id": "fahad",
+     "act": "carry",
+     "expr": "surprised"
+    },
+    {
+     "at": 0.763,
+     "id": "abu_salem",
+     "act": "carry",
+     "expr": "surprised"
+    },
+    {
+     "at": 0.811,
+     "camera": "wide",
+     "focus": "abu_salem"
+    },
+    {
+     "at": 0.811,
+     "id": "abu_salem",
+     "act": "facepalm",
+     "expr": "surprised"
+    },
+    {
+     "at": 0.811,
+     "id": "saleh",
+     "act": "laugh",
+     "expr": "happy"
+    },
+    {
+     "at": 0.811,
+     "id": "saeed",
+     "act": "crossarms",
+     "expr": "happy"
+    },
+    {
+     "at": 0.857,
+     "camera": "two",
+     "focus": "fahad"
+    },
+    {
+     "at": 0.857,
+     "id": "fahad",
+     "act": "eat",
+     "expr": "happy"
+    },
+    {
+     "at": 0.908,
+     "camera": "close",
+     "focus": "fahad"
+    },
+    {
+     "at": 0.908,
+     "id": "fahad",
+     "act": "talk",
+     "expr": "happy"
+    },
+    {
+     "at": 0.97,
+     "camera": "wide",
+     "focus": "abu_salem"
+    },
+    {
+     "at": 0.97,
+     "id": "abu_salem",
+     "act": "laugh",
+     "expr": "happy"
+    },
+    {
+     "at": 0.97,
+     "id": "saleh",
+     "act": "clap",
+     "expr": "happy"
+    },
+    {
+     "at": 0.97,
+     "id": "saeed",
+     "act": "laugh",
+     "expr": "happy"
+    },
+    {
+     "at": 0.97,
+     "id": "fahad",
+     "act": "laugh",
+     "expr": "happy"
+    }
+   ],
+   "camera": "wide",
+   "focus": "abu_salem"
+  }
+ ],
+ "film": true,
+ "film_raw": {
+  "title": "أبو سالم والحمار والناس",
+  "description": "أبو سالم وفهد يحاولون يرضون كل الناس في السوق، وبالأخير يشيلون الحمار على أكتافهم، والحمار هو الوحيد اللي فاهم السالفة!",
+  "tags": [
+   "كرتون",
+   "قصة",
+   "حمار",
+   "أبو سالم",
+   "فهد",
+   "رضا الناس",
+   "كوميدي",
+   "خليجي",
+   "شورتس"
+  ],
+  "cast": {
+   "abu_salem": {
+    "studio": "lib-abu-salem",
+    "name": "أبو سالم"
+   },
+   "fahad": {
+    "studio": "lib-fahad",
+    "name": "فهد"
+   },
+   "um_salem": {
+    "studio": "lib-um-salem",
+    "name": "أم سالم"
+   },
+   "mishal": {
+    "studio": "lib-mishal",
+    "name": "مشعل"
+   },
+   "tariq": {
+    "studio": "lib-tariq",
+    "name": "طارق النكدي"
+   },
+   "saleh": {
+    "studio": "lib-abu-mohammed",
+    "name": "عم صالح"
+   },
+   "saeed": {
+    "studio": "lib-saeed",
+    "name": "الجار سعيد"
+   }
+  },
+  "sequences": [
+   {
+    "from": 0,
+    "place": "lib-pl-souq",
+    "time": "day",
+    "actors": [
+     {
+      "id": "abu_salem",
+      "x": 0.3,
+      "pose": "stand",
+      "facing": "right",
+      "act": "behind",
+      "expr": "happy"
+     },
+     {
+      "id": "fahad",
+      "x": 0.8,
+      "pose": "stand",
+      "facing": "left",
+      "act": "eat",
+      "expr": "happy"
+     },
+     {
+      "id": "um_salem",
+      "x": 0.85,
+      "pose": "stand",
+      "facing": "left",
+      "enter": "right",
+      "enter_seg": 1,
+      "act": "hips",
+      "expr": "angry"
+     },
+     {
+      "id": "mishal",
+      "x": 0.18,
+      "pose": "stand",
+      "facing": "right",
+      "enter": "left",
+      "enter_seg": 4,
+      "act": "crossarms",
+      "expr": "normal"
+     },
+     {
+      "id": "tariq",
+      "x": 0.92,
+      "pose": "stand",
+      "facing": "left",
+      "enter": "right",
+      "enter_seg": 7,
+      "act": "scared",
+      "expr": "scared"
+     }
+    ],
+    "objects": [
+     {
+      "en": "donkey",
+      "ar": "حمار",
+      "on": "floor",
+      "holder": "",
+      "near": "abu_salem"
+     },
+     {
+      "en": "iced coffee cup",
+      "ar": "قهوة باردة",
+      "on": "hand",
+      "holder": "fahad",
+      "near": "fahad"
+     }
+    ],
+    "beats": [
+     {
+      "seg": 0,
+      "at": 0.0,
+      "camera": "wide",
+      "focus": "abu_salem",
+      "acts": [
+       {
+        "id": "fahad",
+        "act": "eat",
+        "expr": "happy",
+        "x": [
+         0.9,
+         0.8
+        ]
+       }
+      ]
+     },
+     {
+      "seg": 0,
+      "at": 0.4,
+      "camera": "wide",
+      "focus": "fahad",
+      "acts": [
+       {
+        "id": "abu_salem",
+        "act": "behind",
+        "expr": "happy",
+        "x": [
+         0.2,
+         0.3
+        ]
+       }
+      ]
+     },
+     {
+      "seg": 0,
+      "at": 0.75,
+      "camera": "wide",
+      "focus": "abu_salem",
+      "acts": [
+       {
+        "id": "fahad",
+        "act": "eat",
+        "expr": "happy",
+        "facing": "left",
+        "to": "abu_salem"
+       }
+      ]
+     },
+     {
+      "seg": 1,
+      "at": 0.0,
+      "camera": "wide",
+      "focus": "um_salem",
+      "acts": [
+       {
+        "id": "um_salem",
+        "act": "angry",
+        "expr": "angry",
+        "x": [
+         0.97,
+         0.85
+        ],
+        "facing": "left"
+       }
+      ]
+     },
+     {
+      "seg": 2,
+      "at": 0.0,
+      "camera": "close",
+      "focus": "um_salem",
+      "fx": "shake",
+      "acts": [
+       {
+        "id": "um_salem",
+        "act": "point",
+        "expr": "angry",
+        "to": "abu_salem"
+       }
+      ]
+     },
+     {
+      "seg": 2,
+      "at": 0.6,
+      "camera": "close",
+      "focus": "abu_salem",
+      "acts": [
+       {
+        "id": "abu_salem",
+        "act": "facepalm",
+        "expr": "surprised",
+        "facing": "right",
+        "to": "um_salem"
+       },
+       {
+        "id": "fahad",
+        "act": "shrug",
+        "expr": "normal"
+       }
+      ]
+     },
+     {
+      "seg": 3,
+      "at": 0.0,
+      "camera": "wide",
+      "focus": "fahad",
+      "acts": [
+       {
+        "id": "abu_salem",
+        "act": "walk",
+        "expr": "sad",
+        "x": [
+         0.3,
+         0.2
+        ]
+       },
+       {
+        "id": "fahad",
+        "act": "jump",
+        "expr": "sparkle",
+        "x": [
+         0.8,
+         0.55
+        ]
+       }
+      ]
+     },
+     {
+      "seg": 3,
+      "at": 0.7,
+      "camera": "wide",
+      "focus": "fahad",
+      "acts": [
+       {
+        "id": "fahad",
+        "act": "eat",
+        "expr": "happy"
+       }
+      ]
+     },
+     {
+      "seg": 4,
+      "at": 0.0,
+      "camera": "pan",
+      "focus": "mishal",
+      "acts": [
+       {
+        "id": "mishal",
+        "act": "walk",
+        "expr": "normal",
+        "x": [
+         0.05,
+         0.18
+        ],
+        "facing": "right"
+       }
+      ]
+     },
+     {
+      "seg": 5,
+      "at": 0.0,
+      "camera": "two",
+      "focus": "mishal",
+      "acts": [
+       {
+        "id": "abu_salem",
+        "act": "behind",
+        "expr": "sad",
+        "x": [
+         0.2,
+         0.4
+        ]
+       },
+       {
+        "id": "mishal",
+        "act": "hips",
+        "expr": "sparkle",
+        "to": "fahad"
+       }
+      ]
+     },
+     {
+      "seg": 5,
+      "at": 0.65,
+      "camera": "two",
+      "focus": "fahad",
+      "acts": [
+       {
+        "id": "mishal",
+        "act": "point",
+        "expr": "normal",
+        "to": "fahad"
+       },
+       {
+        "id": "fahad",
+        "act": "scratch",
+        "expr": "surprised",
+        "facing": "left",
+        "to": "mishal"
+       },
+       {
+        "id": "um_salem",
+        "act": "crossarms",
+        "expr": "angry"
+       }
+      ]
+     },
+     {
+      "seg": 6,
+      "at": 0.0,
+      "camera": "wide",
+      "focus": "abu_salem",
+      "acts": [
+       {
+        "id": "abu_salem",
+        "act": "jump",
+        "expr": "happy",
+        "x": [
+         0.4,
+         0.4
+        ]
+       },
+       {
+        "id": "fahad",
+        "act": "cheer",
+        "expr": "happy",
+        "x": [
+         0.55,
+         0.6
+        ]
+       }
+      ]
+     },
+     {
+      "seg": 6,
+      "at": 0.7,
+      "camera": "wide",
+      "focus": "abu_salem",
+      "acts": [
+       {
+        "id": "mishal",
+        "act": "clap",
+        "expr": "sparkle"
+       }
+      ]
+     },
+     {
+      "seg": 7,
+      "at": 0.0,
+      "camera": "wide",
+      "focus": "tariq",
+      "acts": [
+       {
+        "id": "tariq",
+        "act": "run",
+        "expr": "scared",
+        "x": [
+         1.0,
+         0.92
+        ],
+        "facing": "left"
+       }
+      ]
+     },
+     {
+      "seg": 8,
+      "at": 0.0,
+      "camera": "two",
+      "focus": "tariq",
+      "fx": "shake",
+      "acts": [
+       {
+        "id": "um_salem",
+        "act": "think",
+        "expr": "surprised",
+        "x": [
+         0.85,
+         0.85
+        ]
+       },
+       {
+        "id": "tariq",
+        "act": "point",
+        "expr": "scared",
+        "to": "abu_salem"
+       }
+      ]
+     },
+     {
+      "seg": 8,
+      "at": 0.6,
+      "camera": "wide",
+      "focus": "abu_salem",
+      "acts": [
+       {
+        "id": "abu_salem",
+        "act": "scared",
+        "expr": "scared",
+        "facing": "right",
+        "to": "tariq"
+       },
+       {
+        "id": "fahad",
+        "act": "scared",
+        "expr": "scared"
+       },
+       {
+        "id": "mishal",
+        "act": "facepalm",
+        "expr": "surprised"
+       },
+       {
+        "id": "um_salem",
+        "act": "think",
+        "expr": "surprised"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "from": 9,
+    "place": "lib-pl-street",
+    "time": "day",
+    "actors": [
+     {
+      "id": "abu_salem",
+      "x": 0.4,
+      "pose": "stand",
+      "facing": "right",
+      "act": "carry",
+      "expr": "hurt"
+     },
+     {
+      "id": "fahad",
+      "x": 0.5,
+      "pose": "stand",
+      "facing": "right",
+      "act": "carry",
+      "expr": "hurt"
+     }
+    ],
+    "objects": [
+     {
+      "en": "donkey carried on shoulders",
+      "ar": "حمار",
+      "on": "hand",
+      "holder": "abu_salem",
+      "near": "fahad"
+     }
+    ],
+    "beats": [
+     {
+      "seg": 9,
+      "at": 0.0,
+      "camera": "wide",
+      "focus": "abu_salem",
+      "acts": [
+       {
+        "id": "abu_salem",
+        "act": "carry",
+        "expr": "hurt"
+       },
+       {
+        "id": "fahad",
+        "act": "carry",
+        "expr": "hurt"
+       }
+      ]
+     },
+     {
+      "seg": 9,
+      "at": 0.4,
+      "camera": "pan",
+      "focus": "fahad",
+      "acts": [
+       {
+        "id": "abu_salem",
+        "act": "carry",
+        "expr": "dizzy",
+        "x": [
+         0.3,
+         0.45
+        ]
+       },
+       {
+        "id": "fahad",
+        "act": "carry",
+        "expr": "hurt",
+        "x": [
+         0.4,
+         0.55
+        ]
+       }
+      ]
+     },
+     {
+      "seg": 9,
+      "at": 0.8,
+      "camera": "two",
+      "focus": "abu_salem",
+      "acts": [
+       {
+        "id": "abu_salem",
+        "act": "carry",
+        "expr": "hurt"
+       }
+      ]
+     },
+     {
+      "seg": 10,
+      "at": 0.0,
+      "camera": "two",
+      "focus": "fahad",
+      "acts": [
+       {
+        "id": "fahad",
+        "act": "carry",
+        "expr": "dizzy"
+       }
+      ]
+     },
+     {
+      "seg": 11,
+      "at": 0.0,
+      "camera": "two",
+      "focus": "fahad",
+      "acts": [
+       {
+        "id": "fahad",
+        "act": "carry",
+        "expr": "sparkle",
+        "facing": "left",
+        "to": "abu_salem"
+       }
+      ]
+     },
+     {
+      "seg": 11,
+      "at": 0.7,
+      "camera": "close",
+      "focus": "abu_salem",
+      "acts": [
+       {
+        "id": "abu_salem",
+        "act": "carry",
+        "expr": "dizzy",
+        "facing": "right",
+        "to": "fahad"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "from": 12,
+    "place": "lib-pl-grocery",
+    "time": "day",
+    "actors": [
+     {
+      "id": "abu_salem",
+      "x": 0.25,
+      "pose": "stand",
+      "facing": "right",
+      "enter": "left",
+      "act": "carry",
+      "expr": "hurt"
+     },
+     {
+      "id": "fahad",
+      "x": 0.45,
+      "pose": "stand",
+      "facing": "right",
+      "enter": "left",
+      "act": "carry",
+      "expr": "hurt"
+     },
+     {
+      "id": "saleh",
+      "x": 0.75,
+      "pose": "stand",
+      "facing": "left",
+      "act": "behind",
+      "expr": "normal"
+     },
+     {
+      "id": "saeed",
+      "x": 0.12,
+      "pose": "stand",
+      "facing": "right",
+      "enter": "left",
+      "enter_seg": 17,
+      "act": "sneak",
+      "expr": "happy"
+     }
+    ],
+    "objects": [
+     {
+      "en": "sleeping donkey carried on shoulders",
+      "ar": "حمار نايم",
+      "on": "hand",
+      "holder": "abu_salem",
+      "near": "fahad"
+     },
+     {
+      "en": "iced coffee cup",
+      "ar": "قهوة باردة",
+      "on": "hand",
+      "holder": "fahad",
+      "near": "fahad"
+     }
+    ],
+    "beats": [
+     {
+      "seg": 12,
+      "at": 0.0,
+      "camera": "wide",
+      "focus": "abu_salem",
+      "acts": [
+       {
+        "id": "abu_salem",
+        "act": "carry",
+        "expr": "hurt",
+        "x": [
+         0.1,
+         0.25
+        ]
+       },
+       {
+        "id": "fahad",
+        "act": "carry",
+        "expr": "hurt",
+        "x": [
+         0.3,
+         0.45
+        ]
+       }
+      ]
+     },
+     {
+      "seg": 12,
+      "at": 0.6,
+      "camera": "wide",
+      "focus": "saleh",
+      "acts": [
+       {
+        "id": "abu_salem",
+        "act": "carry",
+        "expr": "dizzy"
+       },
+       {
+        "id": "fahad",
+        "act": "carry",
+        "expr": "dizzy"
+       },
+       {
+        "id": "saleh",
+        "act": "look",
+        "expr": "surprised"
+       }
+      ]
+     },
+     {
+      "seg": 13,
+      "at": 0.0,
+      "camera": "close",
+      "focus": "saleh",
+      "acts": [
+       {
+        "id": "saleh",
+        "act": "laugh",
+        "expr": "happy"
+       }
+      ]
+     },
+     {
+      "seg": 14,
+      "at": 0.0,
+      "camera": "close",
+      "focus": "saleh",
+      "acts": [
+       {
+        "id": "saleh",
+        "act": "point",
+        "expr": "happy",
+        "to": "abu_salem"
+       }
+      ]
+     },
+     {
+      "seg": 14,
+      "at": 0.7,
+      "camera": "two",
+      "focus": "abu_salem",
+      "acts": [
+       {
+        "id": "saleh",
+        "act": "hips",
+        "expr": "sparkle",
+        "to": "abu_salem"
+       },
+       {
+        "id": "abu_salem",
+        "act": "carry",
+        "expr": "surprised",
+        "facing": "right",
+        "to": "saleh"
+       },
+       {
+        "id": "fahad",
+        "act": "carry",
+        "expr": "surprised",
+        "facing": "right",
+        "to": "saleh"
+       }
+      ]
+     },
+     {
+      "seg": 15,
+      "at": 0.0,
+      "camera": "close",
+      "focus": "abu_salem",
+      "acts": [
+       {
+        "id": "abu_salem",
+        "act": "carry",
+        "expr": "sad",
+        "facing": "right",
+        "to": "saleh"
+       }
+      ]
+     },
+     {
+      "seg": 16,
+      "at": 0.0,
+      "camera": "close",
+      "focus": "abu_salem",
+      "acts": [
+       {
+        "id": "abu_salem",
+        "act": "carry",
+        "expr": "sad",
+        "facing": "right",
+        "to": "saleh"
+       }
+      ]
+     },
+     {
+      "seg": 16,
+      "at": 0.7,
+      "camera": "two",
+      "focus": "saleh",
+      "acts": [
+       {
+        "id": "saleh",
+        "act": "shrug",
+        "expr": "happy",
+        "to": "abu_salem"
+       },
+       {
+        "id": "fahad",
+        "act": "carry",
+        "expr": "sad"
+       }
+      ]
+     },
+     {
+      "seg": 17,
+      "at": 0.0,
+      "camera": "pan",
+      "focus": "saeed",
+      "acts": [
+       {
+        "id": "saeed",
+        "act": "sneak",
+        "expr": "happy",
+        "x": [
+         0.02,
+         0.15
+        ]
+       }
+      ]
+     },
+     {
+      "seg": 18,
+      "at": 0.0,
+      "camera": "close",
+      "focus": "saeed",
+      "acts": [
+       {
+        "id": "saeed",
+        "act": "behind",
+        "expr": "happy",
+        "to": "abu_salem"
+       }
+      ]
+     },
+     {
+      "seg": 18,
+      "at": 0.7,
+      "camera": "two",
+      "focus": "abu_salem",
+      "acts": [
+       {
+        "id": "abu_salem",
+        "act": "carry",
+        "expr": "scared",
+        "facing": "left",
+        "to": "saeed"
+       },
+       {
+        "id": "fahad",
+        "act": "carry",
+        "expr": "surprised",
+        "facing": "left",
+        "to": "saeed"
+       },
+       {
+        "id": "saeed",
+        "act": "wave",
+        "expr": "happy"
+       }
+      ]
+     },
+     {
+      "seg": 19,
+      "at": 0.0,
+      "camera": "close",
+      "focus": "abu_salem",
+      "acts": [
+       {
+        "id": "fahad",
+        "act": "carry",
+        "expr": "surprised"
+       },
+       {
+        "id": "abu_salem",
+        "act": "carry",
+        "expr": "surprised"
+       }
+      ]
+     },
+     {
+      "seg": 19,
+      "at": 0.6,
+      "camera": "wide",
+      "focus": "abu_salem",
+      "acts": [
+       {
+        "id": "abu_salem",
+        "act": "facepalm",
+        "expr": "surprised"
+       },
+       {
+        "id": "saleh",
+        "act": "laugh",
+        "expr": "happy"
+       },
+       {
+        "id": "saeed",
+        "act": "crossarms",
+        "expr": "happy"
+       }
+      ]
+     },
+     {
+      "seg": 20,
+      "at": 0.0,
+      "camera": "two",
+      "focus": "fahad",
+      "acts": [
+       {
+        "id": "fahad",
+        "act": "eat",
+        "expr": "happy"
+       }
+      ]
+     },
+     {
+      "seg": 21,
+      "at": 0.0,
+      "camera": "close",
+      "focus": "fahad",
+      "acts": [
+       {
+        "id": "fahad",
+        "act": "talk",
+        "expr": "happy"
+       }
+      ]
+     },
+     {
+      "seg": 21,
+      "at": 0.85,
+      "camera": "wide",
+      "focus": "abu_salem",
+      "acts": [
+       {
+        "id": "abu_salem",
+        "act": "laugh",
+        "expr": "happy"
+       },
+       {
+        "id": "saleh",
+        "act": "clap",
+        "expr": "happy"
+       },
+       {
+        "id": "saeed",
+        "act": "laugh",
+        "expr": "happy"
+       },
+       {
+        "id": "fahad",
+        "act": "laugh",
+        "expr": "happy"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "studio": {
+  "cast": {
+   "abu_salem": "lib-abu-salem",
+   "fahad": "lib-fahad",
+   "um_salem": "lib-um-salem",
+   "mishal": "lib-mishal",
+   "tariq": "lib-tariq",
+   "saleh": "lib-abu-mohammed",
+   "saeed": "lib-saeed"
+  },
+  "places": {
+   "0": "lib-pl-souq",
+   "1": "lib-pl-street",
+   "2": "lib-pl-grocery"
+  },
+  "objects": [
+   {
+    "scene": 0,
+    "en": "donkey",
+    "ar": "حمار",
+    "on": "floor",
+    "holder": "",
+    "near": "abu_salem"
+   },
+   {
+    "scene": 0,
+    "en": "iced coffee cup",
+    "ar": "قهوة باردة",
+    "on": "hand",
+    "holder": "fahad",
+    "near": "fahad"
+   },
+   {
+    "scene": 1,
+    "en": "donkey carried on shoulders",
+    "ar": "حمار",
+    "on": "hand",
+    "holder": "abu_salem",
+    "near": "fahad"
+   },
+   {
+    "scene": 2,
+    "en": "sleeping donkey carried on shoulders",
+    "ar": "حمار نايم",
+    "on": "hand",
+    "holder": "abu_salem",
+    "near": "fahad"
+   },
+   {
+    "scene": 2,
+    "en": "iced coffee cup",
+    "ar": "قهوة باردة",
+    "on": "hand",
+    "holder": "fahad",
+    "near": "fahad"
+   }
+  ]
+ }
+}
