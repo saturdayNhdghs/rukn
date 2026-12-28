@@ -1,13 +1,13 @@
 {
  "id": "20261228-ba37fa",
- "status": "rendered",
+ "status": "published",
  "created": "2026-12-28T11:04:59.716Z",
  "title": "كيف لو أعطاك؟",
  "source_name": "",
  "source_url": "",
  "style": "toon3d",
  "mascot_outro": true,
- "updated": "2026-12-28T11:32:18Z",
+ "updated": "2026-12-28T13:30:02Z",
  "duration": 31.779999,
  "flagged": 0,
  "description": "رجل مثقل بالهمّ يجلس في فناء بيته عند الفجر، فتصله آية تغيّر ما في صدره.",
@@ -32,5 +32,8 @@
   "free": 0,
   "cost": 0.221092
  },
- "day": "2026-12-28"
+ "day": "2026-12-28",
+ "youtube_id": "6C_P8ThX47Q",
+ "privacy": "public",
+ "published_at": "2026-12-28T13:30:02Z"
 }
