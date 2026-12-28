@@ -1,10 +1,35 @@
 {
  "id": "20261228-f1a6ec",
- "status": "new",
+ "status": "rendered",
  "created": "2026-12-28T11:04:28.221Z",
- "title": "",
+ "title": "قلوب لا تحنّ",
  "source_name": "",
  "source_url": "",
  "style": "toon3d",
- "mascot_outro": true
+ "mascot_outro": true,
+ "updated": "2026-12-28T11:12:25Z",
+ "duration": 10.38,
+ "flagged": 0,
+ "description": "شاب يمضي في ربيع العمر مبتسمًا، وخلف ابتسامته حكاية لا يراها أحد.",
+ "lesson": "الحنين إلى من لا يحنّ وجع صامت.",
+ "tags": [
+  "شعر",
+  "حنين",
+  "وجع",
+  "مشاعر",
+  "ربيع العمر"
+ ],
+ "style_used": "toon3d",
+ "engine_used": "toon3d",
+ "video_duration": 15.8,
+ "rendered_at": "2026-12-28T11:12:25Z",
+ "approved": false,
+ "render_minutes": 5.5,
+ "intro_dur": 0,
+ "usage": {
+  "in": 14442,
+  "out": 3314,
+  "free": 0,
+  "cost": 0.062024
+ }
 }

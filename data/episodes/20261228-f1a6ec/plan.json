@@ -1,0 +1,262 @@
+{
+ "title": "قلوب لا تحنّ",
+ "description": "شاب يمضي في ربيع العمر مبتسمًا، وخلف ابتسامته حكاية لا يراها أحد.",
+ "era": "modern",
+ "tags": [
+  "شعر",
+  "حنين",
+  "وجع",
+  "مشاعر",
+  "ربيع العمر"
+ ],
+ "lesson": "الحنين إلى من لا يحنّ وجع صامت.",
+ "characters": {
+  "walker": {
+   "name": "الشاب",
+   "type": "man",
+   "skin": "tan",
+   "top": "#3f8fbf",
+   "bottom": "#4a4a6a",
+   "pattern": "plain",
+   "head": "hair",
+   "head_color": "#2b1d1a",
+   "extras": [
+    "beard"
+   ]
+  }
+ },
+ "speakers": [
+  "narrator",
+  "narrator",
+  "narrator"
+ ],
+ "scenes": [
+  {
+   "from": 0,
+   "bg": "garden",
+   "night": false,
+   "dream": false,
+   "camera": "pan",
+   "focus": "walker",
+   "actors": [
+    {
+     "id": "walker",
+     "x": [
+      0.25,
+      0.7
+     ],
+     "pose": "walk",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "happy",
+     "enter": "left",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.0,
+      1.0
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "palm",
+     "x": 0.12,
+     "at": 0.0
+    },
+    {
+     "type": "palm",
+     "x": 0.88,
+     "at": 0.0
+    },
+    {
+     "type": "birds",
+     "x": 0.5,
+     "at": 0.0,
+     "y": 0.3
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "shimmer-medium-sparkle",
+     "at": 0.1
+    }
+   ],
+   "changes": [
+    {
+     "id": "walker",
+     "at": 0.5,
+     "expr": "sparkle"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 1,
+   "bg": "garden",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "walker",
+     "x": [
+      0.55,
+      0.5
+     ],
+     "pose": "walk",
+     "facing": "left",
+     "arms": "think",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.0,
+      0.6
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "birds",
+     "x": 0.3,
+     "at": 0.0,
+     "y": 0.3
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "walker",
+     "at": 0.3,
+     "expr": "sad"
+    },
+    {
+     "id": "walker",
+     "at": 0.7,
+     "expr": "hurt"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 2,
+   "bg": "street",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "focus": "walker",
+   "actors": [
+    {
+     "id": "walker",
+     "x": [
+      0.3,
+      0.58
+     ],
+     "pose": "walk",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.0,
+      0.4
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "door",
+     "x": 0.72,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "foley-wood-touch",
+     "at": 0.5
+    }
+   ],
+   "changes": [
+    {
+     "id": "walker",
+     "at": 0.45,
+     "arms": "give"
+    },
+    {
+     "id": "walker",
+     "at": 0.7,
+     "expr": "hurt",
+     "arms": "lap"
+    },
+    {
+     "id": "",
+     "at": 0.8,
+     "camera": "pan",
+     "focus": "walker"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  }
+ ],
+ "direction": {
+  "version": 1,
+  "summary": "شخص يمضي في ربيع عمره مزهوًا بشبابه، وفي داخله وجع قديم لا يظهر للناس. عند نقطة التحول يتضح أن سبب الوجع حنينه إلى قلوب لا تبادله الحنين، فتبقى النتيجة اشتياقًا بلا جواب.",
+  "roles": {
+   "walker": "شاب يمضي في طريق ربيعي وهو يبدو مزهوًا بنفسه، ويحمل في داخله وجعًا قديمًا وحنينًا لم يُجب عنه أحد"
+  },
+  "beats": [
+   {
+    "i": 0,
+    "offscreen": false,
+    "action": "في طريق تحفّه أشجار مزهرة في ربيع مشرق، يمشي الشاب بخطى واثقة ورأس مرفوع وابتسامة زاهية، وتتساقط البتلات حوله وهو يتقدم.",
+    "turns": [],
+    "motion": [
+     {
+      "id": "walker",
+      "verb": "walk"
+     }
+    ],
+    "world": "real",
+    "text": "ونمضي في ربيع العمر زهوًا،"
+   },
+   {
+    "i": 1,
+    "offscreen": false,
+    "action": "يتباطأ الشاب في طريقه وتهدأ ابتسامته ويضع يده على صدره. يظهر التعب القديم في عينيه لحظة قصيرة، بينما يبقى الربيع المشرق خلفه.",
+    "turns": [],
+    "motion": [
+     {
+      "id": "walker",
+      "verb": "walk"
+     }
+    ],
+    "world": "real",
+    "text": "وفي أعماقنا وجعٌ مُسِنّ،"
+   },
+   {
+    "i": 2,
+    "offscreen": false,
+    "action": "يصل الشاب إلى باب بيت قديم مغلق في آخر الطريق، ويمد يده نحوه، لكن الباب يبقى مغلقًا ولا يفتحه أحد. يخفض يده ببطء ويبقى واقفًا حزينًا ينظر إلى الباب.",
+    "turns": [],
+    "motion": [
+     {
+      "id": "walker",
+      "verb": "walk"
+     }
+    ],
+    "world": "real",
+    "text": "وما هَدْرُ المشاعر غير أن نحنّ إلى قلوبٍ لا تحنّ."
+   }
+  ]
+ }
+}
