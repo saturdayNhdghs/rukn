@@ -1,13 +1,13 @@
 {
  "id": "20261228-f1a6ec",
- "status": "rendered",
+ "status": "published",
  "created": "2026-12-28T11:04:28.221Z",
  "title": "قلوب لا تحنّ",
  "source_name": "",
  "source_url": "",
  "style": "toon3d",
  "mascot_outro": true,
- "updated": "2026-12-29T11:32:40Z",
+ "updated": "2026-12-29T13:30:02Z",
  "duration": 10.38,
  "flagged": 0,
  "description": "شاب يمضي في ربيع العمر مبتسمًا، وخلف ابتسامته حكاية لا يراها أحد.",
@@ -32,5 +32,8 @@
   "free": 0,
   "cost": 0.062024
  },
- "day": "2026-12-29"
+ "day": "2026-12-29",
+ "youtube_id": "JMvneZDKpR4",
+ "privacy": "public",
+ "published_at": "2026-12-29T13:30:02Z"
 }
