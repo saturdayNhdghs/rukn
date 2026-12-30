@@ -1,13 +1,13 @@
 {
  "id": "20261230-b98f2b",
- "status": "rendered",
+ "status": "published",
  "created": "2026-12-30T15:00:16.339Z",
  "title": "الفارس الذي لم يدفع القدر",
  "source_name": "",
  "source_url": "",
  "style": "toon3d",
  "mascot_outro": true,
- "updated": "2026-12-30T15:06:46Z",
+ "updated": "2026-12-30T15:09:00Z",
  "duration": 11.92,
  "flagged": 0,
  "description": "فارس شجاع صدّ كل خطر بسلاحه، حتى جاء أمر لا يُدفع. هل ينفعه سيفه؟",
@@ -31,5 +31,9 @@
   "out": 7662,
   "free": 0,
   "cost": 0.005918
- }
+ },
+ "day": "2026-12-30",
+ "youtube_id": "JkPaBhTDYaA",
+ "privacy": "public",
+ "published_at": "2026-12-30T15:09:00Z"
 }
