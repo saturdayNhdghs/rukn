@@ -1,0 +1,231 @@
+{
+ "title": "الفارس الذي لم يدفع القدر",
+ "description": "فارس شجاع صدّ كل خطر بسلاحه، حتى جاء أمر لا يُدفع. هل ينفعه سيفه؟",
+ "era": "old",
+ "tags": [
+  "شعر",
+  "حكمة",
+  "صحراء",
+  "الموت",
+  "عبر"
+ ],
+ "lesson": "الموت حق على كل نفس، ولا يدفعه سلاح.",
+ "characters": {
+  "warrior": {
+   "name": "الفارس",
+   "type": "man",
+   "skin": "tan",
+   "top": "#f4f1ea",
+   "bottom": "#f4f1ea",
+   "pattern": "plain",
+   "head": "ghutra",
+   "head_color": "#b3261e",
+   "extras": [
+    "mustache"
+   ]
+  }
+ },
+ "speakers": [
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator"
+ ],
+ "scenes": [
+  {
+   "from": 0,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "warrior",
+     "x": 0.5,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "raise",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [],
+   "effects": [
+    {
+     "type": "fight",
+     "at": 0.5,
+     "until": 0.9,
+     "x": 0.75,
+     "ids": []
+    }
+   ],
+   "sfx": [
+    {
+     "id": "swish-medium",
+     "at": 0.5
+    }
+   ],
+   "changes": [
+    {
+     "id": "warrior",
+     "at": 0.5,
+     "expr": "angry",
+     "arms": "angry"
+    },
+    {
+     "id": "warrior",
+     "at": 0.9,
+     "expr": "normal",
+     "arms": "raise"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 1,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "close",
+   "focus": "warrior",
+   "actors": [
+    {
+     "id": "warrior",
+     "x": 0.5,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "riser-2s-soft",
+     "at": 0.0
+    }
+   ],
+   "changes": [
+    {
+     "id": "warrior",
+     "at": 0.6,
+     "expr": "normal",
+     "arms": "think"
+    }
+   ],
+   "dialogue": [],
+   "cut": true
+  },
+  {
+   "from": 2,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "focus": "warrior",
+   "actors": [
+    {
+     "id": "warrior",
+     "x": 0.5,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "impact-medium-firm",
+     "at": 0.7
+    }
+   ],
+   "changes": [
+    {
+     "id": "warrior",
+     "at": 0.5,
+     "expr": "sad"
+    },
+    {
+     "id": "warrior",
+     "at": 0.9,
+     "hide": true
+    }
+   ],
+   "dialogue": [],
+   "cut": true
+  },
+  {
+   "from": 3,
+   "bg": "desert",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "offscreen": true,
+   "actors": [],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": [],
+   "dialogue": [],
+   "cut": true,
+   "earth_only": true
+  }
+ ],
+ "direction": {
+  "version": 1,
+  "summary": "رجل من أهل الشجاعة كان يدفع كل أمر جامح عنه بقوته، حتى جاء أمرٌ لا يُدفع. وقف ينظر، فلم تنفعه رماحه ولا سيوفه، وصار الموت حقاً على كل نفس.",
+  "roles": {
+   "warrior": "الرجل الشجاع المخاطَب في الأبيات، يدفع الأخطار بسلاحه ويقف وحده في مواجهة القدر"
+  },
+  "beats": [
+   {
+    "i": 0,
+    "offscreen": false,
+    "action": "في البادية المفتوحة يتصدى الفارس لكل خطر جامح يندفع نحوه، فيرده بقوته مرة بعد مرة.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "ما زلت تدفع كل أمر جامح، حتى أتى الأمر الذي لا يُدفع."
+   },
+   {
+    "i": 1,
+    "offscreen": false,
+    "action": "يأتي أمر لا يقدر أحد على رده، فيتوقف الفارس ويقف ساكناً يحدّق فيه بصمت، ولا يتحرك.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "فظللت تنظر."
+   },
+   {
+    "i": 2,
+    "offscreen": false,
+    "action": "يرفع الفارس رمحه وسيفه نحو الخطر فلا يقطع ولا يصد، ويبقى السلاح في يده عاجزاً.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "لا رماحك شرّع فيما عراك ولا سيوفك قطع."
+   },
+   {
+    "i": 3,
+    "offscreen": true,
+    "action": "لقطة هادئة للمكان دون شخصيات أو رموز.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "إذا جاءت ساعة الموت، كل نفس ذائقة الموت."
+   }
+  ]
+ }
+}
