@@ -1,10 +1,35 @@
 {
  "id": "20261231-08cf3c",
- "status": "new",
+ "status": "rendered",
  "created": "2026-12-31T14:59:13.697Z",
- "title": "",
+ "title": "عتبة الغلام: من الذنوب إلى حفظ القرآن",
  "source_name": "",
  "source_url": "",
  "style": "toon3d",
- "mascot_outro": true
+ "mascot_outro": true,
+ "updated": "2026-12-31T15:21:03Z",
+ "duration": 51.26,
+ "flagged": 0,
+ "description": "شاب عاصٍ أفسد على الناس حياتهم، حتى دخل مسجداً ذات يوم وسمع موعظة غيّرت كل شيء، فماذا قال للعالم؟",
+ "lesson": "باب التوبة مفتوح لكل عبد مهما أذنب، فلا تيأس من رحمة الله.",
+ "tags": [
+  "عتبة_الغلام",
+  "الحسن_البصري",
+  "قصص_التوبة",
+  "القرآن_الكريم",
+  "قصص_السلف"
+ ],
+ "style_used": "toon3d",
+ "engine_used": "toon3d",
+ "video_duration": 55.4,
+ "rendered_at": "2026-12-31T15:21:02Z",
+ "approved": false,
+ "render_minutes": 17.9,
+ "intro_dur": 0,
+ "usage": {
+  "in": 20418,
+  "out": 20675,
+  "free": 0,
+  "cost": 0.012379
+ }
 }

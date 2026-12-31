@@ -1,0 +1,852 @@
+{
+ "title": "عتبة الغلام: من الذنوب إلى حفظ القرآن",
+ "description": "شاب عاصٍ أفسد على الناس حياتهم، حتى دخل مسجداً ذات يوم وسمع موعظة غيّرت كل شيء، فماذا قال للعالم؟",
+ "era": "old",
+ "tags": [
+  "عتبة_الغلام",
+  "الحسن_البصري",
+  "قصص_التوبة",
+  "القرآن_الكريم",
+  "قصص_السلف"
+ ],
+ "lesson": "باب التوبة مفتوح لكل عبد مهما أذنب، فلا تيأس من رحمة الله.",
+ "characters": {
+  "ataba_gulam": {
+   "name": "عتبة الغلام",
+   "type": "man",
+   "skin": "tan",
+   "top": "#3b4f7a",
+   "bottom": "#2a2a3a",
+   "pattern": "plain",
+   "head": "hair",
+   "head_color": "#1c1410",
+   "extras": [
+    "beard"
+   ]
+  },
+  "hasan_basri": {
+   "name": "الحسن البصري",
+   "type": "old_man",
+   "skin": "brown",
+   "top": "#f4f1ea",
+   "bottom": "#2f2f3a",
+   "pattern": "plain",
+   "head": "turban",
+   "head_color": "#ffffff",
+   "extras": [
+    "beard"
+   ]
+  },
+  "halaqa_talib": {
+   "name": "طلاب الحلقة",
+   "type": "man",
+   "skin": "light",
+   "top": "#b5652b",
+   "bottom": "#5a4632",
+   "pattern": "stripes",
+   "head": "cap",
+   "head_color": "#2f6b4f",
+   "extras": [
+    "mustache"
+   ]
+  }
+ },
+ "speakers": [
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "narrator",
+  "ataba_gulam",
+  "ataba_gulam",
+  "narrator",
+  "ataba_gulam",
+  "ataba_gulam",
+  "narrator",
+  "narrator"
+ ],
+ "scenes": [
+  {
+   "from": 0,
+   "bg": "street",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "ataba_gulam",
+     "x": 0.5,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": [],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 1,
+   "bg": "market",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "ataba_gulam",
+     "x": 0.6,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "angry",
+     "expr": "angry",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "sack",
+     "x": 0.3,
+     "at": 0.0
+    },
+    {
+     "type": "food",
+     "x": 0.4,
+     "at": 0.0
+    }
+   ],
+   "effects": [
+    {
+     "type": "shake",
+     "at": 0.3,
+     "until": 0.7
+    }
+   ],
+   "sfx": [
+    {
+     "id": "impact-medium-firm",
+     "at": 0.4
+    }
+   ],
+   "changes": [],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 2,
+   "bg": "street",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "ataba_gulam",
+     "x": [
+      0.2,
+      0.6
+     ],
+     "pose": "walk",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.0,
+      1.0
+     ]
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": [],
+   "dialogue": [],
+   "cut": true,
+   "earth_only": true
+  },
+  {
+   "from": 3,
+   "bg": "room",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "ataba_gulam",
+     "x": [
+      0.1,
+      0.4
+     ],
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "left",
+     "exit": "none",
+     "extras": [],
+     "move": [
+      0.0,
+      1.0
+     ]
+    },
+    {
+     "id": "halaqa_talib",
+     "x": 0.75,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "raise",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "cushion",
+     "copies": 4
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "props-doorbell",
+     "at": 0.1
+    }
+   ],
+   "changes": [],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 4,
+   "bg": "room",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "focus": "hasan_basri",
+   "actors": [
+    {
+     "id": "ataba_gulam",
+     "x": 0.25,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "hasan_basri",
+     "x": 0.75,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "cushion"
+    },
+    {
+     "id": "halaqa_talib",
+     "x": 0.5,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "cushion",
+     "copies": 3
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "ataba_gulam",
+     "at": 0.5,
+     "expr": "sparkle"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 5,
+   "bg": "room",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "focus": "ataba_gulam",
+   "actors": [
+    {
+     "id": "ataba_gulam",
+     "x": 0.4,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "talk",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "hasan_basri",
+     "x": 0.7,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "cushion"
+    },
+    {
+     "id": "halaqa_talib",
+     "x": 0.2,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "cushion",
+     "copies": 3
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "halaqa_talib",
+     "at": 0.3,
+     "expr": "surprised"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "ataba_gulam",
+     "quote": "يا أبا سعيد هل",
+     "start": 21.5579,
+     "end": 22.8
+    }
+   ],
+   "cut": false
+  },
+  {
+   "from": 6,
+   "bg": "room",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "ataba_gulam",
+     "x": 0.35,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "hasan_basri",
+     "x": 0.7,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "talk",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "cushion"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "ataba_gulam",
+     "at": 0.6,
+     "expr": "sparkle",
+     "arms": "cheeks"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "ataba_gulam",
+     "quote": "يقبل الرب الرحيم توبة مثل اللئيم؟",
+     "start": 22.8,
+     "end": 25.4
+    },
+    {
+     "who": "hasan_basri",
+     "quote": "نعم والله.",
+     "start": 26.2,
+     "end": 27.0
+    }
+   ],
+   "cut": true,
+   "earth_only": true
+  },
+  {
+   "from": 7,
+   "bg": "room",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "ataba_gulam",
+     "x": 0.5,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "dizzy",
+     "enter": "none",
+     "exit": "none",
+     "extras": [
+      "sweat"
+     ]
+    },
+    {
+     "id": "hasan_basri",
+     "x": 0.8,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "cushion"
+    },
+    {
+     "id": "halaqa_talib",
+     "x": 0.2,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "cheeks",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "cushion",
+     "copies": 2
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "impact-medium-firm",
+     "at": 0.6
+    }
+   ],
+   "changes": [
+    {
+     "id": "ataba_gulam",
+     "at": 0.65,
+     "pose": "lie",
+     "expr": "hurt",
+     "arms": "rest"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 8,
+   "bg": "room",
+   "night": false,
+   "dream": false,
+   "camera": "close",
+   "actors": [
+    {
+     "id": "ataba_gulam",
+     "x": 0.5,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "raise",
+     "expr": "sad",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "ataba_gulam",
+     "at": 0.6,
+     "expr": "love"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "ataba_gulam",
+     "quote": "اللهم ارزقني حفظ كتابك وتلاوته، ونداوة الصوت به، وارزقني من",
+     "start": 31.32,
+     "end": 36.06
+    }
+   ],
+   "cut": true,
+   "earth_only": true,
+   "focus": "ataba_gulam"
+  },
+  {
+   "from": 9,
+   "bg": "room",
+   "night": false,
+   "dream": false,
+   "camera": "wide",
+   "actors": [
+    {
+     "id": "ataba_gulam",
+     "x": 0.35,
+     "pose": "sit",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "cushion"
+    },
+    {
+     "id": "halaqa_talib",
+     "x": 0.7,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "cushion",
+     "copies": 3
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "time-clock",
+     "at": 0.4
+    }
+   ],
+   "changes": [
+    {
+     "id": "halaqa_talib",
+     "at": 0.7,
+     "expr": "happy"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "ataba_gulam",
+     "quote": "حسن الاحتساب.",
+     "start": 36.06,
+     "end": 36.7631
+    }
+   ],
+   "cut": true
+  },
+  {
+   "from": 10,
+   "bg": "room",
+   "night": false,
+   "dream": false,
+   "camera": "pan",
+   "focus": "ataba_gulam",
+   "actors": [
+    {
+     "id": "ataba_gulam",
+     "x": 0.4,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "hold",
+     "expr": "love",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "halaqa_talib",
+     "x": 0.75,
+     "pose": "sit",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "love",
+     "enter": "none",
+     "exit": "none",
+     "extras": [],
+     "seat": "cushion",
+     "copies": 3
+    }
+   ],
+   "props": [
+    {
+     "type": "food",
+     "x": 0.2,
+     "at": 0.0
+    },
+    {
+     "type": "food",
+     "x": 0.25,
+     "at": 0.0
+    }
+   ],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "shimmer-medium-sparkle",
+     "at": 0.4
+    }
+   ],
+   "changes": [
+    {
+     "id": "halaqa_talib",
+     "at": 0.5,
+     "expr": "sparkle"
+    },
+    {
+     "at": 0.5,
+     "camera": "close",
+     "focus": "ataba_gulam"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  },
+  {
+   "from": 11,
+   "bg": "room",
+   "night": true,
+   "dream": false,
+   "camera": "wide",
+   "focus": "ataba_gulam",
+   "actors": [
+    {
+     "id": "ataba_gulam",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "think",
+     "expr": "surprised",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "food",
+     "x": 0.6,
+     "at": 0.0
+    },
+    {
+     "type": "food",
+     "x": 0.68,
+     "at": 0.0,
+     "scale": 0.8
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "ataba_gulam",
+     "at": 0.5,
+     "expr": "normal",
+     "arms": "think"
+    },
+    {
+     "at": 0.5,
+     "camera": "close",
+     "focus": "ataba_gulam"
+    }
+   ],
+   "dialogue": [],
+   "cut": false
+  }
+ ],
+ "direction": {
+  "version": 1,
+  "summary": "عتبة الغلام شاب أثقلته المعاصي وأفسد على الناس، فمرّ يوماً بالمسجد فرأى الحسن البصري يعلّم، فسأله عن قبول التوبة، فأجابه بنعم، فسقط مغشياً عليه من الموعظة، ثم أفاق داعياً ربه أن يرزقه حفظ القرآن، فحفظه وأسر القلوب بتلاوته، وصار يجد طعامه كل يوم دون أن يعرف أحد من أتاه به.",
+  "roles": {
+   "ataba_gulam": "عتبة الغلام، شاب عاصٍ يتوب ويصبح قارئاً للقرآن، محور القصة، يسأل الحسن ثم يتحول",
+   "hasan_basri": "الحسن البصري، عالم يعلّم في المسجد، يجيب عتبة ويعظه، ويدعوه إلى التوبة بكلامه",
+   "halaqa_talib": "طلاب حلقة الحسن الجالسون في المسجد، يشهدون السؤال والموعظة وتأثر عتبة، ويستمعون إليه لاحقاً حين يقرأ"
+  },
+  "beats": [
+   {
+    "i": 0,
+    "offscreen": false,
+    "action": "تظهر زقاق مزدحم بالناس، ووجه عتبة الغلام في الظل بين المارة، فتنشأ الحيرة حول من هو.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "عارفين يا إخواننا مين عتبة الغلام ده؟ عتبة الغلام ده بيقولك"
+   },
+   {
+    "i": 1,
+    "offscreen": false,
+    "action": "عتبة يقلب بضاعة في الزقاق بعنف، فتتضح صورة فساده وما يؤذي الناس.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "ما ترك كبيرة إلا ارتكبها. عمل كل الدواهي اللي في الأرض."
+   },
+   {
+    "i": 2,
+    "offscreen": false,
+    "action": "عتبة يمرّ بجوار باب المسجد ويتوقف لحظة ينظر إليه، ثم يواصل سيره نحوه.",
+    "turns": [],
+    "motion": [
+     {
+      "id": "ataba_gulam",
+      "verb": "walk"
+     }
+    ],
+    "world": "real",
+    "text": "وبعدين في يوم من الأيام عدى كده، فربنا عز وجل هدى قلبه، راح داخل"
+   },
+   {
+    "i": 3,
+    "offscreen": false,
+    "action": "عتبة يدخل المسجد، ويتقدم بين المصلين الذين ينظرون إليه بدهشة، فتبدأ رحلته الجديدة.",
+    "turns": [],
+    "motion": [
+     {
+      "id": "ataba_gulam",
+      "verb": "enter"
+     }
+    ],
+    "world": "real",
+    "text": "المسجد، قال لك: أمّا يخش يصلي؟ هو بيخش ما بيصليش ولا حاجة."
+   },
+   {
+    "i": 4,
+    "offscreen": false,
+    "action": "عتبة يقف عند حلقة الحسن البصري ويرى الحسن يتكلم أمام الطلاب، فيشده كلامه وتتغير نظرة عتبة.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "إنما دخل كده مرة لقى الحسن البصري بيدرس، فهو بيتكلم خطف"
+   },
+   {
+    "i": 5,
+    "offscreen": false,
+    "action": "عتبة يقف أمام الحسن ويوجه سؤاله بنبرة متوترة، والطلاب يلتفتون إليه بصمت.",
+    "turns": [
+     {
+      "who": "ataba_gulam",
+      "quote": "يا أبا سعيد هل"
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "قلب عتبة الغلام. فقام عتبة الغلام قال له: يا أبا سعيد هل"
+   },
+   {
+    "i": 6,
+    "offscreen": false,
+    "action": "عتبة يكمل سؤاله بخشوع، والحسن يرفع رأسه ويجيبه بحسم، فيصمت عتبة متأثراً بالجواب.",
+    "turns": [
+     {
+      "who": "ataba_gulam",
+      "quote": "يقبل الرب الرحيم توبة مثل اللئيم؟"
+     },
+     {
+      "who": "hasan_basri",
+      "quote": "نعم والله."
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "يقبل الرب الرحيم توبة مثل اللئيم؟ قال الحسن: نعم والله."
+   },
+   {
+    "i": 7,
+    "offscreen": false,
+    "action": "الحسن يتكلم بموعظة طويلة، ووجه عتبة يتغير حتى يشهق ويسقط مغشياً عليه بين الحاضرين.",
+    "turns": [],
+    "motion": [
+     {
+      "id": "ataba_gulam",
+      "verb": "fall"
+     }
+    ],
+    "world": "real",
+    "text": "ثم أخذ الحسن يعظه حتى شهق وأغشي عليه. فلما أفاق قال"
+   },
+   {
+    "i": 8,
+    "offscreen": false,
+    "action": "عتبة يفيق ويرفع يديه داعياً بصوت خافت، فيعلن بداية توبته الحقيقية.",
+    "turns": [
+     {
+      "who": "ataba_gulam",
+      "quote": "اللهم ارزقني حفظ كتابك وتلاوته، ونداوة الصوت به، وارزقني من"
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "اللهم ارزقني حفظ كتابك وتلاوته، ونداوة الصوت به، وارزقني من"
+   },
+   {
+    "i": 9,
+    "offscreen": false,
+    "action": "عتبة يكمل دعاءه ويجلس يتعلم الحفظ مع الطلاب، والوقت يمضي وهو يحفظ بعد فترة قصيرة.",
+    "turns": [
+     {
+      "who": "ataba_gulam",
+      "quote": "حسن الاحتساب."
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "حسن الاحتساب. بيقولك: في حفظ القرآن فترة صغيرة جداً. وكان"
+   },
+   {
+    "i": 10,
+    "offscreen": false,
+    "action": "عتبة يقرأ القرآن في زاوية المسجد، والطلاب يتوقفون ويتأثرون بصوته، وبجواره يظهر طبق مرق يوضع في مكانه كل يوم.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "إذا قرأ أسر القلوب. وكان في كل يوم يجد قصعة من مرق، طبق شربة"
+   },
+   {
+    "i": 11,
+    "offscreen": false,
+    "action": "يبقى عتبة وحده بجوار الطبق ورغيفين، والمكان فارغ من الآتي بهما، فيتضح أن أحداً لا يعرف من أتى بهما.",
+    "turns": [],
+    "motion": [],
+    "world": "real",
+    "text": "وجواره رغيفان. لا يدري من الذي أتى له به، ما حدش عارف."
+   }
+  ]
+ }
+}
