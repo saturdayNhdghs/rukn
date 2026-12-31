@@ -1,13 +1,13 @@
 {
  "id": "20261231-08cf3c",
- "status": "rendered",
+ "status": "published",
  "created": "2026-12-31T14:59:13.697Z",
  "title": "عتبة الغلام: من الذنوب إلى حفظ القرآن",
  "source_name": "",
  "source_url": "",
  "style": "toon3d",
  "mascot_outro": true,
- "updated": "2026-12-31T15:21:03Z",
+ "updated": "2026-12-31T15:24:24Z",
  "duration": 51.26,
  "flagged": 0,
  "description": "شاب عاصٍ أفسد على الناس حياتهم، حتى دخل مسجداً ذات يوم وسمع موعظة غيّرت كل شيء، فماذا قال للعالم؟",
@@ -31,5 +31,9 @@
   "out": 20675,
   "free": 0,
   "cost": 0.012379
- }
+ },
+ "day": "2026-12-31",
+ "youtube_id": "tLVX8Ul4JCI",
+ "privacy": "public",
+ "published_at": "2026-12-31T15:24:24Z"
 }
