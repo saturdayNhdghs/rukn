@@ -1,0 +1,642 @@
+{
+ "title": "حي على الفلاح",
+ "description": "تأمل معاني الأذان الذي نسمعه كل يوم، وتعرّف على سر كلمة «حي على الفلاح» في درس قصير.",
+ "era": "modern",
+ "tags": [
+  "الأذان",
+  "الفلاح",
+  "تدبر",
+  "دروس إسلامية",
+  "معاني"
+ ],
+ "lesson": "اجعل الفلاح غايتك من كل عمل تقوم به.",
+ "characters": {
+  "speaker": {
+   "name": "الشيخ أحمد",
+   "type": "man",
+   "skin": "brown",
+   "top": "#2E6B4F",
+   "bottom": "#3B3B4F",
+   "pattern": "plain",
+   "head": "ghutra",
+   "head_color": "#F4F1E8",
+   "extras": [
+    "beard"
+   ]
+  },
+  "listener": {
+   "name": "خالد",
+   "type": "man",
+   "skin": "light",
+   "top": "#C2572E",
+   "bottom": "#2B2F3A",
+   "pattern": "stripes",
+   "head": "cap",
+   "head_color": "#7A3E9D",
+   "extras": [
+    "glasses",
+    "mustache"
+   ]
+  }
+ },
+ "speakers": [
+  "speaker",
+  "speaker",
+  "listener",
+  "speaker",
+  "speaker",
+  "speaker",
+  "speaker",
+  "listener"
+ ],
+ "scenes": [
+  {
+   "from": 0,
+   "bg": "garden",
+   "night": false,
+   "dream": false,
+   "camera": "close",
+   "focus": "speaker",
+   "actors": [
+    {
+     "id": "speaker",
+     "x": 0.5,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "point",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "at": 0.5,
+     "camera": "wide"
+    },
+    {
+     "id": "speaker",
+     "at": 0.6,
+     "expr": "happy",
+     "arms": "talk"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "speaker",
+     "quote": "لا تدعوا اعتياد سماع الأذان يذهب عنكم التدبر في معانيه",
+     "start": 0.0,
+     "end": 7.0
+    }
+   ],
+   "cut": false
+  },
+  {
+   "from": 1,
+   "bg": "garden",
+   "night": false,
+   "dream": false,
+   "camera": "two",
+   "focus": "speaker",
+   "actors": [
+    {
+     "id": "speaker",
+     "x": 0.62,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "raise",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "listener",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "listener",
+     "at": 0.4,
+     "expr": "surprised"
+    },
+    {
+     "at": 0.5,
+     "camera": "close",
+     "focus": "speaker"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "speaker",
+     "quote": "حي حي حي",
+     "start": 8.4171,
+     "end": 10.1177
+    }
+   ],
+   "cut": true
+  },
+  {
+   "from": 2,
+   "bg": "garden",
+   "night": false,
+   "dream": false,
+   "camera": "two",
+   "focus": "listener",
+   "actors": [
+    {
+     "id": "speaker",
+     "x": 0.62,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "talk",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "listener",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "talk",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "question",
+     "on": "listener",
+     "at": 0.1,
+     "until": 0.4
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "",
+     "at": 0.5,
+     "camera": "close",
+     "focus": "speaker"
+    },
+    {
+     "id": "speaker",
+     "at": 0.55,
+     "expr": "happy",
+     "arms": "point"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "listener",
+     "quote": "إلى إيش؟",
+     "start": 16.92,
+     "end": 17.7656
+    },
+    {
+     "who": "speaker",
+     "quote": "إلى الصلاة. حي على الصلاة، حي على الفلاح",
+     "start": 17.7656,
+     "end": 21.74
+    }
+   ],
+   "cut": false
+  },
+  {
+   "from": 3,
+   "bg": "garden",
+   "night": false,
+   "dream": false,
+   "camera": "two",
+   "focus": "speaker",
+   "actors": [
+    {
+     "id": "speaker",
+     "x": 0.62,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "think",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "listener",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "question",
+     "on": "speaker",
+     "at": 0.2,
+     "until": 0.9
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "",
+     "at": 0.6,
+     "camera": "close",
+     "focus": "speaker"
+    },
+    {
+     "id": "listener",
+     "at": 0.7,
+     "expr": "scared",
+     "arms": "cheeks"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "speaker",
+     "quote": "ها؟ الفلاح في غد؟",
+     "start": 24.08,
+     "end": 25.44
+    }
+   ],
+   "cut": false
+  },
+  {
+   "from": 4,
+   "bg": "garden",
+   "night": false,
+   "dream": false,
+   "camera": "two",
+   "focus": "speaker",
+   "actors": [
+    {
+     "id": "speaker",
+     "x": 0.62,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "raise",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "listener",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "think",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "thought",
+     "on": "listener",
+     "at": 0.5,
+     "icon": "idea"
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [],
+   "dialogue": [
+    {
+     "who": "speaker",
+     "quote": "حي على الفلاح",
+     "start": 25.46,
+     "end": 28.8
+    }
+   ],
+   "cut": false
+  },
+  {
+   "from": 5,
+   "bg": "garden",
+   "night": false,
+   "dream": false,
+   "camera": "close",
+   "focus": "speaker",
+   "actors": [
+    {
+     "id": "speaker",
+     "x": 0.5,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "point",
+     "expr": "happy",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "cinematic-drum-big",
+     "at": 0.1
+    }
+   ],
+   "changes": [
+    {
+     "id": "",
+     "at": 0.6,
+     "camera": "wide",
+     "focus": "listener"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "speaker",
+     "quote": "الفلاح هو بغية كل مسلم",
+     "start": 30.0,
+     "end": 32.1
+    }
+   ],
+   "cut": true
+  },
+  {
+   "from": 6,
+   "bg": "garden",
+   "night": false,
+   "dream": false,
+   "camera": "two",
+   "focus": "speaker",
+   "actors": [
+    {
+     "id": "speaker",
+     "x": 0.7,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "talk",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "listener",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "think",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [
+    {
+     "type": "question",
+     "on": "listener",
+     "at": 0.5,
+     "until": 0.9
+    }
+   ],
+   "effects": [],
+   "sfx": [],
+   "changes": [
+    {
+     "id": "",
+     "at": 0.5,
+     "camera": "close",
+     "focus": "listener"
+    },
+    {
+     "id": "listener",
+     "at": 0.7,
+     "expr": "surprised",
+     "arms": "think"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "speaker",
+     "quote": "لماذا يعمل العاملون؟",
+     "start": 32.74,
+     "end": 33.88
+    }
+   ],
+   "cut": true
+  },
+  {
+   "from": 7,
+   "bg": "garden",
+   "night": false,
+   "dream": false,
+   "camera": "two",
+   "focus": "listener",
+   "actors": [
+    {
+     "id": "speaker",
+     "x": 0.62,
+     "pose": "stand",
+     "facing": "left",
+     "arms": "rest",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    },
+    {
+     "id": "listener",
+     "x": 0.3,
+     "pose": "stand",
+     "facing": "right",
+     "arms": "raise",
+     "expr": "normal",
+     "enter": "none",
+     "exit": "none",
+     "extras": []
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "sfx": [
+    {
+     "id": "shimmer-medium-sparkle",
+     "at": 0.3
+    }
+   ],
+   "changes": [
+    {
+     "id": "listener",
+     "at": 0.3,
+     "expr": "sparkle"
+    },
+    {
+     "id": "speaker",
+     "at": 0.7,
+     "expr": "happy",
+     "arms": "rest"
+    }
+   ],
+   "dialogue": [
+    {
+     "who": "listener",
+     "quote": "لأجل الفلاح",
+     "start": 35.12,
+     "end": 35.8
+    }
+   ],
+   "cut": false
+  }
+ ],
+ "direction": {
+  "version": 1,
+  "summary": "يبدأ المحاضر بتحذير الحاضرين من أن يعتادوا سماع الأذان حتى يفوتهم تدبر معناه، فيشرح كلمة «حي» بوصفها دعوة للإقبال. ثم يسأل عن وجهة الدعوة فيجيب بأنها الصلاة والفلاح. وتتحول الجلسة إلى سؤال عن غاية الناس من أعمالهم، فيكون جواب السامع أن العمل لأجل الفلاح.",
+  "roles": {
+   "speaker": "المحاضر: يلقي الدرس في ساحة المسجد، ويشرح معاني الأذان ويوجه الأسئلة إلى السامع",
+   "listener": "السامع: يسأل عن وجهة الدعوة ويجيب عن غاية العمل، وهو في مواجهة المحاضر"
+  },
+  "beats": [
+   {
+    "i": 0,
+    "offscreen": false,
+    "action": "في ساحة مسجد هادئة يقف المحاضر أمام الحاضرين ويحذرهم من أن يمر الأذان عليهم كعادة فيفوتهم معناه.",
+    "turns": [
+     {
+      "who": "speaker",
+      "quote": "لا تدعوا اعتياد سماع الأذان يذهب عنكم التدبر في معانيه"
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "لا تدعوا اعتياد سماع الأذان يذهب عنكم التدبر في معانيه."
+   },
+   {
+    "i": 1,
+    "offscreen": false,
+    "action": "يرفع المحاضر صوته مقلداً النداء، فيلتفت الحاضرون نحوه ويصغون إلى معنى الكلمة المكررة.",
+    "turns": [
+     {
+      "who": "speaker",
+      "quote": "حي حي حي"
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "هو يقول: حي حي حي، اسم فعل أمر معناه أقبل، أجي، هلموا، تعالوا."
+   },
+   {
+    "i": 2,
+    "offscreen": false,
+    "action": "يسأل السامع عن وجهة الدعوة، فيجيب المحاضر بأنها الصلاة ويكرر عبارتي النداء على الحاضرين.",
+    "turns": [
+     {
+      "who": "listener",
+      "quote": "إلى إيش؟"
+     },
+     {
+      "who": "speaker",
+      "quote": "إلى الصلاة. حي على الصلاة، حي على الفلاح"
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "إلى إيش؟ إلى الصلاة. حي على الصلاة، حي على الفلاح."
+   },
+   {
+    "i": 3,
+    "offscreen": false,
+    "action": "يتوقف المحاضر وينظر إلى السامع بتساؤل، والسامع يتردد قبل أن يرد.",
+    "turns": [
+     {
+      "who": "speaker",
+      "quote": "ها؟ الفلاح في غد؟"
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "ها؟ الفلاح في غد؟"
+   },
+   {
+    "i": 4,
+    "offscreen": false,
+    "action": "يعيد المحاضر النداء نفسه مؤكداً الدعوة إلى الفلاح، فيصمت السامع ويتأمل.",
+    "turns": [
+     {
+      "who": "speaker",
+      "quote": "حي على الفلاح"
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "حي على الفلاح."
+   },
+   {
+    "i": 5,
+    "offscreen": false,
+    "action": "يعلن المحاضر أن الفلاح غاية كل مسلم، فيلتفت الحاضرون إلى بعضهم في صمت.",
+    "turns": [
+     {
+      "who": "speaker",
+      "quote": "الفلاح هو بغية كل مسلم"
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "الفلاح هو بغية كل مسلم."
+   },
+   {
+    "i": 6,
+    "offscreen": false,
+    "action": "يوجه المحاضر سؤالاً إلى السامع عن سبب سعي الناس في أعمالهم، فينظر السامع إلى الأرض مفكراً.",
+    "turns": [
+     {
+      "who": "speaker",
+      "quote": "لماذا يعمل العاملون؟"
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "لماذا يعمل العاملون؟"
+   },
+   {
+    "i": 7,
+    "offscreen": false,
+    "action": "يرفع السامع رأسه ويجيب بأن العمل لأجل الفلاح، فيبتسم المحاضر موافقاً.",
+    "turns": [
+     {
+      "who": "listener",
+      "quote": "لأجل الفلاح"
+     }
+    ],
+    "motion": [],
+    "world": "real",
+    "text": "لأجل الفلاح."
+   }
+  ]
+ }
+}
