@@ -1,13 +1,13 @@
 {
  "id": "20270101-4d334a",
- "status": "rendered",
+ "status": "published",
  "created": "2027-01-01T16:32:19.397Z",
  "title": "حي على الفلاح",
  "source_name": "",
  "source_url": "",
  "style": "toon3d",
  "mascot_outro": true,
- "updated": "2027-01-01T16:48:02Z",
+ "updated": "2027-01-01T16:51:21Z",
  "duration": 36.34,
  "flagged": 0,
  "description": "تأمل معاني الأذان الذي نسمعه كل يوم، وتعرّف على سر كلمة «حي على الفلاح» في درس قصير.",
@@ -31,5 +31,9 @@
   "out": 12623,
   "free": 0,
   "cost": 0.008035
- }
+ },
+ "day": "2027-01-01",
+ "youtube_id": "53DmkzwiG7g",
+ "privacy": "public",
+ "published_at": "2027-01-01T16:51:21Z"
 }
